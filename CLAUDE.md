@@ -45,8 +45,10 @@ kolumnę „Stan” w `docs/roadmap.md`.
 
 ## Jak pracujemy
 
-- etapy w kolejności z `docs/roadmap.md`; **pierwszy krok: etap 0** (korpus i jego generator, katalog kodów strat,
-  test pokrycia wymagań, szkielet fuzzingu, `tools/compare` z pandoc jako programem zewnętrznym, `tools/check` z `gomdgo`);
+- etapy w kolejności z `docs/roadmap.md`; etap 0 jest zrobiony (2026-11-27): inwentarz `requirements/inventory.tsv`
+  (322 elementy, werdykt dopisuje etap, który element obsługuje), katalog `docs/losses.md`, testy całego repozytorium
+  w `internal/project`, dokumenty minimalne z `internal/docxtest`, fuzzing przez `tools/fuzz` (`docs/fuzzing.md`),
+  `tools/compare` (pandoc) i `tools/check` (`gomdgo`); **następny krok: etap 1**;
 - korpus własny buduje generator `tools/corpus` (Word przez automatyzację, treść wymyślona, kontrola danych
   osobowych `check-privacy.sh` przed każdym commitem korpusu); zestawy publiczne pobiera `tools/fetch` według
   `testdata/sources.json` do `testdata/fetched/` (poza repozytorium); pandoc i LibreOffice są zainstalowane lokalnie;
@@ -64,8 +66,8 @@ Zasady:
 - **zero cgo, zależności tylko z rodziny**: jedyne wiersze `require` w `go.mod` w katalogu głównym to
   `github.com/polestorm/goxmlgo` (XML, ADR 0002) i `github.com/polestorm/gozipgo` (ZIP, ADR 0003), oba bez dalszych
   zależności. XML czytamy przez `xmlreader`, nie przez `encoding/xml`; archiwum przez `zipreader`, nie przez
-  `archive/zip`. Braki naprawiamy w tych modułach, nie obchodzimy lokalnie. Etap 1 rusza po `goxmlgo` v0.2.0
-  i `gozipgo` v0.1.0; etap 0 od nich nie zależy. Warstwa OPC to pakiet wewnętrzny `internal/opc`, bez zależności
+  `archive/zip`. Braki naprawiamy w tych modułach, nie obchodzimy lokalnie. Stan zależności (2026-11-27): `goxmlgo` v0.4.0; `gozipgo`
+  przypięty do commita `1469779` do czasu v0.2.0 (opcje `AllowVersionHostByte`, `AllowUnusedZip64`). Warstwa OPC to pakiet wewnętrzny `internal/opc`, bez zależności
   od modelu Worda. Narzędzia porównawcze w osobnych modułach;
 - **żadnych prawdziwych dokumentów klientów w korpusie**: procedury i formularze odbiorców są poufne. Korpus to dokumenty
   syntetyczne (`testdata/README.md`); pliki odbiorców wolno użyć lokalnie przez zmienną `GODOCXGO_PRIVATE_CORPUS`,

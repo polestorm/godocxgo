@@ -97,6 +97,7 @@ func isWordFile(name string) bool {
 // przez tools/fetch, jeśli są na dysku) otwiera przez zipreader ściśle i z opcjami warstwy OPC oraz, dla
 // porównania, przez archive/zip. Pliki, których któryś przebieg nie przeczytał, muszą zgadzać się z
 // docs/results/zip-corpus.tsv; dokumenty korpusu własnego muszą być czytane ściśle.
+// REQ: PKG-001
 func TestZipCorpus(t *testing.T) {
 	var rows []zipCorpusRow
 	sets := map[string]*[4]int{} // pliki, ściśle, z opcjami, archive/zip otwiera

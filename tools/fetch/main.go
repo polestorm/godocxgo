@@ -1,5 +1,5 @@
 // Command fetch pobiera dane testowe opisane w testdata/sources.json: publiczne zbiory dokumentów DOCX.
-// Narzędzie przeniesione z goxmlgo (tools/fetch); tu doszedł rodzaj zestawu "zip-docx".
+// Narzędzie przeniesione z goxmlgo (tools/fetch); tu doszły rodzaje zestawu "zip-docx" i "zip-xsd".
 //
 // Pobrane pliki nie trafiają do repozytorium. Każdy plik i każde rozpakowane drzewo jest sprawdzane sumą SHA-256
 // z manifestu. Narzędzie jest osobnym modułem, żeby kod sieciowy nie należał do biblioteki.
@@ -46,7 +46,7 @@ type manifest struct {
 
 type dataset struct {
 	Name       string  `json:"name"`
-	Kind       string  `json:"kind"` // "archive", "zip-docx" albo "files"
+	Kind       string  `json:"kind"` // "archive", "zip-docx", "zip-xsd" albo "files"
 	Dest       string  `json:"dest"`
 	Note       string  `json:"note,omitempty"`
 	URL        string  `json:"url,omitempty"`
@@ -100,7 +100,7 @@ func main() {
 		found = true
 		var errs []error
 		switch s.Kind {
-		case "archive", "zip-docx":
+		case "archive", "zip-docx", "zip-xsd":
 			errs = o.archiveSet(s)
 		case "files":
 			errs = o.filesSet(s)
@@ -193,9 +193,12 @@ func (o *options) archiveSet(s *dataset) []error {
 		}
 	}
 	defer os.RemoveAll(tmp)
-	if s.Kind == "zip-docx" {
+	switch s.Kind {
+	case "zip-docx":
 		err = extractZipDocx(body, tmp, 0)
-	} else {
+	case "zip-xsd":
+		err = extractZip(body, tmp, ".xsd", 0)
+	default:
 		err = extractTarGz(bytes.NewReader(body), tmp, s.Strip)
 	}
 	if err != nil {
@@ -409,10 +412,15 @@ func extractTarGz(r io.Reader, dir string, strip int) error {
 	}
 }
 
-// extractZipDocx wyjmuje z archiwum ZIP pliki .docx, także z archiwów ZIP w nim zagnieżdżonych (tak Ecma
-// rozprowadza normę: archiwum części w archiwum wydania). Pliki trafiają płasko do dir pod własną nazwą.
-// To narzędzie, nie biblioteka: wolno mu użyć archive/zip.
+// extractZipDocx wyjmuje z archiwum ZIP pliki .docx (extractZip).
 func extractZipDocx(body []byte, dir string, depth int) error {
+	return extractZip(body, dir, ".docx", depth)
+}
+
+// extractZip wyjmuje z archiwum ZIP pliki o rozszerzeniu ext, także z archiwów ZIP w nim zagnieżdżonych (tak Ecma
+// rozprowadza normę i jej schematy: archiwum części w archiwum wydania). Pliki trafiają płasko do dir pod własną
+// nazwą. To narzędzie, nie biblioteka: wolno mu użyć archive/zip.
+func extractZip(body []byte, dir, ext string, depth int) error {
 	if depth > 2 {
 		return errors.New("zip nested too deep")
 	}
@@ -422,7 +430,7 @@ func extractZipDocx(body []byte, dir string, depth int) error {
 	}
 	for _, f := range zr.File {
 		lower := strings.ToLower(f.Name)
-		isDocx, isZip := strings.HasSuffix(lower, ".docx"), strings.HasSuffix(lower, ".zip")
+		isDocx, isZip := strings.HasSuffix(lower, ext), strings.HasSuffix(lower, ".zip")
 		if f.FileInfo().IsDir() || (!isDocx && !isZip) {
 			continue
 		}
@@ -439,7 +447,7 @@ func extractZipDocx(body []byte, dir string, depth int) error {
 			return fmt.Errorf("zip entry %q too large", f.Name)
 		}
 		if isZip {
-			if err := extractZipDocx(b, dir, depth+1); err != nil {
+			if err := extractZip(b, dir, ext, depth+1); err != nil {
 				return fmt.Errorf("zip entry %q: %w", f.Name, err)
 			}
 			continue

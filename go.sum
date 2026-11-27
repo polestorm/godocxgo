@@ -1,2 +1,4 @@
+github.com/polestorm/goxmlgo v0.4.0 h1:/x+lhzZrwq9653VqENKqHsGnsSJgM3m37LBv7gvqvGw=
+github.com/polestorm/goxmlgo v0.4.0/go.mod h1:gDyBzV1CKcHbDCnf5/WFwZ9DxFHR8j75E9V9ZazXybY=
 github.com/polestorm/gozipgo v0.1.1-0.20261127114746-1469779effaf h1:KGqvkmtYdPSwJgPguvWsfsa0U6bPDlupYj7RkH4PyC0=
 github.com/polestorm/gozipgo v0.1.1-0.20261127114746-1469779effaf/go.mod h1:jonvTm3kOqZdvMBo+Y9b1gEoEOShEDAAFQDOE7QRUxI=

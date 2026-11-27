@@ -55,6 +55,7 @@ Stan z pobrania 2026-11-27:
 | `open-xml-powertools` (`OfficeDev/Open-Xml-PowerTools`, archiwum) | 638 | Word 2010–2016 | MIT; pochodzenie pojedynczych plików nieopisane | zmiany śledzone, równania |
 | `python-docx` | 45 | Word dla Maca 2011, Word 2016 | MIT | małe pliki pod jedną cechę |
 | `ecma-376-1` (norma, wyd. 1, z witryny Ecma) | 5 | Word 2007 | prawa Ecma: kopiowanie bez zmian z notą | duże dokumenty (część 4: ponad 5000 stron), K7 |
+| `ecma-376-4-xsd` (schematy XSD normy, wyd. 5, część 4 Transitional) | 26 plików `.xsd` | Ecma | prawa Ecma: kopiowanie bez zmian z notą | źródło inwentarza elementów (K1, `requirements/inventory.tsv`) |
 | `sejm` (druki 10. kadencji, co 17. z 2742) | 153 | Word 2013–2016 | materiały urzędowe (art. 4 prawa autorskiego) | polskie dokumenty z prawdziwego obiegu |
 | `gov-pl` | 4 | Word 2013–2016 | materiały urzędowe | formularze: setki scaleń, 1282 znaczniki `proofErr` w jednym pliku |
 | `fedramp` | 3 | Word 2016 | dokumenty rządu USA | szablony z kontrolkami treści, 608 stron tabel |

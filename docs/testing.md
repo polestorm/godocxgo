@@ -4,23 +4,24 @@
 
 | Warstwa | Gdzie | Co sprawdza |
 |---|---|---|
-| inwentarz | `TestElementInventory` | każdy element ze schematów ECMA-376 dopuszczalny w treści ma obsługę albo kod straty (K1) |
-| wymagania | `requirements/*.md`, `TestRequirementsCovered` | każde wymaganie ma test albo plik korpusu; każde `REQ:` wskazuje istniejące wymaganie |
+| inwentarz | `TestElementInventory` (`internal/project`), `requirements/inventory.tsv` | każdy element ze schematów ECMA-376 dopuszczalny w treści ma werdykt: obsługę z wymaganiem albo kod straty z `losses.md` (K1); lista zgodna ze schematami, gdy są pobrane |
+| wymagania | `requirements/*.md`, `TestRequirementsCovered` (`internal/project`) | każde wymaganie ma test albo plik korpusu; każde `REQ:` wskazuje istniejące wymaganie |
 | korpus | `testdata/corpus/*.docx` + `*.md` + `*.losses.json`, `TestCorpus` | wzorcowy Markdown i raport strat co do bajta; zmiana wzorca przez `go test -update` i przegląd różnicy |
 | model | `testdata/corpus/*.model.json` | zrzut modelu dokumentu (tekst akapitów, tabele ze scaleniami, kontrolki treści) dla odbiorców modelu |
-| różnicowe | `tools/compare` (osobny moduł) | ten sam korpus przez `godocxgo` i pandoc (`-t gfm`); raport różnic tekstu i struktury (K3) |
-| zgodność wyjścia | `tools/check` (osobny moduł) | Markdown przez `gomdgo`: bez ostrzeżeń, bez surowego HTML, renderowanie idempotentne |
+| różnicowe | `tools/compare` (osobny moduł) | wzorce korpusu i wynik pandoc (`-t gfm`) rozłożone na bloki; udział tekstu i struktury, lista różnic (K3) |
+| zgodność wyjścia | `tools/check` (osobny moduł) | Markdown przez `gomdgo`: bez surowego HTML, adresy tylko z listy schematów, renderowanie bez błędu i stabilne (K6) |
 | bezpieczeństwo | `TestSafeByDefault`, `TestHostileArchives` | limity archiwum i XML, relacje zewnętrzne nie pobierane, makra i OLE zgłaszane |
 | powtarzalność | `TestDeterministic` | wiele przebiegów, te same bajty |
 | archiwum | `TestZipCorpus` (`internal/opc`) | każdy dokument Worda z `testdata/` przez `zipreader` ściśle i z opcjami warstwy OPC, obok `archive/zip`; odstępstwa zgodne z `results/zip-corpus.tsv` (K8 `gozipgo`) |
-| odporność | `FuzzRead` | dowolne archiwum i części XML: bez paniki, czas i pamięć ograniczone |
+| odporność | fuzzery z `fuzzing.md`, kampanie przez `tools/fuzz` | dowolne archiwum i części XML: bez paniki, czas i pamięć ograniczone (K5) |
+| przypadki minimalne | `internal/docxtest` | dokument z kilku wierszy XML, powtarzalny co do bajta: wejście testów wymagań i fuzzerów |
 | wydajność | `BenchmarkCorpus` | K7 |
 
 ## Pomiary
 
 | Data | Commit | Inwentarz (obsłużone + straty / wszystkie) | Korpus | Zgodność z pandoc | Uwagi |
 |---|---|---|---|---|---|
-| — | — | — | — | — | jeszcze bez kodu |
+| 2026-11-27 | etap 0 | 0 + 0 / 322 (wszystkie bez werdyktu) | 23 dokumenty, wzorców jeszcze brak | — (pandoc 3.14: `results/compare-pandoc.tsv`) | inwentarz ze schematów ECMA-376 wyd. 5, część 4 |
 
 ## Archiwum: czy `gozipgo` czyta korpus (K8 `gozipgo`)
 
@@ -39,3 +40,30 @@ Według zestawów (pliki / ściśle / z opcjami / `archive/zip`): `corpus` 23/23
 `apache-tika` 65/61/61/61, `ecma-376-1` 5/5/5/5, `fedramp` 3/3/3/3, `gov-pl` 4/4/4/4, `libreoffice`
 1547/1539/1543/1543, `open-xml-powertools` 638/638/638/638, `open-xml-sdk` 505/503/503/503, `python-docx` 45/45/45/45,
 `sejm` 153/153/153/153.
+
+## Porównanie z pandoc (K3): metoda
+
+`go -C tools/compare run . -root ../.. -out ../../docs/results/compare-pandoc.tsv`. Kandydat odniesienia: pandoc 3.14
+(Homebrew), uruchamiany jako `pandoc -f docx -t gfm --wrap=none <plik>`; wersja jest w pierwszym wierszu wyniku. Obie
+strony (wzorzec `godocxgo` leżący obok dokumentu jako `.md` i wynik pandoc) parsuje `gomdgo` v0.1.1 z ustawieniami
+domyślnymi i rozkłada na bloki: nagłówek z poziomem, akapit z głębokością i rodzajem listy, blok kodu, tabela
+z kształtem. Tekst jest normalizowany (ciągi białych znaków i spacja niełamiąca to jedna spacja); znaczniki w wierszu
+i surowy HTML w wierszu nie wchodzą do tekstu. Tabele, które pandoc zapisuje jako HTML, mają kształt liczony
+z `<tr>` i `<td>`/`<th>`.
+
+- **udział tekstu**: bloki tekstu dopasowane najdłuższym wspólnym podciągiem (kolejność dokumentu, tekst identyczny),
+  podzielone przez większą z dwóch liczb bloków; próg K3: 0,99;
+- **udział struktury**: wśród bloków dopasowanych tekstem te o tym samym rodzaju, poziomie nagłówka, głębokości
+  i rodzaju listy, plus tabele o tym samym kształcie w tej samej kolejności, podzielone przez liczbę dopasowanych
+  bloków i większą z liczb tabel; próg K3: 0,95;
+- różnice jednego dokumentu: `-diff word-win/01-procedure.docx`; każda trafia do `differences.md`.
+
+Wynik jest deterministyczny dla danej wersji pandoc; po zmianie wersji pandoc albo `gomdgo` pomiar powtarzamy. Dopóki
+dokument nie ma wzorca, wiersz podaje same liczby pandoc (stan z etapu 0: 23 dokumenty, żaden ze wzorcem).
+
+## Zgodność wyjścia (K6): metoda
+
+`go -C tools/check run . -root ../..` sprawdza wszystkie wzorce `.md` z `testdata/corpus`: węzły surowego HTML
+(`raw-html`), adresy odnośników i obrazów ze schematem spoza `http`, `https`, `mailto`, `tel` (`scheme-not-allowed`;
+adres względny jest dozwolony), błąd renderowania (`render-failed`) i dwa renderowania o różnych bajtach
+(`render-unstable`). Kod wyjścia 1 przy pierwszym znalezisku.

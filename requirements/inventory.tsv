@@ -1,0 +1,323 @@
+# element	typy w schemacie	werdykt	uwagi
+any urn:schemas-microsoft-com:office:office		pending	
+any urn:schemas-microsoft-com:vml		pending	
+m:EG_OMathMathElements		pending	
+m:oMath		pending	
+m:oMathPara		pending	
+w:adjustRightInd	CT_OnOff	pending	
+w:alias	CT_String	pending	
+w:altChunk	CT_AltChunk	pending	
+w:altChunkPr	CT_AltChunkPr	pending	
+w:annotationRef	CT_Empty	pending	
+w:attr	CT_Attr	pending	
+w:autoSpaceDE	CT_OnOff	pending	
+w:autoSpaceDN	CT_OnOff	pending	
+w:b	CT_OnOff	pending	
+w:bCs	CT_OnOff	pending	
+w:background	CT_Background	pending	
+w:bar	CT_Border	pending	
+w:bdo	CT_BdoContentRun	pending	
+w:bdr	CT_Border	pending	
+w:between	CT_Border	pending	
+w:bibliography	CT_Empty	pending	
+w:bidi	CT_OnOff	pending	
+w:bidiVisual	CT_OnOff	pending	
+w:body	CT_Body	pending	
+w:bookmarkEnd	CT_MarkupRange	pending	
+w:bookmarkStart	CT_Bookmark	pending	
+w:bottom	CT_Border CT_BottomPageBorder CT_TblWidth	pending	
+w:br	CT_Br	pending	
+w:calcOnExit	CT_OnOff	pending	
+w:calendar	CT_CalendarType	pending	
+w:cantSplit	CT_OnOff	pending	
+w:caps	CT_OnOff	pending	
+w:cellDel	CT_TrackChange	pending	
+w:cellIns	CT_TrackChange	pending	
+w:cellMerge	CT_CellMergeTrackChange	pending	
+w:checkBox	CT_FFCheckBox	pending	
+w:checked	CT_OnOff	pending	
+w:citation	CT_Empty	pending	
+w:cnfStyle	CT_Cnf	pending	
+w:col	CT_Column	pending	
+w:color	CT_Color	pending	
+w:cols	CT_Columns	pending	
+w:comboBox	CT_SdtComboBox	pending	
+w:comment	CT_Comment	pending	
+w:commentRangeEnd	CT_MarkupRange	pending	
+w:commentRangeStart	CT_MarkupRange	pending	
+w:commentReference	CT_Markup	pending	
+w:comments	CT_Comments	pending	
+w:contentPart	CT_Rel	pending	
+w:contextualSpacing	CT_OnOff	pending	
+w:continuationSeparator	CT_Empty	pending	
+w:control	CT_Control	pending	
+w:cr	CT_Empty	pending	
+w:cs	CT_OnOff	pending	
+w:customXml	CT_CustomXmlBlock CT_CustomXmlCell CT_CustomXmlRow CT_CustomXmlRun	pending	
+w:customXmlDelRangeEnd	CT_Markup	pending	
+w:customXmlDelRangeStart	CT_TrackChange	pending	
+w:customXmlInsRangeEnd	CT_Markup	pending	
+w:customXmlInsRangeStart	CT_TrackChange	pending	
+w:customXmlMoveFromRangeEnd	CT_Markup	pending	
+w:customXmlMoveFromRangeStart	CT_TrackChange	pending	
+w:customXmlMoveToRangeEnd	CT_Markup	pending	
+w:customXmlMoveToRangeStart	CT_TrackChange	pending	
+w:customXmlPr	CT_CustomXmlPr	pending	
+w:dataBinding	CT_DataBinding	pending	
+w:date	CT_SdtDate	pending	
+w:dateFormat	CT_String	pending	
+w:dayLong	CT_Empty	pending	
+w:dayShort	CT_Empty	pending	
+w:ddList	CT_FFDDList	pending	
+w:default	CT_DecimalNumber CT_OnOff CT_String	pending	
+w:del	CT_RunTrackChange CT_TrackChange	pending	
+w:delInstrText	CT_Text	pending	
+w:delText	CT_Text	pending	
+w:dir	CT_DirContentRun	pending	
+w:dirty	CT_OnOff	pending	
+w:divId	CT_DecimalNumber	pending	
+w:docGrid	CT_DocGrid	pending	
+w:docPart	CT_String	pending	
+w:docPartCategory	CT_String	pending	
+w:docPartGallery	CT_String	pending	
+w:docPartList	CT_SdtDocPart	pending	
+w:docPartObj	CT_SdtDocPart	pending	
+w:docPartUnique	CT_OnOff	pending	
+w:document	CT_Document	pending	
+w:drawing	CT_Drawing	pending	
+w:dropDownList	CT_SdtDropDownList	pending	
+w:dstrike	CT_OnOff	pending	
+w:eastAsianLayout	CT_EastAsianLayout	pending	
+w:effect	CT_TextEffect	pending	
+w:em	CT_Em	pending	
+w:emboss	CT_OnOff	pending	
+w:enabled	CT_OnOff	pending	
+w:end	CT_Border CT_TblWidth	pending	
+w:endnote	CT_FtnEdn	pending	
+w:endnotePr	CT_EdnProps	pending	
+w:endnoteRef	CT_Empty	pending	
+w:endnoteReference	CT_FtnEdnRef	pending	
+w:endnotes	CT_Endnotes	pending	
+w:entryMacro	CT_MacroName	pending	
+w:equation	CT_Empty	pending	
+w:exitMacro	CT_MacroName	pending	
+w:ffData	CT_FFData	pending	
+w:fitText	CT_FitText	pending	
+w:fldChar	CT_FldChar	pending	
+w:fldData	CT_Text	pending	
+w:fldSimple	CT_SimpleField	pending	
+w:footerReference	CT_HdrFtrRef	pending	
+w:footnote	CT_FtnEdn	pending	
+w:footnotePr	CT_FtnProps	pending	
+w:footnoteRef	CT_Empty	pending	
+w:footnoteReference	CT_FtnEdnRef	pending	
+w:footnotes	CT_Footnotes	pending	
+w:formProt	CT_OnOff	pending	
+w:format	CT_String	pending	
+w:framePr	CT_FramePr	pending	
+w:ftr	CT_HdrFtr	pending	
+w:gridAfter	CT_DecimalNumber	pending	
+w:gridBefore	CT_DecimalNumber	pending	
+w:gridCol	CT_TblGridCol	pending	
+w:gridSpan	CT_DecimalNumber	pending	
+w:group	CT_Empty	pending	
+w:hMerge	CT_HMerge	pending	
+w:hdr	CT_HdrFtr	pending	
+w:header	CT_String	pending	
+w:headerReference	CT_HdrFtrRef	pending	
+w:headers	CT_Headers	pending	
+w:helpText	CT_FFHelpText	pending	
+w:hidden	CT_OnOff	pending	
+w:hideMark	CT_OnOff	pending	
+w:highlight	CT_Highlight	pending	
+w:hps	CT_HpsMeasure	pending	
+w:hpsBaseText	CT_HpsMeasure	pending	
+w:hpsRaise	CT_HpsMeasure	pending	
+w:hyperlink	CT_Hyperlink	pending	
+w:i	CT_OnOff	pending	
+w:iCs	CT_OnOff	pending	
+w:id	CT_DecimalNumber	pending	
+w:ilvl	CT_DecimalNumber	pending	
+w:imprint	CT_OnOff	pending	
+w:ind	CT_Ind	pending	
+w:ins	CT_RunTrackChange CT_TrackChange	pending	
+w:insideH	CT_Border	pending	
+w:insideV	CT_Border	pending	
+w:instrText	CT_Text	pending	
+w:jc	CT_Jc CT_JcTable	pending	
+w:keepLines	CT_OnOff	pending	
+w:keepNext	CT_OnOff	pending	
+w:kern	CT_HpsMeasure	pending	
+w:kinsoku	CT_OnOff	pending	
+w:label	CT_DecimalNumber	pending	
+w:lang	CT_Language	pending	
+w:lastRenderedPageBreak	CT_Empty	pending	
+w:left	CT_Border CT_PageBorder CT_TblWidth	pending	
+w:lid	CT_Lang	pending	
+w:listEntry	CT_String	pending	
+w:listItem	CT_SdtListItem	pending	
+w:lnNumType	CT_LineNumber	pending	
+w:lock	CT_Lock	pending	
+w:matchSrc	CT_OnOff	pending	
+w:maxLength	CT_DecimalNumber	pending	
+w:mirrorIndents	CT_OnOff	pending	
+w:monthLong	CT_Empty	pending	
+w:monthShort	CT_Empty	pending	
+w:moveFrom	CT_RunTrackChange CT_TrackChange	pending	
+w:moveFromRangeEnd	CT_MarkupRange	pending	
+w:moveFromRangeStart	CT_MoveBookmark	pending	
+w:moveTo	CT_RunTrackChange CT_TrackChange	pending	
+w:moveToRangeEnd	CT_MarkupRange	pending	
+w:moveToRangeStart	CT_MoveBookmark	pending	
+w:movie	CT_Rel	pending	
+w:name	CT_FFName	pending	
+w:noBreakHyphen	CT_Empty	pending	
+w:noEndnote	CT_OnOff	pending	
+w:noProof	CT_OnOff	pending	
+w:noWrap	CT_OnOff	pending	
+w:numFmt	CT_NumFmt	pending	
+w:numId	CT_DecimalNumber	pending	
+w:numPr	CT_NumPr	pending	
+w:numRestart	CT_NumRestart	pending	
+w:numStart	CT_DecimalNumber	pending	
+w:numberingChange	CT_TrackChangeNumbering	pending	
+w:oMath	CT_OnOff	pending	
+w:object	CT_Object	pending	
+w:objectEmbed	CT_ObjectEmbed	pending	
+w:objectLink	CT_ObjectLink	pending	
+w:outline	CT_OnOff	pending	
+w:outlineLvl	CT_DecimalNumber	pending	
+w:overflowPunct	CT_OnOff	pending	
+w:p	CT_P	pending	
+w:pBdr	CT_PBdr	pending	
+w:pPr	CT_PPr CT_PPrBase	pending	
+w:pPrChange	CT_PPrChange	pending	
+w:pStyle	CT_String	pending	
+w:pageBreakBefore	CT_OnOff	pending	
+w:paperSrc	CT_PaperSource	pending	
+w:permEnd	CT_Perm	pending	
+w:permStart	CT_PermStart	pending	
+w:pgBorders	CT_PageBorders	pending	
+w:pgMar	CT_PageMar	pending	
+w:pgNum	CT_Empty	pending	
+w:pgNumType	CT_PageNumber	pending	
+w:pgSz	CT_PageSz	pending	
+w:pict	CT_Picture	pending	
+w:picture	CT_Empty	pending	
+w:placeholder	CT_Placeholder CT_String	pending	
+w:pos	CT_EdnPos CT_FtnPos	pending	
+w:position	CT_SignedHpsMeasure	pending	
+w:printerSettings	CT_Rel	pending	
+w:proofErr	CT_ProofErr	pending	
+w:ptab	CT_PTab	pending	
+w:r	CT_R	pending	
+w:rFonts	CT_Fonts	pending	
+w:rPr	CT_ParaRPr CT_ParaRPrOriginal CT_RPr CT_RPrOriginal	pending	
+w:rPrChange	CT_ParaRPrChange CT_RPrChange	pending	
+w:rStyle	CT_String	pending	
+w:result	CT_DecimalNumber	pending	
+w:richText	CT_Empty	pending	
+w:right	CT_Border CT_PageBorder CT_TblWidth	pending	
+w:rt	CT_RubyContent	pending	
+w:rtl	CT_OnOff	pending	
+w:rtlGutter	CT_OnOff	pending	
+w:ruby	CT_Ruby	pending	
+w:rubyAlign	CT_RubyAlign	pending	
+w:rubyBase	CT_RubyContent	pending	
+w:rubyPr	CT_RubyPr	pending	
+w:sdt	CT_SdtBlock CT_SdtCell CT_SdtRow CT_SdtRun	pending	
+w:sdtContent	CT_SdtContentBlock CT_SdtContentCell CT_SdtContentRow CT_SdtContentRun	pending	
+w:sdtEndPr	CT_SdtEndPr	pending	
+w:sdtPr	CT_SdtPr	pending	
+w:sectPr	CT_SectPr CT_SectPrBase	pending	
+w:sectPrChange	CT_SectPrChange	pending	
+w:separator	CT_Empty	pending	
+w:shadow	CT_OnOff	pending	
+w:shd	CT_Shd	pending	
+w:showingPlcHdr	CT_OnOff	pending	
+w:size	CT_HpsMeasure	pending	
+w:sizeAuto	CT_OnOff	pending	
+w:smallCaps	CT_OnOff	pending	
+w:smartTag	CT_SmartTagRun	pending	
+w:smartTagPr	CT_SmartTagPr	pending	
+w:snapToGrid	CT_OnOff	pending	
+w:softHyphen	CT_Empty	pending	
+w:spacing	CT_SignedTwipsMeasure CT_Spacing	pending	
+w:specVanish	CT_OnOff	pending	
+w:start	CT_Border CT_TblWidth	pending	
+w:statusText	CT_FFStatusText	pending	
+w:storeMappedDataAs	CT_SdtDateMappingType	pending	
+w:strike	CT_OnOff	pending	
+w:subDoc	CT_Rel	pending	
+w:suppressAutoHyphens	CT_OnOff	pending	
+w:suppressLineNumbers	CT_OnOff	pending	
+w:suppressOverlap	CT_OnOff	pending	
+w:sym	CT_Sym	pending	
+w:sz	CT_HpsMeasure	pending	
+w:szCs	CT_HpsMeasure	pending	
+w:t	CT_Text	pending	
+w:tab	CT_Empty CT_TabStop	pending	
+w:tabIndex	CT_UnsignedDecimalNumber	pending	
+w:tabs	CT_Tabs	pending	
+w:tag	CT_String	pending	
+w:tbl	CT_Tbl	pending	
+w:tblBorders	CT_TblBorders	pending	
+w:tblCaption	CT_String	pending	
+w:tblCellMar	CT_TblCellMar	pending	
+w:tblCellSpacing	CT_TblWidth	pending	
+w:tblDescription	CT_String	pending	
+w:tblGrid	CT_TblGrid CT_TblGridBase	pending	
+w:tblGridChange	CT_TblGridChange	pending	
+w:tblHeader	CT_OnOff	pending	
+w:tblInd	CT_TblWidth	pending	
+w:tblLayout	CT_TblLayoutType	pending	
+w:tblLook	CT_TblLook	pending	
+w:tblOverlap	CT_TblOverlap	pending	
+w:tblPr	CT_TblPr CT_TblPrBase	pending	
+w:tblPrChange	CT_TblPrChange	pending	
+w:tblPrEx	CT_TblPrEx CT_TblPrExBase	pending	
+w:tblPrExChange	CT_TblPrExChange	pending	
+w:tblStyle	CT_String	pending	
+w:tblStyleColBandSize	CT_DecimalNumber	pending	
+w:tblStyleRowBandSize	CT_DecimalNumber	pending	
+w:tblW	CT_TblWidth	pending	
+w:tblpPr	CT_TblPPr	pending	
+w:tc	CT_Tc	pending	
+w:tcBorders	CT_TcBorders	pending	
+w:tcFitText	CT_OnOff	pending	
+w:tcMar	CT_TcMar	pending	
+w:tcPr	CT_TcPr CT_TcPrInner	pending	
+w:tcPrChange	CT_TcPrChange	pending	
+w:tcW	CT_TblWidth	pending	
+w:temporary	CT_OnOff	pending	
+w:text	CT_SdtText	pending	
+w:textAlignment	CT_TextAlignment	pending	
+w:textDirection	CT_TextDirection	pending	
+w:textInput	CT_FFTextInput	pending	
+w:textboxTightWrap	CT_TextboxTightWrap	pending	
+w:titlePg	CT_OnOff	pending	
+w:tl2br	CT_Border	pending	
+w:top	CT_Border CT_TblWidth CT_TopPageBorder	pending	
+w:topLinePunct	CT_OnOff	pending	
+w:tr	CT_Row	pending	
+w:tr2bl	CT_Border	pending	
+w:trHeight	CT_Height	pending	
+w:trPr	CT_TrPr CT_TrPrBase	pending	
+w:trPrChange	CT_TrPrChange	pending	
+w:txbxContent	CT_TxbxContent	pending	
+w:type	CT_FFTextType CT_SectType	pending	
+w:u	CT_Underline	pending	
+w:vAlign	CT_VerticalJc	pending	
+w:vMerge	CT_VMerge	pending	
+w:vanish	CT_OnOff	pending	
+w:vertAlign	CT_VerticalAlignRun	pending	
+w:w	CT_TextScale	pending	
+w:wAfter	CT_TblWidth	pending	
+w:wBefore	CT_TblWidth	pending	
+w:webHidden	CT_OnOff	pending	
+w:widowControl	CT_OnOff	pending	
+w:wordWrap	CT_OnOff	pending	
+w:yearLong	CT_Empty	pending	
+w:yearShort	CT_Empty	pending	
+wp:anchor		pending	
+wp:inline		pending	

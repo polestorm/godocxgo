@@ -157,6 +157,15 @@ def main():
     }
     sets.append(ecma)
 
+    xsd = old.get("ecma-376-4-xsd") or {
+        "name": "ecma-376-4-xsd", "kind": "zip-xsd", "dest": "testdata/fetched/ecma-376-4-xsd",
+        "note": "Schematy XSD ECMA-376 wydanie 5 (2016), część 4 (Transitional): źródło inwentarza elementów "
+                "(tools/inventory). Prawa Ecma jak wyżej: pobieramy z witryny Ecma, nie rozprowadzamy.",
+        "url": "https://ecma-international.org/wp-content/uploads/ECMA-376-4_5th_edition_december_2016.zip",
+        "sha256": "",
+    }
+    sets.append(xsd)
+
     out = {"note": "Publiczne zbiory DOCX pobierane narzędziem tools/fetch do testdata/fetched/ (poza repozytorium). "
                    "Plik buduje tools/fetch/gen-manifest.py; opis i licencje: testdata/README.md.",
            "sets": sets}

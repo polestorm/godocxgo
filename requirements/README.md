@@ -14,5 +14,16 @@ test `TestRequirementsCovered` sprawdza pokrycie w obie strony.
 | `LOSS` | `losses.md` | kody strat, miejsce, kompletność raportu |
 | `SAFE` | `safety.md` | limity, brak sieci, złośliwe archiwa |
 | `DET` | `determinism.md` | powtarzalność, idempotencja, wydajność |
+| `EVD` | `evidence.md` | pokrycie wymagań, inwentarz elementów, pakiet dowodów (K1, K4, K9) |
 
 Wymaganie wskazuje rozdział ECMA-376 (np. „17.3.1.22 pStyle”). Pliki powstają razem z etapami w `../docs/roadmap.md`.
+
+Werdykt dla każdego elementu ze schematów ECMA-376 trzyma `inventory.tsv` (K1, `TestElementInventory`).
+
+## Szkic a wymaganie przyjęte
+
+Plik ma wiersz `Status: szkic` albo `Status: przyjęte` (dokładnie te słowa, nic więcej w wierszu); wiersz dotyczy tabel
+pod nim, do następnego takiego wiersza, więc jeden plik może mieć tabelę przyjętą i tabelę szkiców. Etap zaczyna się od
+przeglądu swoich szkiców z tekstem ECMA-376 w ręku i zmiany statusu. `TestRequirementsCovered` wymaga testu tylko dla
+wymagań przyjętych, ale odwołanie `REQ:` do nieistniejącego identyfikatora jest błędem zawsze. Identyfikator raz
+przyjęty nie zmienia znaczenia; wymaganie wycofane zostaje w pliku z dopiskiem.

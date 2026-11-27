@@ -5,8 +5,9 @@ canonical form, with a report of everything that could not be carried over. No c
 dependencies outside the Go standard library are two modules of the same family, which have none themselves:
 [goxmlgo](https://github.com/polestorm/goxmlgo) (XML) and [gozipgo](https://github.com/polestorm/gozipgo) (ZIP).
 
-Status: planning (stage 0). The first release reads DOCX; writing (filling in and changing existing documents,
-then creating new ones) is planned after it.
+Status: in development; the groundwork (corpus, element inventory, loss codes, tools) is done and the reader is
+next. The first release reads DOCX; writing (filling in and changing existing documents, then creating new ones) is
+planned after it.
 
 Planned API:
 

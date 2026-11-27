@@ -1,0 +1,26 @@
+# pandoc 3.14; pandoc -f docx -t gfm --wrap=none; bloki przez gomdgo
+# dokument	pandoc: nagłówki	akapity	pozycje list	tabele	godocxgo: bloki tekstu	ten sam tekst	ta sama struktura	tabele zgodne	udział tekstu	udział struktury
+libreoffice/01-procedure.docx	11	25	13	2	—	—	—	—	—	—
+libreoffice/02-work-instruction.docx	2	4	3	2	—	—	—	—	—	—
+libreoffice/03-form.docx	0	11	0	1	—	—	—	—	—	—
+libreoffice/04-tracked-changes.docx	0	4	4	1	—	—	—	—	—	—
+libreoffice/05-polish-names.docx	1	10	0	1	—	—	—	—	—	—
+libreoffice/06-hard.docx	8	16	0	1	—	—	—	—	—	—
+libreoffice/08-embedded.docx	1	1	0	0	—	—	—	—	—	—
+word-mac/01-procedure.docx	11	25	13	2	—	—	—	—	—	—
+word-mac/02-work-instruction.docx	2	4	3	2	—	—	—	—	—	—
+word-mac/03-form.docx	0	11	0	1	—	—	—	—	—	—
+word-mac/04-tracked-changes.docx	0	4	4	1	—	—	—	—	—	—
+word-mac/05-polish-names.docx	1	10	0	1	—	—	—	—	—	—
+word-mac/06-hard.docx	8	16	0	1	—	—	—	—	—	—
+word-mac/07-hard-macro.docm	8	16	0	1	—	—	—	—	—	—
+word-mac/08-embedded.docx	1	1	0	0	—	—	—	—	—	—
+word-win/01-procedure.docx	11	25	13	2	—	—	—	—	—	—
+word-win/02-work-instruction.docx	2	4	3	2	—	—	—	—	—	—
+word-win/03-form.docx	0	11	0	1	—	—	—	—	—	—
+word-win/04-tracked-changes.docx	0	4	4	1	—	—	—	—	—	—
+word-win/05-polish-names.docx	1	10	0	1	—	—	—	—	—	—
+word-win/06-hard.docx	8	16	0	1	—	—	—	—	—	—
+word-win/07-hard-macro.docm	8	16	0	1	—	—	—	—	—	—
+word-win/08-embedded.docx	1	1	0	0	—	—	—	—	—	—
+# razem: dokumentów 23, żaden nie ma jeszcze wzorca godocxgo (.md)

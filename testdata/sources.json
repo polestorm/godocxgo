@@ -21768,6 +21768,16 @@
       "sha256": "c8b695305ef2d6acf277af04e4eeac8453ff4c7b4f70a33fb28f6465001458f7",
       "tree_sha256": "a7393422ecab4f6d8a1b3d9a76c9448603e9330e1891f56cecb1210dd1cfeef2",
       "file_count": 5
+    },
+    {
+      "name": "ecma-376-4-xsd",
+      "kind": "zip-xsd",
+      "dest": "testdata/fetched/ecma-376-4-xsd",
+      "note": "Schematy XSD ECMA-376 wydanie 5 (2016), część 4 (Transitional): źródło inwentarza elementów (tools/inventory). Prawa Ecma jak wyżej: pobieramy z witryny Ecma, nie rozprowadzamy.",
+      "url": "https://ecma-international.org/wp-content/uploads/ECMA-376-4_5th_edition_december_2016.zip",
+      "sha256": "bd25da1109f73762356596918bf5ff8b74a1331642dba5f1c1d1dfc6bed34ecd",
+      "tree_sha256": "62dcde2e83fa6b0c3398822503b077a3ec6ea53d44959b2402fcca658937037b",
+      "file_count": 26
     }
   ]
 }
