@@ -29,6 +29,7 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 |---|---|---|
 | `unknown-element` | strata | element spoza inwentarza (rozszerzenie producenta, nowsza wersja formatu); szczegół: nazwa z przestrzenią nazw |
 | `unsupported-element` | strata | element z inwentarza, którego treść nie jest przenoszona; szczegół: nazwa |
+| `reference-missing` | strata | tekst odsyła do przypisu albo komentarza, którego plik nie ma; szczegół: rodzaj i identyfikator |
 | `relationship-missing` | strata | element wskazuje relację, której część nie ma (odnośnik, obraz); szczegół: identyfikator relacji |
 | `alternate-content-fallback` | uwaga | z `mc:AlternateContent` wzięto gałąź zastępczą |
 

@@ -1,7 +1,13 @@
 document conformance=transitional
 metadata {Title: Subject: Creator: Keywords: Description: Category: ContentStatus: Language: LastModifiedBy: Revision:1 Created:2026-11-27T10:00:00Z Modified:2026-11-27T10:00:00Z Application:Microsoft Office Word AppVersion:16.0000 Company: DocumentTemplate:Normal.dotm}
 p style=Tytu name="Title" @2:2574
+  comment-start id=0
+  comment-start id=1
   text "Instrukcja przyjmowania dostaw"
+  comment-end id=0
+  comment-reference id=0
+  comment-end id=1
+  comment-reference id=1
 p style=Normalny name="Normal" @2:3172
   text "Dostawy przyjmuje magazynier w godzinach "
   inserted author="Autor" date=2026-11-27T10:57:00Z
@@ -10,9 +16,12 @@ p style=Normalny name="Normal" @2:3172
     text "7:00–15:00"
   text "."
 p style=Normalny name="Normal" @2:3711
+  comment-start id=4
   text "Każdą dostawę porównuje się z zamówieniem i dokumentem przewozowym."
   inserted author="Autor" date=2026-11-27T10:57:00Z
     text " Niezgodności zapisuje się w protokole."
+  comment-end id=4
+  comment-reference id=4
 p style=Normalny name="Normal" @2:4303
   text "Towar uszkodzony odkłada się do strefy "
   text "kwarantanny" [b]
@@ -82,3 +91,12 @@ p style=Normalny name="Normal" mark-deleted author="Autor" date=2026-11-27T10:57
 p style=Normalny name="Normal" @2:15022
   text "Akapit końcowy."
 p style=Normalny name="Normal" @2:15178
+comment id=0 author="Autor" initials="A" date=2026-11-27T10:57:00Z
+  p style=Tekstkomentarza name="annotation text" @2:2648
+    text "Tytuł do uzgodnienia z działem jakości."
+comment id=1 author="Autor" initials="A" date=2026-11-27T10:57:00Z
+  p style=Tekstkomentarza name="annotation text" @2:3037
+    text "Uzgodnione, zostaje."
+comment id=4 author="Autor" initials="A" date=2026-11-27T10:57:00Z
+  p style=Tekstkomentarza name="annotation text" @2:3407
+    text "Czy protokół ma wzór? Proszę wskazać numer formularza."

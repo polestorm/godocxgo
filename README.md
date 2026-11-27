@@ -10,7 +10,8 @@ depend on how the file splits it into runs, the formatting the model keeps, fiel
 numbers and bullets of lists and numbered headings, counted the way Word shows them, and tables with merged cells
 and tables inside cells, and tracked changes (both versions; the text of a paragraph is the accepted one); it
 and content controls with their tags, kinds and values (checkboxes, lists, dates, repeating rows); it reports
-everything else with its place in the file. Notes, comments, images and the Markdown writer are next
+everything else with its place in the file. Footnotes, endnotes and reviewers' comments are read too. Sections,
+headers and footers, images and the Markdown writer are next
 ([plan](docs/roadmap.md)). The first release reads DOCX; writing (filling in and changing existing documents, then creating new ones) is
 planned after it. Requires Go 1.26 or newer.
 

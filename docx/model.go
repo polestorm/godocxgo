@@ -177,7 +177,7 @@ func writeText(b *strings.Builder, inlines []Inline) {
 }
 
 // Inline is a piece of the content of a paragraph: *Text, *Tab, *Break, *Symbol, *Link, *Field, *Bookmark,
-// *Change or *ControlInline.
+// *Change, *ControlInline, *NoteRef or *CommentMark.
 type Inline interface {
 	inline()
 }
@@ -253,6 +253,64 @@ type Field struct {
 type Bookmark struct {
 	Name string
 }
+
+// NoteKind tells footnotes and endnotes apart.
+type NoteKind string
+
+const (
+	Footnote NoteKind = "footnote"
+	Endnote  NoteKind = "endnote"
+)
+
+// Note is a footnote or an endnote. The notes of a document are in Document.Footnotes and Document.Endnotes in the
+// order of the file; the text points at them with NoteRef.
+type Note struct {
+	Kind NoteKind
+	// ID is the identifier the references use, as written in the file. It is not the number the reader sees.
+	ID     string
+	Blocks []Block
+}
+
+// NoteRef is the reference mark of a footnote or an endnote in the text.
+type NoteRef struct {
+	Kind NoteKind
+	ID   string
+	// Note is the note the reference points at; nil when the file does not have it (reported as a loss).
+	Note *Note
+	// Number is the position of the reference among the references of its kind in the document, from 1: the
+	// number a program shows with the default numbering. It is 0 when CustomMark is set.
+	Number int
+	// CustomMark: the author replaced the automatic number with a mark of their own, which follows the reference
+	// as ordinary text.
+	CustomMark bool
+}
+
+// Comment is a comment of a reviewer. The comments of a document are in Document.Comments in the order of the
+// file; the text marks the commented range and the place of the comment with CommentMark.
+type Comment struct {
+	ID                     string
+	Author, Initials, Date string
+	Blocks                 []Block
+}
+
+// CommentMarkKind tells the marks of a comment apart.
+type CommentMarkKind string
+
+const (
+	CommentStart     CommentMarkKind = "start"     // the commented range begins
+	CommentEnd       CommentMarkKind = "end"       // the commented range ends
+	CommentReference CommentMarkKind = "reference" // the place where the program anchors the comment
+)
+
+// CommentMark marks a place in the text that belongs to a comment. A mark the file puts between paragraphs is
+// moved to the start of the next paragraph.
+type CommentMark struct {
+	Kind    CommentMarkKind
+	Comment *Comment
+}
+
+func (*NoteRef) inline()     {}
+func (*CommentMark) inline() {}
 
 // ControlKind tells the kinds of content control apart.
 type ControlKind string

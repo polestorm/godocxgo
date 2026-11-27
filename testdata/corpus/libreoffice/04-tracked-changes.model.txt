@@ -1,7 +1,13 @@
 document conformance=transitional
 metadata {Title: Subject: Creator:Autor Testowy Keywords: Description: Category: ContentStatus: Language:pl-PL LastModifiedBy:Anna Przykładowa Revision:1 Created:2026-11-27T09:57:00Z Modified:2026-11-27T09:57:00Z Application:LibreOffice/26.8.3.1$MacOSX_AARCH64 LibreOffice_project/861effc5289d539f15c4c18d1ba8579ffd78728b AppVersion:15.0000 Company: DocumentTemplate:Normal.dotm}
 p style=Title name="Title" align=left @2:927
+  comment-start id=0
+  comment-start id=1
   text "Instrukcja przyjmowania dostaw"
+  comment-end id=1
+  comment-reference id=1
+  comment-end id=0
+  comment-reference id=0
 p style=Normal name="Normal" align=left @2:1314
   text "Dostawy przyjmuje magazynier w godzinach "
   inserted author="Anna Przykładowa" date=2026-11-27T10:57:00Z
@@ -10,9 +16,12 @@ p style=Normal name="Normal" align=left @2:1314
     text "7:00–15:00"
   text "."
 p style=Normal name="Normal" align=left @2:1788
+  comment-start id=2
   text "Każdą dostawę porównuje się z zamówieniem i dokumentem przewozowym."
   inserted author="Anna Przykładowa" date=2026-11-27T10:57:00Z
     text " Niezgodności zapisuje się w protokole."
+  comment-end id=2
+  comment-reference id=2
 p style=Normal name="Normal" align=left @2:2265
   text "Towar uszkodzony odkłada się do strefy "
   text "kwarantanny" [b]
@@ -82,3 +91,12 @@ p style=Normal name="Normal" align=left mark-deleted author="Jan Testowy" date=2
 p style=Normal name="Normal" align=left @2:12184
   text "Akapit końcowy."
 p style=Normal name="Normal" align=left @2:12303
+comment id=1 author="Jan Testowy" initials="JT" date=2026-11-27T10:57:00Z
+  p style=Normal name="Normal" align=left @2:1008
+    text "Tytuł do uzgodnienia z działem jakości."
+comment id=0 author="Anna Przykładowa" initials="AP" date=2026-11-27T10:57:00Z
+  p style=Normal name="Normal" align=left @2:1382
+    text "Uzgodnione, zostaje."
+comment id=2 author="Anna Przykładowa" initials="AP" date=2026-11-27T10:57:00Z
+  p style=Normal name="Normal" align=left @2:1737
+    text "Czy protokół ma wzór? Proszę wskazać numer formularza."

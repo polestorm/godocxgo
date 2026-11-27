@@ -122,3 +122,16 @@ Stan z 2026-11-27 (część 5b).
 | pole wyboru | stan w `Checked`; znak ☒ albo ☐ zostaje też w treści | treść opisuje to, co widać; stan nie zależy od kroju znaku |
 | kontrolka wokół wierszy albo komórki | nie jest osobnym blokiem: wiersze zostają w tabeli z odesłaniem do kontrolki | tabela zachowuje siatkę; sekcja powtarzana to wiersze o wspólnej kontrolce |
 | `w:customXml` | przezroczysty, nazwa elementu danych pominięta | mechanizm wycofany z Worda; treść zostaje |
+
+## Przypisy i komentarze
+
+Stan z 2026-11-27 (część 5c).
+
+| Przypadek | Co robi `godocxgo` | Uzasadnienie |
+|---|---|---|
+| numer przypisu | numer kolejny odsyłacza w dokumencie, od 1, osobno dla przypisów dolnych i końcowych | format numeru, numer początkowy i wznawianie co sekcję albo stronę to ustawienia układu (`w:footnotePr`); model podaje kolejność |
+| drugi odsyłacz do tego samego przypisu | dostaje własny, kolejny numer | plik odsyła dwa razy; Word numeruje odsyłacze, nie przypisy |
+| przypisy linii oddzielającej | pomijane bez zgłoszenia | układ strony, nie treść |
+| straty w przypisach i komentarzach | w raporcie po stratach części głównej, z nazwą swojej części | kolejność raportu jest stała (LOSS-004) |
+| odpowiedzi na komentarze i stan „rozwiązany” | nie są czytane: odpowiedź jest zwykłym komentarzem bez powiązania | powiązania trzyma część rozszerzeń Worda (`commentsExtended.xml`); do części 5f razem z listą części nieczytanych |
+| znacznik zakładki albo komentarza po ostatnim akapicie części | nie trafia do modelu | nie ma akapitu, do którego mógłby należeć; nie niesie treści |

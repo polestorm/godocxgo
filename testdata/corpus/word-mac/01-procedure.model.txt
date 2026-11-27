@@ -109,7 +109,11 @@ p style=Nagwek1 name="heading 1" heading=1 list=1 level=0 format=decimal number=
 p style=Normalny name="Normal" @2:15862
   text "Procedura ustala sposób opracowania, zatwierdzania, wydawania i wycofywania dokumentów systemu zarządzania."
 p style=Normalny name="Normal" @2:16110
-  text "Obowiązuje wszystkich pracowników wytwórni oraz podwykonawców wymienionych w rejestrze."
+  text "Obowiązuje wszystkich pracowników wytwórni"
+  footnote-ref id=1 number=1
+  text " oraz podwykonawców wymienionych w rejestrze"
+  endnote-ref id=1 number=1
+  text "."
 p style=Nagwek1 name="heading 1" heading=1 list=1 level=0 format=decimal number=2 label="2" @2:16603
   bookmark "_Toc246669481"
   text "Definicje"
@@ -326,3 +330,9 @@ table cols=4 @2:31884
       p style=Normalny name="Normal" @2:37914
         text "J. Testowy" [highlight=yellow]
 p style=Normalny name="Normal" @2:38190
+footnote id=1
+  p style=Tekstprzypisudolnego name="footnote text" @2:3147
+    text " Z wyłączeniem praktykantów, których obowiązuje instrukcja I-02."
+endnote id=1
+  p style=Tekstprzypisukocowego name="endnote text" @2:3141
+    text " Rejestr podwykonawców prowadzi dział zakupów."

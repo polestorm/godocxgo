@@ -47,6 +47,11 @@ func (p *parser) marker(t xmlreader.Token) error {
 				p.pending = append(p.pending, &Bookmark{Name: name})
 			}
 			return p.skip()
+		case t.Name.Local == "commentRangeStart" || t.Name.Local == "commentRangeEnd":
+			if m := p.commentMark(t); m != nil {
+				p.pending = append(p.pending, m)
+			}
+			return p.skip()
 		case t.Name.Local == "bookmarkEnd" || t.Name.Local == "proofErr" || rangeMarkers[t.Name.Local]:
 			return p.skip()
 		}

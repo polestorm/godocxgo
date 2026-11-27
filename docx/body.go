@@ -99,6 +99,7 @@ type parser struct {
 	ignorable []ignorableScope
 	styles    *styleSheet
 	numbering *numbering
+	content   *content
 	rels      map[string]opc.Relationship
 
 	stack     []*container
@@ -320,53 +321,6 @@ func (p *parser) root() (xmlreader.Token, error) {
 			return t, nil
 		}
 	}
-}
-
-// readBody czyta część główną: style, relacje i treść w:body.
-func readBody(pkg *opc.Package, main string, losses *[]Loss) ([]Block, error) {
-	rels, err := pkg.Relationships(main)
-	if err != nil {
-		return nil, convertError(err)
-	}
-	relByID := map[string]opc.Relationship{}
-	styles, num := newStyleSheet(), newNumbering()
-	for _, rel := range rels {
-		relByID[rel.ID] = rel
-		if rel.Type == relNumbering && !rel.External {
-			if _, ok := pkg.Part(rel.TargetPart); ok {
-				if err := readNumbering(pkg, rel.TargetPart, num); err != nil {
-					return nil, err
-				}
-			}
-		}
-		if rel.Type == relStyles && !rel.External {
-			if _, ok := pkg.Part(rel.TargetPart); ok {
-				if err := readStyles(pkg, rel.TargetPart, styles); err != nil {
-					return nil, err
-				}
-			}
-		}
-	}
-	rc, err := pkg.OpenPart(main)
-	if err != nil {
-		return nil, convertError(err)
-	}
-	defer rc.Close()
-	p := newParser(rc, main, losses)
-	p.styles, p.numbering, p.rels = styles, num, relByID
-	if _, err := p.root(); err != nil {
-		return nil, err
-	}
-	var blocks []Block
-	err = p.each(func(t xmlreader.Token) error {
-		if !isW(t.Name) || t.Name.Local != "body" {
-			return p.unsupported(t)
-		}
-		return p.each(func(t xmlreader.Token) error {
-			return p.block(t, func(b Block) { blocks = append(blocks, b) })
-		})
-	})
-	return blocks, err
 }
 
 // readStyles czyta część stylów: ustawienia domyślne i style z właściwościami, które model przenosi.
@@ -699,6 +653,11 @@ func (p *parser) inline(t xmlreader.Token) error {
 		})
 	case "customXml", "bdo", "dir":
 		return p.transparent(p.inline)
+	case "commentRangeStart", "commentRangeEnd":
+		if m := p.commentMark(t); m != nil {
+			p.add(m)
+		}
+		return p.skip()
 	case "sdt":
 		c := &container{control: &ControlInline{}}
 		pushed := false
@@ -813,7 +772,16 @@ func (p *parser) run() error {
 				return p.unsupported(t)
 			}
 			p.add(&Symbol{Font: font, Char: rune(n), Format: get()})
-		case "lastRenderedPageBreak":
+		case "footnoteReference":
+			p.noteRef(t, Footnote)
+		case "endnoteReference":
+			p.noteRef(t, Endnote)
+		case "commentReference":
+			if m := p.commentMark(t); m != nil {
+				p.add(m)
+			}
+		case "lastRenderedPageBreak", "footnoteRef", "endnoteRef", "annotationRef", "separator", "continuationSeparator":
+			// znak numeru przypisu i komentarza w jego treści oraz linie oddzielające przypisy: układ, nie treść
 		case "fldChar":
 			p.fieldChar(t)
 		case "instrText", "delInstrText":

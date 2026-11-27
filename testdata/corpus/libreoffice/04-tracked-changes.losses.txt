@@ -1,11 +1,2 @@
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[1]/w:commentRangeStart[1]	2:987	w:commentRangeStart
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[1]/w:commentRangeStart[2]	2:1018	w:commentRangeStart
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[1]/w:commentRangeEnd[1]	2:1142	w:commentRangeEnd
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[1]/w:r[3]/w:commentReference[1]	2:1176	w:commentReference
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[1]/w:commentRangeEnd[2]	2:1212	w:commentRangeEnd
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[1]/w:r[4]/w:commentReference[1]	2:1246	w:commentReference
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[3]/w:commentRangeStart[1]	2:1849	w:commentRangeStart
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[3]/w:commentRangeEnd[1]	2:2163	w:commentRangeEnd
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[3]/w:r[2]/w:commentReference[1]	2:2197	w:commentReference
 property-change-dropped	/word/document.xml	/w:document[1]/w:body[1]/w:p[4]/w:r[2]/w:rPr[1]/w:rPrChange[1]	2:2441	w:rPrChange
 unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:sectPr[1]	2:12522	w:sectPr

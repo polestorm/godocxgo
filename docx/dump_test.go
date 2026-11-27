@@ -21,6 +21,16 @@ func dump(doc *Document) string {
 		fmt.Fprintf(&b, "metadata %+v\n", doc.Metadata)
 	}
 	dumpBlocks(&b, doc.Body, "")
+	for _, list := range [][]*Note{doc.Footnotes, doc.Endnotes} {
+		for _, n := range list {
+			fmt.Fprintf(&b, "%s id=%s\n", n.Kind, n.ID)
+			dumpBlocks(&b, n.Blocks, "  ")
+		}
+	}
+	for _, c := range doc.Comments {
+		fmt.Fprintf(&b, "comment id=%s author=%q initials=%q date=%s\n", c.ID, c.Author, c.Initials, c.Date)
+		dumpBlocks(&b, c.Blocks, "  ")
+	}
 	return b.String()
 }
 
@@ -197,6 +207,17 @@ func dumpInlines(b *strings.Builder, inlines []Inline, indent string) {
 			}
 			b.WriteByte('\n')
 			dumpInlines(b, in.Inlines, indent+"  ")
+		case *NoteRef:
+			fmt.Fprintf(b, "%s-ref id=%s number=%d", in.Kind, in.ID, in.Number)
+			if in.CustomMark {
+				b.WriteString(" custom-mark")
+			}
+			if in.Note == nil {
+				b.WriteString(" missing")
+			}
+			b.WriteByte('\n')
+		case *CommentMark:
+			fmt.Fprintf(b, "comment-%s id=%s\n", in.Kind, in.Comment.ID)
 		case *ControlInline:
 			fmt.Fprintf(b, "control%s\n", controlText(&in.ContentControl))
 			dumpInlines(b, in.Inlines, indent+"  ")

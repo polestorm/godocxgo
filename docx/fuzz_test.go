@@ -26,6 +26,9 @@ func FuzzRead(f *testing.F) {
 	}
 	f.Add(buildDoc(`<w:tbl><w:tblGrid><w:gridCol/></w:tblGrid>`+tr(`<w:gridBefore w:val="1"/>`, tc(`<w:gridSpan w:val="2"/><w:vMerge w:val="restart"/>`, "a"))+
 		tr("", tc(`<w:gridSpan w:val="2"/><w:vMerge/>`, "b"), `<w:tc><w:tbl>`+tr("", tc("", "c"))+`</w:tbl><w:p/></w:tc>`)+`</w:tbl>`, "", ""))
+	f.Add(notesDoc(`<w:p><w:commentRangeStart w:id="0"/><w:r><w:footnoteReference w:id="1"/></w:r><w:r><w:commentReference w:id="0"/></w:r></w:p>`,
+		`<w:footnote w:id="1"><w:p><w:r><w:t>a</w:t></w:r></w:p></w:footnote>`, `<w:endnote w:id="1"><w:p/></w:endnote>`,
+		`<w:comment w:id="0" w:author="a"><w:p/></w:comment>`))
 	files, _ := filepath.Glob(filepath.Join(corpusRoot, "corpus", "*", "*.doc[xm]"))
 	for _, p := range files {
 		if b, err := os.ReadFile(p); err == nil && len(b) < 64<<10 {

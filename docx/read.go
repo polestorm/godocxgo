@@ -74,6 +74,11 @@ type Document struct {
 	Metadata Metadata
 	// Body is the content of the document, in document order.
 	Body []Block
+	// Footnotes, Endnotes and Comments are the notes and the reviewers' comments of the document, in the order of
+	// the file, whether or not the text refers to them.
+	Footnotes []*Note
+	Endnotes  []*Note
+	Comments  []*Comment
 }
 
 const (
@@ -170,7 +175,7 @@ func Read(r io.ReaderAt, size int64, opts Options) (*Document, []Loss, error) {
 			}
 		}
 	}
-	if doc.Body, err = readBody(pkg, main.Name, &losses); err != nil {
+	if err = readContent(pkg, main.Name, doc, &losses); err != nil {
 		return nil, nil, err
 	}
 	return doc, losses, nil
