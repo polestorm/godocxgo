@@ -7,8 +7,9 @@ dependencies outside the Go standard library are two modules of the same family,
 
 Status: in development. `docx.Read` gives the paragraphs and headings of the document body, with text that does not
 depend on how the file splits it into runs, the formatting the model keeps, fields, links and bookmarks, and the
-numbers and bullets of lists and numbered headings, counted the way Word shows them; it reports everything else with
-its place in the file. Tables, images, notes and the Markdown writer are next
+numbers and bullets of lists and numbered headings, counted the way Word shows them, and tables with merged cells
+and tables inside cells; it reports everything else with its place in the file. Images, notes, comments, tracked
+changes and the Markdown writer are next
 ([plan](docs/roadmap.md)). The first release reads DOCX; writing (filling in and changing existing documents, then creating new ones) is
 planned after it.
 

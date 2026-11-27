@@ -25,6 +25,7 @@
 | 2026-11-27 | etap 0 | 0 + 0 / 322 (wszystkie bez werdyktu) | 23 dokumenty, wzorców jeszcze brak | — (pandoc 3.14: `results/compare-pandoc.tsv`) | inwentarz ze schematów ECMA-376 wyd. 5, część 4 |
 | 2026-11-27 | etap 2 | 77 + 0 / 322 (16 dalszych częściowo) | 23 dokumenty: model i raport strat zgodne ze wzorcami | — (wzorców Markdown jeszcze brak) | akapity, przebiegi, style, pola, odnośniki |
 | 2026-11-27 | etap 3 | 80 + 0 / 322 (16 dalszych częściowo) | 23 dokumenty: model (z numeracją) i raport strat zgodne ze wzorcami | — (wzorców Markdown jeszcze brak) | numeracja i listy; etykiety 10 dokumentów próbnych zgodne z Wordem dla macOS 16.109.3 |
+| 2026-11-27 | etap 4 | 123 + 0 / 322 (25 dalszych częściowo) | 23 dokumenty: model (z tabelami) i raport strat zgodne ze wzorcami; 99 etykiet numeracji w 21 dokumentach zgodnych z Wordem | — (wzorców Markdown jeszcze brak) | tabele: siatka, scalenia, tabele w komórkach |
 
 ## Archiwum: czy `gozipgo` czyta korpus (K8 `gozipgo`)
 
@@ -96,6 +97,7 @@ dziennika testu; do pliku wyników trafiają tylko straty pakietu, bo straty tre
 |---|---|---|---|---|---|---|
 | 2026-11-27 | etap 2 | 3092 z 3126 | 203 776 | 98 072 | 514 | 522 |
 | 2026-11-27 | etap 3 | 3092 z 3126 | 203 776 | 23 441 | 514 | 522 |
+| 2026-11-27 | etap 4 | 3092 z 3126 | 213 089 (akapity z komórkami: 375 082) | 19 770 | 1022 | 549 |
 
 Etap 3: 83 459 akapitów dostało numerację (najczęstsze formaty: `decimal` 21 435, `ordinalText` 10 524, `ordinal`
 7028, `cardinalText` 7025, `decimalZero` 7005, `bullet` 5308, `lowerLetter` 3746; formaty słowne pochodzą z kilku
@@ -104,7 +106,14 @@ definicji). Etykiety są porównane z Wordem na dziesięciu dokumentach próbnyc
 `docx/testdata/probes/numbering`): poziomy, pominięte poziomy, wspólna definicja, nadpisania początku i poziomu,
 `w:lvlRestart`, formaty, punktory, numeracja ze stylu, `w:numStyleLink`.
 
-Najczęstsze elementy zgłaszane jako nieobsłużone po etapie 3, czyli kolejność prac następnych etapów:
+Etap 4: 9698 tabel (z zagnieżdżonymi) i 113 342 komórki, w tym 11 767 komórek scalających kolumny albo wiersze;
+`w:hMerge` nie występuje w korpusie ani razu. Akapitów z numeracją jest teraz 86 967, bo liczone są też akapity
+w komórkach. Liczby `unknown-element` i `alternate-content-fallback` wzrosły, bo czytnik dociera do treści komórek.
+Etykiety numeracji dokumentów korpusu własnego są porównane z Wordem (`TestCorpusLabelsAgainstWord`: 21 dokumentów,
+99 etykiet, wszystkie zgodne).
+
+Najczęstsze elementy zgłaszane jako nieobsłużone po etapie 4 (wszystkie etap 5): `w:sectPr` 3599, `w:sdt` 2633,
+`w:drawing`, komentarze, `w:ins` 1434, `w:del` 1148, `w:pict`, `w:footnoteReference`. Stan po etapie 3:
 `w:tbl` 9313 (etap 4), `w:sectPr` 3599, `w:drawing` 1563, komentarze (`w:commentReference`, `w:commentRangeStart`,
 `w:commentRangeEnd`) 3814, `w:sdt` 1264, `w:pict` 990, zmiany śledzone (`w:ins`, `w:del`, `w:rPrChange`, `w:pPrChange`)
 1927, `w:footnoteReference` 521, `m:oMath` i `m:oMathPara` 512 (wszystkie etap 5).

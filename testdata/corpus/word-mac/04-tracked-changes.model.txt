@@ -17,6 +17,40 @@ p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=
 p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=3 label="3." @2:5145
 p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=4 label="4." @2:5581
   text "Podpisz dokument przewozowy."
+table cols=3 @2:5800
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:7848
+        text "Towar"
+    cell col=1
+      p style=Normalny name="Normal" @2:8228
+        text "Ilość"
+    cell col=2
+      p style=Normalny name="Normal" @2:8608
+        text "Stan"
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:9083
+        text "Uszczelki"
+    cell col=1
+      p style=Normalny name="Normal" @2:9467
+    cell col=2
+      p style=Normalny name="Normal" @2:10121
+        text "dobry"
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:10700
+    cell col=1
+      p style=Normalny name="Normal" @2:11376
+    cell col=2
+      p style=Normalny name="Normal" @2:12048
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:12901
+    cell col=1
+      p style=Normalny name="Normal" @2:13523
+    cell col=2
+      p style=Normalny name="Normal" @2:14141
 p style=Normalny name="Normal" @2:14556
 p style=Normalny name="Normal" @2:15022
   text "Akapit końcowy."

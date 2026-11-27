@@ -20,30 +20,73 @@ func dump(doc *Document) string {
 	if doc.Metadata != (Metadata{}) {
 		fmt.Fprintf(&b, "metadata %+v\n", doc.Metadata)
 	}
-	for _, block := range doc.Body {
+	dumpBlocks(&b, doc.Body, "")
+	return b.String()
+}
+
+func dumpBlocks(b *strings.Builder, blocks []Block, indent string) {
+	for _, block := range blocks {
+		b.WriteString(indent)
 		switch block := block.(type) {
 		case *Paragraph:
 			b.WriteString("p")
 			if block.Style != "" {
-				fmt.Fprintf(&b, " style=%s name=%q", block.Style, block.StyleName)
+				fmt.Fprintf(b, " style=%s name=%q", block.Style, block.StyleName)
 			}
 			if block.HeadingLevel > 0 {
-				fmt.Fprintf(&b, " heading=%d", block.HeadingLevel)
+				fmt.Fprintf(b, " heading=%d", block.HeadingLevel)
 			}
 			if block.Alignment != "" {
-				fmt.Fprintf(&b, " align=%s", block.Alignment)
+				fmt.Fprintf(b, " align=%s", block.Alignment)
 			}
 			if block.PageBreakBefore {
 				b.WriteString(" page-break-before")
 			}
 			if n := block.Numbering; n != nil {
-				fmt.Fprintf(&b, " list=%d level=%d format=%s number=%d label=%q", n.List, n.Level, n.Format, n.Number, n.Label)
+				fmt.Fprintf(b, " list=%d level=%d format=%s number=%d label=%q", n.List, n.Level, n.Format, n.Number, n.Label)
 			}
-			fmt.Fprintf(&b, " @%d:%d\n", block.Source.Line, block.Source.Column)
-			dumpInlines(&b, block.Inlines, "  ")
+			fmt.Fprintf(b, " @%d:%d\n", block.Source.Line, block.Source.Column)
+			dumpInlines(b, block.Inlines, indent+"  ")
+		case *Table:
+			fmt.Fprintf(b, "table cols=%d", block.Columns)
+			if block.Style != "" {
+				fmt.Fprintf(b, " style=%s name=%q", block.Style, block.StyleName)
+			}
+			if block.Title != "" {
+				fmt.Fprintf(b, " title=%q", block.Title)
+			}
+			if block.Description != "" {
+				fmt.Fprintf(b, " description=%q", block.Description)
+			}
+			fmt.Fprintf(b, " @%d:%d\n", block.Source.Line, block.Source.Column)
+			for _, row := range block.Rows {
+				b.WriteString(indent + "  row")
+				if row.Header {
+					b.WriteString(" header")
+				}
+				if row.GridBefore > 0 {
+					fmt.Fprintf(b, " before=%d", row.GridBefore)
+				}
+				b.WriteByte('\n')
+				for _, cell := range row.Cells {
+					fmt.Fprintf(b, "%s    cell col=%d", indent, cell.Column)
+					if cell.ColSpan != 1 {
+						fmt.Fprintf(b, " colspan=%d", cell.ColSpan)
+					}
+					if cell.RowSpan != 1 {
+						fmt.Fprintf(b, " rowspan=%d", cell.RowSpan)
+					}
+					if cell.MergedAbove {
+						b.WriteString(" merged-above")
+					}
+					b.WriteByte('\n')
+					dumpBlocks(b, cell.Blocks, indent+"      ")
+				}
+			}
+		default:
+			fmt.Fprintf(b, "UNKNOWN %T\n", block)
 		}
 	}
-	return b.String()
 }
 
 func formatFlags(f Format) string {

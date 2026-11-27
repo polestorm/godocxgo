@@ -4,6 +4,11 @@ p style=Tytu name="Title" @2:2574
   text "Pomiar przewodności wody oczyszczonej"
 p style=Podtytu name="Subtitle" @2:2791
   text "Instrukcja robocza I-12"
+table cols=1 @2:2997
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:3972
+        text "UWAGA! Przed pomiarem sprawdź datę ważności wzorca."
 p style=Normalny name="Normal" @2:4186
   text "OSTRZEŻENIE: nie dotykaj elektrody palcami."
 p style=Nagwek1 name="heading 1" heading=1 @2:4370
@@ -29,6 +34,72 @@ p style=Normalny name="Normal" @2:8227
   text "tekst po tabulatorze."
 p style=Nagwek1 name="heading 1" heading=1 @2:8495
   text "Parametry"
+table cols=4 @2:8713
+  row header
+    cell col=0
+      p style=Normalny name="Normal" @2:9861
+        text "Parametr"
+    cell col=1
+      p style=Normalny name="Normal" @2:10125
+        text "Jednostka"
+    cell col=2
+      p style=Normalny name="Normal" align=right @2:10390
+        text "Wartość"
+    cell col=3
+      p style=Normalny name="Normal" @2:10689
+        text "Tolerancja"
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:11111
+        text "Przewodność"
+    cell col=1
+      p style=Normalny name="Normal" @2:11325
+        text "µS/cm"
+    cell col=2
+      p style=Normalny name="Normal" align=right @2:11533
+        text "≤ 1,3"
+    cell col=3
+      p style=Normalny name="Normal" @2:11777
+        text "± 0,1"
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:12194
+        text "Temperatura"
+    cell col=1
+      p style=Normalny name="Normal" @2:12408
+        text "°C"
+    cell col=2
+      p style=Normalny name="Normal" align=right @2:12613
+        text "25"
+    cell col=3
+      p style=Normalny name="Normal" @2:12854
+        text "± 0,5"
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:13271
+        text "Objętość próbki"
+    cell col=1
+      p style=Normalny name="Normal" @2:13489
+        text "cm³"
+    cell col=2
+      p style=Normalny name="Normal" align=right @2:13695
+        text "100"
+    cell col=3
+      p style=Normalny name="Normal" @2:13937
+        text "± 2"
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:14352
+        text "Rezystywność"
+    cell col=1
+      p style=Normalny name="Normal" @2:14567
+        text "MΩ·cm"
+    cell col=2
+      p style=Normalny name="Normal" align=right @2:14775
+        text "≥ 0,77"
+    cell col=3
+      p style=Normalny name="Normal" @2:15020
+        text "—"
 p style=Normalny name="Normal" @2:15184
   text "Wynik zapisz w formularzu F-12/01. Symbol: Ω, znak stopnia: 20 °C, ułamek: ½, strzałka: →."
 p style=Normalny name="Normal" @2:15415

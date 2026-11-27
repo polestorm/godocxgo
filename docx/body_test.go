@@ -32,8 +32,10 @@ func body(t *testing.T, bodyXML, styles, moreRels string) (string, []Loss) {
 	// pozycje w źródle nie są przedmiotem tych testów
 	var lines []string
 	for _, line := range strings.Split(strings.TrimSuffix(dump(doc), "\n"), "\n")[1:] {
-		if i := strings.LastIndex(line, " @"); i >= 0 && strings.HasPrefix(line, "p") {
-			line = line[:i]
+		if head := strings.TrimLeft(line, " "); strings.HasPrefix(head, "p") || strings.HasPrefix(head, "table ") {
+			if i := strings.LastIndex(line, " @"); i >= 0 {
+				line = line[:i]
+			}
 		}
 		lines = append(lines, line)
 	}
@@ -256,8 +258,8 @@ func TestMarkupCompatibility(t *testing.T) {
 	got, losses := body(t, `<w:p><w14:extra><w:r><w:t>pominięte</w:t></w:r></w14:extra>`+
 		`<mc:AlternateContent><mc:Choice Requires="wps"><w:r><w:t>nowe</w:t></w:r></mc:Choice><mc:Fallback><w:r><w:t>zastępcze</w:t></w:r></mc:Fallback></mc:AlternateContent>`+
 		`<mc:AlternateContent><mc:Choice Requires="w15"><w:r><w:t>tylko nowe</w:t></w:r></mc:Choice></mc:AlternateContent>`+
-		`<x:obce><w:r><w:t>obce</w:t></w:r></x:obce><w:ruby/></w:p><w:tbl><w:tr/></w:tbl><x:blok/>`, "", "")
+		`<x:obce><w:r><w:t>obce</w:t></w:r></x:obce><w:ruby/></w:p><w:sdt/><x:blok/>`, "", "")
 	check(t, "bloki", got, "p\n  text \"zastępcze\"")
 	check(t, "straty", lossCodesOf(losses), "alternate-content-fallback requires wps; unknown-element mc:AlternateContent requires w15; "+
-		"unknown-element x:obce urn:x; unsupported-element w:ruby; unsupported-element w:tbl; unknown-element x:blok urn:x")
+		"unknown-element x:obce urn:x; unsupported-element w:ruby; unsupported-element w:sdt; unknown-element x:blok urn:x")
 }

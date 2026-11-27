@@ -4,6 +4,32 @@ p style=Tytu name="Title" @2:2574
   text "Dokument trudny"
 p style=Nagwek1 name="heading 1" heading=1 @2:3484
   text "Tabela zagnieżdżona"
+table cols=2 @2:3686
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:4591
+        text "Komórka zewnętrzna A1"
+    cell col=1
+      p style=Normalny name="Normal" @2:4815
+        text "B1"
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:5116
+        text "A2"
+    cell col=1
+      table cols=2 @2:5321
+        row
+          cell col=0
+            p style=Normalny name="Normal" @2:6226
+              text "wewnętrzna 3"
+          cell col=1
+            table cols=1 @2:6441
+              row
+                cell col=0
+                  p style=Normalny name="Normal" @2:7323
+                    text "trzeci poziom"
+            p style=Normalny name="Normal" @2:7499
+      p style=Normalny name="Normal" @2:7635
 p style=Nagwek1 name="heading 1" heading=1 @2:7771
   text "Pole tekstowe"
 p style=Normalny name="Normal" @2:7967

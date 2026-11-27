@@ -155,8 +155,8 @@ func (probe numberingProbe) document() []byte {
 // labels zwraca etykiety akapitów dokumentu oddzielone "|", "-" dla akapitu bez numeru.
 func labels(doc *Document) string {
 	var out []string
-	for _, b := range doc.Body {
-		if p := b.(*Paragraph); p.Numbering != nil {
+	for _, p := range Paragraphs(doc.Body) {
+		if p.Numbering != nil {
 			out = append(out, p.Numbering.Label)
 		} else {
 			out = append(out, "-")
@@ -215,8 +215,7 @@ func TestNumberingAgainstWord(t *testing.T) {
 			t.Fatal(err)
 		}
 		var got []string
-		for _, b := range doc.Body {
-			p := b.(*Paragraph)
+		for _, p := range Paragraphs(doc.Body) {
 			label := ""
 			if p.Numbering != nil {
 				label = p.Numbering.Label

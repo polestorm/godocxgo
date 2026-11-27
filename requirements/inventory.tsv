@@ -21,15 +21,15 @@ w:bdr	CT_Border	w:rPr	handled PAR-020
 w:between	CT_Border	w:pBdr	handled PAR-021	
 w:bibliography	CT_Empty	w:sdtPr	pending	
 w:bidi	CT_OnOff	w:pPr w:sectPr	pending	częściowo PAR-021; pozostaje w: w:sectPr
-w:bidiVisual	CT_OnOff	w:tblPr	pending	
+w:bidiVisual	CT_OnOff	w:tblPr	handled TBL-005	
 w:body	CT_Body	w:document	handled PAR-001	
-w:bookmarkEnd	CT_MarkupRange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo PAR-013; pozostaje w: w:bdo w:comment w:customXml w:del w:dir w:endnote w:footnote w:ftr w:hdr w:ins w:moveFrom w:moveTo w:rt w:rubyBase w:sdtContent w:tbl w:tc w:tr w:txbxContent
-w:bookmarkStart	CT_Bookmark	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo PAR-013; pozostaje w: w:bdo w:comment w:customXml w:del w:dir w:endnote w:footnote w:ftr w:hdr w:ins w:moveFrom w:moveTo w:rt w:rubyBase w:sdtContent w:tbl w:tc w:tr w:txbxContent
-w:bottom	CT_Border CT_BottomPageBorder CT_TblWidth	w:pBdr w:pgBorders w:tblBorders w:tblCellMar w:tcBorders w:tcMar	pending	
+w:bookmarkEnd	CT_MarkupRange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo PAR-013; pozostaje w: w:bdo w:comment w:customXml w:del w:dir w:endnote w:footnote w:ftr w:hdr w:ins w:moveFrom w:moveTo w:rt w:rubyBase w:sdtContent w:txbxContent
+w:bookmarkStart	CT_Bookmark	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo PAR-013; pozostaje w: w:bdo w:comment w:customXml w:del w:dir w:endnote w:footnote w:ftr w:hdr w:ins w:moveFrom w:moveTo w:rt w:rubyBase w:sdtContent w:txbxContent
+w:bottom	CT_Border CT_BottomPageBorder CT_TblWidth	w:pBdr w:pgBorders w:tblBorders w:tblCellMar w:tcBorders w:tcMar	pending	częściowo TBL-005; pozostaje w: w:pgBorders
 w:br	CT_Br	w:r	handled PAR-008	
 w:calcOnExit	CT_OnOff	w:ffData	pending	
 w:calendar	CT_CalendarType	w:date	pending	
-w:cantSplit	CT_OnOff	w:trPr	pending	
+w:cantSplit	CT_OnOff	w:trPr	handled TBL-005	
 w:caps	CT_OnOff	w:rPr	handled PAR-004	
 w:cellDel	CT_TrackChange	w:tcPr	pending	
 w:cellIns	CT_TrackChange	w:tcPr	pending	
@@ -37,7 +37,7 @@ w:cellMerge	CT_CellMergeTrackChange	w:tcPr	pending
 w:checkBox	CT_FFCheckBox	w:ffData	pending	
 w:checked	CT_OnOff	w:checkBox	pending	
 w:citation	CT_Empty	w:sdtPr	pending	
-w:cnfStyle	CT_Cnf	w:pPr w:tcPr w:trPr	pending	częściowo PAR-021; pozostaje w: w:tcPr w:trPr
+w:cnfStyle	CT_Cnf	w:pPr w:tcPr w:trPr	handled PAR-021	
 w:col	CT_Column	w:cols	pending	
 w:color	CT_Color	w:rPr	handled PAR-020	
 w:cols	CT_Columns	w:sectPr	pending	
@@ -75,7 +75,7 @@ w:delInstrText	CT_Text	w:r	pending
 w:delText	CT_Text	w:r	pending	
 w:dir	CT_DirContentRun	w:bdo w:customXml w:del w:dir w:fldSimple w:hyperlink w:ins w:moveFrom w:moveTo w:p w:sdtContent w:smartTag	pending	
 w:dirty	CT_OnOff	w:rubyPr	pending	
-w:divId	CT_DecimalNumber	w:pPr w:trPr	pending	częściowo PAR-021; pozostaje w: w:trPr
+w:divId	CT_DecimalNumber	w:pPr w:trPr	handled PAR-021	
 w:docGrid	CT_DocGrid	w:sectPr	pending	
 w:docPart	CT_String	w:placeholder	pending	
 w:docPartCategory	CT_String	w:docPartList w:docPartObj	pending	
@@ -92,7 +92,7 @@ w:effect	CT_TextEffect	w:rPr	handled PAR-020
 w:em	CT_Em	w:rPr	handled PAR-020	
 w:emboss	CT_OnOff	w:rPr	handled PAR-020	
 w:enabled	CT_OnOff	w:ffData	pending	
-w:end	CT_Border CT_TblWidth	w:tblBorders w:tblCellMar w:tcBorders w:tcMar	pending	
+w:end	CT_Border CT_TblWidth	w:tblBorders w:tblCellMar w:tcBorders w:tcMar	handled TBL-005	
 w:endnote	CT_FtnEdn	w:endnotes	pending	
 w:endnotePr	CT_EdnProps	w:sectPr	pending	
 w:endnoteRef	CT_Empty	w:r	pending	
@@ -116,19 +116,19 @@ w:formProt	CT_OnOff	w:sectPr	pending
 w:format	CT_String	w:textInput	pending	
 w:framePr	CT_FramePr	w:pPr	handled PAR-021	
 w:ftr	CT_HdrFtr		pending	
-w:gridAfter	CT_DecimalNumber	w:trPr	pending	
-w:gridBefore	CT_DecimalNumber	w:trPr	pending	
-w:gridCol	CT_TblGridCol	w:tblGrid	pending	
-w:gridSpan	CT_DecimalNumber	w:tcPr	pending	
+w:gridAfter	CT_DecimalNumber	w:trPr	handled TBL-004	
+w:gridBefore	CT_DecimalNumber	w:trPr	handled TBL-004	
+w:gridCol	CT_TblGridCol	w:tblGrid	handled TBL-002	
+w:gridSpan	CT_DecimalNumber	w:tcPr	handled TBL-003	
 w:group	CT_Empty	w:sdtPr	pending	
 w:hMerge	CT_HMerge	w:tcPr	pending	
 w:hdr	CT_HdrFtr		pending	
 w:header	CT_String	w:headers	pending	
 w:headerReference	CT_HdrFtrRef	w:sectPr	pending	
-w:headers	CT_Headers	w:tcPr	pending	
+w:headers	CT_Headers	w:tcPr	handled TBL-005	
 w:helpText	CT_FFHelpText	w:ffData	pending	
-w:hidden	CT_OnOff	w:trPr	pending	
-w:hideMark	CT_OnOff	w:tcPr	pending	
+w:hidden	CT_OnOff	w:trPr	handled TBL-005	
+w:hideMark	CT_OnOff	w:tcPr	handled TBL-005	
 w:highlight	CT_Highlight	w:rPr	handled PAR-004	
 w:hps	CT_HpsMeasure	w:rubyPr	pending	
 w:hpsBaseText	CT_HpsMeasure	w:rubyPr	pending	
@@ -141,10 +141,10 @@ w:ilvl	CT_DecimalNumber	w:numPr	handled LST-001
 w:imprint	CT_OnOff	w:rPr	handled PAR-020	
 w:ind	CT_Ind	w:pPr	handled PAR-021	
 w:ins	CT_RunTrackChange CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:numPr w:p w:rPr w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:trPr w:txbxContent	pending	
-w:insideH	CT_Border	w:tblBorders w:tcBorders	pending	
-w:insideV	CT_Border	w:tblBorders w:tcBorders	pending	
+w:insideH	CT_Border	w:tblBorders w:tcBorders	handled TBL-005	
+w:insideV	CT_Border	w:tblBorders w:tcBorders	handled TBL-005	
 w:instrText	CT_Text	w:r	handled PAR-011	
-w:jc	CT_Jc CT_JcTable	w:pPr w:tblPr w:tblPrEx w:trPr	pending	częściowo PAR-002; pozostaje w: w:tblPr w:tblPrEx w:trPr
+w:jc	CT_Jc CT_JcTable	w:pPr w:tblPr w:tblPrEx w:trPr	handled PAR-002	
 w:keepLines	CT_OnOff	w:pPr	handled PAR-021	
 w:keepNext	CT_OnOff	w:pPr	handled PAR-021	
 w:kern	CT_HpsMeasure	w:rPr	handled PAR-020	
@@ -152,7 +152,7 @@ w:kinsoku	CT_OnOff	w:pPr	handled PAR-021
 w:label	CT_DecimalNumber	w:ffData w:sdtPr	pending	
 w:lang	CT_Language	w:rPr	handled PAR-020	
 w:lastRenderedPageBreak	CT_Empty	w:r	handled PAR-010	
-w:left	CT_Border CT_PageBorder CT_TblWidth	w:pBdr w:pgBorders w:tblBorders w:tblCellMar w:tcBorders w:tcMar	pending	
+w:left	CT_Border CT_PageBorder CT_TblWidth	w:pBdr w:pgBorders w:tblBorders w:tblCellMar w:tcBorders w:tcMar	pending	częściowo TBL-005; pozostaje w: w:pgBorders
 w:lid	CT_Lang	w:date w:rubyPr	pending	
 w:listEntry	CT_String	w:ddList	pending	
 w:listItem	CT_SdtListItem	w:comboBox w:dropDownList	pending	
@@ -174,7 +174,7 @@ w:name	CT_FFName	w:ffData	pending
 w:noBreakHyphen	CT_Empty	w:r	handled PAR-008	
 w:noEndnote	CT_OnOff	w:sectPr	pending	
 w:noProof	CT_OnOff	w:rPr	handled PAR-020	
-w:noWrap	CT_OnOff	w:tcPr	pending	
+w:noWrap	CT_OnOff	w:tcPr	handled TBL-005	
 w:numFmt	CT_NumFmt	w:endnotePr w:footnotePr	pending	
 w:numId	CT_DecimalNumber	w:numPr	handled LST-001	
 w:numPr	CT_NumPr	w:pPr	handled LST-001	
@@ -188,7 +188,7 @@ w:objectLink	CT_ObjectLink	w:object	pending
 w:outline	CT_OnOff	w:rPr	handled PAR-020	
 w:outlineLvl	CT_DecimalNumber	w:pPr	handled PAR-006	
 w:overflowPunct	CT_OnOff	w:pPr	handled PAR-021	
-w:p	CT_P	w:body w:comment w:customXml w:endnote w:footnote w:ftr w:hdr w:sdtContent w:tc w:txbxContent	pending	częściowo PAR-001; pozostaje w: w:comment w:customXml w:endnote w:footnote w:ftr w:hdr w:sdtContent w:tc w:txbxContent
+w:p	CT_P	w:body w:comment w:customXml w:endnote w:footnote w:ftr w:hdr w:sdtContent w:tc w:txbxContent	pending	częściowo PAR-001; pozostaje w: w:comment w:customXml w:endnote w:footnote w:ftr w:hdr w:sdtContent w:txbxContent
 w:pBdr	CT_PBdr	w:pPr	handled PAR-021	
 w:pPr	CT_PPr CT_PPrBase	w:p w:pPrChange	pending	częściowo PAR-002; pozostaje w: w:pPrChange
 w:pPrChange	CT_PPrChange	w:pPr	pending	
@@ -208,7 +208,7 @@ w:placeholder	CT_Placeholder CT_String	w:customXmlPr w:sdtPr	pending
 w:pos	CT_EdnPos CT_FtnPos	w:endnotePr w:footnotePr	pending	
 w:position	CT_SignedHpsMeasure	w:rPr	handled PAR-020	
 w:printerSettings	CT_Rel	w:sectPr	pending	
-w:proofErr	CT_ProofErr	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo PAR-010; pozostaje w: w:bdo w:comment w:customXml w:del w:dir w:endnote w:footnote w:ftr w:hdr w:ins w:moveFrom w:moveTo w:rt w:rubyBase w:sdtContent w:tbl w:tc w:tr w:txbxContent
+w:proofErr	CT_ProofErr	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo PAR-010; pozostaje w: w:bdo w:comment w:customXml w:del w:dir w:endnote w:footnote w:ftr w:hdr w:ins w:moveFrom w:moveTo w:rt w:rubyBase w:sdtContent w:txbxContent
 w:ptab	CT_PTab	w:r	handled PAR-008	
 w:r	CT_R	w:bdo w:customXml w:del w:dir w:fldSimple w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag	pending	częściowo PAR-003; pozostaje w: w:bdo w:customXml w:del w:dir w:ins w:moveFrom w:moveTo w:rt w:rubyBase w:sdtContent
 w:rFonts	CT_Fonts	w:rPr	handled PAR-020	
@@ -217,7 +217,7 @@ w:rPrChange	CT_ParaRPrChange CT_RPrChange	w:rPr	pending
 w:rStyle	CT_String	w:rPr	handled PAR-004	
 w:result	CT_DecimalNumber	w:ddList	pending	
 w:richText	CT_Empty	w:sdtPr	pending	
-w:right	CT_Border CT_PageBorder CT_TblWidth	w:pBdr w:pgBorders w:tblBorders w:tblCellMar w:tcBorders w:tcMar	pending	
+w:right	CT_Border CT_PageBorder CT_TblWidth	w:pBdr w:pgBorders w:tblBorders w:tblCellMar w:tcBorders w:tcMar	pending	częściowo TBL-005; pozostaje w: w:pgBorders
 w:rt	CT_RubyContent	w:ruby	pending	
 w:rtl	CT_OnOff	w:rPr	handled PAR-020	
 w:rtlGutter	CT_OnOff	w:sectPr	pending	
@@ -233,7 +233,7 @@ w:sectPr	CT_SectPr CT_SectPrBase	w:body w:pPr w:sectPrChange	pending
 w:sectPrChange	CT_SectPrChange	w:sectPr	pending	
 w:separator	CT_Empty	w:r	pending	
 w:shadow	CT_OnOff	w:rPr	handled PAR-020	
-w:shd	CT_Shd	w:pPr w:rPr w:tblPr w:tblPrEx w:tcPr	pending	częściowo PAR-020; pozostaje w: w:tblPr w:tblPrEx w:tcPr
+w:shd	CT_Shd	w:pPr w:rPr w:tblPr w:tblPrEx w:tcPr	handled PAR-020	
 w:showingPlcHdr	CT_OnOff	w:sdtPr	pending	
 w:size	CT_HpsMeasure	w:checkBox	pending	
 w:sizeAuto	CT_OnOff	w:checkBox	pending	
@@ -244,7 +244,7 @@ w:snapToGrid	CT_OnOff	w:pPr w:rPr	handled PAR-020
 w:softHyphen	CT_Empty	w:r	handled PAR-008	
 w:spacing	CT_SignedTwipsMeasure CT_Spacing	w:pPr w:rPr	handled PAR-020	
 w:specVanish	CT_OnOff	w:rPr	handled PAR-020	
-w:start	CT_Border CT_TblWidth	w:tblBorders w:tblCellMar w:tcBorders w:tcMar	pending	
+w:start	CT_Border CT_TblWidth	w:tblBorders w:tblCellMar w:tcBorders w:tcMar	handled TBL-005	
 w:statusText	CT_FFStatusText	w:ffData	pending	
 w:storeMappedDataAs	CT_SdtDateMappingType	w:date	pending	
 w:strike	CT_OnOff	w:rPr	handled PAR-004	
@@ -260,60 +260,60 @@ w:tab	CT_Empty CT_TabStop	w:r w:tabs	handled PAR-008
 w:tabIndex	CT_UnsignedDecimalNumber	w:ffData w:sdtPr	pending	
 w:tabs	CT_Tabs	w:pPr	handled PAR-021	
 w:tag	CT_String	w:sdtPr	pending	
-w:tbl	CT_Tbl	w:body w:comment w:customXml w:endnote w:footnote w:ftr w:hdr w:sdtContent w:tc w:txbxContent	pending	
-w:tblBorders	CT_TblBorders	w:tblPr w:tblPrEx	pending	
-w:tblCaption	CT_String	w:tblPr	pending	
-w:tblCellMar	CT_TblCellMar	w:tblPr w:tblPrEx	pending	
-w:tblCellSpacing	CT_TblWidth	w:tblPr w:tblPrEx w:trPr	pending	
-w:tblDescription	CT_String	w:tblPr	pending	
-w:tblGrid	CT_TblGrid CT_TblGridBase	w:tbl w:tblGridChange	pending	
+w:tbl	CT_Tbl	w:body w:comment w:customXml w:endnote w:footnote w:ftr w:hdr w:sdtContent w:tc w:txbxContent	pending	częściowo TBL-001; pozostaje w: w:comment w:customXml w:endnote w:footnote w:ftr w:hdr w:sdtContent w:txbxContent
+w:tblBorders	CT_TblBorders	w:tblPr w:tblPrEx	handled TBL-005	
+w:tblCaption	CT_String	w:tblPr	handled TBL-002	
+w:tblCellMar	CT_TblCellMar	w:tblPr w:tblPrEx	handled TBL-005	
+w:tblCellSpacing	CT_TblWidth	w:tblPr w:tblPrEx w:trPr	handled TBL-005	
+w:tblDescription	CT_String	w:tblPr	handled TBL-002	
+w:tblGrid	CT_TblGrid CT_TblGridBase	w:tbl w:tblGridChange	pending	częściowo TBL-002; pozostaje w: w:tblGridChange
 w:tblGridChange	CT_TblGridChange	w:tblGrid	pending	
-w:tblHeader	CT_OnOff	w:trPr	pending	
-w:tblInd	CT_TblWidth	w:tblPr w:tblPrEx	pending	
-w:tblLayout	CT_TblLayoutType	w:tblPr w:tblPrEx	pending	
-w:tblLook	CT_TblLook	w:tblPr w:tblPrEx	pending	
-w:tblOverlap	CT_TblOverlap	w:tblPr	pending	
-w:tblPr	CT_TblPr CT_TblPrBase	w:tbl w:tblPrChange	pending	
+w:tblHeader	CT_OnOff	w:trPr	handled TBL-004	
+w:tblInd	CT_TblWidth	w:tblPr w:tblPrEx	handled TBL-005	
+w:tblLayout	CT_TblLayoutType	w:tblPr w:tblPrEx	handled TBL-005	
+w:tblLook	CT_TblLook	w:tblPr w:tblPrEx	handled TBL-005	
+w:tblOverlap	CT_TblOverlap	w:tblPr	handled TBL-005	
+w:tblPr	CT_TblPr CT_TblPrBase	w:tbl w:tblPrChange	pending	częściowo TBL-002; pozostaje w: w:tblPrChange
 w:tblPrChange	CT_TblPrChange	w:tblPr	pending	
-w:tblPrEx	CT_TblPrEx CT_TblPrExBase	w:tblPrExChange w:tr	pending	
+w:tblPrEx	CT_TblPrEx CT_TblPrExBase	w:tblPrExChange w:tr	pending	częściowo TBL-005; pozostaje w: w:tblPrExChange
 w:tblPrExChange	CT_TblPrExChange	w:tblPrEx	pending	
-w:tblStyle	CT_String	w:tblPr	pending	
-w:tblStyleColBandSize	CT_DecimalNumber	w:tblPr	pending	
-w:tblStyleRowBandSize	CT_DecimalNumber	w:tblPr	pending	
-w:tblW	CT_TblWidth	w:tblPr w:tblPrEx	pending	
-w:tblpPr	CT_TblPPr	w:tblPr	pending	
-w:tc	CT_Tc	w:customXml w:sdtContent w:tr	pending	
-w:tcBorders	CT_TcBorders	w:tcPr	pending	
-w:tcFitText	CT_OnOff	w:tcPr	pending	
-w:tcMar	CT_TcMar	w:tcPr	pending	
-w:tcPr	CT_TcPr CT_TcPrInner	w:tc w:tcPrChange	pending	
+w:tblStyle	CT_String	w:tblPr	handled TBL-002	
+w:tblStyleColBandSize	CT_DecimalNumber	w:tblPr	handled TBL-005	
+w:tblStyleRowBandSize	CT_DecimalNumber	w:tblPr	handled TBL-005	
+w:tblW	CT_TblWidth	w:tblPr w:tblPrEx	handled TBL-005	
+w:tblpPr	CT_TblPPr	w:tblPr	handled TBL-005	
+w:tc	CT_Tc	w:customXml w:sdtContent w:tr	pending	częściowo TBL-001; pozostaje w: w:customXml w:sdtContent
+w:tcBorders	CT_TcBorders	w:tcPr	handled TBL-005	
+w:tcFitText	CT_OnOff	w:tcPr	handled TBL-005	
+w:tcMar	CT_TcMar	w:tcPr	handled TBL-005	
+w:tcPr	CT_TcPr CT_TcPrInner	w:tc w:tcPrChange	pending	częściowo TBL-003; pozostaje w: w:tcPrChange
 w:tcPrChange	CT_TcPrChange	w:tcPr	pending	
-w:tcW	CT_TblWidth	w:tcPr	pending	
+w:tcW	CT_TblWidth	w:tcPr	handled TBL-005	
 w:temporary	CT_OnOff	w:sdtPr	pending	
 w:text	CT_SdtText	w:sdtPr	pending	
 w:textAlignment	CT_TextAlignment	w:pPr	handled PAR-021	
-w:textDirection	CT_TextDirection	w:pPr w:sectPr w:tcPr	pending	częściowo PAR-021; pozostaje w: w:sectPr w:tcPr
+w:textDirection	CT_TextDirection	w:pPr w:sectPr w:tcPr	pending	częściowo PAR-021; pozostaje w: w:sectPr
 w:textInput	CT_FFTextInput	w:ffData	pending	
 w:textboxTightWrap	CT_TextboxTightWrap	w:pPr	handled PAR-021	
 w:titlePg	CT_OnOff	w:sectPr	pending	
-w:tl2br	CT_Border	w:tcBorders	pending	
-w:top	CT_Border CT_TblWidth CT_TopPageBorder	w:pBdr w:pgBorders w:tblBorders w:tblCellMar w:tcBorders w:tcMar	pending	
+w:tl2br	CT_Border	w:tcBorders	handled TBL-005	
+w:top	CT_Border CT_TblWidth CT_TopPageBorder	w:pBdr w:pgBorders w:tblBorders w:tblCellMar w:tcBorders w:tcMar	pending	częściowo TBL-005; pozostaje w: w:pgBorders
 w:topLinePunct	CT_OnOff	w:pPr	handled PAR-021	
-w:tr	CT_Row	w:customXml w:sdtContent w:tbl	pending	
-w:tr2bl	CT_Border	w:tcBorders	pending	
-w:trHeight	CT_Height	w:trPr	pending	
-w:trPr	CT_TrPr CT_TrPrBase	w:tr w:trPrChange	pending	
+w:tr	CT_Row	w:customXml w:sdtContent w:tbl	pending	częściowo TBL-001; pozostaje w: w:customXml w:sdtContent
+w:tr2bl	CT_Border	w:tcBorders	handled TBL-005	
+w:trHeight	CT_Height	w:trPr	handled TBL-005	
+w:trPr	CT_TrPr CT_TrPrBase	w:tr w:trPrChange	pending	częściowo TBL-004; pozostaje w: w:trPrChange
 w:trPrChange	CT_TrPrChange	w:trPr	pending	
 w:txbxContent	CT_TxbxContent		pending	
 w:type	CT_FFTextType CT_SectType	w:sectPr w:textInput	pending	
 w:u	CT_Underline	w:rPr	handled PAR-004	
-w:vAlign	CT_VerticalJc	w:sectPr w:tcPr	pending	
-w:vMerge	CT_VMerge	w:tcPr	pending	
+w:vAlign	CT_VerticalJc	w:sectPr w:tcPr	pending	częściowo TBL-005; pozostaje w: w:sectPr
+w:vMerge	CT_VMerge	w:tcPr	handled TBL-003	
 w:vanish	CT_OnOff	w:rPr	handled PAR-004	
 w:vertAlign	CT_VerticalAlignRun	w:rPr	handled PAR-004	
 w:w	CT_TextScale	w:rPr	handled PAR-020	
-w:wAfter	CT_TblWidth	w:trPr	pending	
-w:wBefore	CT_TblWidth	w:trPr	pending	
+w:wAfter	CT_TblWidth	w:trPr	handled TBL-005	
+w:wBefore	CT_TblWidth	w:trPr	handled TBL-005	
 w:webHidden	CT_OnOff	w:rPr	handled PAR-020	
 w:widowControl	CT_OnOff	w:pPr	handled PAR-021	
 w:wordWrap	CT_OnOff	w:pPr	handled PAR-021	

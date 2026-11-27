@@ -1,3 +1,2 @@
 unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[13]/w:r[1]/w:drawing[1]	2:5961	w:drawing
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[1]	2:7122	w:tbl
 unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:sectPr[1]	2:10203	w:sectPr

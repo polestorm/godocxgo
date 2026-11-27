@@ -93,6 +93,72 @@ p style=Normal name="Normal" align=left @2:13821
 p style=Heading1 name="heading 1" heading=1 align=left list=1 level=0 format=decimal number=4 label="4" @2:15034
   bookmark "_Toc246669489"
   text "Odpowiedzialność"
+table cols=4 @2:15233
+  row header
+    cell col=0
+      p style=Normal name="Normal" align=left @2:16141
+        text "Czynność" [b]
+    cell col=1
+      p style=Normal name="Normal" align=left @2:16643
+        text "Autor" [b]
+    cell col=2
+      p style=Normal name="Normal" align=left @2:17142
+        text "Sprawdzający" [b]
+    cell col=3
+      p style=Normal name="Normal" align=left @2:17648
+        text "Kierownik" [b]
+  row
+    cell col=0
+      p style=Normal name="Normal" align=left @2:18181
+        text "Opracowanie projektu"
+    cell col=1
+      p style=Normal name="Normal" align=left @2:18770
+        text "wykonuje"
+    cell col=2
+      p style=Normal name="Normal" align=left @2:19347
+        text "konsultuje"
+    cell col=3
+      p style=Normal name="Normal" align=left @2:19926
+        text "—"
+  row
+    cell col=0
+      p style=Normal name="Normal" align=left @2:20526
+        text "Sprawdzenie"
+    cell col=1
+      p style=Normal name="Normal" align=left @2:21106
+        text "poprawia"
+    cell col=2
+      p style=Normal name="Normal" align=left @2:21683
+        text "wykonuje"
+    cell col=3
+      p style=Normal name="Normal" align=left @2:22260
+        text "jest informowany"
+  row
+    cell col=0
+      p style=Normal name="Normal" align=left @2:22875
+        text "Zatwierdzenie"
+    cell col=1
+      p style=Normal name="Normal" align=left @2:23457
+        text "—"
+    cell col=2
+      p style=Normal name="Normal" align=left @2:24027
+        text "—"
+    cell col=3
+      p style=Normal name="Normal" align=left @2:24597
+        text "wykonuje"
+  row
+    cell col=0
+      p style=Normal name="Normal" align=left @2:25204
+        text "Wydanie i rozdzielnik"
+    cell col=1
+      p style=Normal name="Normal" align=left @2:25794
+        text "wykonuje"
+    cell col=2
+      p style=Normal name="Normal" align=left @2:26371
+        text "—"
+    cell col=3
+      p style=Normal name="Normal" align=left @2:26941
+        text "nadzoruje"
 p style=Caption name="caption" align=left @2:27202
   text "Tabela " [i]
   field "SEQ Tabela \\* ARABIC"
@@ -117,4 +183,57 @@ p style=Normal name="Normal" align=left @2:27906
 p style=Heading1 name="heading 1" heading=1 align=left list=1 level=0 format=decimal number=5 label="5" @2:29193
   bookmark "_Toc246669490"
   text "Historia zmian" [highlight=yellow]
+table cols=4 @2:29448
+  row header
+    cell col=0
+      p style=Normal name="Normal" align=left @2:30356
+        text "Wydanie" [highlight=yellow]
+    cell col=1
+      p style=Normal name="Normal" align=left @2:30903
+        text "Data" [highlight=yellow]
+    cell col=2
+      p style=Normal name="Normal" align=left @2:31447
+        text "Opis zmiany" [highlight=yellow]
+    cell col=3
+      p style=Normal name="Normal" align=left @2:31998
+        text "Zatwierdził" [highlight=yellow]
+  row
+    cell col=0
+      p style=Normal name="Normal" align=left @2:32579
+        text "1" [highlight=yellow]
+    cell col=1
+      p style=Normal name="Normal" align=left @2:33120
+        text "2024-01-15" [highlight=yellow]
+    cell col=2
+      p style=Normal name="Normal" align=left @2:33670
+        text "Pierwsze wydanie" [highlight=yellow]
+    cell col=3
+      p style=Normal name="Normal" align=left @2:34226
+        text "A. Przykładowa" [highlight=yellow]
+  row
+    cell col=0
+      p style=Normal name="Normal" align=left @2:34810
+        text "2" [highlight=yellow]
+    cell col=1
+      p style=Normal name="Normal" align=left @2:35351
+        text "2025-06-30" [highlight=yellow]
+    cell col=2
+      p style=Normal name="Normal" align=left @2:35901
+        text "Zmiana rozdzielnika; dodano rozdział 4" [highlight=yellow]
+    cell col=3
+      p style=Normal name="Normal" align=left @2:36479
+        text "A. Przykładowa" [highlight=yellow]
+  row
+    cell col=0
+      p style=Normal name="Normal" align=left @2:37063
+        text "3" [highlight=yellow]
+    cell col=1
+      p style=Normal name="Normal" align=left @2:37604
+        text "2026-03-02" [highlight=yellow]
+    cell col=2
+      p style=Normal name="Normal" align=left @2:38154
+        text "Aktualizacja definicji" [highlight=yellow]
+    cell col=3
+      p style=Normal name="Normal" align=left @2:38716
+        text "J. Testowy" [highlight=yellow]
 p style=Normal name="Normal" align=left @2:38949

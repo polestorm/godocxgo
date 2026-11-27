@@ -1,15 +1,13 @@
 // Package docx reads a DOCX file (WordprocessingML, ECMA-376) into a document model.
 //
-// The package is being built in stages. Today Read gives the paragraphs and headings of the document body, with
+// The package is being built in stages. Today Read gives the paragraphs, headings and tables of the document body:
 // text that does not depend on how the file splits it into runs, the formatting the model keeps, fields, links and
-// bookmarks, together with the document properties. Lists, tables, images and notes come next; until then they are
-// reported as losses.
+// bookmarks, the numbers and bullets of lists, tables with merged cells, and the document properties. Images, notes,
+// comments and tracked changes come next; until then they are reported as losses.
 //
 //	doc, losses, err := docx.Read(f, size, docx.Options{})
-//	for _, block := range doc.Body {
-//		if p, ok := block.(*docx.Paragraph); ok {
-//			fmt.Println(p.HeadingLevel, p.Text())
-//		}
+//	for _, p := range docx.Paragraphs(doc.Body) { // the paragraphs in table cells too
+//		fmt.Println(p.HeadingLevel, p.Text())
 //	}
 //
 // Nothing is fetched from outside the file and nothing is dropped silently: every item that is not carried over is

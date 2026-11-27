@@ -8,8 +8,8 @@ type Position struct {
 	Line, Column int
 }
 
-// Block is a block of the document body. Today the only block is *Paragraph; tables and the other blocks are
-// reported as losses until they are read.
+// Block is a block of the document body or of a table cell: *Paragraph or *Table. Other blocks are reported as
+// losses until they are read.
 type Block interface {
 	block()
 }
@@ -40,6 +40,68 @@ type Paragraph struct {
 }
 
 func (*Paragraph) block() {}
+
+// Table is a table. Its shape is a grid of Columns columns; a cell covers one or more grid columns and, when cells
+// are merged vertically, more than one row.
+type Table struct {
+	// Style is the identifier of the table style and StyleName its name; empty when the table names none.
+	Style     string
+	StyleName string
+	// Title and Description are the alternative text of the table, empty when the file gives none.
+	Title       string
+	Description string
+	// Columns is the number of grid columns: the larger of the declared grid and the widest row.
+	Columns int
+	Rows    []*Row
+	// Source is the place of the table in the file.
+	Source Position
+}
+
+func (*Table) block() {}
+
+// Row is a row of a table.
+type Row struct {
+	// Header: the row is marked as a header row that is repeated at the top of every page the table spans.
+	Header bool
+	// GridBefore is the number of grid columns the row leaves empty before its first cell.
+	GridBefore int
+	Cells      []*Cell
+}
+
+// Cell is a cell of a table.
+type Cell struct {
+	// Column is the grid column the cell starts in, from 0, and ColSpan the number of grid columns it covers.
+	Column  int
+	ColSpan int
+	// RowSpan is the number of rows the cell covers: more than 1 for the first cell of a vertical merge.
+	RowSpan int
+	// MergedAbove: the cell is covered by the cell above it, which counts it in its RowSpan. The file still has
+	// the cell, usually with one empty paragraph, and Blocks holds whatever it contains.
+	MergedAbove bool
+	Blocks      []Block
+}
+
+// Paragraphs returns every paragraph of the blocks in document order, including the paragraphs in table cells.
+func Paragraphs(blocks []Block) []*Paragraph {
+	var out []*Paragraph
+	var walk func(blocks []Block)
+	walk = func(blocks []Block) {
+		for _, b := range blocks {
+			switch b := b.(type) {
+			case *Paragraph:
+				out = append(out, b)
+			case *Table:
+				for _, r := range b.Rows {
+					for _, c := range r.Cells {
+						walk(c.Blocks)
+					}
+				}
+			}
+		}
+	}
+	walk(blocks)
+	return out
+}
 
 // Numbering is the automatic number or bullet of a paragraph. The file stores the definition of the list, not the
 // numbers: they are counted while the document is read, in document order.

@@ -74,7 +74,7 @@ Naprawiania uszkodzonych dokumentów nie ma w zakresie: błąd ma stały kod, cz
 
 Stan z 2026-11-27 (etap 3). ECMA-376 opisuje definicje numeracji, ale nie każdy przypadek liczenia; tam wzorcem jest
 Word dla macOS 16.109.3 jako czarna skrzynka (`TestNumberingAgainstWord`, dziesięć dokumentów próbnych, wszystkie
-etykiety zgodne).
+etykiety zgodne; `TestCorpusLabelsAgainstWord`, 21 dokumentów korpusu własnego, 99 etykiet, wszystkie zgodne).
 
 | Przypadek | Co robi `godocxgo` | Skąd |
 |---|---|---|
@@ -84,5 +84,17 @@ etykiety zgodne).
 | definicja z `w:numStyleLink` | poziomy z definicji wskazanej przez styl, liczniki własne | Word; próba `style-link` |
 | `w:start` pominięty | zero | ECMA-376 i Word; próba `formats` |
 | formaty słowne i porządkowe (`ordinal`, `cardinalText`, `ordinalText`), pisma inne niż łacińskie | cyfry arabskie i `number-format-approximated`; Word pisze je w języku dokumentu | ograniczenie; LST-009 |
-| akapity numerowane w treści jeszcze nieczytanej (tabele, kontrolki treści, wstawienia śledzone) | nie są liczone, więc numery kolejnych akapitów tej samej listy mogą być niższe niż w Wordzie; element nadrzędny jest zgłoszony jako `unsupported-element` | ograniczenie do etapów 4 i 5 |
+| akapity numerowane w treści jeszcze nieczytanej (kontrolki treści, wstawienia śledzone, pola tekstowe) | nie są liczone, więc numery kolejnych akapitów tej samej listy mogą być niższe niż w Wordzie; element nadrzędny jest zgłoszony jako `unsupported-element`. Akapity w komórkach tabel są liczone od etapu 4 | ograniczenie do etapu 5 |
 | listy zbudowane stylami „List Number 2”, „List Bullet 3” | każdy styl to osobna numeracja na poziomie 0; zagnieżdżenie widać w Wordzie tylko po wcięciu, którego model nie niesie | pytanie otwarte 11 |
+
+## Tabele: względem Worda i ECMA-376
+
+Stan z 2026-11-27 (etap 4).
+
+| Przypadek | Co robi `godocxgo` | Uzasadnienie |
+|---|---|---|
+| formatowanie ze stylu tabeli (pogrubiony pierwszy wiersz, paski) | nie jest stosowane do tekstu komórek; nagłówek tabeli model podaje tylko wtedy, gdy wiersz ma `w:tblHeader` | formatowanie warunkowe stylu tabeli to wygląd (TBL-005); pogrubienie nadane bezpośrednio w komórce przechodzi |
+| `w:vMerge` bez początku nad sobą albo o innej szerokości niż komórka wyżej | komórka sama zaczyna scalenie | plik niespójny; ECMA-376 tego nie rozstrzyga, treść zostaje w modelu |
+| `w:hMerge` (scalenie poziome dawnego rodzaju) | zgłaszane jako `unsupported-element`, komórki zostają osobno | w korpusie (3126 dokumentów) nie występuje ani razu |
+| komórka przedłużająca scalenie pionowe | zostaje w wierszu z `MergedAbove` i swoją treścią (zwykle pusty akapit) | bez cichej straty: plik może trzymać w niej tekst, którego Word nie pokazuje |
+| kontrolka treści albo zmiana śledzona wokół wierszy lub komórek | zgłaszane, wiersze w środku nie trafiają do modelu | ograniczenie do etapu 5 |

@@ -26,6 +26,13 @@ func TestElementTables(t *testing.T) {
 	for name := range nestedPresentation {
 		tables[name] = "PAR-021"
 	}
+	for _, m := range []map[string]bool{tablePresentation, tableNested} {
+		for name := range m {
+			if _, other := tables[name]; !other {
+				tables[name] = "TBL-005"
+			}
+		}
+	}
 	b, err := os.ReadFile("../requirements/inventory.tsv")
 	if err != nil {
 		t.Fatal(err)

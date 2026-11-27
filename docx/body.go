@@ -340,25 +340,7 @@ func readBody(pkg *opc.Package, main string, losses *[]Loss) ([]Block, error) {
 			return p.unsupported(t)
 		}
 		return p.each(func(t xmlreader.Token) error {
-			if !isW(t.Name) {
-				return p.unsupported(t)
-			}
-			switch t.Name.Local {
-			case "p":
-				para, err := p.paragraph(t)
-				if err == nil {
-					blocks = append(blocks, para)
-				}
-				return err
-			case "bookmarkStart":
-				if name, ok := wattr(t, "name"); ok {
-					p.pending = append(p.pending, &Bookmark{Name: name})
-				}
-				return p.skip()
-			case "bookmarkEnd", "proofErr":
-				return p.skip()
-			}
-			return p.unsupported(t)
+			return p.block(t, func(b Block) { blocks = append(blocks, b) })
 		})
 	})
 	return blocks, err

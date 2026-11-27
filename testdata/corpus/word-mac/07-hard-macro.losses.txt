@@ -1,5 +1,4 @@
 unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[1]/w:r[1]/w:drawing[1]	2:2758	w:drawing
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[1]	2:3686	w:tbl
 unknown-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[6]/m:oMath[1]	2:8500	m:oMath http://schemas.openxmlformats.org/officeDocument/2006/math
 unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[6]/w:r[1]/mc:AlternateContent[1]/mc:Fallback[1]/w:pict[1]	2:11359	w:pict
 alternate-content-fallback	/word/document.xml	/w:document[1]/w:body[1]/w:p[6]/w:r[1]/mc:AlternateContent[1]	2:9620	requires wps

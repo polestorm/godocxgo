@@ -4,6 +4,32 @@ p style=Title name="Title" align=left @2:927
   text "Dokument trudny"
 p style=Heading1 name="heading 1" heading=1 align=left @2:1712
   text "Tabela zagnieżdżona"
+table cols=2 @2:1837
+  row
+    cell col=0
+      p style=Normal name="Normal" align=left @2:2672
+        text "Komórka zewnętrzna A1"
+    cell col=1
+      p style=Normal name="Normal" align=left @2:3262
+        text "B1"
+  row
+    cell col=0
+      p style=Normal name="Normal" align=left @2:3863
+        text "A2"
+    cell col=1
+      table cols=2 @2:4434
+        row
+          cell col=0
+            p style=Normal name="Normal" align=left @2:5268
+              text "wewnętrzna 3"
+          cell col=1
+            table cols=1 @2:5849
+              row
+                cell col=0
+                  p style=Normal name="Normal" align=left @2:6660
+                    text "trzeci poziom"
+            p style=Normal name="Normal" align=left @2:6925
+      p style=Normal name="Normal" align=left @2:7166
 p style=Heading1 name="heading 1" heading=1 align=left @2:7407
   text "Pole tekstowe"
 p style=Normal name="Normal" align=left @2:7526

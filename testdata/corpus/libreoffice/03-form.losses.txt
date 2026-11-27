@@ -1,4 +1,9 @@
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[1]	2:1642	w:tbl
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[1]/w:tr[3]/w:tc[3]/w:sdt[1]	2:8909	w:sdt
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[1]/w:tr[3]/w:tc[4]/w:sdt[1]	2:9773	w:sdt
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[1]/w:tr[4]/w:tc[3]/w:sdt[1]	2:12278	w:sdt
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[1]/w:tr[4]/w:tc[4]/w:sdt[1]	2:13143	w:sdt
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[1]/w:tr[5]/w:tc[3]/w:sdt[1]	2:15639	w:sdt
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[1]/w:tr[5]/w:tc[4]/w:sdt[1]	2:16502	w:sdt
 unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[5]/w:sdt[1]	2:21357	w:sdt
 unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[6]/w:sdt[1]	2:22026	w:sdt
 unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[7]/w:sdt[1]	2:22662	w:sdt

@@ -32,4 +32,19 @@ p style=Normal name="Normal" align=left @2:5606
   link url="https://example.com/zażółć/gęślą?jaźń=tak"
     text "example.com/zażółć" [u style=Hyperlink]
 p style=Normal name="Normal" align=left @2:5880
+table cols=2 @2:7122
+  row
+    cell col=0
+      p style=Normal name="Normal" align=left @2:7957
+        text "Źródło"
+    cell col=1
+      p style=Normal name="Normal" align=left @2:8532
+        text "Ścieżka"
+  row
+    cell col=0
+      p style=Normal name="Normal" align=left @2:9138
+        text "Łódź"
+    cell col=1
+      p style=Normal name="Normal" align=left @2:9711
+        text "ul. Żółkiewskiego 5/7"
 p style=Normal name="Normal" align=left @2:9984

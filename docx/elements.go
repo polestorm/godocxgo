@@ -38,8 +38,30 @@ var handledElements = map[string]string{
 	"hyperlink": "PAR-012", "bookmarkStart": "PAR-013", "bookmarkEnd": "PAR-013",
 	"smartTag": "PAR-014", "smartTagPr": "PAR-014",
 	"numPr": "LST-001", "ilvl": "LST-001", "numId": "LST-001",
+	"tbl": "TBL-001", "tr": "TBL-001", "tc": "TBL-001", "tblPr": "TBL-002", "trPr": "TBL-004", "tcPr": "TBL-003",
+	"tblStyle": "TBL-002", "tblCaption": "TBL-002", "tblDescription": "TBL-002", "tblGrid": "TBL-002", "gridCol": "TBL-002",
+	"gridSpan": "TBL-003", "vMerge": "TBL-003", "tblHeader": "TBL-004", "gridBefore": "TBL-004", "gridAfter": "TBL-004",
+	"tblPrEx": "TBL-005",
 }
 
 // nestedPresentation to elementy, które występują tylko wewnątrz pomijanych właściwości wyglądu i są pomijane razem
 // z nimi (PAR-021).
 var nestedPresentation = map[string]bool{"between": true, "bar": true, "tabs": true}
+
+// tablePresentation to właściwości tabeli, wiersza i komórki, których model nie przenosi i których pominięcie nie
+// jest stratą (TBL-005): szerokości, obramowania, cieniowanie, marginesy, położenie, formatowanie warunkowe.
+// Elementy zagnieżdżone w nich (krawędzie w w:tblBorders, marginesy w w:tcMar) są pomijane razem z nimi.
+var tablePresentation = map[string]bool{
+	"bidiVisual": true, "cantSplit": true, "cnfStyle": true, "divId": true, "headers": true, "hidden": true,
+	"hideMark": true, "jc": true, "noWrap": true, "shd": true, "tblBorders": true, "tblCellMar": true,
+	"tblCellSpacing": true, "tblInd": true, "tblLayout": true, "tblLook": true, "tblOverlap": true,
+	"tblStyleColBandSize": true, "tblStyleRowBandSize": true, "tblW": true, "tblpPr": true, "tcBorders": true,
+	"tcFitText": true, "tcMar": true, "tcW": true, "textDirection": true, "trHeight": true, "vAlign": true,
+	"wAfter": true, "wBefore": true,
+}
+
+// tableNested to elementy, które występują tylko wewnątrz pomijanych właściwości tabeli (TBL-005).
+var tableNested = map[string]bool{
+	"top": true, "left": true, "start": true, "bottom": true, "right": true, "end": true, "insideH": true,
+	"insideV": true, "tl2br": true, "tr2bl": true,
+}

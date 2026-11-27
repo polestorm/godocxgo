@@ -10,6 +10,80 @@ p style=Normalny name="Normal" @2:3213
   text "Data przeglądu: [["
   text "Data" [i]
   text " | date | wymagane]]"
+table cols=5 @2:3695
+  row header
+    cell col=0 rowspan=2
+      p style=Normalny name="Normal" @2:4729
+        text "Lp."
+    cell col=1 rowspan=2
+      p style=Normalny name="Normal" @2:4962
+        text "Czynność"
+    cell col=2 colspan=2
+      p style=Normalny name="Normal" @2:5196
+        text "Wynik"
+    cell col=4 rowspan=2
+      p style=Normalny name="Normal" @2:5431
+        text "Uwagi"
+  row
+    cell col=0 merged-above
+      p style=Normalny name="Normal" @2:5746
+    cell col=1 merged-above
+      p style=Normalny name="Normal" @2:5933
+    cell col=2
+      p style=Normalny name="Normal" @2:6109
+        text "zgodny"
+    cell col=3
+      p style=Normalny name="Normal" @2:6318
+        text "niezgodny"
+    cell col=4 merged-above
+      p style=Normalny name="Normal" @2:6541
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:6813
+        text "1"
+    cell col=1
+      p style=Normalny name="Normal" @2:7017
+        text "Oględziny zewnętrzne"
+    cell col=2
+      p style=Normalny name="Normal" @2:8516
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:8788
+        text "2"
+    cell col=1
+      p style=Normalny name="Normal" @2:8992
+        text "Sprawdzenie zabezpieczeń"
+    cell col=2
+      p style=Normalny name="Normal" @2:10496
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:10768
+        text "3"
+    cell col=1
+      p style=Normalny name="Normal" @2:10972
+        text "Próba działania"
+    cell col=2
+      p style=Normalny name="Normal" @2:12465
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:12737
+        text "[[#each pozycje]]"
+    cell col=1
+      p style=Normalny name="Normal" @2:12957
+        text "[[Czynność | text]]"
+    cell col=2
+      p style=Normalny name="Normal" @2:13308
+        text "[[Zgodny | checkbox]]"
+    cell col=3
+      p style=Normalny name="Normal" @2:13661
+        text "[[Niezgodny | checkbox]]"
+    cell col=4
+      p style=Normalny name="Normal" @2:14017
+        text "[[Uwagi | textarea]]"
+  row
+    cell col=0 colspan=5
+      p style=Normalny name="Normal" @2:14488
+        text "Podsumowanie"
 p style=Normalny name="Normal" @2:14663
 p style=Normalny name="Normal" @2:14777
   text "Ocena końcowa: "

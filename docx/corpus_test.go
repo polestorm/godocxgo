@@ -68,3 +68,47 @@ func itoa(n int) string {
 	}
 	return string(b)
 }
+
+// TestCorpusLabelsAgainstWord porównuje etykiety numeracji dokumentów korpusu z tymi, które pokazuje Word: pliki
+// *.labels.txt obok dokumentów zapisuje tools/corpus/labels-mac.sh (wiersz „etykieta<TAB>tekst” na akapit Worda).
+// Porównywany jest ciąg niepustych etykiet w kolejności dokumentu; akapity bez numeru Word i model dzielą inaczej
+// (znaczniki końca wiersza tabeli), więc nie są zestawiane.
+// REQ: LST-008
+func TestCorpusLabelsAgainstWord(t *testing.T) {
+	files, _ := filepath.Glob(filepath.Join(corpusRoot, "corpus", "*", "*.labels.txt"))
+	if len(files) == 0 {
+		t.Fatal("brak etykiet z Worda (tools/corpus/labels-mac.sh)")
+	}
+	total := 0
+	for _, p := range files {
+		word, err := os.ReadFile(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var want []string
+		for _, line := range strings.Split(string(word), "\n") {
+			if label, _, ok := strings.Cut(line, "\t"); ok && label != "" {
+				want = append(want, label)
+			}
+		}
+		data, err := os.ReadFile(strings.TrimSuffix(p, ".labels.txt") + ".docx")
+		if err != nil {
+			t.Fatal(err)
+		}
+		doc, _, err := read(data)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got []string
+		for _, para := range Paragraphs(doc.Body) {
+			if para.Numbering != nil && para.Numbering.Label != "" {
+				got = append(got, para.Numbering.Label)
+			}
+		}
+		total += len(want)
+		if strings.Join(got, "\n") != strings.Join(want, "\n") {
+			t.Errorf("%s: etykiety inne niż w Wordzie:\n   jest %q\n   Word %q", p, got, want)
+		}
+	}
+	t.Logf("%d dokumentów, %d etykiet zgodnych z Wordem", len(files), total)
+}

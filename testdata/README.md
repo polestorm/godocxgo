@@ -89,6 +89,11 @@ Obok każdego dokumentu korpusu własnego leżą `*.model.txt` (zrzut modelu dok
 `*.losses.txt` (raport strat: kod, część, ścieżka, wiersz i kolumna, szczegół). Zapisuje je i sprawdza `TestCorpus`
 (`go test ./docx -run TestCorpus -update`); zmianę wzorca przeglądamy jak zmianę kodu.
 
+Obok dokumentów `.docx` korpusu własnego leżą też `*.labels.txt`: etykiety numeracji, które dla dokumentu pokazuje
+Word dla macOS (wiersz „etykieta, tabulator, tekst” na akapit; wersja Worda w `labels.log` katalogu). Zapisuje je
+`tools/corpus/labels-mac.sh`, porównuje `TestCorpusLabelsAgainstWord`. Po zmianie dokumentu korpusu trzeba je zapisać
+od nowa.
+
 Dokumenty próbne numeracji leżą poza korpusem, w `docx/testdata/probes/numbering/`: buduje je test z kilku wierszy XML
 (`go test ./docx -run TestNumberingAgainstWord -update-probes`), a obok każdego jest `*.labels.txt` z etykietami,
 które dla tego dokumentu pokazuje Word (`tools/corpus/labels-mac.sh`, wersja Worda w `labels.log`). Nie mają autora

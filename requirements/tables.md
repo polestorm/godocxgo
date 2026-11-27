@@ -1,0 +1,15 @@
+# Wymagania: tabele
+
+Status: przyjęte
+
+Przyjęte w etapie 4 (2026-11-27). Podstawa: ECMA-376 część 1, rozdział 17.4 (tabele). Zapis tabel w Markdown
+(siatka GFM, straty przy scaleniach i treści blokowej) należy do etapu 6 i wymagań `MD`.
+
+| Id | Wymaganie |
+|---|---|
+| TBL-001 | `w:tbl` daje blok `Table` z miejscem w źródle, w kolejności dokumentu między akapitami; `w:tr` daje `Row`, `w:tc` daje `Cell` z treścią blokową: akapitami i tabelami (tabela w komórce ma tę samą postać). Akapity w komórkach podlegają tym samym regułom co akapity treści (style, pola, odnośniki, numeracja liczona w kolejności dokumentu); `Paragraphs` zwraca wszystkie akapity razem z tymi z komórek. Zakładka zapisana między wierszami albo komórkami trafia do następnego akapitu. |
+| TBL-002 | Z właściwości tabeli `w:tblPr` model przenosi styl `w:tblStyle` (identyfikator i nazwę) oraz tekst alternatywny `w:tblCaption` i `w:tblDescription`. `Table.Columns` to liczba kolumn siatki: większa z liczby `w:gridCol` w `w:tblGrid` i szerokości najszerszego wiersza. |
+| TBL-003 | Komórka podaje kolumnę siatki, w której się zaczyna (od 0), i liczbę kolumn, które zajmuje (`w:gridSpan`; brak, zero i wartość niepoprawna to 1). Scalenie pionowe `w:vMerge`: komórka z `restart` zaczyna scalenie, a komórka z `continue` albo bez wartości w tej samej kolumnie i o tej samej szerokości w następnym wierszu je przedłuża: pierwsza komórka liczy wiersze w `RowSpan`, przedłużająca zostaje w wierszu z oznaczeniem `MergedAbove` i swoją treścią. Kontynuacja bez początku nad sobą sama zaczyna scalenie. |
+| TBL-004 | Z właściwości wiersza `w:trPr` model przenosi `w:tblHeader` (wiersz nagłówka powtarzany na stronach) jako `Row.Header` oraz `w:gridBefore` i `w:gridAfter`: kolumny siatki pominięte przed pierwszą i po ostatniej komórce wiersza przesuwają kolumny komórek i liczą się do szerokości wiersza. |
+| TBL-005 | Właściwości tabeli, wiersza i komórki, które opisują wyłącznie wygląd, są pomijane bez zgłoszenia: szerokości i układ (`w:tblW`, `w:tcW`, `w:tblLayout`, `w:tblInd`, `w:trHeight`, `w:wBefore`, `w:wAfter`, `w:tblCellSpacing`), obramowania, cieniowanie i marginesy (`w:tblBorders`, `w:tcBorders`, `w:shd`, `w:tblCellMar`, `w:tcMar`), położenie i wyrównanie (`w:jc`, `w:tblpPr`, `w:tblOverlap`, `w:vAlign`, `w:textDirection`, `w:bidiVisual`), formatowanie warunkowe stylu tabeli (`w:tblLook`, `w:cnfStyle`, `w:tblStyleRowBandSize`, `w:tblStyleColBandSize`), sterowanie łamaniem i dopasowaniem (`w:cantSplit`, `w:noWrap`, `w:tcFitText`, `w:hideMark`, `w:hidden`), `w:headers` i `w:divId`; tak samo cały `w:tblPrEx` wiersza. Formatowanie znaków wynikające ze stylu tabeli nie jest stosowane do tekstu komórek. Lista jest w kodzie (`tablePresentation`) i w inwentarzu. |
+| TBL-006 | Element tabeli spoza TBL-001 do TBL-005 jest zgłaszany jako `unsupported-element` z miejscem i pomijany: zmiany śledzone (`w:tblPrChange`, `w:tblGridChange`, `w:trPrChange`, `w:tcPrChange`, `w:tblPrExChange`, `w:ins` i `w:del` wiersza, `w:cellIns`, `w:cellDel`, `w:cellMerge`), scalenie poziome dawnego rodzaju `w:hMerge`, kontrolka treści i `w:customXml` wokół wierszy albo komórek. |

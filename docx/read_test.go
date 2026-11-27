@@ -168,6 +168,7 @@ func TestReadCorpus(t *testing.T) {
 	files, read, strict := 0, 0, 0
 	codes, details, blocks := map[string]int{}, map[string]int{}, 0
 	numbered, formats := 0, map[string]int{}
+	tables, cells, merged, paragraphs := 0, 0, 0, 0
 	err := filepath.WalkDir(corpusRoot, func(p string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -219,8 +220,27 @@ func TestReadCorpus(t *testing.T) {
 		}
 		if doc != nil {
 			blocks += len(doc.Body)
-			for _, b := range doc.Body {
-				if n := b.(*Paragraph).Numbering; n != nil {
+			var count func(blocks []Block)
+			count = func(blocks []Block) {
+				for _, b := range blocks {
+					if tbl, ok := b.(*Table); ok {
+						tables++
+						for _, r := range tbl.Rows {
+							for _, c := range r.Cells {
+								cells++
+								if c.ColSpan > 1 || c.RowSpan > 1 {
+									merged++
+								}
+								count(c.Blocks)
+							}
+						}
+					}
+				}
+			}
+			count(doc.Body)
+			paragraphs += len(Paragraphs(doc.Body))
+			for _, para := range Paragraphs(doc.Body) {
+				if n := para.Numbering; n != nil {
 					numbered++
 					formats[n.Format]++
 				}
@@ -242,6 +262,7 @@ func TestReadCorpus(t *testing.T) {
 	sort.Strings(rows)
 	t.Logf("pliki %d, przeczytane %d (w tym Strict %d), bloków %d; straty: %v", files, read, strict, blocks, codes)
 	t.Logf("akapity z numeracją: %d, formaty: %v", numbered, formats)
+	t.Logf("akapity %d, tabele %d, komórki %d (scalające %d)", paragraphs, tables, cells, merged)
 	var top []string
 	for d, n := range details {
 		top = append(top, fmt.Sprintf("%7d %s", n, d))

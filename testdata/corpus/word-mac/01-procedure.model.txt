@@ -182,6 +182,72 @@ p style=Normalny name="Normal" @2:22329
 p style=Nagwek1 name="heading 1" heading=1 list=1 level=0 format=decimal number=4 label="4" @2:23372
   bookmark "_Toc246669489"
   text "Odpowiedzialność"
+table cols=4 @2:23648
+  row header
+    cell col=0
+      p style=Normalny name="Normal" @2:24651
+        text "Czynność" [b]
+    cell col=1
+      p style=Normalny name="Normal" @2:24961
+        text "Autor" [b]
+    cell col=2
+      p style=Normalny name="Normal" @2:25268
+        text "Sprawdzający" [b]
+    cell col=3
+      p style=Normalny name="Normal" @2:25582
+        text "Kierownik" [b]
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:25989
+        text "Opracowanie projektu"
+    cell col=1
+      p style=Normalny name="Normal" @2:26212
+        text "wykonuje"
+    cell col=2
+      p style=Normalny name="Normal" @2:26423
+        text "konsultuje"
+    cell col=3
+      p style=Normalny name="Normal" @2:26636
+        text "—"
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:26936
+        text "Sprawdzenie"
+    cell col=1
+      p style=Normalny name="Normal" @2:27150
+        text "poprawia"
+    cell col=2
+      p style=Normalny name="Normal" @2:27361
+        text "wykonuje"
+    cell col=3
+      p style=Normalny name="Normal" @2:27572
+        text "jest informowany"
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:27887
+        text "Zatwierdzenie"
+    cell col=1
+      p style=Normalny name="Normal" @2:28103
+        text "—"
+    cell col=2
+      p style=Normalny name="Normal" @2:28307
+        text "—"
+    cell col=3
+      p style=Normalny name="Normal" @2:28511
+        text "wykonuje"
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:28818
+        text "Wydanie i rozdzielnik"
+    cell col=1
+      p style=Normalny name="Normal" @2:29042
+        text "wykonuje"
+    cell col=2
+      p style=Normalny name="Normal" @2:29253
+        text "—"
+    cell col=3
+      p style=Normalny name="Normal" @2:29457
+        text "nadzoruje"
 p style=Legenda name="caption" @2:29629
   text "Tabela " [i]
   field "SEQ Tabela \\* ARABIC"
@@ -206,4 +272,57 @@ p style=Normalny name="Normal" @2:30258
 p style=Nagwek1 name="heading 1" heading=1 list=1 level=0 format=decimal number=5 label="5" @2:31522
   bookmark "_Toc246669490"
   text "Historia zmian" [highlight=yellow]
+table cols=4 @2:31884
+  row header
+    cell col=0
+      p style=Normalny name="Normal" @2:32866
+        text "Wydanie" [highlight=yellow]
+    cell col=1
+      p style=Normalny name="Normal" @2:33179
+        text "Data" [highlight=yellow]
+    cell col=2
+      p style=Normalny name="Normal" @2:33489
+        text "Opis zmiany" [highlight=yellow]
+    cell col=3
+      p style=Normalny name="Normal" @2:33806
+        text "Zatwierdził" [highlight=yellow]
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:34219
+        text "1" [highlight=yellow]
+    cell col=1
+      p style=Normalny name="Normal" @2:34526
+        text "2024-01-15" [highlight=yellow]
+    cell col=2
+      p style=Normalny name="Normal" @2:34842
+        text "Pierwsze wydanie" [highlight=yellow]
+    cell col=3
+      p style=Normalny name="Normal" @2:35164
+        text "A. Przykładowa" [highlight=yellow]
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:35580
+        text "2" [highlight=yellow]
+    cell col=1
+      p style=Normalny name="Normal" @2:35887
+        text "2025-06-30" [highlight=yellow]
+    cell col=2
+      p style=Normalny name="Normal" @2:36203
+        text "Zmiana rozdzielnika; dodano rozdział 4" [highlight=yellow]
+    cell col=3
+      p style=Normalny name="Normal" @2:36547
+        text "A. Przykładowa" [highlight=yellow]
+  row
+    cell col=0
+      p style=Normalny name="Normal" @2:36963
+        text "3" [highlight=yellow]
+    cell col=1
+      p style=Normalny name="Normal" @2:37270
+        text "2026-03-02" [highlight=yellow]
+    cell col=2
+      p style=Normalny name="Normal" @2:37586
+        text "Aktualizacja definicji" [highlight=yellow]
+    cell col=3
+      p style=Normalny name="Normal" @2:37914
+        text "J. Testowy" [highlight=yellow]
 p style=Normalny name="Normal" @2:38190

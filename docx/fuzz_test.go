@@ -24,6 +24,8 @@ func FuzzRead(f *testing.F) {
 	for _, probe := range numberingProbes {
 		f.Add(probe.document())
 	}
+	f.Add(buildDoc(`<w:tbl><w:tblGrid><w:gridCol/></w:tblGrid>`+tr(`<w:gridBefore w:val="1"/>`, tc(`<w:gridSpan w:val="2"/><w:vMerge w:val="restart"/>`, "a"))+
+		tr("", tc(`<w:gridSpan w:val="2"/><w:vMerge/>`, "b"), `<w:tc><w:tbl>`+tr("", tc("", "c"))+`</w:tbl><w:p/></w:tc>`)+`</w:tbl>`, "", ""))
 	files, _ := filepath.Glob(filepath.Join(corpusRoot, "corpus", "*", "*.doc[xm]"))
 	for _, p := range files {
 		if b, err := os.ReadFile(p); err == nil && len(b) < 64<<10 {
