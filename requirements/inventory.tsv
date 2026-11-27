@@ -9,7 +9,7 @@ w:alias	CT_String	w:sdtPr	pending
 w:altChunk	CT_AltChunk	w:body w:comment w:endnote w:footnote w:ftr w:hdr w:tc w:txbxContent	pending	
 w:altChunkPr	CT_AltChunkPr	w:altChunk	pending	
 w:annotationRef	CT_Empty	w:r	pending	
-w:attr	CT_Attr	w:customXmlPr w:smartTagPr	pending	
+w:attr	CT_Attr	w:customXmlPr w:smartTagPr	handled OBJ-006	
 w:autoSpaceDE	CT_OnOff	w:pPr	handled PAR-021	
 w:autoSpaceDN	CT_OnOff	w:pPr	handled PAR-021	
 w:b	CT_OnOff	w:rPr	handled PAR-004	
@@ -23,12 +23,12 @@ w:bibliography	CT_Empty	w:sdtPr	pending
 w:bidi	CT_OnOff	w:pPr w:sectPr	pending	częściowo PAR-021; pozostaje w: w:sectPr
 w:bidiVisual	CT_OnOff	w:tblPr	handled TBL-005	
 w:body	CT_Body	w:document	handled PAR-001	
-w:bookmarkEnd	CT_MarkupRange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo PAR-013; pozostaje w: w:bdo w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:txbxContent
-w:bookmarkStart	CT_Bookmark	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo PAR-013; pozostaje w: w:bdo w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:txbxContent
+w:bookmarkEnd	CT_MarkupRange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo PAR-013; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
+w:bookmarkStart	CT_Bookmark	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo PAR-013; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
 w:bottom	CT_Border CT_BottomPageBorder CT_TblWidth	w:pBdr w:pgBorders w:tblBorders w:tblCellMar w:tcBorders w:tcMar	pending	częściowo TBL-005; pozostaje w: w:pgBorders
 w:br	CT_Br	w:r	handled PAR-008	
 w:calcOnExit	CT_OnOff	w:ffData	pending	
-w:calendar	CT_CalendarType	w:date	pending	
+w:calendar	CT_CalendarType	w:date	handled OBJ-006	
 w:cantSplit	CT_OnOff	w:trPr	handled TBL-005	
 w:caps	CT_OnOff	w:rPr	handled PAR-004	
 w:cellDel	CT_TrackChange	w:tcPr	handled OBJ-003	
@@ -54,14 +54,14 @@ w:control	CT_Control	w:object w:pict	pending
 w:cr	CT_Empty	w:r	handled PAR-008	
 w:cs	CT_OnOff	w:rPr	handled PAR-020	
 w:customXml	CT_CustomXmlBlock CT_CustomXmlCell CT_CustomXmlRow CT_CustomXmlRun	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	
-w:customXmlDelRangeEnd	CT_Markup	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:bdo w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:txbxContent
-w:customXmlDelRangeStart	CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:bdo w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:txbxContent
-w:customXmlInsRangeEnd	CT_Markup	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:bdo w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:txbxContent
-w:customXmlInsRangeStart	CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:bdo w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:txbxContent
-w:customXmlMoveFromRangeEnd	CT_Markup	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:bdo w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:txbxContent
-w:customXmlMoveFromRangeStart	CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:bdo w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:txbxContent
-w:customXmlMoveToRangeEnd	CT_Markup	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:bdo w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:txbxContent
-w:customXmlMoveToRangeStart	CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:bdo w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:txbxContent
+w:customXmlDelRangeEnd	CT_Markup	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
+w:customXmlDelRangeStart	CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
+w:customXmlInsRangeEnd	CT_Markup	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
+w:customXmlInsRangeStart	CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
+w:customXmlMoveFromRangeEnd	CT_Markup	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
+w:customXmlMoveFromRangeStart	CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
+w:customXmlMoveToRangeEnd	CT_Markup	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
+w:customXmlMoveToRangeStart	CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
 w:customXmlPr	CT_CustomXmlPr	w:customXml	pending	
 w:dataBinding	CT_DataBinding	w:sdtPr	pending	
 w:date	CT_SdtDate	w:sdtPr	pending	
@@ -70,19 +70,19 @@ w:dayLong	CT_Empty	w:r	pending
 w:dayShort	CT_Empty	w:r	pending	
 w:ddList	CT_FFDDList	w:ffData	pending	
 w:default	CT_DecimalNumber CT_OnOff CT_String	w:checkBox w:ddList w:textInput	pending	
-w:del	CT_RunTrackChange CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rPr w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:trPr w:txbxContent	pending	częściowo OBJ-001; pozostaje w: w:bdo w:body w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:tbl w:tc w:txbxContent
+w:del	CT_RunTrackChange CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rPr w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:trPr w:txbxContent	pending	częściowo OBJ-001; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
 w:delInstrText	CT_Text	w:r	handled OBJ-001	
 w:delText	CT_Text	w:r	handled OBJ-001	
 w:dir	CT_DirContentRun	w:bdo w:customXml w:del w:dir w:fldSimple w:hyperlink w:ins w:moveFrom w:moveTo w:p w:sdtContent w:smartTag	pending	
 w:dirty	CT_OnOff	w:rubyPr	pending	
 w:divId	CT_DecimalNumber	w:pPr w:trPr	handled PAR-021	
 w:docGrid	CT_DocGrid	w:sectPr	pending	
-w:docPart	CT_String	w:placeholder	pending	
-w:docPartCategory	CT_String	w:docPartList w:docPartObj	pending	
+w:docPart	CT_String	w:placeholder	handled OBJ-006	
+w:docPartCategory	CT_String	w:docPartList w:docPartObj	handled OBJ-006	
 w:docPartGallery	CT_String	w:docPartList w:docPartObj	pending	
 w:docPartList	CT_SdtDocPart	w:sdtPr	pending	
 w:docPartObj	CT_SdtDocPart	w:sdtPr	pending	
-w:docPartUnique	CT_OnOff	w:docPartList w:docPartObj	pending	
+w:docPartUnique	CT_OnOff	w:docPartList w:docPartObj	handled OBJ-006	
 w:document	CT_Document		handled PAR-001	
 w:drawing	CT_Drawing	w:background w:object w:r	pending	
 w:dropDownList	CT_SdtDropDownList	w:sdtPr	pending	
@@ -105,7 +105,7 @@ w:ffData	CT_FFData	w:fldChar	pending
 w:fitText	CT_FitText	w:rPr	handled PAR-020	
 w:fldChar	CT_FldChar	w:r	handled PAR-011	
 w:fldData	CT_Text	w:fldChar w:fldSimple	pending	
-w:fldSimple	CT_SimpleField	w:bdo w:customXml w:dir w:fldSimple w:hyperlink w:p w:sdtContent w:smartTag	pending	częściowo PAR-011; pozostaje w: w:bdo w:customXml w:dir w:sdtContent
+w:fldSimple	CT_SimpleField	w:bdo w:customXml w:dir w:fldSimple w:hyperlink w:p w:sdtContent w:smartTag	handled PAR-011	
 w:footerReference	CT_HdrFtrRef	w:sectPr	pending	
 w:footnote	CT_FtnEdn	w:footnotes	pending	
 w:footnotePr	CT_FtnProps	w:sectPr	pending	
@@ -133,14 +133,14 @@ w:highlight	CT_Highlight	w:rPr	handled PAR-004
 w:hps	CT_HpsMeasure	w:rubyPr	pending	
 w:hpsBaseText	CT_HpsMeasure	w:rubyPr	pending	
 w:hpsRaise	CT_HpsMeasure	w:rubyPr	pending	
-w:hyperlink	CT_Hyperlink	w:bdo w:customXml w:dir w:fldSimple w:hyperlink w:p w:sdtContent w:smartTag	pending	częściowo PAR-012; pozostaje w: w:bdo w:customXml w:dir w:sdtContent
+w:hyperlink	CT_Hyperlink	w:bdo w:customXml w:dir w:fldSimple w:hyperlink w:p w:sdtContent w:smartTag	handled PAR-012	
 w:i	CT_OnOff	w:rPr	handled PAR-004	
 w:iCs	CT_OnOff	w:rPr	handled PAR-020	
-w:id	CT_DecimalNumber	w:sdtPr	pending	
+w:id	CT_DecimalNumber	w:sdtPr	handled OBJ-006	
 w:ilvl	CT_DecimalNumber	w:numPr	handled LST-001	
 w:imprint	CT_OnOff	w:rPr	handled PAR-020	
 w:ind	CT_Ind	w:pPr	handled PAR-021	
-w:ins	CT_RunTrackChange CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:numPr w:p w:rPr w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:trPr w:txbxContent	pending	częściowo OBJ-001; pozostaje w: w:bdo w:body w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:tbl w:tc w:txbxContent
+w:ins	CT_RunTrackChange CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:numPr w:p w:rPr w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:trPr w:txbxContent	pending	częściowo OBJ-001; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
 w:insideH	CT_Border	w:tblBorders w:tcBorders	handled TBL-005	
 w:insideV	CT_Border	w:tblBorders w:tcBorders	handled TBL-005	
 w:instrText	CT_Text	w:r	handled PAR-011	
@@ -149,11 +149,11 @@ w:keepLines	CT_OnOff	w:pPr	handled PAR-021
 w:keepNext	CT_OnOff	w:pPr	handled PAR-021	
 w:kern	CT_HpsMeasure	w:rPr	handled PAR-020	
 w:kinsoku	CT_OnOff	w:pPr	handled PAR-021	
-w:label	CT_DecimalNumber	w:ffData w:sdtPr	pending	
+w:label	CT_DecimalNumber	w:ffData w:sdtPr	pending	częściowo OBJ-006; pozostaje w: w:ffData
 w:lang	CT_Language	w:rPr	handled PAR-020	
 w:lastRenderedPageBreak	CT_Empty	w:r	handled PAR-010	
 w:left	CT_Border CT_PageBorder CT_TblWidth	w:pBdr w:pgBorders w:tblBorders w:tblCellMar w:tcBorders w:tcMar	pending	częściowo TBL-005; pozostaje w: w:pgBorders
-w:lid	CT_Lang	w:date w:rubyPr	pending	
+w:lid	CT_Lang	w:date w:rubyPr	pending	częściowo OBJ-006; pozostaje w: w:rubyPr
 w:listEntry	CT_String	w:ddList	pending	
 w:listItem	CT_SdtListItem	w:comboBox w:dropDownList	pending	
 w:lnNumType	CT_LineNumber	w:sectPr	pending	
@@ -163,12 +163,12 @@ w:maxLength	CT_DecimalNumber	w:textInput	pending
 w:mirrorIndents	CT_OnOff	w:pPr	handled PAR-021	
 w:monthLong	CT_Empty	w:r	pending	
 w:monthShort	CT_Empty	w:r	pending	
-w:moveFrom	CT_RunTrackChange CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rPr w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:bdo w:body w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:tbl w:tc w:tr w:txbxContent
-w:moveFromRangeEnd	CT_MarkupRange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:bdo w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:txbxContent
-w:moveFromRangeStart	CT_MoveBookmark	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:bdo w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:txbxContent
-w:moveTo	CT_RunTrackChange CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rPr w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:bdo w:body w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:tbl w:tc w:tr w:txbxContent
-w:moveToRangeEnd	CT_MarkupRange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:bdo w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:txbxContent
-w:moveToRangeStart	CT_MoveBookmark	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:bdo w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:txbxContent
+w:moveFrom	CT_RunTrackChange CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rPr w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
+w:moveFromRangeEnd	CT_MarkupRange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
+w:moveFromRangeStart	CT_MoveBookmark	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
+w:moveTo	CT_RunTrackChange CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rPr w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
+w:moveToRangeEnd	CT_MarkupRange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
+w:moveToRangeStart	CT_MoveBookmark	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo OBJ-002; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
 w:movie	CT_Rel	w:object w:pict	pending	
 w:name	CT_FFName	w:ffData	pending	
 w:noBreakHyphen	CT_Empty	w:r	handled PAR-008	
@@ -188,7 +188,7 @@ w:objectLink	CT_ObjectLink	w:object	pending
 w:outline	CT_OnOff	w:rPr	handled PAR-020	
 w:outlineLvl	CT_DecimalNumber	w:pPr	handled PAR-006	
 w:overflowPunct	CT_OnOff	w:pPr	handled PAR-021	
-w:p	CT_P	w:body w:comment w:customXml w:endnote w:footnote w:ftr w:hdr w:sdtContent w:tc w:txbxContent	pending	częściowo PAR-001; pozostaje w: w:comment w:customXml w:endnote w:footnote w:ftr w:hdr w:sdtContent w:txbxContent
+w:p	CT_P	w:body w:comment w:customXml w:endnote w:footnote w:ftr w:hdr w:sdtContent w:tc w:txbxContent	pending	częściowo PAR-001; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:txbxContent
 w:pBdr	CT_PBdr	w:pPr	handled PAR-021	
 w:pPr	CT_PPr CT_PPrBase	w:p w:pPrChange	pending	częściowo PAR-002; pozostaje w: w:pPrChange
 w:pPrChange	CT_PPrChange	w:pPr	loss property-change-dropped	
@@ -204,15 +204,15 @@ w:pgNumType	CT_PageNumber	w:sectPr	pending
 w:pgSz	CT_PageSz	w:sectPr	pending	
 w:pict	CT_Picture	w:r	pending	
 w:picture	CT_Empty	w:sdtPr	pending	
-w:placeholder	CT_Placeholder CT_String	w:customXmlPr w:sdtPr	pending	
+w:placeholder	CT_Placeholder CT_String	w:customXmlPr w:sdtPr	handled OBJ-006	
 w:pos	CT_EdnPos CT_FtnPos	w:endnotePr w:footnotePr	pending	
 w:position	CT_SignedHpsMeasure	w:rPr	handled PAR-020	
 w:printerSettings	CT_Rel	w:sectPr	pending	
-w:proofErr	CT_ProofErr	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo PAR-010; pozostaje w: w:bdo w:comment w:customXml w:dir w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:sdtContent w:txbxContent
+w:proofErr	CT_ProofErr	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	pending	częściowo PAR-010; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:rt w:rubyBase w:txbxContent
 w:ptab	CT_PTab	w:r	handled PAR-008	
-w:r	CT_R	w:bdo w:customXml w:del w:dir w:fldSimple w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag	pending	częściowo PAR-003; pozostaje w: w:bdo w:customXml w:dir w:rt w:rubyBase w:sdtContent
+w:r	CT_R	w:bdo w:customXml w:del w:dir w:fldSimple w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag	pending	częściowo PAR-003; pozostaje w: w:rt w:rubyBase
 w:rFonts	CT_Fonts	w:rPr	handled PAR-020	
-w:rPr	CT_ParaRPr CT_ParaRPrOriginal CT_RPr CT_RPrOriginal	w:pPr w:r w:rPrChange w:sdtEndPr w:sdtPr	pending	częściowo PAR-004; pozostaje w: w:rPrChange w:sdtEndPr w:sdtPr
+w:rPr	CT_ParaRPr CT_ParaRPrOriginal CT_RPr CT_RPrOriginal	w:pPr w:r w:rPrChange w:sdtEndPr w:sdtPr	pending	częściowo PAR-004; pozostaje w: w:rPrChange
 w:rPrChange	CT_ParaRPrChange CT_RPrChange	w:rPr	loss property-change-dropped	
 w:rStyle	CT_String	w:rPr	handled PAR-004	
 w:result	CT_DecimalNumber	w:ddList	pending	
@@ -238,7 +238,7 @@ w:showingPlcHdr	CT_OnOff	w:sdtPr	pending
 w:size	CT_HpsMeasure	w:checkBox	pending	
 w:sizeAuto	CT_OnOff	w:checkBox	pending	
 w:smallCaps	CT_OnOff	w:rPr	handled PAR-004	
-w:smartTag	CT_SmartTagRun	w:bdo w:customXml w:del w:dir w:fldSimple w:hyperlink w:ins w:moveFrom w:moveTo w:p w:sdtContent w:smartTag	pending	częściowo PAR-014; pozostaje w: w:bdo w:customXml w:dir w:sdtContent
+w:smartTag	CT_SmartTagRun	w:bdo w:customXml w:del w:dir w:fldSimple w:hyperlink w:ins w:moveFrom w:moveTo w:p w:sdtContent w:smartTag	handled PAR-014	
 w:smartTagPr	CT_SmartTagPr	w:smartTag	handled PAR-014	
 w:snapToGrid	CT_OnOff	w:pPr w:rPr	handled PAR-020	
 w:softHyphen	CT_Empty	w:r	handled PAR-008	
@@ -246,7 +246,7 @@ w:spacing	CT_SignedTwipsMeasure CT_Spacing	w:pPr w:rPr	handled PAR-020
 w:specVanish	CT_OnOff	w:rPr	handled PAR-020	
 w:start	CT_Border CT_TblWidth	w:tblBorders w:tblCellMar w:tcBorders w:tcMar	handled TBL-005	
 w:statusText	CT_FFStatusText	w:ffData	pending	
-w:storeMappedDataAs	CT_SdtDateMappingType	w:date	pending	
+w:storeMappedDataAs	CT_SdtDateMappingType	w:date	handled OBJ-006	
 w:strike	CT_OnOff	w:rPr	handled PAR-004	
 w:subDoc	CT_Rel	w:bdo w:customXml w:dir w:fldSimple w:hyperlink w:p w:sdtContent w:smartTag	pending	
 w:suppressAutoHyphens	CT_OnOff	w:pPr	handled PAR-021	
@@ -257,10 +257,10 @@ w:sz	CT_HpsMeasure	w:rPr	handled PAR-020
 w:szCs	CT_HpsMeasure	w:rPr	handled PAR-020	
 w:t	CT_Text	w:r	handled PAR-003	
 w:tab	CT_Empty CT_TabStop	w:r w:tabs	handled PAR-008	
-w:tabIndex	CT_UnsignedDecimalNumber	w:ffData w:sdtPr	pending	
+w:tabIndex	CT_UnsignedDecimalNumber	w:ffData w:sdtPr	pending	częściowo OBJ-006; pozostaje w: w:ffData
 w:tabs	CT_Tabs	w:pPr	handled PAR-021	
 w:tag	CT_String	w:sdtPr	pending	
-w:tbl	CT_Tbl	w:body w:comment w:customXml w:endnote w:footnote w:ftr w:hdr w:sdtContent w:tc w:txbxContent	pending	częściowo TBL-001; pozostaje w: w:comment w:customXml w:endnote w:footnote w:ftr w:hdr w:sdtContent w:txbxContent
+w:tbl	CT_Tbl	w:body w:comment w:customXml w:endnote w:footnote w:ftr w:hdr w:sdtContent w:tc w:txbxContent	pending	częściowo TBL-001; pozostaje w: w:comment w:endnote w:footnote w:ftr w:hdr w:txbxContent
 w:tblBorders	CT_TblBorders	w:tblPr w:tblPrEx	handled TBL-005	
 w:tblCaption	CT_String	w:tblPr	handled TBL-002	
 w:tblCellMar	CT_TblCellMar	w:tblPr w:tblPrEx	handled TBL-005	
@@ -282,14 +282,14 @@ w:tblStyleColBandSize	CT_DecimalNumber	w:tblPr	handled TBL-005
 w:tblStyleRowBandSize	CT_DecimalNumber	w:tblPr	handled TBL-005	
 w:tblW	CT_TblWidth	w:tblPr w:tblPrEx	handled TBL-005	
 w:tblpPr	CT_TblPPr	w:tblPr	handled TBL-005	
-w:tc	CT_Tc	w:customXml w:sdtContent w:tr	pending	częściowo TBL-001; pozostaje w: w:customXml w:sdtContent
+w:tc	CT_Tc	w:customXml w:sdtContent w:tr	handled TBL-001	
 w:tcBorders	CT_TcBorders	w:tcPr	handled TBL-005	
 w:tcFitText	CT_OnOff	w:tcPr	handled TBL-005	
 w:tcMar	CT_TcMar	w:tcPr	handled TBL-005	
 w:tcPr	CT_TcPr CT_TcPrInner	w:tc w:tcPrChange	pending	częściowo TBL-003; pozostaje w: w:tcPrChange
 w:tcPrChange	CT_TcPrChange	w:tcPr	loss property-change-dropped	
 w:tcW	CT_TblWidth	w:tcPr	handled TBL-005	
-w:temporary	CT_OnOff	w:sdtPr	pending	
+w:temporary	CT_OnOff	w:sdtPr	handled OBJ-006	
 w:text	CT_SdtText	w:sdtPr	pending	
 w:textAlignment	CT_TextAlignment	w:pPr	handled PAR-021	
 w:textDirection	CT_TextDirection	w:pPr w:sectPr w:tcPr	pending	częściowo PAR-021; pozostaje w: w:sectPr
@@ -299,7 +299,7 @@ w:titlePg	CT_OnOff	w:sectPr	pending
 w:tl2br	CT_Border	w:tcBorders	handled TBL-005	
 w:top	CT_Border CT_TblWidth CT_TopPageBorder	w:pBdr w:pgBorders w:tblBorders w:tblCellMar w:tcBorders w:tcMar	pending	częściowo TBL-005; pozostaje w: w:pgBorders
 w:topLinePunct	CT_OnOff	w:pPr	handled PAR-021	
-w:tr	CT_Row	w:customXml w:sdtContent w:tbl	pending	częściowo TBL-001; pozostaje w: w:customXml w:sdtContent
+w:tr	CT_Row	w:customXml w:sdtContent w:tbl	handled TBL-001	
 w:tr2bl	CT_Border	w:tcBorders	handled TBL-005	
 w:trHeight	CT_Height	w:trPr	handled TBL-005	
 w:trPr	CT_TrPr CT_TrPrBase	w:tr w:trPrChange	pending	częściowo TBL-004; pozostaje w: w:trPrChange

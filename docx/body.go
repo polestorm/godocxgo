@@ -78,6 +78,7 @@ type container struct {
 	field   *fieldState
 	link    *Link
 	change  *Change
+	control *ControlInline
 }
 
 // fieldState to pole złożone w trakcie czytania; może trwać przez wiele akapitów.
@@ -235,7 +236,7 @@ func (p *parser) each(fn func(t xmlreader.Token) error) error {
 		case xmlreader.KindStartElement:
 			p.push(t)
 			switch {
-			case p.isIgnorable(t.Name.Space):
+			case p.isIgnorable(t.Name.Space) && !understood[xmlreader.Name{Space: t.Name.Space, Local: t.Name.Local}]:
 				err = p.skip()
 			case t.Name.Space == nsMC && t.Name.Local == "AlternateContent":
 				err = p.alternate(t, fn)
@@ -574,6 +575,9 @@ func (p *parser) closeTo(c *container, fieldEnds bool) {
 		case x.link != nil:
 			x.link.Inlines = x.inlines
 			p.add(x.link)
+		case x.control != nil:
+			x.control.Inlines = x.inlines
+			p.add(x.control)
 		case x.change != nil:
 			if len(x.inlines) > 0 {
 				x.change.Inlines = x.inlines
@@ -693,6 +697,27 @@ func (p *parser) inline(t xmlreader.Token) error {
 			}
 			return p.inline(t)
 		})
+	case "customXml", "bdo", "dir":
+		return p.transparent(p.inline)
+	case "sdt":
+		c := &container{control: &ControlInline{}}
+		pushed := false
+		push := func() {
+			if !pushed {
+				pushed = true
+				p.stack = append(p.stack, c)
+			}
+		}
+		err := p.sdt(&c.control.ContentControl, func(t xmlreader.Token) error {
+			push()
+			return p.inline(t)
+		})
+		push()
+		if p.onStack(c) {
+			p.closeTo(c, false)
+			p.reopen()
+		}
+		return err
 	}
 	if rangeMarkers[t.Name.Local] {
 		return p.skip()

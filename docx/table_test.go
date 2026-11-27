@@ -105,7 +105,7 @@ func TestTableContent(t *testing.T) {
 			`<w:tr><w:tblPrEx><w:tblBorders><w:top w:val="nil"/></w:tblBorders></w:tblPrEx><w:trPr><w:cantSplit/><w:trHeight w:val="10"/><w:ins w:id="3"/></w:trPr>` +
 			`<w:tc><w:tcPr><w:tcW w:w="1"/><w:tcBorders><w:tl2br w:val="single"/></w:tcBorders><w:shd w:val="clear"/><w:vAlign w:val="center"/><w:hMerge w:val="restart"/><w:cellIns w:id="4"/></w:tcPr>` +
 			li("1", "0", "p2") + `<w:tbl><w:tr><w:tc>` + li("1", "1", "p3") + `</w:tc></w:tr></w:tbl><w:p/></w:tc></w:tr>` +
-			`<w:bookmarkStart w:id="1" w:name="zak"/><w:bookmarkEnd w:id="1"/><w:tr><w:tc>` + li("1", "0", "p4") + `</w:tc><w:sdt/></w:tr></w:tbl>` + li("1", "0", "p5")}.document())
+			`<w:bookmarkStart w:id="1" w:name="zak"/><w:bookmarkEnd w:id="1"/><w:tr><w:tc>` + li("1", "0", "p4") + `</w:tc><w:altChunk/></w:tr></w:tbl>` + li("1", "0", "p5")}.document())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -118,7 +118,7 @@ func TestTableContent(t *testing.T) {
 		t.Errorf("zakładka między wierszami nie trafiła do następnego akapitu")
 	}
 	check(t, "straty", lossCodesOf(losses), "property-change-dropped w:tblPrChange; property-change-dropped w:tblGridChange; "+
-		"unsupported-element w:hMerge; unsupported-element w:sdt")
+		"unsupported-element w:hMerge; unsupported-element w:altChunk")
 	if l := losses[2]; l.Path != "/w:document[1]/w:body[1]/w:tbl[1]/w:tr[1]/w:tc[1]/w:tcPr[1]/w:hMerge[1]" || l.Line == 0 {
 		t.Errorf("miejsce straty: %+v", l)
 	}

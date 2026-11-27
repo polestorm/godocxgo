@@ -10,6 +10,84 @@ p style=Normal name="Normal" align=left @2:1378
   break page
 p style=Normal name="Normal" align=left @2:1503
   text "Spis treści"
+control kind=doc-part gallery="Table of Contents"
+  p style=TOC1 name="toc 1" align=left @2:1802
+    field "TOC \\o \"1-3\" \\h" continues
+      text "1"
+      tab
+      text "Cel i zakres"
+      tab
+      text "3"
+  p style=TOC1 name="toc 1" align=left @2:2547
+    field "TOC \\o \"1-3\" \\h" continued continues
+      text "2"
+      tab
+      text "Definicje"
+      tab
+      text "3"
+  p style=TOC2 name="toc 2" align=left @2:3070
+    field "TOC \\o \"1-3\" \\h" continued continues
+      text "2.1"
+      tab
+      text "Dokument nadzorowany"
+      tab
+      text "3"
+  p style=TOC2 name="toc 2" align=left @2:3606
+    field "TOC \\o \"1-3\" \\h" continued continues
+      text "2.2"
+      tab
+      text "Zapis"
+      tab
+      text "3"
+  p style=TOC1 name="toc 1" align=left @2:4127
+    field "TOC \\o \"1-3\" \\h" continued continues
+      text "3"
+      tab
+      text "Tryb postępowania"
+      tab
+      text "3"
+  p style=TOC2 name="toc 2" align=left @2:4658
+    field "TOC \\o \"1-3\" \\h" continued continues
+      text "3.1"
+      tab
+      text "Opracowanie"
+      tab
+      text "3"
+  p style=TOC3 name="toc 3" align=left @2:5185
+    field "TOC \\o \"1-3\" \\h" continued continues
+      text "3.1.1"
+      tab
+      text "Projekt dokumentu"
+      tab
+      text "3"
+  p style=TOC3 name="toc 3" align=left @2:5721
+    field "TOC \\o \"1-3\" \\h" continued continues
+      text "3.1.2"
+      tab
+      text "Sprawdzenie"
+      tab
+      text "3"
+  p style=TOC2 name="toc 2" align=left @2:6251
+    field "TOC \\o \"1-3\" \\h" continued continues
+      text "3.2"
+      tab
+      text "Zatwierdzenie"
+      tab
+      text "4"
+  p style=TOC1 name="toc 1" align=left @2:6780
+    field "TOC \\o \"1-3\" \\h" continued continues
+      text "4"
+      tab
+      text "Odpowiedzialność"
+      tab
+      text "4"
+  p style=TOC1 name="toc 1" align=left @2:7310
+    field "TOC \\o \"1-3\" \\h" continued
+      text "5" [highlight=yellow]
+      tab
+      text "Historia zmian" [highlight=yellow]
+      tab
+      text "4"
 p style=Normal name="Normal" align=left @2:8003
 p style=Normal name="Normal" align=left @2:8096
   break page

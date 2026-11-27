@@ -22,16 +22,34 @@ func (p *parser) block(t xmlreader.Token, add func(Block)) error {
 			add(tbl)
 		}
 		return err
-	case "bookmarkStart":
-		if name, ok := wattr(t, "name"); ok {
-			p.pending = append(p.pending, &Bookmark{Name: name})
+	case "sdt":
+		cb := &ControlBlock{}
+		err := p.sdt(&cb.ContentControl, func(t xmlreader.Token) error {
+			return p.block(t, func(b Block) { cb.Blocks = append(cb.Blocks, b) })
+		})
+		if err == nil {
+			add(cb)
 		}
-		return p.skip()
-	case "bookmarkEnd", "proofErr":
-		return p.skip()
+		return err
+	case "customXml":
+		return p.transparent(func(t xmlreader.Token) error { return p.block(t, add) })
 	}
-	if rangeMarkers[t.Name.Local] {
-		return p.skip()
+	return p.marker(t)
+}
+
+// marker czyta element, który może stać między blokami, wierszami i komórkami, a nie jest treścią: zakładkę
+// (trafia do następnego akapitu), znaczniki zakresów; inny element zgłasza.
+func (p *parser) marker(t xmlreader.Token) error {
+	if isW(t.Name) {
+		switch {
+		case t.Name.Local == "bookmarkStart":
+			if name, ok := wattr(t, "name"); ok {
+				p.pending = append(p.pending, &Bookmark{Name: name})
+			}
+			return p.skip()
+		case t.Name.Local == "bookmarkEnd" || t.Name.Local == "proofErr" || rangeMarkers[t.Name.Local]:
+			return p.skip()
+		}
 	}
 	return p.unsupported(t)
 }
@@ -53,62 +71,63 @@ func (p *parser) table(t xmlreader.Token) (*Table, error) {
 	tbl := &Table{Source: Position{Part: p.part, Line: t.Line, Column: t.Column}}
 	merges := map[int]*Cell{} // kolumna siatki → komórka, którą scalenie pionowe może przedłużyć w następnym wierszu
 	grid := 0
-	err := p.each(func(t xmlreader.Token) error {
-		if !isW(t.Name) {
-			return p.unsupported(t)
-		}
-		switch t.Name.Local {
-		case "tblPr":
-			return p.each(func(t xmlreader.Token) error {
-				if isW(t.Name) {
-					switch t.Name.Local {
-					case "tblStyle":
-						tbl.Style = wval(t)
-						if st := p.styles.byID[tbl.Style]; st != nil {
-							tbl.StyleName = st.name
+	var child func(controls []*ContentControl) func(t xmlreader.Token) error
+	child = func(controls []*ContentControl) func(t xmlreader.Token) error {
+		return func(t xmlreader.Token) error {
+			if !isW(t.Name) {
+				return p.unsupported(t)
+			}
+			switch t.Name.Local {
+			case "tblPr":
+				return p.each(func(t xmlreader.Token) error {
+					if isW(t.Name) {
+						switch t.Name.Local {
+						case "tblStyle":
+							tbl.Style = wval(t)
+							if st := p.styles.byID[tbl.Style]; st != nil {
+								tbl.StyleName = st.name
+							}
+							return p.skip()
+						case "tblCaption":
+							tbl.Title = wval(t)
+							return p.skip()
+						case "tblDescription":
+							tbl.Description = wval(t)
+							return p.skip()
 						}
-						return p.skip()
-					case "tblCaption":
-						tbl.Title = wval(t)
-						return p.skip()
-					case "tblDescription":
-						tbl.Description = wval(t)
+					}
+					return p.presentation(t)
+				})
+			case "tblGrid":
+				return p.each(func(t xmlreader.Token) error {
+					if isW(t.Name) && t.Name.Local == "gridCol" {
+						grid++
 						return p.skip()
 					}
+					return p.presentation(t)
+				})
+			case "tr":
+				row, width, err := p.row(merges)
+				if err != nil {
+					return err
 				}
-				return p.presentation(t)
-			})
-		case "tblGrid":
-			return p.each(func(t xmlreader.Token) error {
-				if isW(t.Name) && t.Name.Local == "gridCol" {
-					grid++
-					return p.skip()
+				row.Controls = controls
+				tbl.Rows = append(tbl.Rows, row)
+				if width > tbl.Columns {
+					tbl.Columns = width
 				}
-				return p.presentation(t)
-			})
-		case "tr":
-			row, width, err := p.row(merges)
-			if err != nil {
-				return err
+				return nil
+			case "sdt":
+				// kontrolka wokół wierszy: wiersze trafiają do tabeli z odesłaniem do kontrolki
+				c := &ContentControl{}
+				return p.sdt(c, child(append(controls[:len(controls):len(controls)], c)))
+			case "customXml":
+				return p.transparent(child(controls))
 			}
-			tbl.Rows = append(tbl.Rows, row)
-			if width > tbl.Columns {
-				tbl.Columns = width
-			}
-			return nil
-		case "bookmarkStart":
-			if name, ok := wattr(t, "name"); ok {
-				p.pending = append(p.pending, &Bookmark{Name: name})
-			}
-			return p.skip()
-		case "bookmarkEnd", "proofErr":
-			return p.skip()
+			return p.marker(t)
 		}
-		if rangeMarkers[t.Name.Local] {
-			return p.skip()
-		}
-		return p.unsupported(t)
-	})
+	}
+	err := p.each(child(nil))
 	if grid > tbl.Columns {
 		tbl.Columns = grid
 	}
@@ -121,69 +140,69 @@ func (p *parser) row(merges map[int]*Cell) (*Row, int, error) {
 	row := &Row{}
 	column, after := 0, 0
 	continued := map[int]*Cell{}
-	err := p.each(func(t xmlreader.Token) error {
-		if !isW(t.Name) {
-			return p.unsupported(t)
-		}
-		switch t.Name.Local {
-		case "trPr":
-			return p.each(func(t xmlreader.Token) error {
-				if isW(t.Name) {
-					switch t.Name.Local {
-					case "tblHeader":
-						row.Header = onOff(t) == on
-						return p.skip()
-					case "gridBefore":
-						if n, ok := number(wval(t)); ok && n > 0 && len(row.Cells) == 0 {
-							row.GridBefore, column = n, n
+	var child func(controls []*ContentControl) func(t xmlreader.Token) error
+	child = func(controls []*ContentControl) func(t xmlreader.Token) error {
+		return func(t xmlreader.Token) error {
+			if !isW(t.Name) {
+				return p.unsupported(t)
+			}
+			switch t.Name.Local {
+			case "trPr":
+				return p.each(func(t xmlreader.Token) error {
+					if isW(t.Name) {
+						switch t.Name.Local {
+						case "tblHeader":
+							row.Header = onOff(t) == on
+							return p.skip()
+						case "gridBefore":
+							if n, ok := number(wval(t)); ok && n > 0 && len(row.Cells) == 0 {
+								row.GridBefore, column = n, n
+							}
+							return p.skip()
+						case "ins", "del":
+							row.Revision = revision(t)
+							return p.skip()
+						case "gridAfter":
+							if n, ok := number(wval(t)); ok && n > 0 {
+								after = n
+							}
+							return p.skip()
 						}
-						return p.skip()
-					case "ins", "del":
-						row.Revision = revision(t)
-						return p.skip()
-					case "gridAfter":
-						if n, ok := number(wval(t)); ok && n > 0 {
-							after = n
-						}
-						return p.skip()
 					}
+					return p.presentation(t)
+				})
+			case "tblPrEx":
+				return p.each(p.presentation)
+			case "tc":
+				cell, vmerge, err := p.cell()
+				if err != nil {
+					return err
 				}
-				return p.presentation(t)
-			})
-		case "tblPrEx":
-			return p.each(p.presentation)
-		case "tc":
-			cell, vmerge, err := p.cell()
-			if err != nil {
-				return err
+				cell.Column, cell.Controls = column, controls
+				switch start := merges[column]; {
+				case vmerge == "continue" && start != nil && start.ColSpan == cell.ColSpan:
+					start.RowSpan++
+					cell.MergedAbove = true
+					continued[column] = start
+				case vmerge != "":
+					continued[column] = cell // początek scalenia albo kontynuacja bez początku, która sama je zaczyna
+				}
+				if column < 1<<30 {
+					column += cell.ColSpan
+				}
+				row.Cells = append(row.Cells, cell)
+				return nil
+			case "sdt":
+				// kontrolka wokół komórek
+				c := &ContentControl{}
+				return p.sdt(c, child(append(controls[:len(controls):len(controls)], c)))
+			case "customXml":
+				return p.transparent(child(controls))
 			}
-			cell.Column = column
-			switch start := merges[column]; {
-			case vmerge == "continue" && start != nil && start.ColSpan == cell.ColSpan:
-				start.RowSpan++
-				cell.MergedAbove = true
-				continued[column] = start
-			case vmerge != "":
-				continued[column] = cell // początek scalenia albo kontynuacja bez początku, która sama je zaczyna
-			}
-			if column < 1<<30 {
-				column += cell.ColSpan
-			}
-			row.Cells = append(row.Cells, cell)
-			return nil
-		case "bookmarkStart":
-			if name, ok := wattr(t, "name"); ok {
-				p.pending = append(p.pending, &Bookmark{Name: name})
-			}
-			return p.skip()
-		case "bookmarkEnd", "proofErr":
-			return p.skip()
+			return p.marker(t)
 		}
-		if rangeMarkers[t.Name.Local] {
-			return p.skip()
-		}
-		return p.unsupported(t)
-	})
+	}
+	err := p.each(child(nil))
 	for k := range merges {
 		delete(merges, k)
 	}

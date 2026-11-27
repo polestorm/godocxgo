@@ -45,7 +45,13 @@ table cols=6 @2:1642
       p style=Normal name="Normal" align=left @2:8320
         text "Oględziny zewnętrzne"
     cell col=2
+      control kind=checkbox tag="wynik_1_3" title="Wynik 1 kol 3" checked=false
+        p style=Normal name="Normal" align=left @2:9152
+          text "☒"
     cell col=3 colspan=2
+      control kind=checkbox tag="wynik_1_4" title="Wynik 1 kol 4" checked=false
+        p style=Normal name="Normal" align=left @2:10016
+          text "☐"
     cell col=5
       p style=Normal name="Normal" align=left @2:10614
   row
@@ -56,7 +62,13 @@ table cols=6 @2:1642
       p style=Normal name="Normal" align=left @2:11685
         text "Sprawdzenie zabezpieczeń"
     cell col=2
+      control kind=checkbox tag="wynik_2_3" title="Wynik 2 kol 3" checked=false
+        p style=Normal name="Normal" align=left @2:12522
+          text "☐"
     cell col=3 colspan=2
+      control kind=checkbox tag="wynik_2_4" title="Wynik 2 kol 4" checked=false
+        p style=Normal name="Normal" align=left @2:13386
+          text "☐"
     cell col=5
       p style=Normal name="Normal" align=left @2:13984
   row
@@ -67,7 +79,13 @@ table cols=6 @2:1642
       p style=Normal name="Normal" align=left @2:15055
         text "Próba działania"
     cell col=2
+      control kind=checkbox tag="wynik_3_3" title="Wynik 3 kol 3" checked=false
+        p style=Normal name="Normal" align=left @2:15881
+          text "☐"
     cell col=3 colspan=2
+      control kind=checkbox tag="wynik_3_4" title="Wynik 3 kol 4" checked=false
+        p style=Normal name="Normal" align=left @2:16745
+          text "☐"
     cell col=5
       p style=Normal name="Normal" align=left @2:17343
   row
@@ -93,17 +111,29 @@ table cols=6 @2:1642
 p style=Normal name="Normal" align=left @2:21130
 p style=Normal name="Normal" align=left @2:21223
   text "Ocena końcowa: "
+  control kind=drop-down tag="ocena" title="Ocena" items=[{"dopuszczone" "ok"} {"dopuszczone warunkowo" "warunkowo"} {"wycofane z użytku" "wycofane"}]
+    text "dopuszczone warunkowo"
 p style=Normal name="Normal" align=left @2:21889
   text "Rodzaj przeglądu: "
+  control kind=combo-box tag="rodzaj" title="Rodzaj" placeholder items=[{"okresowy" "okresowy"} {"po naprawie" "naprawa"}]
+    text "Wybierz element." [style=PlaceholderText]
 p style=Normal name="Normal" align=left @2:22524
   text "Następny przegląd: "
+  control kind=date tag="nastepny" title="Następny przegląd" date=2027-03-02T00:00:00Z format="yyyy-MM-dd"
+    text "2027-03-02"
 p style=Normal name="Normal" align=left @2:23081
   text "Wykonał: "
+  control kind=text tag="wykonal" title="Wykonał"
+    text "Jan Testowy"
 p style=Normal name="Normal" align=left @2:23519
   text "Zatwierdził (puste pole): "
+  control kind=text tag="zatwierdzil" title="Zatwierdził" placeholder
+    text "Kliknij lub naciśnij tutaj, aby wprowadzić tekst." [style=PlaceholderText]
 p style=Normal name="Normal" align=left @2:24073
   text "Uwagi dodatkowe:"
 p style=Normal name="Normal" align=left @2:24193
+  control kind=text tag="uwagi" title="Uwagi"
+    text "Wymieniono uszczelkę. Urządzenie sprawne."
 p style=Normal name="Normal" align=left @2:24589
   text "Pole starszego typu: "
   bookmark "PoleTekstowe_Copy_1"

@@ -87,3 +87,16 @@ var propertyChanges = map[string]bool{
 	"rPrChange": true, "pPrChange": true, "numberingChange": true, "tblPrChange": true, "tblGridChange": true,
 	"tblPrExChange": true, "trPrChange": true, "tcPrChange": true, "cellMerge": true,
 }
+
+// controlPresentation to właściwości kontrolki treści, których model nie przenosi i których pominięcie nie jest
+// stratą (OBJ-006): identyfikator, tekst zastępczy z szablonu, kolejność klawisza Tab, formatowanie, kontrolka
+// tymczasowa. Elementy zagnieżdżone (w:docPart, język i kalendarz daty, kategoria bloku) są pomijane razem z nimi.
+var controlPresentation = map[string]bool{
+	"id": true, "placeholder": true, "temporary": true, "label": true, "tabIndex": true, "rPr": true,
+}
+
+// controlNested to elementy występujące tylko wewnątrz właściwości kontrolki, pomijane razem z nimi (OBJ-006).
+var controlNested = map[string]bool{
+	"docPart": true, "lid": true, "calendar": true, "storeMappedDataAs": true, "docPartCategory": true,
+	"docPartUnique": true, "attr": true,
+}

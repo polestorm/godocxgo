@@ -84,7 +84,7 @@ etykiety zgodne; `TestCorpusLabelsAgainstWord`, 21 dokumentów korpusu własnego
 | definicja z `w:numStyleLink` | poziomy z definicji wskazanej przez styl, liczniki własne | Word; próba `style-link` |
 | `w:start` pominięty | zero | ECMA-376 i Word; próba `formats` |
 | formaty słowne i porządkowe (`ordinal`, `cardinalText`, `ordinalText`), pisma inne niż łacińskie | cyfry arabskie i `number-format-approximated`; Word pisze je w języku dokumentu | ograniczenie; LST-009 |
-| akapity numerowane w treści jeszcze nieczytanej (kontrolki treści, wstawienia śledzone, pola tekstowe) | nie są liczone, więc numery kolejnych akapitów tej samej listy mogą być niższe niż w Wordzie; element nadrzędny jest zgłoszony jako `unsupported-element`. Akapity w komórkach tabel są liczone od etapu 4 | ograniczenie do etapu 5 |
+| akapity numerowane w treści jeszcze nieczytanej (pola tekstowe, przypisy) | nie są liczone, więc numery kolejnych akapitów tej samej listy mogą być niższe niż w Wordzie; element nadrzędny jest zgłoszony jako `unsupported-element`. Akapity w komórkach tabel są liczone od etapu 4 | ograniczenie do etapu 5 |
 | listy zbudowane stylami „List Number 2”, „List Bullet 3” | każdy styl to osobna numeracja na poziomie 0; zagnieżdżenie widać w Wordzie tylko po wcięciu, którego model nie niesie | pytanie otwarte 11 |
 
 ## Tabele: względem Worda i ECMA-376
@@ -109,4 +109,16 @@ Stan z 2026-11-27 (część 5a).
 | akapit z usuniętym znakiem akapitu | zostaje osobnym akapitem z `Mark`; po przyjęciu zmian Word łączy go z następnym | model opisuje plik; łączenie należy do pisarza albo odbiorcy |
 | numeracja akapitów usuniętych | akapit usunięty w całości nadal zwiększa licznik listy | tak pokazuje Word z widocznymi zmianami; widok „po przyjęciu” policzyłby inaczej |
 | zmiana właściwości (`w:rPrChange` i pokrewne) | obowiązują właściwości bieżące, poprzednie zgłoszone jako `property-change-dropped` | poprzednie formatowanie to historia, nie treść |
-| `w:ins` i `w:del` na poziomie bloku (wokół akapitów w kontrolce treści albo `customXml`) | zgłaszane jako `unsupported-element` | w korpusie nie występują; do części 5b |
+| `w:ins` i `w:del` na poziomie bloku (wokół akapitów w kontrolce treści albo `customXml`) | zgłaszane jako `unsupported-element` | w korpusie nie występują |
+
+## Kontrolki treści
+
+Stan z 2026-11-27 (część 5b).
+
+| Przypadek | Co robi `godocxgo` | Uzasadnienie |
+|---|---|---|
+| `w14:checkbox`, `w15:repeatingSection` w przestrzeniach oznaczonych w pliku jako pomijalne | czytane | pomijalność dotyczy tego, czego program nie rozumie (ECMA-376 część 3); bez tego pole wyboru i wiersze powtarzane formularza byłyby zwykłym tekstem |
+| tekst zastępczy pustej kontrolki („Kliknij, aby wprowadzić tekst”) | jest w modelu i w `Paragraph.Text`, kontrolka ma `Placeholder` | tak pokazuje Word; odbiorca formularzy odróżnia wartość od podpowiedzi po znaczniku |
+| pole wyboru | stan w `Checked`; znak ☒ albo ☐ zostaje też w treści | treść opisuje to, co widać; stan nie zależy od kroju znaku |
+| kontrolka wokół wierszy albo komórki | nie jest osobnym blokiem: wiersze zostają w tabeli z odesłaniem do kontrolki | tabela zachowuje siatkę; sekcja powtarzana to wiersze o wspólnej kontrolce |
+| `w:customXml` | przezroczysty, nazwa elementu danych pominięta | mechanizm wycofany z Worda; treść zostaje |

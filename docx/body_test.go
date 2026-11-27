@@ -263,8 +263,8 @@ func TestMarkupCompatibility(t *testing.T) {
 	got, losses := body(t, `<w:p><w14:extra><w:r><w:t>pominięte</w:t></w:r></w14:extra>`+
 		`<mc:AlternateContent><mc:Choice Requires="wps"><w:r><w:t>nowe</w:t></w:r></mc:Choice><mc:Fallback><w:r><w:t>zastępcze</w:t></w:r></mc:Fallback></mc:AlternateContent>`+
 		`<mc:AlternateContent><mc:Choice Requires="w15"><w:r><w:t>tylko nowe</w:t></w:r></mc:Choice></mc:AlternateContent>`+
-		`<x:obce><w:r><w:t>obce</w:t></w:r></x:obce><w:ruby/></w:p><w:sdt/><x:blok/>`, "", "")
+		`<x:obce><w:r><w:t>obce</w:t></w:r></x:obce><w:ruby/></w:p><w:altChunk/><x:blok/>`, "", "")
 	check(t, "bloki", got, "p\n  text \"zastępcze\"")
 	check(t, "straty", lossCodesOf(losses), "alternate-content-fallback requires wps; unknown-element mc:AlternateContent requires w15; "+
-		"unknown-element x:obce urn:x; unsupported-element w:ruby; unsupported-element w:sdt; unknown-element x:blok urn:x")
+		"unknown-element x:obce urn:x; unsupported-element w:ruby; unsupported-element w:altChunk; unknown-element x:blok urn:x")
 }

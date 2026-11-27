@@ -70,6 +70,7 @@ func dumpBlocks(b *strings.Builder, blocks []Block, indent string) {
 				if row.Revision != nil {
 					fmt.Fprintf(b, " %s%s", row.Revision.Kind, revisionText(row.Revision))
 				}
+				b.WriteString(controlsText(row.Controls))
 				if row.GridBefore > 0 {
 					fmt.Fprintf(b, " before=%d", row.GridBefore)
 				}
@@ -85,6 +86,7 @@ func dumpBlocks(b *strings.Builder, blocks []Block, indent string) {
 					if cell.Revision != nil {
 						fmt.Fprintf(b, " %s%s", cell.Revision.Kind, revisionText(cell.Revision))
 					}
+					b.WriteString(controlsText(cell.Controls))
 					if cell.MergedAbove {
 						b.WriteString(" merged-above")
 					}
@@ -92,10 +94,53 @@ func dumpBlocks(b *strings.Builder, blocks []Block, indent string) {
 					dumpBlocks(b, cell.Blocks, indent+"      ")
 				}
 			}
+		case *ControlBlock:
+			fmt.Fprintf(b, "control%s\n", controlText(&block.ContentControl))
+			dumpBlocks(b, block.Blocks, indent+"  ")
 		default:
 			fmt.Fprintf(b, "UNKNOWN %T\n", block)
 		}
 	}
+}
+
+func controlText(c *ContentControl) string {
+	s := " kind=" + string(c.Kind)
+	if c.Tag != "" {
+		s += fmt.Sprintf(" tag=%q", c.Tag)
+	}
+	if c.Title != "" {
+		s += fmt.Sprintf(" title=%q", c.Title)
+	}
+	if c.Placeholder {
+		s += " placeholder"
+	}
+	if c.Kind == ControlCheckbox {
+		s += fmt.Sprintf(" checked=%v", c.Checked)
+	}
+	if len(c.Items) > 0 {
+		s += fmt.Sprintf(" items=%q", c.Items)
+	}
+	if c.Date != "" || c.DateFormat != "" {
+		s += fmt.Sprintf(" date=%s format=%q", c.Date, c.DateFormat)
+	}
+	if c.Gallery != "" {
+		s += fmt.Sprintf(" gallery=%q", c.Gallery)
+	}
+	if c.Lock != "" {
+		s += " lock=" + c.Lock
+	}
+	if c.Binding != "" {
+		s += fmt.Sprintf(" binding=%q", c.Binding)
+	}
+	return s
+}
+
+func controlsText(controls []*ContentControl) string {
+	s := ""
+	for _, c := range controls {
+		s += " control[" + strings.TrimSpace(controlText(c)) + "]"
+	}
+	return s
 }
 
 func revisionText(r *Revision) string {
@@ -151,6 +196,9 @@ func dumpInlines(b *strings.Builder, inlines []Inline, indent string) {
 				fmt.Fprintf(b, " tooltip=%q", in.Tooltip)
 			}
 			b.WriteByte('\n')
+			dumpInlines(b, in.Inlines, indent+"  ")
+		case *ControlInline:
+			fmt.Fprintf(b, "control%s\n", controlText(&in.ContentControl))
 			dumpInlines(b, in.Inlines, indent+"  ")
 		case *Change:
 			fmt.Fprintf(b, "%s%s\n", in.Kind, revisionText(&in.Revision))

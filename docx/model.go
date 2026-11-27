@@ -8,8 +8,8 @@ type Position struct {
 	Line, Column int
 }
 
-// Block is a block of the document body or of a table cell: *Paragraph or *Table. Other blocks are reported as
-// losses until they are read.
+// Block is a block of the document body or of a table cell: *Paragraph, *Table or *ControlBlock. Other blocks are
+// reported as losses until they are read.
 type Block interface {
 	block()
 }
@@ -68,6 +68,9 @@ type Row struct {
 	Header bool
 	// Revision is set when the whole row is a tracked insertion or deletion.
 	Revision *Revision
+	// Controls are the content controls that enclose the row, from the outermost; rows of one control share the
+	// same pointer. A repeating section is a control around rows.
+	Controls []*ContentControl
 	// GridBefore is the number of grid columns the row leaves empty before its first cell.
 	GridBefore int
 	Cells      []*Cell
@@ -85,10 +88,13 @@ type Cell struct {
 	MergedAbove bool
 	// Revision is set when the cell is a tracked insertion or deletion.
 	Revision *Revision
+	// Controls are the content controls that enclose the cell itself (not its content), from the outermost.
+	Controls []*ContentControl
 	Blocks   []Block
 }
 
-// Paragraphs returns every paragraph of the blocks in document order, including the paragraphs in table cells.
+// Paragraphs returns every paragraph of the blocks in document order, including the paragraphs in table cells
+// and in content controls.
 func Paragraphs(blocks []Block) []*Paragraph {
 	var out []*Paragraph
 	var walk func(blocks []Block)
@@ -103,6 +109,8 @@ func Paragraphs(blocks []Block) []*Paragraph {
 						walk(c.Blocks)
 					}
 				}
+			case *ControlBlock:
+				walk(b.Blocks)
 			}
 		}
 	}
@@ -162,12 +170,14 @@ func writeText(b *strings.Builder, inlines []Inline) {
 			if in.Kind == Inserted || in.Kind == MovedTo {
 				writeText(b, in.Inlines)
 			}
+		case *ControlInline:
+			writeText(b, in.Inlines)
 		}
 	}
 }
 
-// Inline is a piece of the content of a paragraph: *Text, *Tab, *Break, *Symbol, *Link, *Field, *Bookmark or
-// *Change.
+// Inline is a piece of the content of a paragraph: *Text, *Tab, *Break, *Symbol, *Link, *Field, *Bookmark,
+// *Change or *ControlInline.
 type Inline interface {
 	inline()
 }
@@ -243,6 +253,70 @@ type Field struct {
 type Bookmark struct {
 	Name string
 }
+
+// ControlKind tells the kinds of content control apart.
+type ControlKind string
+
+const (
+	ControlRichText         ControlKind = "rich-text" // also a control that names no kind
+	ControlText             ControlKind = "text"
+	ControlDate             ControlKind = "date"
+	ControlDropDown         ControlKind = "drop-down"
+	ControlComboBox         ControlKind = "combo-box"
+	ControlCheckbox         ControlKind = "checkbox"
+	ControlPicture          ControlKind = "picture"
+	ControlDocPart          ControlKind = "doc-part" // a building block: a table of contents, a cover page
+	ControlGroup            ControlKind = "group"
+	ControlEquation         ControlKind = "equation"
+	ControlCitation         ControlKind = "citation"
+	ControlBibliography     ControlKind = "bibliography"
+	ControlRepeatingSection ControlKind = "repeating-section"
+	ControlRepeatingItem    ControlKind = "repeating-item"
+)
+
+// ControlItem is a choice of a drop-down list or a combo box.
+type ControlItem struct {
+	Display, Value string
+}
+
+// ContentControl describes a content control (a structured document tag): a region of the document that a form
+// or a template marks for filling in. Its content is in the element that holds the description: ControlBlock,
+// ControlInline, or the rows and cells that list it in Controls.
+type ContentControl struct {
+	// Tag is the identifier given by the author of the template and Title the name shown to the user.
+	Tag, Title string
+	Kind       ControlKind
+	// Placeholder: the content is the prompt text of an empty control, not a value.
+	Placeholder bool
+	// Checked is the state of a checkbox.
+	Checked bool
+	// Items are the choices of a drop-down list or a combo box.
+	Items []ControlItem
+	// Date is the value of a date control as the file stores it (ISO 8601) and DateFormat its display pattern.
+	Date, DateFormat string
+	// Gallery names the kind of building block of a doc-part control, for example "Table of Contents".
+	Gallery string
+	// Lock is the editing restriction as written: "sdtLocked", "contentLocked", "sdtContentLocked" or empty.
+	Lock string
+	// Binding is the XPath of the custom XML data the control is bound to, empty when it is not bound.
+	Binding string
+}
+
+// ControlBlock is a content control around blocks.
+type ControlBlock struct {
+	ContentControl
+	Blocks []Block
+}
+
+func (*ControlBlock) block() {}
+
+// ControlInline is a content control inside a paragraph.
+type ControlInline struct {
+	ContentControl
+	Inlines []Inline
+}
+
+func (*ControlInline) inline() {}
 
 // RevisionKind tells the kinds of tracked change apart.
 type RevisionKind string
