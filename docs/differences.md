@@ -98,3 +98,15 @@ Stan z 2026-11-27 (etap 4).
 | `w:hMerge` (scalenie poziome dawnego rodzaju) | zgłaszane jako `unsupported-element`, komórki zostają osobno | w korpusie (3126 dokumentów) nie występuje ani razu |
 | komórka przedłużająca scalenie pionowe | zostaje w wierszu z `MergedAbove` i swoją treścią (zwykle pusty akapit) | bez cichej straty: plik może trzymać w niej tekst, którego Word nie pokazuje |
 | kontrolka treści albo zmiana śledzona wokół wierszy lub komórek | zgłaszane, wiersze w środku nie trafiają do modelu | ograniczenie do etapu 5 |
+
+## Zmiany śledzone
+
+Stan z 2026-11-27 (część 5a).
+
+| Przypadek | Co robi `godocxgo` | Uzasadnienie |
+|---|---|---|
+| tekst akapitu przy zmianach śledzonych | `Paragraph.Text` to wersja po przyjęciu zmian; model niesie też treść usuniętą jako `Change` | odbiorca przenosi dokument w stanie docelowym, ale autor musi móc zobaczyć, że zmiany nie były przyjęte |
+| akapit z usuniętym znakiem akapitu | zostaje osobnym akapitem z `Mark`; po przyjęciu zmian Word łączy go z następnym | model opisuje plik; łączenie należy do pisarza albo odbiorcy |
+| numeracja akapitów usuniętych | akapit usunięty w całości nadal zwiększa licznik listy | tak pokazuje Word z widocznymi zmianami; widok „po przyjęciu” policzyłby inaczej |
+| zmiana właściwości (`w:rPrChange` i pokrewne) | obowiązują właściwości bieżące, poprzednie zgłoszone jako `property-change-dropped` | poprzednie formatowanie to historia, nie treść |
+| `w:ins` i `w:del` na poziomie bloku (wokół akapitów w kontrolce treści albo `customXml`) | zgłaszane jako `unsupported-element` | w korpusie nie występują; do części 5b |

@@ -9,10 +9,29 @@ Szacunki z 2026-11-26, w godzinach pracy z asystentem. Kryteria zakończenia ca�
 | 2 | akapity i przebiegi: style z dziedziczeniem, formatowanie bezpośrednie, łączenie przebiegów, tekst akapitu, nagłówki (konspekt, wbudowane style), podziały, tabulatory, znaki specjalne, `w:sym`, pola, zakładki, odnośniki | 8–12 h | zrobione 2026-11-27: 203 776 akapitów z 3092 dokumentów korpusu, 77 z 322 elementów z werdyktem (`docs/testing.md`) |
 | 3 | numeracja i listy: `numbering.xml`, poziomy, wznawianie, listy wielopoziomowe, numerowane nagłówki | 6–9 h | zrobione 2026-11-27: 83 459 akapitów korpusu z numeracją, etykiety dokumentów próbnych zgodne z Wordem (`docs/testing.md`) |
 | 4 | tabele: siatka, `gridSpan`, `vMerge`, tabele zagnieżdżone, komórki z wieloma akapitami; zapis GFM albo strata według opcji | 6–9 h | czytanie zrobione 2026-11-27: 9698 tabel i 113 342 komórki korpusu w modelu (`docs/testing.md`); zapis GFM i jego straty razem z etapem 6 |
-| 5 | reszta treści: obrazy (DrawingML inline i zakotwiczone, VML w starszych plikach), przypisy, przypisy końcowe, komentarze, zmiany śledzone, kontrolki treści, nagłówki i stopki, pola tekstowe | 8–12 h | — |
+| 5 | reszta treści: obrazy (DrawingML inline i zakotwiczone, VML w starszych plikach), przypisy, przypisy końcowe, komentarze, zmiany śledzone, kontrolki treści, nagłówki i stopki, pola tekstowe | 8–12 h | w podziale na części 5a–5f (niżej) |
 | 6 | `mdwriter`: postać kanoniczna, escapowanie, opcje (przypisy, numeracja nagłówków, tabele), obrazy jako zasoby z SHA-256, raport strat | 5–8 h | — |
 | 7 | utwardzanie i odbiór: złośliwe archiwa, fuzzing, wydajność, porównanie z pandoc, `differences.md`, pakiet dowodów, próba u odbiorcy | 5–8 h | — |
 | | **razem** | **47–72 h** | |
+
+## Etap 5 w podziale
+
+Etap 5 jest największy, więc idzie w sześciu częściach; każda kończy się commitem, wierszem pomiaru w `testing.md`
+i werdyktami w inwentarzu. Kolejność według tego, ile treści dziś przepada (liczby: zgłoszenia `unsupported-element`
+i `unknown-element` w korpusie po etapie 4) i co odblokowuje następne części.
+
+| Część | Zakres | Co dziś przepada w korpusie | Szacunek | Stan |
+|---|---|---|---|---|
+| 5a | zmiany śledzone: wstawienia i usunięcia tekstu (`w:ins`, `w:del`, `w:delText`), przeniesienia (`w:moveFrom`, `w:moveTo` i znaczniki zakresów), wstawiony albo usunięty znak akapitu, wiersz i komórka, zmiany właściwości (`w:rPrChange`, `w:pPrChange`, `w:tblPrChange` i pokrewne, `w:numberingChange`). Model niesie obie wersje; `Paragraph.Text` daje tekst po przyjęciu zmian | `w:ins` 1434, `w:del` 1148, `w:rPrChange` 390, `w:pPrChange` 151, przeniesienia ok. 290, zmiany tabel ok. 190 | 2–3 h | zrobione 2026-11-27: żadne `w:ins`, `w:del` ani przeniesienie w korpusie nie jest już zgłaszane jako nieobsłużone; 1064 zapisy właściwości sprzed zmiany zgłoszone jako `property-change-dropped` |
+| 5b | opakowania treści: kontrolki treści `w:sdt` na poziomie bloku, wiersza, komórki i tekstu (znacznik, tytuł, rodzaj, lista wyboru, pole wyboru, data) oraz elementy przezroczyste `w:customXml`, `w:bdo`, `w:dir` | `w:sdt` 2633 | 2–3 h | — |
+| 5c | przypisy dolne i końcowe oraz komentarze: części `footnotes.xml`, `endnotes.xml`, `comments.xml` czytane tym samym czytnikiem treści, odsyłacze w tekście, zakres komentarza, autor i data | komentarze ok. 4000, `w:footnoteReference` 556, `w:endnoteReference` 69 | 2–3 h | — |
+| 5d | sekcje, nagłówki i stopki: `w:sectPr` (granice sekcji, rodzaj podziału), części nagłówków i stopek jako bloki modelu (pytanie otwarte 6: surowe tabele), `w:background` | `w:sectPr` 3599, `w:background` 51 | 2–3 h | — |
+| 5e | obrazy i rysunki: `w:drawing` (w wierszu i zakotwiczone), VML w `w:pict`, obraz zastępczy obiektu `w:object`, tekst alternatywny, zasób obrazu wydawany bez zmiany i nigdy niepobierany z zewnątrz; pola tekstowe (`w:txbxContent`) jako bloki; kształty, wykresy i SmartArt jako strata `drawing-dropped`; wzory `m:oMath` jako `math-dropped` | `w:drawing` 3434, `w:pict` 1303, `m:oMath` i `m:oMathPara` 1020, `w:object` 265 | 3–4 h | — |
+| 5f | domknięcie K1: `w:ruby`, `w:altChunk`, `w:subDoc`, zakresy uprawnień i pozostałe elementy inwentarza, każdy z werdyktem „obsłużony” albo „strata”; części pakietu, których nie czytamy (pytanie otwarte 8) | pojedyncze wystąpienia | 1–2 h | — |
+
+Decyzje, które zapadają w częściach (każda z rekomendacją w `adr/open-questions.md` albo jako ADR): postać zmian
+śledzonych w modelu (5a), nagłówki i stopki jako surowe bloki (5d, pytanie 6), sposób wydawania zasobów obrazów (5e),
+lista części pomijanych bez wpisu (5f, pytanie 8).
 
 Po 1.0: zapis DOCX (edycja istniejącego dokumentu, potem nowy dokument z modelu), osobnymi decyzjami: ADR 0004.
 

@@ -28,6 +28,9 @@ const (
 	// LossAlternateContentFallback: of the alternatives the file offers for a piece of content, the fallback was
 	// taken. Detail is what the preferred alternative requires.
 	LossAlternateContentFallback = "alternate-content-fallback"
+	// LossPropertyChangeDropped: a tracked change of formatting or layout (the properties before the change) is
+	// not carried over; the current properties apply. Detail is the name of the element.
+	LossPropertyChangeDropped = "property-change-dropped"
 	// LossRelationshipMissing: an element refers to a relationship that the part does not have. Detail is the
 	// relationship identifier.
 	LossRelationshipMissing = "relationship-missing"
@@ -74,6 +77,7 @@ type container struct {
 	inlines []Inline
 	field   *fieldState
 	link    *Link
+	change  *Change
 }
 
 // fieldState to pole złożone w trakcie czytania; może trwać przez wiele akapitów.
@@ -180,6 +184,24 @@ func (p *parser) lossAt(depth int, code string, line, column int, detail string)
 
 func (p *parser) skip() error {
 	return xmlError(p.part, p.r.Skip())
+}
+
+// revisionKinds to elementy zmian śledzonych treści i ich rodzaje.
+var revisionKinds = map[string]RevisionKind{"ins": Inserted, "del": Deleted, "moveFrom": MovedFrom, "moveTo": MovedTo,
+	"cellIns": Inserted, "cellDel": Deleted}
+
+// revision czyta opis zmiany śledzonej z atrybutów znacznika.
+func revision(t xmlreader.Token) *Revision {
+	r := &Revision{Kind: revisionKinds[t.Name.Local]}
+	r.Author, _ = wattr(t, "author")
+	r.Date, _ = wattr(t, "date")
+	return r
+}
+
+// propertyChange zgłasza zapis właściwości sprzed zmiany śledzonej i pomija go: obowiązują właściwości bieżące.
+func (p *parser) propertyChange(t xmlreader.Token) error {
+	p.loss(LossPropertyChangeDropped, t.Line, t.Column, qname(t.Name))
+	return p.skip()
 }
 
 // unsupported zgłasza element, którego czytnik nie przenosi, i pomija go z zawartością.
@@ -449,6 +471,8 @@ func (p *parser) runProps() (runProps, error) {
 			rp.highlight = wval(t)
 		case "rStyle":
 			rp.style = wval(t)
+		case "rPrChange":
+			return p.propertyChange(t)
 		default:
 			if !runPresentation[t.Name.Local] {
 				return p.unsupported(t)
@@ -496,22 +520,28 @@ func (p *parser) paraProps() (paraProps, error) {
 					if n, ok := number(wval(t)); ok && n >= 0 {
 						pp.ilvl = n
 					}
+				case "ins", "numberingChange":
+					return p.propertyChange(t)
 				default:
-					return p.unsupported(t) // zmiana śledzona numeracji
+					return p.unsupported(t)
 				}
 				return p.skip()
 			})
 		case "rPr":
-			// Formatowanie znaku akapitu nie zmienia treści; znaczniki zmian śledzonych w nim są zgłaszane.
+			// Formatowanie znaku akapitu nie zmienia treści; zmiana śledzona znaku akapitu trafia do modelu.
 			return p.each(func(t xmlreader.Token) error {
 				if isW(t.Name) {
 					switch t.Name.Local {
-					case "ins", "del", "moveFrom", "moveTo", "rPrChange":
-						return p.unsupported(t)
+					case "ins", "del", "moveFrom", "moveTo":
+						pp.mark = revision(t)
+					case "rPrChange":
+						return p.propertyChange(t)
 					}
 				}
 				return p.skip()
 			})
+		case "pPrChange":
+			return p.propertyChange(t)
 		default:
 			if !paraPresentation[t.Name.Local] {
 				return p.unsupported(t)
@@ -544,6 +574,11 @@ func (p *parser) closeTo(c *container, fieldEnds bool) {
 		case x.link != nil:
 			x.link.Inlines = x.inlines
 			p.add(x.link)
+		case x.change != nil:
+			if len(x.inlines) > 0 {
+				x.change.Inlines = x.inlines
+				p.add(x.change)
+			}
 		case x.field != nil:
 			ends := fieldEnds && x == c
 			p.add(makeField(x.field.instr.String(), x.inlines, x.field.continued, !ends))
@@ -586,6 +621,7 @@ func (p *parser) paragraph(t xmlreader.Token) (*Paragraph, error) {
 			styled = true
 			var chain []*style
 			p.paraStyle, chain = p.styles.paragraph(para, props)
+			para.Mark = props.mark
 			if code, detail := p.numbering.numberParagraph(para, props, chain, p.styles); code != "" {
 				p.lossAt(depth, code, t.Line, t.Column, detail)
 			}
@@ -641,6 +677,15 @@ func (p *parser) inline(t xmlreader.Token) error {
 		return p.skip()
 	case "bookmarkEnd", "proofErr":
 		return p.skip()
+	case "ins", "del", "moveFrom", "moveTo":
+		c := &container{change: &Change{Revision: *revision(t)}}
+		p.stack = append(p.stack, c)
+		err := p.each(p.inline)
+		if p.onStack(c) {
+			p.closeTo(c, false)
+			p.reopen()
+		}
+		return err
 	case "smartTag":
 		return p.each(func(t xmlreader.Token) error {
 			if isW(t.Name) && t.Name.Local == "smartTagPr" {
@@ -648,6 +693,9 @@ func (p *parser) inline(t xmlreader.Token) error {
 			}
 			return p.inline(t)
 		})
+	}
+	if rangeMarkers[t.Name.Local] {
+		return p.skip()
 	}
 	return p.unsupported(t)
 }
@@ -697,7 +745,7 @@ func (p *parser) run() error {
 			props, err = p.runProps()
 			formatted = false
 			return err
-		case "t":
+		case "t", "delText":
 			preserve := false
 			for _, a := range t.Attrs {
 				if a.Name.Space == nsXML && a.Name.Local == "space" && a.Value == "preserve" {
@@ -743,7 +791,7 @@ func (p *parser) run() error {
 		case "lastRenderedPageBreak":
 		case "fldChar":
 			p.fieldChar(t)
-		case "instrText":
+		case "instrText", "delInstrText":
 			s, err := p.text()
 			if err != nil {
 				return err

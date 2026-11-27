@@ -95,7 +95,7 @@ i@0 1x1, j@1 1x1`)
 }
 
 // TestTableContent: tabela w komórce, numeracja liczona przez komórki w kolejności dokumentu, zakładka między
-// wierszami, właściwości wyglądu pomijane, zmiany śledzone i scalenie w:hMerge zgłaszane z miejscem.
+// wierszami, właściwości wyglądu pomijane, zmiany śledzone właściwości i scalenie w:hMerge zgłaszane z miejscem.
 // REQ: TBL-001 TBL-005 TBL-006 LST-003
 func TestTableContent(t *testing.T) {
 	doc, losses, err := read(numberingProbe{numbering: threeLevels + num("1", "0", ""),
@@ -117,9 +117,9 @@ func TestTableContent(t *testing.T) {
 	if b, ok := doc.Body[1].(*Table).Rows[1].Cells[0].Blocks[0].(*Paragraph).Inlines[0].(*Bookmark); !ok || b.Name != "zak" {
 		t.Errorf("zakładka między wierszami nie trafiła do następnego akapitu")
 	}
-	check(t, "straty", lossCodesOf(losses), "unsupported-element w:tblPrChange; unsupported-element w:tblGridChange; unsupported-element w:ins; "+
-		"unsupported-element w:hMerge; unsupported-element w:cellIns; unsupported-element w:sdt")
-	if l := losses[3]; l.Path != "/w:document[1]/w:body[1]/w:tbl[1]/w:tr[1]/w:tc[1]/w:tcPr[1]/w:hMerge[1]" || l.Line == 0 {
+	check(t, "straty", lossCodesOf(losses), "property-change-dropped w:tblPrChange; property-change-dropped w:tblGridChange; "+
+		"unsupported-element w:hMerge; unsupported-element w:sdt")
+	if l := losses[2]; l.Path != "/w:document[1]/w:body[1]/w:tbl[1]/w:tr[1]/w:tc[1]/w:tcPr[1]/w:hMerge[1]" || l.Line == 0 {
 		t.Errorf("miejsce straty: %+v", l)
 	}
 }

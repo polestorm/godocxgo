@@ -42,6 +42,9 @@ func dumpBlocks(b *strings.Builder, blocks []Block, indent string) {
 			if block.PageBreakBefore {
 				b.WriteString(" page-break-before")
 			}
+			if block.Mark != nil {
+				fmt.Fprintf(b, " mark-%s%s", block.Mark.Kind, revisionText(block.Mark))
+			}
 			if n := block.Numbering; n != nil {
 				fmt.Fprintf(b, " list=%d level=%d format=%s number=%d label=%q", n.List, n.Level, n.Format, n.Number, n.Label)
 			}
@@ -64,6 +67,9 @@ func dumpBlocks(b *strings.Builder, blocks []Block, indent string) {
 				if row.Header {
 					b.WriteString(" header")
 				}
+				if row.Revision != nil {
+					fmt.Fprintf(b, " %s%s", row.Revision.Kind, revisionText(row.Revision))
+				}
 				if row.GridBefore > 0 {
 					fmt.Fprintf(b, " before=%d", row.GridBefore)
 				}
@@ -76,6 +82,9 @@ func dumpBlocks(b *strings.Builder, blocks []Block, indent string) {
 					if cell.RowSpan != 1 {
 						fmt.Fprintf(b, " rowspan=%d", cell.RowSpan)
 					}
+					if cell.Revision != nil {
+						fmt.Fprintf(b, " %s%s", cell.Revision.Kind, revisionText(cell.Revision))
+					}
 					if cell.MergedAbove {
 						b.WriteString(" merged-above")
 					}
@@ -87,6 +96,10 @@ func dumpBlocks(b *strings.Builder, blocks []Block, indent string) {
 			fmt.Fprintf(b, "UNKNOWN %T\n", block)
 		}
 	}
+}
+
+func revisionText(r *Revision) string {
+	return fmt.Sprintf(" author=%q date=%s", r.Author, r.Date)
 }
 
 func formatFlags(f Format) string {
@@ -138,6 +151,9 @@ func dumpInlines(b *strings.Builder, inlines []Inline, indent string) {
 				fmt.Fprintf(b, " tooltip=%q", in.Tooltip)
 			}
 			b.WriteByte('\n')
+			dumpInlines(b, in.Inlines, indent+"  ")
+		case *Change:
+			fmt.Fprintf(b, "%s%s\n", in.Kind, revisionText(&in.Revision))
 			dumpInlines(b, in.Inlines, indent+"  ")
 		case *Field:
 			fmt.Fprintf(b, "field %q", in.Instruction)

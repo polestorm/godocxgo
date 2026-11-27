@@ -239,7 +239,7 @@ func TestNumberingLosses(t *testing.T) {
 	}
 	check(t, "etykiety", labels(doc), "1|2|2.1|-|-|-|3")
 	check(t, "straty", lossCodesOf(losses), "number-format-approximated ordinal; numbering-undefined numId 7; "+
-		"numbering-undefined numId 5; numbering-undefined numId 1 level 4; unsupported-element w:ins")
+		"numbering-undefined numId 5; numbering-undefined numId 1 level 4; property-change-dropped w:ins")
 	if l := losses[1]; l.Path != "/w:document[1]/w:body[1]/w:p[4]" || l.Line == 0 {
 		t.Errorf("miejsce straty: %+v", l)
 	}

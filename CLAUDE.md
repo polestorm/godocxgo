@@ -57,7 +57,8 @@ kolumnę „Stan” w `docs/roadmap.md`.
   zapisuje `go test ./docx -run TestNumberingAgainstWord -update-probes`, a etykiety Worda `tools/corpus/labels-mac.sh`)
   również; etap 4 w części czytania (tabele: `docx/table.go`, wymagania `TBL`; etykiety numeracji korpusu porównane
   z Wordem przez `TestCorpusLabelsAgainstWord`) też; zapis tabel w Markdown należy do etapu 6;
-  **następny krok: etap 5** (obrazy, przypisy, komentarze, zmiany śledzone, kontrolki treści, nagłówki i stopki);
+  etap 5 idzie w częściach 5a–5f (`docs/roadmap.md`, wymagania `OBJ`): 5a (zmiany śledzone, obie wersje w modelu,
+  `Paragraph.Text` po przyjęciu zmian) zrobione; **następny krok: 5b** (kontrolki treści `w:sdt` i opakowania);
 - korpus własny buduje generator `tools/corpus` (Word przez automatyzację, treść wymyślona, kontrola danych
   osobowych `check-privacy.sh` przed każdym commitem korpusu); zestawy publiczne pobiera `tools/fetch` według
   `testdata/sources.json` do `testdata/fetched/` (poza repozytorium); pandoc i LibreOffice są zainstalowane lokalnie;

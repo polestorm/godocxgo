@@ -33,6 +33,10 @@ func TestElementTables(t *testing.T) {
 			}
 		}
 	}
+	losses := map[string]string{}
+	for name := range propertyChanges {
+		losses[name] = "loss " + LossPropertyChangeDropped
+	}
 	b, err := os.ReadFile("../requirements/inventory.tsv")
 	if err != nil {
 		t.Fatal(err)
@@ -46,6 +50,12 @@ func TestElementTables(t *testing.T) {
 		}
 		req, inTables := tables[local]
 		seen[local] = true
+		if want, isLoss := losses[local]; isLoss || strings.HasPrefix(f[3], "loss "+LossPropertyChangeDropped) {
+			if f[3] != want {
+				t.Errorf("%s: inwentarz mówi %q, tabele czytnika: %q", f[0], f[3], want)
+			}
+			continue
+		}
 		switch {
 		case strings.HasPrefix(f[3], "handled "):
 			if !inTables || f[3] != "handled "+req {

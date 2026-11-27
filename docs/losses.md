@@ -44,6 +44,7 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 | `break-dropped` | uproszczenie | podział strony, kolumny albo sekcji pominięty |
 | `symbol-font` | strata | znak z kroju symbolicznego (`w:sym`, obszar prywatny) bez odpowiednika w Unicode |
 | `link-scheme-blocked` | strata | odnośnik ze schematem spoza listy dozwolonych; zostaje sam tekst |
+| `property-change-dropped` | uwaga | zmiana śledzona formatowania albo układu: zapis właściwości sprzed zmiany nie jest przenoszony, obowiązują właściwości bieżące; szczegół: nazwa elementu (`w:rPrChange`, `w:pPrChange`, `w:tblPrChange` i pokrewne) |
 | `tracked-change-resolved` | uwaga | zmiany śledzone: wstawienia przyjęte, usunięcia pominięte |
 | `comment-dropped` | strata | komentarz recenzenta nie trafił do Markdown (jest w modelu) |
 

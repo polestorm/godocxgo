@@ -32,6 +32,9 @@ type Paragraph struct {
 	// Numbering is set when the paragraph is an item of a numbered or bulleted list or a numbered heading; nil
 	// otherwise.
 	Numbering *Numbering
+	// Mark is set when the end of the paragraph is a tracked change: an inserted mark means the paragraph was
+	// split off here, a deleted mark that it is to be joined with the next one. Nil otherwise.
+	Mark *Revision
 	// Inlines is the content of the paragraph. Neighbouring pieces of text with the same formatting are one Text,
 	// however the file splits them into runs.
 	Inlines []Inline
@@ -63,6 +66,8 @@ func (*Table) block() {}
 type Row struct {
 	// Header: the row is marked as a header row that is repeated at the top of every page the table spans.
 	Header bool
+	// Revision is set when the whole row is a tracked insertion or deletion.
+	Revision *Revision
 	// GridBefore is the number of grid columns the row leaves empty before its first cell.
 	GridBefore int
 	Cells      []*Cell
@@ -78,7 +83,9 @@ type Cell struct {
 	// MergedAbove: the cell is covered by the cell above it, which counts it in its RowSpan. The file still has
 	// the cell, usually with one empty paragraph, and Blocks holds whatever it contains.
 	MergedAbove bool
-	Blocks      []Block
+	// Revision is set when the cell is a tracked insertion or deletion.
+	Revision *Revision
+	Blocks   []Block
 }
 
 // Paragraphs returns every paragraph of the blocks in document order, including the paragraphs in table cells.
@@ -124,7 +131,8 @@ type Numbering struct {
 
 // Text returns the visible text of the paragraph without its automatic number, independent of formatting and of
 // how the file splits it into runs: a tab is "\t", a line break "\n", hidden text is left out, a field gives its
-// result, a link its text, and a symbol from a symbol font U+FFFD.
+// result, a link its text, and a symbol from a symbol font U+FFFD. Tracked changes are read as accepted: inserted
+// text is included and deleted text left out.
 func (p *Paragraph) Text() string {
 	var b strings.Builder
 	writeText(&b, p.Inlines)
@@ -150,11 +158,16 @@ func writeText(b *strings.Builder, inlines []Inline) {
 			writeText(b, in.Inlines)
 		case *Field:
 			writeText(b, in.Result)
+		case *Change:
+			if in.Kind == Inserted || in.Kind == MovedTo {
+				writeText(b, in.Inlines)
+			}
 		}
 	}
 }
 
-// Inline is a piece of the content of a paragraph: *Text, *Tab, *Break, *Symbol, *Link, *Field or *Bookmark.
+// Inline is a piece of the content of a paragraph: *Text, *Tab, *Break, *Symbol, *Link, *Field, *Bookmark or
+// *Change.
 type Inline interface {
 	inline()
 }
@@ -231,6 +244,33 @@ type Bookmark struct {
 	Name string
 }
 
+// RevisionKind tells the kinds of tracked change apart.
+type RevisionKind string
+
+const (
+	Inserted  RevisionKind = "inserted"
+	Deleted   RevisionKind = "deleted"
+	MovedFrom RevisionKind = "moved-from" // the old place of moved content; gone when the change is accepted
+	MovedTo   RevisionKind = "moved-to"   // the new place of moved content
+)
+
+// Revision describes a tracked change: what was done, by whom and when, as the file records it. Date is the
+// timestamp as written (ISO 8601), empty when the file gives none.
+type Revision struct {
+	Kind   RevisionKind
+	Author string
+	Date   string
+}
+
+// Change is content inside a tracked change. The model keeps both versions of the document: content that was
+// inserted or moved here, and content that was deleted or moved away and that disappears when the change is
+// accepted.
+type Change struct {
+	Revision
+	Inlines []Inline
+}
+
+func (*Change) inline()   {}
 func (*Text) inline()     {}
 func (*Tab) inline()      {}
 func (*Break) inline()    {}

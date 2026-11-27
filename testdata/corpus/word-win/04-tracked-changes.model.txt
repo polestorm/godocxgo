@@ -3,9 +3,16 @@ metadata {Title: Subject: Creator:Autor Testowy Keywords: Description: Category:
 p style=Tytu name="Title" @2:2574
   text "Instrukcja przyjmowania dostaw"
 p style=Normalny name="Normal" @2:3172
-  text "Dostawy przyjmuje magazynier w godzinach ."
+  text "Dostawy przyjmuje magazynier w godzinach "
+  inserted author="Anna Przykładowa" date=2026-11-27T10:57:00Z
+    text "6:00–14:00"
+  deleted author="Anna Przykładowa" date=2026-11-27T10:57:00Z
+    text "7:00–15:00"
+  text "."
 p style=Normalny name="Normal" @2:3733
   text "Każdą dostawę porównuje się z zamówieniem i dokumentem przewozowym."
+  inserted author="Anna Przykładowa" date=2026-11-27T10:57:00Z
+    text " Niezgodności zapisuje się w protokole."
 p style=Normalny name="Normal" @2:4336
   text "Towar uszkodzony odkłada się do strefy "
   text "kwarantanny" [b]
@@ -14,7 +21,9 @@ p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=
   text "Sprawdź opakowania."
 p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=2 label="2." @2:4979
   text "Policz sztuki."
-p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=3 label="3." @2:5184
+p style=Listanumerowana name="List Number" mark-inserted author="Jan Testowy" date=2026-11-27T10:57:00Z list=1 level=0 format=decimal number=3 label="3." @2:5184
+  inserted author="Jan Testowy" date=2026-11-27T10:57:00Z
+    text "Sprawdź numer partii."
 p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=4 label="4." @2:5632
   text "Podpisz dokument przewozowy."
 table cols=3 @2:5851
@@ -34,24 +43,42 @@ table cols=3 @2:5851
         text "Uszczelki"
     cell col=1
       p style=Normalny name="Normal" @2:10276
+        inserted author="Jan Testowy" date=2026-11-27T10:57:00Z
+          text "250"
+        deleted author="Jan Testowy" date=2026-11-27T10:57:00Z
+          text "200"
     cell col=2
       p style=Normalny name="Normal" @2:10948
         text "dobry"
-  row
+  row deleted author="Jan Testowy" date=2026-11-27T10:57:00Z
     cell col=0
-      p style=Normalny name="Normal" @2:11937
+      p style=Normalny name="Normal" mark-deleted author="Jan Testowy" date=2026-11-27T10:57:00Z @2:11937
+        deleted author="Jan Testowy" date=2026-11-27T10:57:00Z
+          text "Filtry"
     cell col=1
-      p style=Normalny name="Normal" @2:12631
+      p style=Normalny name="Normal" mark-deleted author="Jan Testowy" date=2026-11-27T10:57:00Z @2:12631
+        deleted author="Jan Testowy" date=2026-11-27T10:57:00Z
+          text "40"
     cell col=2
-      p style=Normalny name="Normal" @2:13321
-  row
+      p style=Normalny name="Normal" mark-deleted author="Jan Testowy" date=2026-11-27T10:57:00Z @2:13321
+        deleted author="Jan Testowy" date=2026-11-27T10:57:00Z
+          text "dobry"
+  row inserted author="Jan Testowy" date=2026-11-27T10:57:00Z
     cell col=0
-      p style=Normalny name="Normal" @2:14596
+      p style=Normalny name="Normal" mark-inserted author="Jan Testowy" date=2026-11-27T10:57:00Z @2:14596
+        inserted author="Jan Testowy" date=2026-11-27T10:57:00Z
+          text "Zawory"
     cell col=1
-      p style=Normalny name="Normal" @2:15236
+      p style=Normalny name="Normal" mark-inserted author="Jan Testowy" date=2026-11-27T10:57:00Z @2:15236
+        inserted author="Jan Testowy" date=2026-11-27T10:57:00Z
+          text "12"
     cell col=2
-      p style=Normalny name="Normal" @2:15872
-p style=Normalny name="Normal" @2:16299
+      p style=Normalny name="Normal" mark-inserted author="Jan Testowy" date=2026-11-27T10:57:00Z @2:15872
+        inserted author="Jan Testowy" date=2026-11-27T10:57:00Z
+          text "do kontroli"
+p style=Normalny name="Normal" mark-deleted author="Jan Testowy" date=2026-11-27T10:57:00Z @2:16299
+  deleted author="Jan Testowy" date=2026-11-27T10:57:00Z
+    text "Akapit do usunięcia w całości."
 p style=Normalny name="Normal" @2:16777
   text "Akapit końcowy."
 p style=Normalny name="Normal" @2:16933

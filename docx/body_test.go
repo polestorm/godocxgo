@@ -22,14 +22,9 @@ func buildDoc(body, styles, moreRels string) []byte {
 	)
 }
 
-// body czyta dokument i zwraca zrzut samych bloków (bez wiersza dokumentu) oraz straty.
-func body(t *testing.T, bodyXML, styles, moreRels string) (string, []Loss) {
-	t.Helper()
-	doc, losses, err := read(buildDoc(bodyXML, styles, moreRels))
-	if err != nil {
-		t.Fatal(err)
-	}
-	// pozycje w źródle nie są przedmiotem tych testów
+// dumpWithoutPositions zwraca zrzut samych bloków (bez wiersza dokumentu) bez pozycji w źródle, które nie są
+// przedmiotem testów jednostkowych.
+func dumpWithoutPositions(doc *Document) string {
 	var lines []string
 	for _, line := range strings.Split(strings.TrimSuffix(dump(doc), "\n"), "\n")[1:] {
 		if head := strings.TrimLeft(line, " "); strings.HasPrefix(head, "p") || strings.HasPrefix(head, "table ") {
@@ -39,7 +34,17 @@ func body(t *testing.T, bodyXML, styles, moreRels string) (string, []Loss) {
 		}
 		lines = append(lines, line)
 	}
-	return strings.Join(lines, "\n"), losses
+	return strings.Join(lines, "\n")
+}
+
+// body czyta dokument i zwraca zrzut bloków oraz straty.
+func body(t *testing.T, bodyXML, styles, moreRels string) (string, []Loss) {
+	t.Helper()
+	doc, losses, err := read(buildDoc(bodyXML, styles, moreRels))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return dumpWithoutPositions(doc), losses
 }
 
 func check(t *testing.T, name, got, want string) {
@@ -97,7 +102,7 @@ func TestRunFormatting(t *testing.T) {
   text "x" [strike sup smallcaps caps highlight=yellow]
   text "y" [strike sub]
   text "z"`)
-	check(t, "straty", lossCodesOf(losses), "unsupported-element w:rPrChange; unknown-element x:other urn:x")
+	check(t, "straty", lossCodesOf(losses), "property-change-dropped w:rPrChange; unknown-element x:other urn:x")
 }
 
 // TestStyles: styl akapitu z dziedziczeniem, styl domyślny, ustawienia domyślne dokumentu, styl znaku; właściwości
@@ -241,14 +246,14 @@ func TestHyperlinksAndBookmarks(t *testing.T) {
 }
 
 // TestParagraphProperties: wyrównanie w odmianie Strict sprowadzone do nazw Transitional, właściwości układu
-// pomijane bez zgłoszenia, zmiany śledzone zgłaszane do czasu ich obsługi, numeracja bez definicji zgłaszana.
+// pomijane bez zgłoszenia, zmiana śledzona znaku akapitu w modelu, numeracja bez definicji zgłaszana.
 // REQ: PAR-002 PAR-021
 func TestParagraphProperties(t *testing.T) {
 	got, losses := body(t, `<w:p><w:pPr><w:keepNext/><w:spacing w:after="120"/><w:ind w:left="720"/><w:tabs><w:tab w:val="left" w:pos="100"/></w:tabs>`+
 		`<w:pBdr><w:top w:val="single"/></w:pBdr><w:jc w:val="start"/><w:rPr><w:b/><w:ins w:id="1" w:author="Autor Testowy"/></w:rPr>`+
 		`<w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr><w:pPrChange w:id="3"/></w:pPr><w:r><w:t>x</w:t></w:r></w:p>`, "", "")
-	check(t, "bloki", got, "p align=left\n  text \"x\"")
-	check(t, "straty", lossCodesOf(losses), "unsupported-element w:ins; unsupported-element w:pPrChange; numbering-undefined numId 2")
+	check(t, "bloki", got, "p align=left mark-inserted author=\"Autor Testowy\" date=\n  text \"x\"")
+	check(t, "straty", lossCodesOf(losses), "property-change-dropped w:pPrChange; numbering-undefined numId 2")
 }
 
 // TestMarkupCompatibility: przestrzeń nazw oznaczona jako Ignorable jest pomijana bez zgłoszenia; z AlternateContent

@@ -3,9 +3,16 @@ metadata {Title: Subject: Creator: Keywords: Description: Category: ContentStatu
 p style=Tytu name="Title" @2:2574
   text "Instrukcja przyjmowania dostaw"
 p style=Normalny name="Normal" @2:3172
-  text "Dostawy przyjmuje magazynier w godzinach ."
+  text "Dostawy przyjmuje magazynier w godzinach "
+  inserted author="Autor" date=2026-11-27T10:57:00Z
+    text "6:00–14:00"
+  deleted author="Autor" date=2026-11-27T10:57:00Z
+    text "7:00–15:00"
+  text "."
 p style=Normalny name="Normal" @2:3711
   text "Każdą dostawę porównuje się z zamówieniem i dokumentem przewozowym."
+  inserted author="Autor" date=2026-11-27T10:57:00Z
+    text " Niezgodności zapisuje się w protokole."
 p style=Normalny name="Normal" @2:4303
   text "Towar uszkodzony odkłada się do strefy "
   text "kwarantanny" [b]
@@ -14,7 +21,9 @@ p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=
   text "Sprawdź opakowania."
 p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=2 label="2." @2:4940
   text "Policz sztuki."
-p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=3 label="3." @2:5145
+p style=Listanumerowana name="List Number" mark-inserted author="Autor" date=2026-11-27T10:57:00Z list=1 level=0 format=decimal number=3 label="3." @2:5145
+  inserted author="Autor" date=2026-11-27T10:57:00Z
+    text "Sprawdź numer partii."
 p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=4 label="4." @2:5581
   text "Podpisz dokument przewozowy."
 table cols=3 @2:5800
@@ -34,24 +43,42 @@ table cols=3 @2:5800
         text "Uszczelki"
     cell col=1
       p style=Normalny name="Normal" @2:9467
+        inserted author="Autor" date=2026-11-27T10:57:00Z
+          text "250"
+        deleted author="Autor" date=2026-11-27T10:57:00Z
+          text "200"
     cell col=2
       p style=Normalny name="Normal" @2:10121
         text "dobry"
-  row
+  row deleted author="Autor" date=2026-11-27T10:57:00Z
     cell col=0
-      p style=Normalny name="Normal" @2:10700
+      p style=Normalny name="Normal" mark-deleted author="Autor" date=2026-11-27T10:57:00Z @2:10700
+        deleted author="Autor" date=2026-11-27T10:57:00Z
+          text "Filtry"
     cell col=1
-      p style=Normalny name="Normal" @2:11376
+      p style=Normalny name="Normal" mark-deleted author="Autor" date=2026-11-27T10:57:00Z @2:11376
+        deleted author="Autor" date=2026-11-27T10:57:00Z
+          text "40"
     cell col=2
-      p style=Normalny name="Normal" @2:12048
-  row
+      p style=Normalny name="Normal" mark-deleted author="Autor" date=2026-11-27T10:57:00Z @2:12048
+        deleted author="Autor" date=2026-11-27T10:57:00Z
+          text "dobry"
+  row inserted author="Autor" date=2026-11-27T10:57:00Z
     cell col=0
-      p style=Normalny name="Normal" @2:12901
+      p style=Normalny name="Normal" mark-inserted author="Autor" date=2026-11-27T10:57:00Z @2:12901
+        inserted author="Autor" date=2026-11-27T10:57:00Z
+          text "Zawory"
     cell col=1
-      p style=Normalny name="Normal" @2:13523
+      p style=Normalny name="Normal" mark-inserted author="Autor" date=2026-11-27T10:57:00Z @2:13523
+        inserted author="Autor" date=2026-11-27T10:57:00Z
+          text "12"
     cell col=2
-      p style=Normalny name="Normal" @2:14141
-p style=Normalny name="Normal" @2:14556
+      p style=Normalny name="Normal" mark-inserted author="Autor" date=2026-11-27T10:57:00Z @2:14141
+        inserted author="Autor" date=2026-11-27T10:57:00Z
+          text "do kontroli"
+p style=Normalny name="Normal" mark-deleted author="Autor" date=2026-11-27T10:57:00Z @2:14556
+  deleted author="Autor" date=2026-11-27T10:57:00Z
+    text "Akapit do usunięcia w całości."
 p style=Normalny name="Normal" @2:15022
   text "Akapit końcowy."
 p style=Normalny name="Normal" @2:15178

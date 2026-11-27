@@ -42,6 +42,12 @@ var handledElements = map[string]string{
 	"tblStyle": "TBL-002", "tblCaption": "TBL-002", "tblDescription": "TBL-002", "tblGrid": "TBL-002", "gridCol": "TBL-002",
 	"gridSpan": "TBL-003", "vMerge": "TBL-003", "tblHeader": "TBL-004", "gridBefore": "TBL-004", "gridAfter": "TBL-004",
 	"tblPrEx": "TBL-005",
+	"ins":     "OBJ-001", "del": "OBJ-001", "moveFrom": "OBJ-002", "moveTo": "OBJ-002", "delText": "OBJ-001",
+	"delInstrText": "OBJ-001", "cellIns": "OBJ-003", "cellDel": "OBJ-003",
+	"moveFromRangeStart": "OBJ-002", "moveFromRangeEnd": "OBJ-002", "moveToRangeStart": "OBJ-002", "moveToRangeEnd": "OBJ-002",
+	"customXmlInsRangeStart": "OBJ-002", "customXmlInsRangeEnd": "OBJ-002", "customXmlDelRangeStart": "OBJ-002",
+	"customXmlDelRangeEnd": "OBJ-002", "customXmlMoveFromRangeStart": "OBJ-002", "customXmlMoveFromRangeEnd": "OBJ-002",
+	"customXmlMoveToRangeStart": "OBJ-002", "customXmlMoveToRangeEnd": "OBJ-002",
 }
 
 // nestedPresentation to elementy, które występują tylko wewnątrz pomijanych właściwości wyglądu i są pomijane razem
@@ -64,4 +70,20 @@ var tablePresentation = map[string]bool{
 var tableNested = map[string]bool{
 	"top": true, "left": true, "start": true, "bottom": true, "right": true, "end": true, "insideH": true,
 	"insideV": true, "tl2br": true, "tr2bl": true,
+}
+
+// rangeMarkers to znaczniki zakresów zmian śledzonych: granice przeniesienia i zmian wokół elementów customXml.
+// Nie niosą treści; zmianę opisują elementy w:ins, w:del, w:moveFrom i w:moveTo, więc znaczniki są pomijane (OBJ-002).
+var rangeMarkers = map[string]bool{
+	"moveFromRangeStart": true, "moveFromRangeEnd": true, "moveToRangeStart": true, "moveToRangeEnd": true,
+	"customXmlInsRangeStart": true, "customXmlInsRangeEnd": true, "customXmlDelRangeStart": true,
+	"customXmlDelRangeEnd": true, "customXmlMoveFromRangeStart": true, "customXmlMoveFromRangeEnd": true,
+	"customXmlMoveToRangeStart": true, "customXmlMoveToRangeEnd": true,
+}
+
+// propertyChanges to zapisy właściwości sprzed zmiany śledzonej: zgłaszane jako property-change-dropped (OBJ-004).
+// Czytnik zna je w miejscach, które czyta; w:sectPrChange dojdzie z sekcjami.
+var propertyChanges = map[string]bool{
+	"rPrChange": true, "pPrChange": true, "numberingChange": true, "tblPrChange": true, "tblGridChange": true,
+	"tblPrExChange": true, "trPrChange": true, "tcPrChange": true, "cellMerge": true,
 }

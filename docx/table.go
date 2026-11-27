@@ -30,6 +30,9 @@ func (p *parser) block(t xmlreader.Token, add func(Block)) error {
 	case "bookmarkEnd", "proofErr":
 		return p.skip()
 	}
+	if rangeMarkers[t.Name.Local] {
+		return p.skip()
+	}
 	return p.unsupported(t)
 }
 
@@ -38,6 +41,9 @@ func (p *parser) block(t xmlreader.Token, add func(Block)) error {
 func (p *parser) presentation(t xmlreader.Token) error {
 	if isW(t.Name) && tablePresentation[t.Name.Local] {
 		return p.skip()
+	}
+	if isW(t.Name) && propertyChanges[t.Name.Local] {
+		return p.propertyChange(t)
 	}
 	return p.unsupported(t)
 }
@@ -78,7 +84,7 @@ func (p *parser) table(t xmlreader.Token) (*Table, error) {
 					grid++
 					return p.skip()
 				}
-				return p.unsupported(t)
+				return p.presentation(t)
 			})
 		case "tr":
 			row, width, err := p.row(merges)
@@ -96,6 +102,9 @@ func (p *parser) table(t xmlreader.Token) (*Table, error) {
 			}
 			return p.skip()
 		case "bookmarkEnd", "proofErr":
+			return p.skip()
+		}
+		if rangeMarkers[t.Name.Local] {
 			return p.skip()
 		}
 		return p.unsupported(t)
@@ -128,6 +137,9 @@ func (p *parser) row(merges map[int]*Cell) (*Row, int, error) {
 						if n, ok := number(wval(t)); ok && n > 0 && len(row.Cells) == 0 {
 							row.GridBefore, column = n, n
 						}
+						return p.skip()
+					case "ins", "del":
+						row.Revision = revision(t)
 						return p.skip()
 					case "gridAfter":
 						if n, ok := number(wval(t)); ok && n > 0 {
@@ -167,6 +179,9 @@ func (p *parser) row(merges map[int]*Cell) (*Row, int, error) {
 		case "bookmarkEnd", "proofErr":
 			return p.skip()
 		}
+		if rangeMarkers[t.Name.Local] {
+			return p.skip()
+		}
 		return p.unsupported(t)
 	})
 	for k := range merges {
@@ -191,6 +206,9 @@ func (p *parser) cell() (*Cell, string, error) {
 						if n, ok := number(wval(t)); ok && n > 1 {
 							cell.ColSpan = n
 						}
+						return p.skip()
+					case "cellIns", "cellDel":
+						cell.Revision = revision(t)
 						return p.skip()
 					case "vMerge":
 						if vmerge = wval(t); vmerge != "restart" {

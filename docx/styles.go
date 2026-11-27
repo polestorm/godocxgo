@@ -25,6 +25,7 @@ type paraProps struct {
 	numID, ilvl     int // w:numPr; -1 = nieustawione
 	alignment       string
 	pageBreakBefore tri
+	mark            *Revision // zmiana śledzona znaku akapitu
 }
 
 func newParaProps() paraProps {

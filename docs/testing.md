@@ -26,6 +26,7 @@
 | 2026-11-27 | etap 2 | 77 + 0 / 322 (16 dalszych częściowo) | 23 dokumenty: model i raport strat zgodne ze wzorcami | — (wzorców Markdown jeszcze brak) | akapity, przebiegi, style, pola, odnośniki |
 | 2026-11-27 | etap 3 | 80 + 0 / 322 (16 dalszych częściowo) | 23 dokumenty: model (z numeracją) i raport strat zgodne ze wzorcami | — (wzorców Markdown jeszcze brak) | numeracja i listy; etykiety 10 dokumentów próbnych zgodne z Wordem dla macOS 16.109.3 |
 | 2026-11-27 | etap 4 | 123 + 0 / 322 (25 dalszych częściowo) | 23 dokumenty: model (z tabelami) i raport strat zgodne ze wzorcami; 99 etykiet numeracji w 21 dokumentach zgodnych z Wordem | — (wzorców Markdown jeszcze brak) | tabele: siatka, scalenia, tabele w komórkach |
+| 2026-11-27 | etap 5a | 127 + 9 / 322 (41 dalszych częściowo) | jak wyżej, wzorce ze zmianami śledzonymi | — | zmiany śledzone: obie wersje w modelu |
 
 ## Archiwum: czy `gozipgo` czyta korpus (K8 `gozipgo`)
 
@@ -98,6 +99,7 @@ dziennika testu; do pliku wyników trafiają tylko straty pakietu, bo straty tre
 | 2026-11-27 | etap 2 | 3092 z 3126 | 203 776 | 98 072 | 514 | 522 |
 | 2026-11-27 | etap 3 | 3092 z 3126 | 203 776 | 23 441 | 514 | 522 |
 | 2026-11-27 | etap 4 | 3092 z 3126 | 213 089 (akapity z komórkami: 375 082) | 19 770 | 1022 | 549 |
+| 2026-11-27 | etap 5a | 3092 z 3126 | 213 089 (akapity z komórkami: 375 082) | 16 297 | 1022 | 553 |
 
 Etap 3: 83 459 akapitów dostało numerację (najczęstsze formaty: `decimal` 21 435, `ordinalText` 10 524, `ordinal`
 7028, `cardinalText` 7025, `decimalZero` 7005, `bullet` 5308, `lowerLetter` 3746; formaty słowne pochodzą z kilku
