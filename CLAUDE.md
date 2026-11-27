@@ -1,13 +1,13 @@
 # godocxgo — instrukcje dla Claude Code
 
-Projekt: czytnik DOCX (WordprocessingML, ECMA-376) do modelu dokumentu i zapis tego modelu jako Markdown w postaci
-kanonicznej, w czystym Go. Cele: zero cgo, zależności tylko od modułów rodziny (`goxmlgo` dla XML, `gozipgo` dla ZIP;
-ADR 0002 i 0003), żadnej cichej straty (każdy element przeniesiony albo zgłoszony ze stałym kodem i miejscem), powtarzalny
-wynik co do bajta, bezpieczny wobec złośliwych archiwów, mały kod, który da się przeczytać i zwalidować. Projekt jest
-agnostyczny wobec odbiorców.
+Projekt: DOCX w czystym Go. MVP to czytnik (WordprocessingML, ECMA-376) do modelu dokumentu i zapis tego modelu jako
+Markdown w postaci kanonicznej; zapis DOCX przyjdzie po 1.0 (ADR 0004). Cele: zero cgo, zależności tylko od modułów
+rodziny (`goxmlgo` dla XML, `gozipgo` dla ZIP; ADR 0002 i 0003), żadnej cichej straty (każdy element przeniesiony albo
+zgłoszony ze stałym kodem i miejscem), powtarzalny wynik co do bajta, bezpieczny wobec złośliwych archiwów, mały kod,
+który da się przeczytać i zwalidować. Projekt jest agnostyczny wobec odbiorców.
 
 Zacznij od `README.md`, potem `docs/roadmap.md`, `docs/adr/0001-scope-and-acceptance.md`,
-`docs/adr/0002-xml-reader.md`, `docs/adr/0003-zip-reader.md`, `docs/provenance.md` i `docs/adr/open-questions.md`.
+`docs/adr/0002-xml-reader.md`, `docs/adr/0003-zip-reader.md`, `docs/adr/0004-read-first-write-later.md`, `docs/provenance.md` i `docs/adr/open-questions.md`.
 
 ## Po co i w jakim układzie (stan 2026-11-26)
 
@@ -51,6 +51,8 @@ kolumnę „Stan” w `docs/roadmap.md`.
   osobowych `check-privacy.sh` przed każdym commitem korpusu); zestawy publiczne pobiera `tools/fetch` według
   `testdata/sources.json` do `testdata/fetched/` (poza repozytorium); pandoc i LibreOffice są zainstalowane lokalnie;
   pytania otwarte (`docs/adr/open-questions.md`) rozstrzygamy w etapach, z rekomendacją;
+- **MVP tylko czyta, ale zapisu DOCX nie zamykamy** (ADR 0004): elementy modelu z odesłaniem do źródła,
+  `internal/opc` bez założenia „tylko odczyt”, żadnego kodu pisarza na zapas;
 - wymagania piszemy razem z etapem, w plikach według prefiksów z `requirements/README.md`;
 - najpierw test (plik korpusu albo przypadek z wymagań), potem kod;
 - repozytorium `github.com/polestorm/godocxgo` (prywatne, do założenia); commit i push tylko na prośbę właściciela.

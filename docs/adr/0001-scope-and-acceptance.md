@@ -39,8 +39,10 @@ wiedział, co zginęło po drodze, więc „bez cichej straty” jest wymaganiem
 8. **Bezpieczeństwo.** Limity rozmiaru po rozpakowaniu, liczby wpisów, stosunku kompresji, głębokości XML i liczby
    elementów, z bezpiecznymi wartościami domyślnymi. Relacje `TargetMode="External"` nigdy nie są pobierane. Makra
    (`vbaProject.bin`), obiekty OLE i osadzone pliki: nie są wykonywane ani rozpakowywane, tylko zgłaszane.
-9. **Poza zakresem:** układ stron i wierne odwzorowanie wyglądu, format `.doc`, zapis DOCX, równania OMML (zgłaszane
+9. **Poza zakresem:** układ stron i wierne odwzorowanie wyglądu, format `.doc`, równania OMML (zgłaszane
    jako strata z tekstem liniowym, jeśli jest), wykresy i SmartArt (strata, z obrazem zastępczym, jeśli jest w pliku).
+
+Zapis DOCX jest poza zakresem MVP, nie projektu: [ADR 0004](0004-read-first-write-later.md) (zmiana 2026-11-27).
 
 ## Kryteria gotowości
 

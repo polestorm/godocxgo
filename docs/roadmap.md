@@ -14,6 +14,8 @@ Szacunki z 2026-11-26, w godzinach pracy z asystentem. Kryteria zakończenia ca�
 | 7 | utwardzanie i odbiór: złośliwe archiwa, fuzzing, wydajność, porównanie z pandoc, `differences.md`, pakiet dowodów, próba u odbiorcy | 5–8 h | — |
 | | **razem** | **47–72 h** | |
 
+Po 1.0: zapis DOCX (edycja istniejącego dokumentu, potem nowy dokument z modelu), osobnymi decyzjami: ADR 0004.
+
 Rozmiar docelowy: 5–7 tys. linii kodu bez testów.
 
 Kolejność: etap 2 potrzebuje pakietu z etapu 1; etapy 3, 4 i 5 można prowadzić w dowolnej kolejności po etapie 2; etap 6

@@ -5,7 +5,8 @@ canonical form, with a report of everything that could not be carried over. No c
 dependencies outside the Go standard library are two modules of the same family, which have none themselves:
 [goxmlgo](https://github.com/polestorm/goxmlgo) (XML) and [gozipgo](https://github.com/polestorm/gozipgo) (ZIP).
 
-Status: planning (stage 0).
+Status: planning (stage 0). The first release reads DOCX; writing (filling in and changing existing documents,
+then creating new ones) is planned after it.
 
 Planned API:
 
@@ -35,6 +36,6 @@ Goals:
 - **safe by default**: limits on archive size, entry count, compression ratio and depth; external relationships
   (linked images, remote templates) are never fetched.
 
-Not in scope: rendering DOCX faithfully (layout, pages, fonts), the binary `.doc` format, writing DOCX, editing.
+Not in scope: rendering DOCX faithfully (layout, pages, fonts), the binary `.doc` format.
 
 Licence: Apache 2.0.
