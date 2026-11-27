@@ -36,3 +36,19 @@ Tego samego będzie potrzebował czytnik XLSX.
 − etap 1 czeka na dwa wydania; etap 0 (korpus, katalog strat, narzędzia) od nich nie zależy;
 − czytnik ścisły może odrzucić dokument, który Word otwiera (np. z danymi przed archiwum): taki przypadek z korpusu
   opisujemy w `../differences.md` i decydujemy, czy włączyć nazwaną opcję poluzowania.
+
+## Uzupełnienie 2026-11-27: opcje poluzowania w warstwie OPC
+
+Pomiar na 3126 dokumentach (`TestZipCorpus`, `../testing.md`) pokazał cztery prawdziwe dokumenty LibreOffice, które
+tryb ścisły odrzuca, a Word i `archive/zip` otwierają. Decyzja:
+
+6. `internal/opc` otwiera archiwum z `AllowVersionHostByte` i `AllowUnusedZip64`. Obie opcje dotyczą pól, które nie
+   zmieniają tego, które bajty są treścią wpisu (starszy bajt „wersji wymaganej” i pole ZIP64 z samymi zerami obok
+   zwykłych rozmiarów), więc nie otwierają drogi do dwóch odczytań tego samego pliku. Każde użycie (`Reader.Relaxed`)
+   trafia do raportu jako uwaga o pakiecie ze stałym kodem (katalog kodów w etapie 0/1), nigdy po cichu.
+7. Pozostałych poluzowań nie włączamy: `AllowPrefix` i `UnflaggedNames` zostają ścisłe, a dokument z polem ścieżki
+   Unicode niezgodnym z nazwą (`name-unicode-path`) jest odrzucany, bo to właśnie przypadek dwóch nazw jednego wpisu.
+   Pliki zaszyfrowane (kontener OLE, nie ZIP) dają błąd `zip-no-directory-end`; rozpoznanie ich i osobny kod to
+   sprawa warstwy OPC w etapie 1.
+8. Lista dokumentów odrzucanych i ich kody: `../differences.md`, „Archiwum ZIP”; surowy wynik
+   `../results/zip-corpus.tsv`.

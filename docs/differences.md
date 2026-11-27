@@ -1,4 +1,6 @@
-# Różnice względem pandoc
+# Różnice
+
+## Treść: względem pandoc
 
 Każda różnica tekstu albo struktury między `godocxgo` a pandoc na korpusie ma wpis: dokument, blok, oba wyniki, co mówi
 ECMA-376 albo co widać w Wordzie, kto ma rację.
@@ -6,3 +8,34 @@ ECMA-376 albo co widać w Wordzie, kto ma rację.
 | Dokument / blok | `godocxgo` | pandoc | Uzasadnienie |
 |---|---|---|---|
 | — | — | — | jeszcze bez kodu |
+
+## Archiwum ZIP: względem Worda i `archive/zip`
+
+Stan z 2026-11-27, `gozipgo` v0.1.1-0.20261127114746-1469779effaf, 3126 dokumentów z `testdata/` (23 własne i 3103
+pobrane według `testdata/sources.json`). Pomiar: `go test ./internal/opc -run TestZipCorpus -v`; surowy wynik
+z numerem wpisu i przesunięciem błędu: `results/zip-corpus.tsv`. Warstwa OPC włącza `AllowVersionHostByte`
+i `AllowUnusedZip64` (ADR 0003, pkt 6).
+
+Czytane dzięki opcjom (prawdziwe dokumenty LibreOffice; tryb ścisły je odrzuca):
+
+| Dokument | Kod w trybie ścisłym | Przyczyna |
+|---|---|---|
+| `libreoffice/ooxmlexport/symbol_chicago_list.docx` | `unsupported-version` (wpis 8) | „wersja wymagana” 788: w starszym bajcie numer systemu |
+| `libreoffice/ooxmlimport/tdf101627.docx` | `unsupported-version` (wpis 8) | jak wyżej |
+| `libreoffice/ooxmlexport/fdo70812.docx` | `zip64-inconsistent` (wpis 0) | puste pole ZIP64 w nagłówku lokalnym obok zwykłych rozmiarów |
+| `libreoffice/ooxmlexport/tdf128245.docx` | `zip64-inconsistent` (wpis 0) | jak wyżej |
+
+Odrzucane, choć `archive/zip` je otwiera (pliki celowo uszkodzone; zostają odrzucone):
+
+| Dokument | Kod | Przyczyna |
+|---|---|---|
+| `apache-poi/unicode-path.docx` | `name-unicode-path` (wpis 4) | pole ścieżki Unicode podaje inną nazwę niż nagłówek: dwie nazwy jednego wpisu |
+| `apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6733884933668864.docx` | `zip-local-header-mismatch` (wpis 13) | próbka z fuzzera; `archive/zip` otwiera archiwum, ale nie czyta wszystkich wpisów |
+
+Odrzucane także przez `archive/zip` (26 plików):
+
+| Grupa | Liczba | Kod |
+|---|---|---|
+| dokumenty zaszyfrowane hasłem (kontener OLE, nie ZIP): 2 z `apache-poi`, 3 z `apache-tika`, 4 z `libreoffice`, 2 z `open-xml-sdk` | 11 | `zip-no-directory-end` |
+| pliki ucięte i inne nie-ZIP (`truncated62886.docx`, `testWORD_truncated.docx`, `…hello_world.docm`) | 3 | `zip-no-directory-end` |
+| próbki z fuzzerów `apache-poi` (`clusterfuzz-*`, `crash-*`) | 12 | `zip-no-directory-end` (6), `zip-directory-out-of-bounds` (5), `zip-trailing-data` (1) |
