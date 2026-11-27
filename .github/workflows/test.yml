@@ -11,7 +11,7 @@ jobs:
   test:
     strategy:
       matrix:
-        go: ["1.22", "stable"]
+        go: ["1.26", "stable"]
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
