@@ -1,0 +1,76 @@
+# godocxgo — instrukcje dla Claude Code
+
+Projekt: czytnik DOCX (WordprocessingML, ECMA-376) do modelu dokumentu i zapis tego modelu jako Markdown w postaci
+kanonicznej, w czystym Go. Cele: zero cgo, zależności tylko od modułów rodziny (`goxmlgo` dla XML, `gozipgo` dla ZIP;
+ADR 0002 i 0003), żadnej cichej straty (każdy element przeniesiony albo zgłoszony ze stałym kodem i miejscem), powtarzalny
+wynik co do bajta, bezpieczny wobec złośliwych archiwów, mały kod, który da się przeczytać i zwalidować. Projekt jest
+agnostyczny wobec odbiorców.
+
+Zacznij od `README.md`, potem `docs/roadmap.md`, `docs/adr/0001-scope-and-acceptance.md`,
+`docs/adr/0002-xml-reader.md`, `docs/adr/0003-zip-reader.md`, `docs/provenance.md` i `docs/adr/open-questions.md`.
+
+## Po co i w jakim układzie (stan 2026-11-26)
+
+- Odbiorcy mają dokumentację w Wordzie i przenoszą ją do systemu, w którym treść jest w Markdown. Dwa typowe użycia:
+  1. **procedury i instrukcje** → Markdown (potem `gomdgo` → HTML → `gopdfgo` → PDF). Wierność wyglądu nie jest celem:
+     przeniesienie to nowe wydanie dokumentu, uproszczenie jest dozwolone, ale odbiorca musi dostać **raport strat**,
+     żeby autor wiedział, co sprawdzić;
+  2. **formularze** → szkic definicji formularza po stronie odbiorcy. Odbiorca szuka w tekście znaczników
+     (np. `[[Etykieta | date | wymagane]]`) i w tabelach wierszy powtarzanych, więc potrzebuje **modelu**, a nie
+     Markdown: tekstu akapitu niezależnego od podziału na przebiegi (Word dzieli tekst w dowolnych miejscach przez
+     `w:proofErr`, `w:rsid*`, zmianę formatowania), tabel ze scaleniami i kontrolek treści (`w:sdt`).
+- Rodzina: `../gomdgo`, `../goxmlgo`, `../gozipgo`, `../goxsdgo`, `../gomermaidgo`, `../gopdfgo` powstają tak samo (od zera ze specyfikacji, czarna
+  skrzynka jako odniesienie, korpus, wymagania, datowane pomiary). Wzoruj układ testów i dokumentów na `../goxsdgo`
+  (`docs/testing.md`, `requirements/`, `tools/compare` jako osobny moduł, `TestRequirementsCovered`, pakiet dowodów
+  `tools/evidence`). Kodu innych konwerterów DOCX nie czytaj (`docs/provenance.md`).
+- Wynik Markdown musi przejść przez `gomdgo` bez ostrzeżeń i bez surowego HTML; sprawdza to osobny moduł `tools/check`
+  (zależność od `gomdgo` tylko tam, nie w bibliotece).
+
+## Kryteria gotowości (skrót ADR 0001)
+
+| # | Kryterium | Gdzie mierzone |
+|---|---|---|
+| K1 | inwentarz elementów: każdy element WordprocessingML, który może wystąpić w treści (`w:body`, przypisy, komentarze), jest obsłużony albo zgłaszany jako strata; nieznany element = strata, nigdy cisza | `TestElementInventory` |
+| K2 | korpus: wszystkie dokumenty z `testdata/corpus/` (Word 365, Word 2016, LibreOffice, Google Docs, WPS) dają wzorcowy Markdown i wzorcowy raport strat | `TestCorpus` |
+| K3 | porównanie z pandoc (`docx` → `gfm`, czarna skrzynka): tekst akapitów po normalizacji identyczny dla ≥ 99%; struktura (poziomy nagłówków, zagnieżdżenie list, kształt tabel) identyczna dla ≥ 95%; każda różnica w `docs/differences.md` | `tools/compare` (osobny moduł) |
+| K4 | każde wymaganie z `requirements/` ma test; testy przechodzą | `TestRequirementsCovered` |
+| K5 | fuzzing ≥ 24 h łącznie bez paniki (archiwum i XML); bomby ZIP i głębokie zagnieżdżenia odrzucone w ograniczonym czasie i pamięci | `FuzzRead`, `TestHostileArchives` |
+| K6 | wynik bezpieczny: bez surowego HTML, adresy tylko z listy schematów, relacje zewnętrzne nigdy nie pobierane (zgłaszane); Markdown przechodzi `gomdgo` bez ostrzeżeń | `TestSafeByDefault`, `tools/check` |
+| K7 | dokument 200 stron z 50 obrazami w < 1 s i < 100 MB pamięci | `BenchmarkCorpus` |
+| K8 | powtarzalność i idempotencja: ten sam plik → te same bajty; Markdown → `gomdgo` → HTML stabilny; pierwszy odbiorca przenosi swój zestaw próbny bez poprawek w kodzie | `TestDeterministic`, u odbiorcy |
+| K9 | pakiet dowodów: wymagania → testy → wynik ostatniego przebiegu | etap 7 |
+
+Po każdym etapie dopisz wiersz do tabeli pomiarów w `docs/testing.md` (data, commit, liczby K1–K3) i zaktualizuj
+kolumnę „Stan” w `docs/roadmap.md`.
+
+## Jak pracujemy
+
+- etapy w kolejności z `docs/roadmap.md`; **pierwszy krok: etap 0** (korpus i jego generator, katalog kodów strat,
+  test pokrycia wymagań, szkielet fuzzingu, `tools/compare` z pandoc jako programem zewnętrznym, `tools/check` z `gomdgo`);
+- korpus własny buduje generator `tools/corpus` (Word przez automatyzację, treść wymyślona, kontrola danych
+  osobowych `check-privacy.sh` przed każdym commitem korpusu); zestawy publiczne pobiera `tools/fetch` według
+  `testdata/sources.json` do `testdata/fetched/` (poza repozytorium); pandoc i LibreOffice są zainstalowane lokalnie;
+  pytania otwarte (`docs/adr/open-questions.md`) rozstrzygamy w etapach, z rekomendacją;
+- wymagania piszemy razem z etapem, w plikach według prefiksów z `requirements/README.md`;
+- najpierw test (plik korpusu albo przypadek z wymagań), potem kod;
+- repozytorium `github.com/polestorm/godocxgo` (prywatne, do założenia); commit i push tylko na prośbę właściciela.
+
+Zasady:
+- **czysty rodowód** (`docs/provenance.md`): piszemy z ECMA-376 i z otwartych specyfikacji Microsoft. Nie czytaj, nie
+  kopiuj i nie przenoś kodu konwerterów i czytników DOCX (pandoc, mammoth, docx4j, Apache POI, python-docx, LibreOffice,
+  unioffice, gooxml, nguyenthenguyen/docx, fumiama/go-docx i podobnych). Wolno uruchamiać je jako czarną skrzynkę;
+- **zero cgo, zależności tylko z rodziny**: jedyne wiersze `require` w `go.mod` w katalogu głównym to
+  `github.com/polestorm/goxmlgo` (XML, ADR 0002) i `github.com/polestorm/gozipgo` (ZIP, ADR 0003), oba bez dalszych
+  zależności. XML czytamy przez `xmlreader`, nie przez `encoding/xml`; archiwum przez `zipreader`, nie przez
+  `archive/zip`. Braki naprawiamy w tych modułach, nie obchodzimy lokalnie. Etap 1 rusza po `goxmlgo` v0.2.0
+  i `gozipgo` v0.1.0; etap 0 od nich nie zależy. Warstwa OPC to pakiet wewnętrzny `internal/opc`, bez zależności
+  od modelu Worda. Narzędzia porównawcze w osobnych modułach;
+- **żadnych prawdziwych dokumentów klientów w korpusie**: procedury i formularze odbiorców są poufne. Korpus to dokumenty
+  syntetyczne (`testdata/README.md`); pliki odbiorców wolno użyć lokalnie przez zmienną `GODOCXGO_PRIVATE_CORPUS`,
+  a do dokumentów trafiają tylko liczby i kody strat, bez nazw plików i treści;
+- nazwy plików, pakietów i identyfikatorów po angielsku; komentarze i dokumentacja po polsku; `README.md` po angielsku;
+  komunikaty biblioteki po angielsku, ze stałym kodem do tłumaczenia przez wywołującego;
+- każdy obsługiwany element ma wymaganie w `requirements/` i test, który je wskazuje;
+- każda decyzja = plik w `docs/adr/`; pytania bez decyzji w `docs/adr/open-questions.md`;
+- liczby są datowane i podpisane sposobem pomiaru;
+- opisy commitów po angielsku; przed commitem muszą przechodzić `gofmt`, `go vet ./...` i `go test ./...`.

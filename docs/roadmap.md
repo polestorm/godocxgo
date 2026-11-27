@@ -1,0 +1,20 @@
+# Plan
+
+Szacunki z 2026-11-26, w godzinach pracy z asystentem. Kryteria zakończenia całości: ADR 0001, kryteria K1–K9.
+
+| Etap | Zakres | Szacunek | Stan |
+|---|---|---|---|
+| 0 | infrastruktura: korpus i jego opis (pytanie 1), generator minimalnych dokumentów, inwentarz elementów ze schematów ECMA-376, katalog kodów strat (`docs/losses.md`), test pokrycia wymagań, szkielet fuzzingu, `tools/compare` (pandoc), `tools/check` (`gomdgo`) | 5–8 h | — |
+| 1 | (po `goxmlgo` v0.2.0 i `gozipgo` v0.1.0; ADR 0002, 0003) pakiet OPC (`internal/opc`): archiwum przez `gozipgo` z limitami, `[Content_Types].xml`, relacje, część główna, tryby Strict i Transitional, metadane `docProps`, wykrywanie makr, OLE i relacji zewnętrznych | 4–6 h | — |
+| 2 | akapity i przebiegi: style z dziedziczeniem, formatowanie bezpośrednie, łączenie przebiegów, tekst akapitu, nagłówki (konspekt, wbudowane style), podziały, tabulatory, znaki specjalne, `w:sym`, pola, zakładki, odnośniki | 8–12 h | — |
+| 3 | numeracja i listy: `numbering.xml`, poziomy, wznawianie, listy wielopoziomowe, numerowane nagłówki | 6–9 h | — |
+| 4 | tabele: siatka, `gridSpan`, `vMerge`, tabele zagnieżdżone, komórki z wieloma akapitami; zapis GFM albo strata według opcji | 6–9 h | — |
+| 5 | reszta treści: obrazy (DrawingML inline i zakotwiczone, VML w starszych plikach), przypisy, przypisy końcowe, komentarze, zmiany śledzone, kontrolki treści, nagłówki i stopki, pola tekstowe | 8–12 h | — |
+| 6 | `mdwriter`: postać kanoniczna, escapowanie, opcje (przypisy, numeracja nagłówków, tabele), obrazy jako zasoby z SHA-256, raport strat | 5–8 h | — |
+| 7 | utwardzanie i odbiór: złośliwe archiwa, fuzzing, wydajność, porównanie z pandoc, `differences.md`, pakiet dowodów, próba u odbiorcy | 5–8 h | — |
+| | **razem** | **47–72 h** | |
+
+Rozmiar docelowy: 5–7 tys. linii kodu bez testów.
+
+Kolejność: etap 2 potrzebuje pakietu z etapu 1; etapy 3, 4 i 5 można prowadzić w dowolnej kolejności po etapie 2; etap 6
+zaczyna się z akapitem i nagłówkiem i rośnie razem z 3–5.
