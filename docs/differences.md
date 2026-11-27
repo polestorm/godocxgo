@@ -39,3 +39,19 @@ Odrzucane także przez `archive/zip` (26 plików):
 | dokumenty zaszyfrowane hasłem (kontener OLE, nie ZIP): 2 z `apache-poi`, 3 z `apache-tika`, 4 z `libreoffice`, 2 z `open-xml-sdk` | 11 | `zip-no-directory-end` |
 | pliki ucięte i inne nie-ZIP (`truncated62886.docx`, `testWORD_truncated.docx`, `…hello_world.docm`) | 3 | `zip-no-directory-end` |
 | próbki z fuzzerów `apache-poi` (`clusterfuzz-*`, `crash-*`) | 12 | `zip-no-directory-end` (6), `zip-directory-out-of-bounds` (5), `zip-trailing-data` (1) |
+
+## Pakiet: dokumenty czytane jako archiwum, których `Read` nie przyjmuje
+
+Stan z 2026-11-27 (`results/read-corpus.tsv`). Z 3098 dokumentów czytanych jako archiwum `Read` nie przyjmuje dwóch:
+
+| Dokument | Kod | Przyczyna |
+|---|---|---|
+| `libreoffice/ooxmlexport/tdf171025_pageAfter.docx` | `opc-no-content-types` | plik OpenDocument (ma `mimetype` i `content.xml`) z rozszerzeniem `.docx` |
+| `libreoffice/ooxmlexport/tdf171038_pageAfter.docx` | `opc-no-content-types` | jak wyżej |
+
+Dwanaście plików, które w pomiarze archiwum dawały `zip-no-directory-end`, bo są kontenerami OLE (11 dokumentów
+zaszyfrowanych hasłem i jeden plik w formacie `.doc`), `Read` zgłasza teraz kodem `opc-compound-file`.
+
+Przyjmowane z uwagą, choć norma tego nie przewiduje: 33 dokumenty mają wpisy bez typu zawartości (pozostałości edytorów
+`document.xml~`, `.DS_Store`, katalog `[trash]`, obrazy bez wpisu `Default`); każdy taki wpis to
+`part-without-content-type`, a wpis zostaje dostępny, bo może na niego wskazywać relacja.

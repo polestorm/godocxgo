@@ -1,0 +1,398 @@
+# plik	wynik	straty pakietu
+corpus/libreoffice/08-embedded.docx	ok	embedded-object-dropped=1
+corpus/word-mac/08-embedded.docx	ok	embedded-object-dropped=1
+corpus/word-win/08-embedded.docx	ok	embedded-object-dropped=1
+fetched/apache-poi/45690.docm	ok	macros-dropped=1
+fetched/apache-poi/52288.docx	ok	external-relationship=1
+fetched/apache-poi/52449.docx	ok	external-relationship=1
+fetched/apache-poi/60158.docm	ok	macros-dropped=1
+fetched/apache-poi/60316.docx	ok	external-relationship=1
+fetched/apache-poi/61745.docx	ok	embedded-object-dropped=2
+fetched/apache-poi/EmbeddedDocument.docx	ok	embedded-object-dropped=1
+fetched/apache-poi/SimpleMacro.docm	ok	macros-dropped=1
+fetched/apache-poi/TestPoiXMLDocumentCorePropertiesGetKeywords.docx	ok	external-relationship=1
+fetched/apache-poi/WordWithAttachments.docx	ok	embedded-object-dropped=5
+fetched/apache-poi/bug53475-password-is-pass.docx	opc-compound-file	
+fetched/apache-poi/bug53475-password-is-solrcell.docx	opc-compound-file	
+fetched/apache-poi/chartex.docx	ok	embedded-object-dropped=6
+fetched/apache-poi/checkboxes.docx	ok	external-relationship=1
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIFuzzer-6709287337197568.docx	zip-directory-out-of-bounds	
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-4791943399604224.docx	zip-trailing-data	
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-4959857092198400.docx	zip-directory-out-of-bounds	
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-4961551840247808.docx	zip-no-directory-end	
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-5166796835258368.docx	zip-directory-out-of-bounds	
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-5313273089884160.docx	zip-no-directory-end	
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-5564805011079168.docx	zip-no-directory-end	
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-5569740188549120.docx	zip-no-directory-end	
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6061520554164224.docx	zip-no-directory-end	
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6120975439364096.docx	zip-directory-out-of-bounds	
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6442791109263360.docx	zip-directory-out-of-bounds	
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6733884933668864.docx	zip-local-header-mismatch	
+fetched/apache-poi/cpansearch.perl.org_src_tobyink_acme-rundoc-0.001_word-lib_hello_world.docm	opc-compound-file	
+fetched/apache-poi/crash-517626e815e0afa9decd0ebb6d1dee63fb9907dd.docx	zip-no-directory-end	
+fetched/apache-poi/drawing.docx	ok	embedded-object-dropped=1
+fetched/apache-poi/tika-3388.docx	ok	embedded-object-dropped=1
+fetched/apache-poi/truncated62886.docx	zip-no-directory-end	
+fetched/apache-poi/unicode-path.docx	name-unicode-path	
+fetched/apache-tika/EmbeddedDocument.docx	ok	embedded-object-dropped=1
+fetched/apache-tika/EmbeddedOutlook.docx	ok	embedded-object-dropped=1
+fetched/apache-tika/EmbeddedPDF.docx	ok	embedded-object-dropped=1
+fetched/apache-tika/casing/protected_normal_case.docx	opc-compound-file	
+fetched/apache-tika/casing/protected_upper_case.docx	opc-compound-file	
+fetched/apache-tika/testAttachedTemplate.docx	ok	external-relationship=1
+fetched/apache-tika/testSubdocument.docx	ok	external-relationship=2
+fetched/apache-tika/testWORD_2006ml.docx	ok	embedded-object-dropped=4
+fetched/apache-tika/testWORD_EMFAndAttachments.docx	ok	embedded-object-dropped=3
+fetched/apache-tika/testWORD_charts.docx	ok	external-relationship=1
+fetched/apache-tika/testWORD_embedded_pdf.docx	ok	embedded-object-dropped=2
+fetched/apache-tika/testWORD_embeded.docx	ok	embedded-object-dropped=3
+fetched/apache-tika/testWORD_macros.docm	ok	macros-dropped=1
+fetched/apache-tika/testWORD_no_format.docx	ok	external-relationship=1
+fetched/apache-tika/testWORD_null_style.docx	ok	part-without-content-type=4
+fetched/apache-tika/testWORD_protected_passtika.docx	opc-compound-file	
+fetched/apache-tika/testWORD_template.docx	ok	external-relationship=1
+fetched/apache-tika/testWORD_truncated.docx	zip-no-directory-end	
+fetched/apache-tika/testWPSAttachment.docx	ok	embedded-object-dropped=9
+fetched/apache-tika/test_recursive_embedded.docx	ok	embedded-object-dropped=1
+fetched/apache-tika/test_recursive_embedded_npe.docx	ok	embedded-object-dropped=1
+fetched/ecma-376-1/Office Open XML Part 3 - Primer.docx	ok	embedded-object-dropped=2
+fetched/libreoffice/ooxmlexport/1_page.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/2129393649.docx	ok	embedded-object-dropped=2 external-relationship=1
+fetched/libreoffice/ooxmlexport/Chart_BorderLine_Style.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/Chart_Plot_BorderLine_Style.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/EmbeddedExcelChart.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/Encrypted_LO_Standard_abc.docx	opc-compound-file	
+fetched/libreoffice/ooxmlexport/Encrypted_MSO2007_abc.docx	opc-compound-file	
+fetched/libreoffice/ooxmlexport/Encrypted_MSO2010_abc.docx	opc-compound-file	
+fetched/libreoffice/ooxmlexport/Encrypted_MSO2013_abc.docx	opc-compound-file	
+fetched/libreoffice/ooxmlexport/FDO76312.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/FDO78292.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/FileWithInvalidImageLink.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/NumberedList.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/TestVMLData.docx	ok	external-relationship=2
+fetched/libreoffice/ooxmlexport/activex_checkbox.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/activex_option_button_group.docx	ok	embedded-object-dropped=2
+fetched/libreoffice/ooxmlexport/activex_textbox.docx	ok	embedded-object-dropped=2
+fetched/libreoffice/ooxmlexport/artistic_effects.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/bnc780044_spacing.docx	ok	part-without-content-type=4
+fetched/libreoffice/ooxmlexport/bnc891663.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/chart-dupe.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/chart-in-footer.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/chart-prop.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/chart-size.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/chart.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/content-control-shape.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/crop-roundtrip.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/docxopenhyperlinkbox.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/embedded-xlsx.docx	ok	embedded-object-dropped=2
+fetched/libreoffice/ooxmlexport/fdo53985.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/fdo60957-2.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/fdo61343.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/fdo63053.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/fdo70812.docx	ok	zip-relaxed=11
+fetched/libreoffice/ooxmlexport/fdo71785.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/fdo76098.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/fdo76316.docx	ok	embedded-object-dropped=453
+fetched/libreoffice/ooxmlexport/fdo77759.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/fdo78474.docx	ok	embedded-object-dropped=2
+fetched/libreoffice/ooxmlexport/fdo78907.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/fdo78957.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/fdo79968.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/fdo79969_xlsb.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/fdo79969_xlsm.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/fdo80410.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/fdo80522.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/fdo80523_pptm.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/fdo80523_sldm.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/fdo80898.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/fdo81381.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/hyperlinkshape.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/image_data.docx	ok	external-relationship=2
+fetched/libreoffice/ooxmlexport/mailmerge.docx	ok	external-relationship=2
+fetched/libreoffice/ooxmlexport/mathtype.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/n780563.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/n830205.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/rprchange_closed.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/strict-smartart.docx	ok strict	
+fetched/libreoffice/ooxmlexport/strict.docx	ok strict	external-relationship=1
+fetched/libreoffice/ooxmlexport/symbol_chicago_list.docx	ok	zip-relaxed=1
+fetched/libreoffice/ooxmlexport/table-row-data-displayed-twice.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf103976.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf104061_tableSectionColumns.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf108269.docm	ok	macros-dropped=1
+fetched/libreoffice/ooxmlexport/tdf108505.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf115557.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/tdf116410.docx	ok strict	
+fetched/libreoffice/ooxmlexport/tdf118169.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/tdf119809.docx	ok	embedded-object-dropped=1 part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf120511_eatenSection.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf121176.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf121441.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf121658.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf121659_loseColumnBrNextToShape.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf121661.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf121663.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf121666_lostPage.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf121669_equalColumns.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf122563.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/tdf122594.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/tdf123355.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf123642.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf124384.docx	ok	external-relationship=1 part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf124398_groupshapeChart.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf125338.docm	ok	macros-dropped=1
+fetched/libreoffice/ooxmlexport/tdf125546.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf125894.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf127741.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf127814.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf128207.docx	ok	embedded-object-dropped=4
+fetched/libreoffice/ooxmlexport/tdf128245.docx	ok	zip-relaxed=13
+fetched/libreoffice/ooxmlexport/tdf131288.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/tdf132483.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/tdf133035.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/tdf135653.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/tdf135660.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/tdf135665.docx	ok	embedded-object-dropped=2
+fetched/libreoffice/ooxmlexport/tdf142486_LeftMarginShadowLeft.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf142700.docx	ok	part-without-content-type=2
+fetched/libreoffice/ooxmlexport/tdf143219ContourWrap_stroke_shadow.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf143269_zeroSizeEmbeddings.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/tdf143583_emptyParaAtEndOfFootnote.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf146802.docx	ok	embedded-object-dropped=2
+fetched/libreoffice/ooxmlexport/tdf146851_2.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf149089.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf149551_mongolianVert.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf150822.docx	ok strict	
+fetched/libreoffice/ooxmlexport/tdf150966_regularInset.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf151548_activeContentDemo.docm	ok	embedded-object-dropped=1 macros-dropped=1
+fetched/libreoffice/ooxmlexport/tdf153255.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf153613_sdtAfterPgBreak.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf158451.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf158661_blockSDT.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf159158_zOrder_headerBehind2.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf160077_layoutInCellB.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf164835_nonDummyLineHeight.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlexport/tdf166141_linkedStyles.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf166141_linkedStyles2.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf171025_pageAfter.docx	opc-no-content-types	
+fetched/libreoffice/ooxmlexport/tdf171038_pageAfter.docx	opc-no-content-types	
+fetched/libreoffice/ooxmlexport/tdf171383_refFieldInCell.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf59699.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf78749.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf79272_strictDxa.docx	ok strict	
+fetched/libreoffice/ooxmlexport/tdf81345.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf82065_Ind_start_strict.docx	ok strict	
+fetched/libreoffice/ooxmlexport/tdf91122.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlexport/tdf92472.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf95777.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf96750_landscapeFollow.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf99631.docx	ok	embedded-object-dropped=2
+fetched/libreoffice/ooxmlexport/testTcBorders.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/testWordArtWithinDraingtool.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/test_ole_object.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlimport/linked-picture.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlimport/n764745-alignment.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlimport/n773061.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlimport/n777345.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlimport/ole-anchor.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlimport/strict-lockedcanvas.docx	ok strict	
+fetched/libreoffice/ooxmlimport/tdf101627.docx	ok	zip-relaxed=1
+fetched/libreoffice/ooxmlimport/tdf108545_embeddedDocxIcon.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlimport/tdf115883.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlimport/tdf119039_bad_embedded_compound.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlimport/tdf119200.docx	ok	embedded-object-dropped=7
+fetched/libreoffice/ooxmlimport/tdf120547.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlimport/tdf120551.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlimport/tdf121440.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlimport/tdf122224.docx	ok	part-without-content-type=1
+fetched/libreoffice/ooxmlimport/tdf124398.docx	ok	embedded-object-dropped=2
+fetched/libreoffice/ooxmlimport/tdf143219_ContourWrap_rotate.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlimport/tdf82824.docx	ok	embedded-object-dropped=1
+fetched/open-xml-powertools/CU009-Chart-Embedded-Xlsx-01.docx	ok	embedded-object-dropped=1
+fetched/open-xml-powertools/CU010-Chart-Embedded-Xlsx-02.docx	ok	embedded-object-dropped=1
+fetched/open-xml-powertools/CU011-Chart-Embedded-Xlsx-03.docx	ok	embedded-object-dropped=1
+fetched/open-xml-powertools/CU012-Chart-Embedded-Xlsx-04.docx	ok	embedded-object-dropped=1
+fetched/open-xml-powertools/CU013-Chart-Embedded-Xlsx-05.docx	ok	embedded-object-dropped=1
+fetched/open-xml-powertools/CU014-Chart-Embedded-Xlsx-06.docx	ok	embedded-object-dropped=1
+fetched/open-xml-powertools/CU015-Chart-Embedded-Xlsx-07.docx	ok	embedded-object-dropped=1
+fetched/open-xml-powertools/CU016-Chart-Embedded-Xlsx-08.docx	ok	embedded-object-dropped=1
+fetched/open-xml-powertools/CU017-Chart-Embedded-Xlsx-10.docx	ok	embedded-object-dropped=1
+fetched/open-xml-powertools/HC006-Test-01.docx	ok	external-relationship=1
+fetched/open-xml-powertools/HC007-Test-02.docx	ok	external-relationship=1
+fetched/open-xml-powertools/HC008-Test-03.docx	ok	external-relationship=1
+fetched/open-xml-powertools/HC009-Test-04.docx	ok	external-relationship=1
+fetched/open-xml-powertools/HC010-Test-05.docx	ok	external-relationship=1
+fetched/open-xml-powertools/HC011-Test-06.docx	ok	external-relationship=1
+fetched/open-xml-powertools/HC043-Chart.docx	ok	embedded-object-dropped=1
+fetched/open-xml-powertools/HC044-Embedded-Workbook.docx	ok	embedded-object-dropped=1
+fetched/open-xml-powertools/HC061-Hyperlink-in-Field.docx	ok	external-relationship=1
+fetched/open-xml-powertools/HW010-SpanWithSingleSpace.docx	ok	external-relationship=1
+fetched/open-xml-powertools/HW010-Symbols01.docx	ok	external-relationship=1
+fetched/open-xml-powertools/HW010-Symbols02.docx	ok	external-relationship=1
+fetched/open-xml-powertools/HW010-TableWithEmptyRows.docx	ok	external-relationship=1
+fetched/open-xml-powertools/HW010-TableWithImage.docx	ok	external-relationship=1
+fetched/open-xml-powertools/HW010-TableWithThreeEmptyRows.docx	ok	external-relationship=1
+fetched/open-xml-powertools/RP/RP043-MERGEFORMAT-Field-Code-Accepted.docx	ok	external-relationship=1
+fetched/open-xml-powertools/RP/RP043-MERGEFORMAT-Field-Code-Rejected.docx	ok	external-relationship=1
+fetched/open-xml-powertools/RP/RP043-MERGEFORMAT-Field-Code.docx	ok	external-relationship=1
+fetched/open-xml-powertools/RP/RP044-MERGEFORMAT-Field-Code-Accepted.docx	ok	external-relationship=1
+fetched/open-xml-powertools/RP/RP044-MERGEFORMAT-Field-Code-Rejected.docx	ok	external-relationship=1
+fetched/open-xml-powertools/RP/RP044-MERGEFORMAT-Field-Code.docx	ok	external-relationship=1
+fetched/open-xml-powertools/RP/RP045-One-and-Half-Deleted-Lines-at-End-Accepted.docx	ok	external-relationship=1
+fetched/open-xml-powertools/RP/RP045-One-and-Half-Deleted-Lines-at-End-Rejected.docx	ok	external-relationship=1
+fetched/open-xml-powertools/RP/RP045-One-and-Half-Deleted-Lines-at-End.docx	ok	external-relationship=1
+fetched/open-xml-powertools/WC/WC004-Large-Mod.docx	ok	external-relationship=1
+fetched/open-xml-powertools/WC/WC004-Large.docx	ok	external-relationship=1
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Graphics/2D Column-O12-Word-Charts.docx	ok strict	embedded-object-dropped=3
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Graphics/AllShadows-O12-Word-OartTextEffects.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Graphics/AlphaMod - Parent Cont - Enum tree.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/AbbreviatedCaseNumber-Abbreviated Case Number.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/BookAuthor-Book Author.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/City-City.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/CommentRangeStart.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/argSz-Argument Size (Sub-Superscript Function Superscript)-val--2.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/bdr-Text Border-themeColor-text1.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/bottom-Bottom Border-themeColor-dark1.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/bottom-Bottom Border-val-holly.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/bottom-Bottom Border-val-zigZagStitch.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/bottom-Table Cell Bottom Border-val-double.docx.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/clrSchemeMapping-theme color-w-bg2-background2-light1.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/customXmlDelRangeStart-Custom XML Markup Deletion Start-val-author-special-chars.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/document - HexColor - RGB - Document Background.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/eastAsianLayout-East Asian Typography Settings-vert-1.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/fldSimple-Field Definitions-GreetingLine.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/fldSimple-FormulasAndExpressions-Bookmark-GeneralFormat.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/ftr - Footer - bookmarkStart - Bookmark Start.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/highlight-Text Highlighting-val-blue.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/insideH-Table Inside Horizontal Edges Border-val-thinThickThinSmallGap.docx.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/instrText-Field Definitions-EQ-Array-AlignLeft.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/instrText-Field Definitions-NextIf.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/isLgl-Display All Levels Using Arabic Numerals.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/lang-Languages for Run Content-val-moh-CA.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/left-Left Border-sz-24.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/left-Left Border-val-gems.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/left-Left Border-val-weavingAngles.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/left-Table Left Border-themeColor-background1.docx.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/lid-Merge Field Name Language ID-val-es-CR.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/lid-Merge Field Name Language ID-val-th-TH.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/mailSubject-Merged E-mail or Fax Subject Line-val-test.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/name-Data Source Name for Column.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/numFmt-Endnote Numbering Format-val-40-none.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/numFmt-Numbering Format-val-decimalEnclosedFullstop.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/paperSrc-Paper Source Information.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/pgNumType-Page Numbering Settings-fmt-thaiNumbers.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/proofErr-Proofing Error Anchor - gramStart and gramEnd.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/rFonts-Run Fonts-hAnsiTheme-majorHAnsi.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/rPr-bdr-Text Border-val=dotDash color=auto.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/rSp-Row Spacing (Equation-Array Function)-val-1080.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/right-Right Border-val-cakeSlice.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/right-Right Border-val-peopleHats.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/right-Right Paragraph Border-val-threeDEmboss.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/sectPr-Previous Section Properties-rsidSelect-004B4C75.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/shd-Run Shading-val-pct15.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/shd-Table Shading-val-pct5.docx.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/spacing-Spacing Between Lines and AboveBelow Paragraph-line-1.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/summaryLength-Percentage of Document to Use When Generating Summary-val-100.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/tblLayout-Table Layout.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/textDirection-Paragraph Text Flow Direction-val-tbRl.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/top-Table Top Border-sz-255.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/top-Top Border-themeColor-accent4.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/top-Top Border-val-handmade2.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/top-Top Border-val-whiteFlowers.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/truncatefontheightslikewp6-Truncate Font Height-val.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O14ISOStrict/Word/w-Expanded&Compressed Text-val-33.docx	ok strict	
+fetched/open-xml-sdk/TestDataStorage/O15Conformance/WD/CommentExTest/Comments-Sample-15-12-01/Comment022.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/ForTestCase/chart.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/ForTestCase/comment.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/ForTestCase/endnote.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/ForTestCase/footnote.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/asSources/wordprocessing/complex1_NOR.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/bvt/complex2005_12rtm.docx	ok	embedded-object-dropped=27
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/Normalize/complex0.docx	ok	embedded-object-dropped=2
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/Normalize/object+text+pict.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/O12 templates/Brochure_TP10072667.dotx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/TextRun/mixed-run.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/chart/chart-Area.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/chart/chart-Bubble.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/chart/chart-Column.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/chart/chart-Line.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/chart/chart-Pie.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/chart/chart-Radar.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/chart/chart-X-y.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/chart/chart.docx	ok	embedded-object-dropped=7
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/chart/chart1.docx	ok	embedded-object-dropped=7
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/chart/chart2.docx	ok	embedded-object-dropped=7
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/chart/chart3.docx	ok	embedded-object-dropped=7
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/chart/chart4.docx	ok	embedded-object-dropped=7
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/complex0.docx	ok	embedded-object-dropped=2
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/complexDocx/complex table3.docx	ok	external-relationship=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/complexDocx/complex0.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/complexDocx/complexity - part 1.docx	ok	external-relationship=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/complexDocx/complexity - part 2.docx	ok	external-relationship=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/complexDocx/complexity.docx	ok	external-relationship=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/equation/equation-1.docx	ok	embedded-object-dropped=136
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/footer & header/Business Plan for a Startup Business_July.docx	ok	external-relationship=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/hyperlink for splitPara/632404333468899776 PFVI_Nutrition.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/hyperlink/632399205748969391 Moon Tregillus.docx	ok	external-relationship=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/hyperlink/632404333468899776 PFVI_Nutrition.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/object/object-chart.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/ole/ole.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/protected/document with password.docx	opc-compound-file	
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/run/mixed-run.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/runstyle/mixed-run.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/unable to normalized/document with password.docx	opc-compound-file	
+fetched/open-xml-sdk/TestFiles/AnnotationRef.docx	ok strict	external-relationship=1
+fetched/open-xml-sdk/TestFiles/Complex01.docx	ok	embedded-object-dropped=2
+fetched/open-xml-sdk/TestFiles/Document.docx	ok	embedded-object-dropped=2
+fetched/open-xml-sdk/TestFiles/Of16-01.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestFiles/Of16-02.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestFiles/Of16-03.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestFiles/Of16-04.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestFiles/Of16-05.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestFiles/Of16-06.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestFiles/Of16-07.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestFiles/Of16-08.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestFiles/Of16-09-UnknownElement.docx	ok	embedded-object-dropped=1
+fetched/open-xml-sdk/TestFiles/Strict01.docx	ok strict	embedded-object-dropped=2
+fetched/open-xml-sdk/TestFiles/complex0.docx	ok	embedded-object-dropped=2
+fetched/open-xml-sdk/TestFiles/complex2010.docx	ok	embedded-object-dropped=1 external-relationship=1
+fetched/open-xml-sdk/TestFiles/mailmerge.docx	ok	external-relationship=2
+fetched/python-docx/steps/shp-inline-shape-access.docx	ok	embedded-object-dropped=1 external-relationship=2
+fetched/sejm/1107/1107-uzasadnienie.docx	ok	external-relationship=1
+fetched/sejm/1176/1176-ustawa.docx	ok	external-relationship=1
+fetched/sejm/1235/1235-ustawa.docx	ok	external-relationship=1
+fetched/sejm/1246/1246-ustawa.docx	ok	external-relationship=1
+fetched/sejm/1282/1282-ustawa.docx	ok	external-relationship=1
+fetched/sejm/1304/1304-ustawa.docx	ok	external-relationship=1
+fetched/sejm/1314/1314-ustawa.docx	ok	external-relationship=1
+fetched/sejm/1342/1342-ustawa.docx	ok	external-relationship=1
+fetched/sejm/1430/1430-ustawa.docx	ok	external-relationship=1
+fetched/sejm/1439/1439-ustawa.docx	ok	external-relationship=1
+fetched/sejm/1448/1448-ustawa.docx	ok	external-relationship=1
+fetched/sejm/1486/1486-ustawa.docx	ok	external-relationship=1
+fetched/sejm/1560/1560-ustawa.docx	ok	external-relationship=1
+fetched/sejm/1624/1624-ustawa.docx	ok	external-relationship=1
+fetched/sejm/1634/1634-ustawa.docx	ok	external-relationship=1
+fetched/sejm/1797/1797-ustawa.docx	ok	external-relationship=1
+fetched/sejm/1928/V6_2641-0.PK.docx	ok	external-relationship=1
+fetched/sejm/1962/1962-ustawa.docx	ok	external-relationship=1
+fetched/sejm/2111/2111-ustawa.docx	ok	external-relationship=1
+fetched/sejm/2228/V5_2666-0.PK.docx	ok	external-relationship=1
+fetched/sejm/2371/2371-uzasadnienie.docx	ok	external-relationship=1
+fetched/sejm/2496/2496-uchwała.docx	ok	external-relationship=1
+fetched/sejm/2633/V4_1946-10.NK.docx	ok	external-relationship=1
+fetched/sejm/2677/2677-ustawa.docx	ok	external-relationship=1
+fetched/sejm/2694/2694-ustawa.docx	ok	external-relationship=1
+fetched/sejm/2810/2810-ustawa.docx	ok	external-relationship=1
+fetched/sejm/3002/3002-ustawa.docx	ok	external-relationship=1
+fetched/sejm/3143/3143-ustawa.docx	ok	external-relationship=1
+fetched/sejm/375/V1_752-8.NK.docx	ok	external-relationship=1
+fetched/sejm/406/406-ustawa.docx	ok	external-relationship=1
+fetched/sejm/507/V10_2534-0.PK.docx	ok	external-relationship=1
+fetched/sejm/567/V2_2462-2.NK.docx	ok	external-relationship=1
+fetched/sejm/649/2541-0.PK.docx	ok	external-relationship=1
+fetched/sejm/741/741-ustawa.docx	ok	external-relationship=1
+fetched/sejm/750/750-ustawa.docx	ok	external-relationship=1
+fetched/sejm/803/803-uzasadnienie.docx	ok	external-relationship=1
+fetched/sejm/948/948-ustawa.docx	ok	external-relationship=1
+fetched/sejm/994/994-ustawa.docx	ok	external-relationship=1

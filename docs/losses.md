@@ -17,6 +17,7 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 | Kod | Waga | Kiedy |
 |---|---|---|
 | `zip-relaxed` | uwaga | archiwum przeczytane dzięki opcji poluzowania `gozipgo` (ADR 0003, pkt 6); szczegół: nazwa opcji i wpis |
+| `part-without-content-type` | uwaga | wpis archiwum bez typu zawartości w `[Content_Types].xml` (pozostałość edytora, obraz bez wpisu `Default`) |
 | `macros-dropped` | strata | pakiet ma projekt VBA (`vbaProject.bin`); makra nie są przenoszone |
 | `embedded-object-dropped` | strata | obiekt OLE albo osadzony pakiet (arkusz, inny dokument); przechodzi najwyżej obraz zastępczy |
 | `external-relationship` | uwaga | relacja z celem zewnętrznym (obraz, szablon, dane); nigdy nie jest pobierana |

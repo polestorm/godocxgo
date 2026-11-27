@@ -13,6 +13,7 @@
 | bezpieczeństwo | `TestSafeByDefault`, `TestHostileArchives` | limity archiwum i XML, relacje zewnętrzne nie pobierane, makra i OLE zgłaszane |
 | powtarzalność | `TestDeterministic` | wiele przebiegów, te same bajty |
 | archiwum | `TestZipCorpus` (`internal/opc`) | każdy dokument Worda z `testdata/` przez `zipreader` ściśle i z opcjami warstwy OPC, obok `archive/zip`; odstępstwa zgodne z `results/zip-corpus.tsv` (K8 `gozipgo`) |
+| pakiet | `TestOPCCorpus` (`internal/opc`), `TestReadCorpus` (`docx`) | każdy dokument czytany jako archiwum: typy zawartości, relacje, treść każdej części, część główna, właściwości, straty pakietu; odstępstwa zgodne z `results/opc-corpus.tsv` i `results/read-corpus.tsv` |
 | odporność | fuzzery z `fuzzing.md`, kampanie przez `tools/fuzz` | dowolne archiwum i części XML: bez paniki, czas i pamięć ograniczone (K5) |
 | przypadki minimalne | `internal/docxtest` | dokument z kilku wierszy XML, powtarzalny co do bajta: wejście testów wymagań i fuzzerów |
 | wydajność | `BenchmarkCorpus` | K7 |
@@ -67,3 +68,19 @@ dokument nie ma wzorca, wiersz podaje same liczby pandoc (stan z etapu 0: 23 dok
 (`raw-html`), adresy odnośników i obrazów ze schematem spoza `http`, `https`, `mailto`, `tel` (`scheme-not-allowed`;
 adres względny jest dozwolony), błąd renderowania (`render-failed`) i dwa renderowania o różnych bajtach
 (`render-unstable`). Kod wyjścia 1 przy pierwszym znalezisku.
+
+## Pakiet: czy warstwa OPC i `Read` czytają korpus (etap 1)
+
+`go test ./internal/opc -run TestOPCCorpus -v` i `go test ./docx -run TestReadCorpus -v` (po pobraniu zestawów; bez
+nich testy sprawdzają korpus własny). Pierwszy otwiera każdy dokument, który `zipreader` czyta z opcjami warstwy
+pakietu, czyta relacje pakietu i każdej części oraz treść każdej części do końca; drugi woła `docx.Read` na każdym
+pliku. Surowe wyniki: `results/opc-corpus.tsv` (błędy i uwagi pakietu), `results/read-corpus.tsv` (błędy, odmiana
+Strict, liczby strat pakietu według kodu); odtwarzane przez `-update-opc-corpus` i `-update-read-corpus`.
+
+| Data | Commit | Pliki | Czytane jako archiwum | Pakiet otwarty w całości | `Read` bez błędu | w tym Strict | Straty pakietu (wpisy) |
+|---|---|---|---|---|---|---|---|
+| 2026-11-27 | etap 1 | 3126 | 3098 | 3096 | 3096 | 67 | `embedded-object-dropped` 828, `external-relationship` 140, `part-without-content-type` 40, `zip-relaxed` 26, `macros-dropped` 7 |
+
+Dwa pakiety nieotwarte to pliki OpenDocument z rozszerzeniem `.docx` (`differences.md`). Największy dokument korpusu
+(norma ECMA-376, część 4) ma 1842 wpisy, część o rozmiarze 61 MB i 112 MB treści łącznie; limity domyślne (10 000
+wpisów, 256 MiB, 1 GiB) zostawiają zapas co najmniej czterokrotny.

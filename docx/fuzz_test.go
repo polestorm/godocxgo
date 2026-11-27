@@ -1,0 +1,47 @@
+package docx
+
+import (
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"testing"
+
+	"github.com/polestorm/godocxgo/internal/docxtest"
+	"github.com/polestorm/gozipgo/zipreader"
+)
+
+// FuzzRead podaje dowolne bajty jako dokument (docs/fuzzing.md). Niezmienniki: bez paniki; błąd to *Error albo
+// *zipreader.Error; drugi odczyt tych samych bajtów daje ten sam dokument, te same straty i ten sam błąd.
+// REQ: SAFE-002
+func FuzzRead(f *testing.F) {
+	f.Add(docxtest.Document(docxtest.Paragraph("a")))
+	f.Add(docxtest.Package(contentTypes(wordType, ""),
+		rels("_rels/.rels", `<Relationship Id="rId1" Type="`+relOfficeDocument+`" Target="word/document.xml"/>`+
+			`<Relationship Id="rId2" Type="`+relCoreProps+`" Target="docProps/core.xml"/>`),
+		docxtest.Part{Name: "word/document.xml", Content: docxtest.DocumentXML("")},
+		rels("word/_rels/document.xml.rels", `<Relationship Id="rId1" Type="`+relPrefix+`image" Target="http://example.org/a.png" TargetMode="External"/>`),
+		docxtest.Part{Name: "docProps/core.xml", Content: `<a xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>t</dc:title></a>`}))
+	files, _ := filepath.Glob(filepath.Join(corpusRoot, "corpus", "*", "*.doc[xm]"))
+	for _, p := range files {
+		if b, err := os.ReadFile(p); err == nil && len(b) < 64<<10 {
+			f.Add(b)
+		}
+	}
+	f.Fuzz(func(t *testing.T, data []byte) {
+		doc, losses, err := read(data)
+		if err != nil {
+			var de *Error
+			var ze *zipreader.Error
+			if !errors.As(err, &de) && !errors.As(err, &ze) {
+				t.Fatalf("błąd spoza katalogu: %v", err)
+			}
+		}
+		doc2, losses2, err2 := read(data)
+		if fmt.Sprint(doc, losses, err) != fmt.Sprint(doc2, losses2, err2) {
+			if doc == nil || doc2 == nil || *doc != *doc2 || fmt.Sprint(losses, err) != fmt.Sprint(losses2, err2) {
+				t.Fatal("drugi odczyt dał inny wynik")
+			}
+		}
+	})
+}

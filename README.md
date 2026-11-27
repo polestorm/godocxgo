@@ -5,8 +5,8 @@ canonical form, with a report of everything that could not be carried over. No c
 dependencies outside the Go standard library are two modules of the same family, which have none themselves:
 [goxmlgo](https://github.com/polestorm/goxmlgo) (XML) and [gozipgo](https://github.com/polestorm/gozipgo) (ZIP).
 
-Status: in development; the groundwork (corpus, element inventory, loss codes, tools) is done and the reader is
-next. The first release reads DOCX; writing (filling in and changing existing documents, then creating new ones) is
+Status: in development. `docx.Read` opens the package, reads the document properties and reports what the package
+holds that will not be carried over; the document body is next ([plan](docs/roadmap.md)). The first release reads DOCX; writing (filling in and changing existing documents, then creating new ones) is
 planned after it.
 
 Planned API:
@@ -22,7 +22,7 @@ md, assets, more := mdwriter.Write(doc, mdwriter.Options{   // canonical Markdow
 	ImageTarget: func(a docx.Asset) string { return "asset:" + a.SHA256 },
 })
 for _, l := range append(losses, more...) {
-	fmt.Println(l.Code, l.Part, l.Path, l.Text) // e.g. table-merged-cells word/document.xml /body/tbl[3] "…"
+	fmt.Println(l.Code, l.Part, l.Detail) // e.g. embedded-object-dropped /word/embeddings/oleObject1.bin oleObject
 }
 ```
 
@@ -36,6 +36,8 @@ Goals:
   its location;
 - **safe by default**: limits on archive size, entry count, compression ratio and depth; external relationships
   (linked images, remote templates) are never fetched.
+
+Error codes: [docs/errors.md](docs/errors.md). Loss codes: [docs/losses.md](docs/losses.md).
 
 Not in scope: rendering DOCX faithfully (layout, pages, fonts), the binary `.doc` format.
 

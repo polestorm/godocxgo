@@ -35,7 +35,7 @@ commicie o tym samym kodzie biblioteki.
 | Fuzzer | Pakiet | Niezmiennik | Od etapu |
 |---|---|---|---|
 | `FuzzZipPackage` | `internal/opc` | bez paniki; wynik to odczyt wszystkich wpisów albo błąd `zipreader` ze stałym kodem; archiwum czytane ściśle jest czytane także z opcjami warstwy OPC | 0 |
-| `FuzzRead` | `docx` | bez paniki; czas i pamięć ograniczone limitami; każdy błąd ma stały kod; ten sam plik daje ten sam model i raport strat | 2 (plan) |
+| `FuzzRead` | `docx` | bez paniki; błąd to `*docx.Error` albo `*zipreader.Error`; drugi odczyt tych samych bajtów daje ten sam dokument, te same straty i ten sam błąd | 1 |
 | `FuzzWrite` | `mdwriter` | Markdown z dowolnego modelu jest w postaci kanonicznej i nie zawiera surowego HTML | 6 (plan) |
 
 Wejścia startowe: dokumenty minimalne z `internal/docxtest` i korpus własny (`testdata/corpus`).

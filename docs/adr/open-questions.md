@@ -19,3 +19,7 @@
    (`testdata/sources.json`, `tools/fetch`); do repozytorium trafiają tylko zbiory, których licencja pozwala na
    publikację i których rozmiar oraz metadane tego nie wykluczają, na dziś żaden (`testdata/README.md`). Pliki testowe
    z repozytoriów innych czytników DOCX to dane, nie kod: wolno ich używać.
+8. **Części, których nie czytamy.** Motyw, ustawienia, tabela krojów, `customXml`, miniatura: zgłaszać każdą jako
+   `part-not-read` (pełny raport, ale szum w każdym dokumencie), czy tylko części o typie spoza listy znanych?
+   Rekomendacja: lista znanych typów pomijanych bez wpisu (opisana w `docs/losses.md`), wpis tylko dla typu spoza
+   listy. Do rozstrzygnięcia w etapie 5, gdy lista części czytanych będzie pełna.

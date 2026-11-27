@@ -1,0 +1,40 @@
+# plik	wynik	uwagi
+fetched/apache-tika/testWORD_null_style.docx	ok	part-without-content-type /[trash]/0000.dat ; part-without-content-type /[trash]/0001.dat ; part-without-content-type /[trash]/0002.dat ; part-without-content-type /[trash]/0003.dat
+fetched/libreoffice/ooxmlexport/bnc780044_spacing.docx	ok	part-without-content-type /word/document.xml~ ; part-without-content-type /word/media/image4.png ; part-without-content-type /word/_rels/document.xml.rels~ ; part-without-content-type /word/styles.xml~
+fetched/libreoffice/ooxmlexport/bnc891663.docx	ok	part-without-content-type /word/media/image1.png
+fetched/libreoffice/ooxmlexport/docxopenhyperlinkbox.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlexport/fdo63053.docx	ok	part-without-content-type /docProps/core.xml~
+fetched/libreoffice/ooxmlexport/fdo70812.docx	ok	zip-relaxed /_rels/.rels AllowUnusedZip64; zip-relaxed /docProps/core.xml AllowUnusedZip64; zip-relaxed /docProps/app.xml AllowUnusedZip64; zip-relaxed /word/document.xml AllowUnusedZip64; zip-relaxed /word/styles.xml AllowUnusedZip64; zip-relaxed /word/fontTable.xml AllowUnusedZip64; zip-relaxed /word/header.xml AllowUnusedZip64; zip-relaxed /word/footer.xml AllowUnusedZip64; zip-relaxed /word/settings.xml AllowUnusedZip64; zip-relaxed /word/_rels/document.xml.rels AllowUnusedZip64; zip-relaxed /[Content_Types].xml AllowUnusedZip64
+fetched/libreoffice/ooxmlexport/hyperlinkshape.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlexport/rprchange_closed.docx	ok	part-without-content-type /word/document.xml~
+fetched/libreoffice/ooxmlexport/symbol_chicago_list.docx	ok	zip-relaxed /word/numbering.xml AllowVersionHostByte
+fetched/libreoffice/ooxmlexport/tdf119809.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlexport/tdf120511_eatenSection.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlexport/tdf121176.docx	ok	part-without-content-type /tdf116084.docx
+fetched/libreoffice/ooxmlexport/tdf121441.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlexport/tdf121658.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlexport/tdf121659_loseColumnBrNextToShape.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlexport/tdf121661.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlexport/tdf121663.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlexport/tdf121666_lostPage.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlexport/tdf121669_equalColumns.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlexport/tdf123355.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlexport/tdf123642.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlexport/tdf124384.docx	ok	part-without-content-type /.DS_Store
+fetched/libreoffice/ooxmlexport/tdf125546.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlexport/tdf125894.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlexport/tdf127741.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlexport/tdf127814.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlexport/tdf128245.docx	ok	zip-relaxed /_rels/.rels AllowUnusedZip64; zip-relaxed /docProps/core.xml AllowUnusedZip64; zip-relaxed /docProps/app.xml AllowUnusedZip64; zip-relaxed /word/document.xml AllowUnusedZip64; zip-relaxed /word/styles.xml AllowUnusedZip64; zip-relaxed /word/fontTable.xml AllowUnusedZip64; zip-relaxed /word/numbering.xml AllowUnusedZip64; zip-relaxed /word/theme/theme1.xml AllowUnusedZip64; zip-relaxed /word/header1.xml AllowUnusedZip64; zip-relaxed /word/footer1.xml AllowUnusedZip64; zip-relaxed /word/settings.xml AllowUnusedZip64; zip-relaxed /word/_rels/document.xml.rels AllowUnusedZip64; zip-relaxed /[Content_Types].xml AllowUnusedZip64
+fetched/libreoffice/ooxmlexport/tdf142700.docx	ok	part-without-content-type /word/.document.xml.swp ; part-without-content-type /word/document.xml.tmp
+fetched/libreoffice/ooxmlexport/tdf143583_emptyParaAtEndOfFootnote.docx	ok	part-without-content-type /8980.xml
+fetched/libreoffice/ooxmlexport/tdf153255.docx	ok	part-without-content-type /tdf152203.docx
+fetched/libreoffice/ooxmlexport/tdf159158_zOrder_headerBehind2.docx	ok	part-without-content-type /word/media/image2.jpg
+fetched/libreoffice/ooxmlexport/tdf164835_nonDummyLineHeight.docx	ok	part-without-content-type /word/media/image1.jpg
+fetched/libreoffice/ooxmlexport/tdf171025_pageAfter.docx	opc-no-content-types :0:0	
+fetched/libreoffice/ooxmlexport/tdf171038_pageAfter.docx	opc-no-content-types :0:0	
+fetched/libreoffice/ooxmlimport/n764745-alignment.docx	ok	part-without-content-type /word/media/image1.png
+fetched/libreoffice/ooxmlimport/n773061.docx	ok	part-without-content-type /word/header1.xml~
+fetched/libreoffice/ooxmlimport/tdf101627.docx	ok	zip-relaxed /word/document.xml AllowVersionHostByte
+fetched/libreoffice/ooxmlimport/tdf121440.docx	ok	part-without-content-type /[trash]/0000.dat
+fetched/libreoffice/ooxmlimport/tdf122224.docx	ok	part-without-content-type /[trash]/0000.dat

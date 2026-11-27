@@ -5,7 +5,7 @@ Szacunki z 2026-11-26, w godzinach pracy z asystentem. Kryteria zakończenia ca�
 | Etap | Zakres | Szacunek | Stan |
 |---|---|---|---|
 | 0 | infrastruktura: korpus i jego opis (pytanie 1), generator minimalnych dokumentów, inwentarz elementów ze schematów ECMA-376, katalog kodów strat (`docs/losses.md`), test pokrycia wymagań, szkielet fuzzingu, `tools/compare` (pandoc), `tools/check` (`gomdgo`) | 5–8 h | zrobione 2026-11-27; zostały warianty korpusu z Google Docs i WPS oraz trzy elementy korpusu robione ręcznie (`testdata/README.md`) |
-| 1 | (po `goxmlgo` v0.2.0 i `gozipgo` v0.1.0; ADR 0002, 0003) pakiet OPC (`internal/opc`): archiwum przez `gozipgo` z limitami, `[Content_Types].xml`, relacje, część główna, tryby Strict i Transitional, metadane `docProps`, wykrywanie makr, OLE i relacji zewnętrznych | 4–6 h | — |
+| 1 | (po `goxmlgo` v0.2.0 i `gozipgo` v0.1.0; ADR 0002, 0003) pakiet OPC (`internal/opc`): archiwum przez `gozipgo` z limitami, `[Content_Types].xml`, relacje, część główna, tryby Strict i Transitional, metadane `docProps`, wykrywanie makr, OLE i relacji zewnętrznych | 4–6 h | zrobione 2026-11-27: 3096 z 3098 pakietów korpusu otwartych w całości (`docs/testing.md`) |
 | 2 | akapity i przebiegi: style z dziedziczeniem, formatowanie bezpośrednie, łączenie przebiegów, tekst akapitu, nagłówki (konspekt, wbudowane style), podziały, tabulatory, znaki specjalne, `w:sym`, pola, zakładki, odnośniki | 8–12 h | — |
 | 3 | numeracja i listy: `numbering.xml`, poziomy, wznawianie, listy wielopoziomowe, numerowane nagłówki | 6–9 h | — |
 | 4 | tabele: siatka, `gridSpan`, `vMerge`, tabele zagnieżdżone, komórki z wieloma akapitami; zapis GFM albo strata według opcji | 6–9 h | — |

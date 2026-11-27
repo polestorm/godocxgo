@@ -48,7 +48,9 @@ kolumnę „Stan” w `docs/roadmap.md`.
 - etapy w kolejności z `docs/roadmap.md`; etap 0 jest zrobiony (2026-11-27): inwentarz `requirements/inventory.tsv`
   (322 elementy, werdykt dopisuje etap, który element obsługuje), katalog `docs/losses.md`, testy całego repozytorium
   w `internal/project`, dokumenty minimalne z `internal/docxtest`, fuzzing przez `tools/fuzz` (`docs/fuzzing.md`),
-  `tools/compare` (pandoc) i `tools/check` (`gomdgo`); **następny krok: etap 1**;
+  `tools/compare` (pandoc) i `tools/check` (`gomdgo`). Etap 1 też jest zrobiony (2026-11-27): `internal/opc`
+  i `docx.Read` z faktami o pakiecie, właściwościami i stratami pakietu; kody błędów w `docs/errors.md`;
+  **następny krok: etap 2** (akapity i przebiegi);
 - korpus własny buduje generator `tools/corpus` (Word przez automatyzację, treść wymyślona, kontrola danych
   osobowych `check-privacy.sh` przed każdym commitem korpusu); zestawy publiczne pobiera `tools/fetch` według
   `testdata/sources.json` do `testdata/fetched/` (poza repozytorium); pandoc i LibreOffice są zainstalowane lokalnie;
