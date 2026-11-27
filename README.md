@@ -11,7 +11,7 @@ numbers and bullets of lists and numbered headings, counted the way Word shows t
 and tables inside cells; it reports everything else with its place in the file. Images, notes, comments, tracked
 changes and the Markdown writer are next
 ([plan](docs/roadmap.md)). The first release reads DOCX; writing (filling in and changing existing documents, then creating new ones) is
-planned after it.
+planned after it. Requires Go 1.26 or newer.
 
 Planned API:
 

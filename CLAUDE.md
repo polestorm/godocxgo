@@ -72,6 +72,8 @@ Zasady:
 - **czysty rodowód** (`docs/provenance.md`): piszemy z ECMA-376 i z otwartych specyfikacji Microsoft. Nie czytaj, nie
   kopiuj i nie przenoś kodu konwerterów i czytników DOCX (pandoc, mammoth, docx4j, Apache POI, python-docx, LibreOffice,
   unioffice, gooxml, nguyenthenguyen/docx, fumiama/go-docx i podobnych). Wolno uruchamiać je jako czarną skrzynkę;
+- **Go 1.26 albo nowsze** (decyzja właściciela z 2026-11-27; starszych wersji, w tym 1.22, nie wspieramy): `go 1.26`
+  we wszystkich `go.mod`, wolno używać biblioteki standardowej i języka z tej wersji;
 - **zero cgo, zależności tylko z rodziny**: jedyne wiersze `require` w `go.mod` w katalogu głównym to
   `github.com/polestorm/goxmlgo` (XML, ADR 0002) i `github.com/polestorm/gozipgo` (ZIP, ADR 0003), oba bez dalszych
   zależności. XML czytamy przez `xmlreader`, nie przez `encoding/xml`; archiwum przez `zipreader`, nie przez
