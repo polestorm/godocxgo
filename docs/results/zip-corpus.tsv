@@ -1,0 +1,33 @@
+# plik	zipreader ściśle	zipreader z opcjami OPC	archive/zip
+fetched/apache-poi/bug53475-password-is-pass.docx	zip-no-directory-end entry=-1 offset=29696	zip-no-directory-end entry=-1 offset=29696	fails
+fetched/apache-poi/bug53475-password-is-solrcell.docx	zip-no-directory-end entry=-1 offset=33792	zip-no-directory-end entry=-1 offset=33792	fails
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIFuzzer-6709287337197568.docx	zip-directory-out-of-bounds entry=-1 offset=12610	zip-directory-out-of-bounds entry=-1 offset=12610	fails
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-4791943399604224.docx	zip-trailing-data entry=-1 offset=15931	zip-trailing-data entry=-1 offset=15931	fails
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-4959857092198400.docx	zip-directory-out-of-bounds entry=-1 offset=50896	zip-directory-out-of-bounds entry=-1 offset=50896	fails
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-4961551840247808.docx	zip-no-directory-end entry=-1 offset=35568	zip-no-directory-end entry=-1 offset=35568	fails
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-5166796835258368.docx	zip-directory-out-of-bounds entry=-1 offset=12868	zip-directory-out-of-bounds entry=-1 offset=12868	fails
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-5313273089884160.docx	zip-no-directory-end entry=-1 offset=4764	zip-no-directory-end entry=-1 offset=4764	fails
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-5564805011079168.docx	zip-no-directory-end entry=-1 offset=34995	zip-no-directory-end entry=-1 offset=34995	fails
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-5569740188549120.docx	zip-no-directory-end entry=-1 offset=6043	zip-no-directory-end entry=-1 offset=6043	fails
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6061520554164224.docx	zip-no-directory-end entry=-1 offset=7789	zip-no-directory-end entry=-1 offset=7789	fails
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6120975439364096.docx	zip-directory-out-of-bounds entry=-1 offset=43736	zip-directory-out-of-bounds entry=-1 offset=43736	fails
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6442791109263360.docx	zip-directory-out-of-bounds entry=-1 offset=4919	zip-directory-out-of-bounds entry=-1 offset=4919	fails
+fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6733884933668864.docx	zip-local-header-mismatch entry=13 offset=11822	zip-local-header-mismatch entry=13 offset=11822	opens
+fetched/apache-poi/cpansearch.perl.org_src_tobyink_acme-rundoc-0.001_word-lib_hello_world.docm	zip-no-directory-end entry=-1 offset=9216	zip-no-directory-end entry=-1 offset=9216	fails
+fetched/apache-poi/crash-517626e815e0afa9decd0ebb6d1dee63fb9907dd.docx	zip-no-directory-end entry=-1 offset=7789	zip-no-directory-end entry=-1 offset=7789	fails
+fetched/apache-poi/truncated62886.docx	zip-no-directory-end entry=-1 offset=19785	zip-no-directory-end entry=-1 offset=19785	fails
+fetched/apache-poi/unicode-path.docx	name-unicode-path entry=4 offset=5186	name-unicode-path entry=4 offset=5186	ok
+fetched/apache-tika/casing/protected_normal_case.docx	zip-no-directory-end entry=-1 offset=17920	zip-no-directory-end entry=-1 offset=17920	fails
+fetched/apache-tika/casing/protected_upper_case.docx	zip-no-directory-end entry=-1 offset=17920	zip-no-directory-end entry=-1 offset=17920	fails
+fetched/apache-tika/testWORD_protected_passtika.docx	zip-no-directory-end entry=-1 offset=14336	zip-no-directory-end entry=-1 offset=14336	fails
+fetched/apache-tika/testWORD_truncated.docx	zip-no-directory-end entry=-1 offset=763	zip-no-directory-end entry=-1 offset=763	fails
+fetched/libreoffice/ooxmlexport/Encrypted_LO_Standard_abc.docx	zip-no-directory-end entry=-1 offset=7680	zip-no-directory-end entry=-1 offset=7680	fails
+fetched/libreoffice/ooxmlexport/Encrypted_MSO2007_abc.docx	zip-no-directory-end entry=-1 offset=18432	zip-no-directory-end entry=-1 offset=18432	fails
+fetched/libreoffice/ooxmlexport/Encrypted_MSO2010_abc.docx	zip-no-directory-end entry=-1 offset=19456	zip-no-directory-end entry=-1 offset=19456	fails
+fetched/libreoffice/ooxmlexport/Encrypted_MSO2013_abc.docx	zip-no-directory-end entry=-1 offset=17920	zip-no-directory-end entry=-1 offset=17920	fails
+fetched/libreoffice/ooxmlexport/fdo70812.docx	zip64-inconsistent entry=0 offset=0	ok	ok
+fetched/libreoffice/ooxmlexport/symbol_chicago_list.docx	unsupported-version entry=8 offset=3277	ok	ok
+fetched/libreoffice/ooxmlexport/tdf128245.docx	zip64-inconsistent entry=0 offset=0	ok	ok
+fetched/libreoffice/ooxmlimport/tdf101627.docx	unsupported-version entry=8 offset=5104	ok	ok
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/protected/document with password.docx	zip-no-directory-end entry=-1 offset=19968	zip-no-directory-end entry=-1 offset=19968	fails
+fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/unable to normalized/document with password.docx	zip-no-directory-end entry=-1 offset=19968	zip-no-directory-end entry=-1 offset=19968	fails
