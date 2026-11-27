@@ -1,0 +1,35 @@
+document conformance=transitional
+metadata {Title:Zażółć gęślą jaźń Subject:Polskie znaki wszędzie Creator:Autor Testowy Keywords:żółć; gęśl; jaźń Description: Category: ContentStatus: Language: LastModifiedBy:Autor Testowy Revision:1 Created:2026-11-27T09:57:00Z Modified:2026-11-27T09:57:00Z Application:Microsoft Office Word AppVersion:16.0000 Company: DocumentTemplate:Normal.dotm}
+p style=Tytu name="Title" @2:2574
+  text "Zażółć gęślą jaźń — ZAŻÓŁĆ GĘŚLĄ JAŹŃ"
+p style=Normalny name="Normal" @2:2791
+  text "Pchnąć w tę łódź jeża lub ośm skrzyń fig."
+p style=Wanauwaga name="Ważna uwaga — żółć" @2:2973
+  text "Akapit w stylu o polskiej nazwie." [b]
+p style=Nagwekwasnyczcy name="Nagłówek własny łączący" heading=2 @2:3191
+  text "Nagłówek w stylu pochodnym od Nagłówka 2"
+p style=Normalny name="Normal" @2:3422
+  text "Zwykły tekst, a potem "
+  text "znaki w stylu znakowym i znowu zwykły." [i style=Wyrnienierda]
+p style=Normalny name="Normal" @2:3775
+  text "Znaki niełamiące: 10\u00a0kg, art.\u00a05, biało‑czerwony, prze\u00adniesienie, wąska spacja 5\u202f%."
+p style=Normalny name="Normal" @2:4219
+  text "Ligatury zapisane znakami: ﬁlm, ﬂota, oﬃce; cudzysłowy „polskie” i »francuskie«; myślnik — półpauza – wielokropek…"
+p style=Normalny name="Normal" @2:5750
+  text "Inne pisma: Ελληνικά, Кирилиця, 日本語, עברית, emoji 🙂 i znak spoza BMP 𝔘."
+p style=Normalny name="Normal" @2:6607
+  sym font="Wingdings" char=F0FC
+  text " znak z czcionki Wingdings."
+p style=Normalny name="Normal" @2:6848
+  bookmark "Zakładka_żółć_ąę"
+  text "Tekst z zakładką o polskiej nazwie."
+p style=Normalny name="Normal" @2:7102
+  text "Odsyłacz do zakładki: "
+  link anchor="Zakładka_żółć_ąę"
+    text "przejdź do zakładki" [u style=Hipercze]
+p style=Normalny name="Normal" @2:7439
+  text "Adres z polskimi znakami: "
+  link url="https://example.com/zażółć/gęślą?jaźń=tak"
+    text "example.com/zażółć" [u style=Hipercze]
+p style=Normalny name="Normal" @2:7763
+p style=Normalny name="Normal" @2:11109

@@ -1,0 +1,11 @@
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[1]/w:r[1]/w:drawing[1]	2:2758	w:drawing
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[1]	2:3686	w:tbl
+unknown-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[6]/m:oMath[1]	2:8500	m:oMath http://schemas.openxmlformats.org/officeDocument/2006/math
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[6]/w:r[1]/mc:AlternateContent[1]/mc:Fallback[1]/w:pict[1]	2:11359	w:pict
+alternate-content-fallback	/word/document.xml	/w:document[1]/w:body[1]/w:p[6]/w:r[1]/mc:AlternateContent[1]	2:9620	requires wps
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[11]/w:r[1]/mc:AlternateContent[1]/mc:Fallback[1]/w:pict[1]	2:17795	w:pict
+alternate-content-fallback	/word/document.xml	/w:document[1]/w:body[1]/w:p[11]/w:r[1]/mc:AlternateContent[1]	2:15827	requires wps
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[19]/w:pPr[1]/w:sectPr[1]	2:23498	w:sectPr
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[22]/w:pPr[1]/w:sectPr[1]	2:24593	w:sectPr
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[28]/w:r[1]/w:pict[1]	2:26697	w:pict
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:sectPr[1]	2:27380	w:sectPr

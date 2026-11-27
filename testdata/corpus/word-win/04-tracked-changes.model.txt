@@ -1,0 +1,23 @@
+document conformance=transitional
+metadata {Title: Subject: Creator:Autor Testowy Keywords: Description: Category: ContentStatus: Language: LastModifiedBy:Anna Przykładowa Revision:1 Created:2026-11-27T09:57:00Z Modified:2026-11-27T09:57:00Z Application:Microsoft Office Word AppVersion:16.0000 Company: DocumentTemplate:Normal.dotm}
+p style=Tytu name="Title" @2:2574
+  text "Instrukcja przyjmowania dostaw"
+p style=Normalny name="Normal" @2:3172
+  text "Dostawy przyjmuje magazynier w godzinach ."
+p style=Normalny name="Normal" @2:3733
+  text "Każdą dostawę porównuje się z zamówieniem i dokumentem przewozowym."
+p style=Normalny name="Normal" @2:4336
+  text "Towar uszkodzony odkłada się do strefy "
+  text "kwarantanny" [b]
+  text "."
+p style=Listanumerowana name="List Number" @2:4769
+  text "Sprawdź opakowania."
+p style=Listanumerowana name="List Number" @2:4979
+  text "Policz sztuki."
+p style=Listanumerowana name="List Number" @2:5184
+p style=Listanumerowana name="List Number" @2:5632
+  text "Podpisz dokument przewozowy."
+p style=Normalny name="Normal" @2:16299
+p style=Normalny name="Normal" @2:16777
+  text "Akapit końcowy."
+p style=Normalny name="Normal" @2:16933

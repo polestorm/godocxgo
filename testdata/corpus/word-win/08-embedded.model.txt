@@ -1,0 +1,10 @@
+document conformance=transitional
+metadata {Title: Subject: Creator:Autor Testowy Keywords: Description: Category: ContentStatus: Language: LastModifiedBy:Autor Testowy Revision:1 Created:2026-11-27T09:57:00Z Modified:2026-11-27T09:58:00Z Application:Microsoft Office Word AppVersion:16.0000 Company: DocumentTemplate:Normal.dotm}
+p style=Tytu name="Title" @2:2574
+  text "Obiekty osadzone"
+p style=Nagwek1 name="heading 1" heading=1 @2:2770
+  text "Wykres"
+p style=Normalny name="Normal" @2:2959
+p style=Normalny name="Normal" @2:3740
+  text "Koniec dokumentu."
+p style=Normalny name="Normal" @2:3898

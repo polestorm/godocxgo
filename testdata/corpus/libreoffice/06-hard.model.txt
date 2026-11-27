@@ -1,0 +1,69 @@
+document conformance=transitional
+metadata {Title: Subject: Creator:Autor Testowy Keywords: Description: Category: ContentStatus: Language:pl-PL LastModifiedBy:Autor Testowy Revision:1 Created:2026-11-27T09:57:00Z Modified:2026-11-27T09:57:00Z Application:LibreOffice/26.8.3.1$MacOSX_AARCH64 LibreOffice_project/861effc5289d539f15c4c18d1ba8579ffd78728b AppVersion:15.0000 Company: DocumentTemplate:Normal.dotm}
+p style=Title name="Title" align=left @2:927
+  text "Dokument trudny"
+p style=Heading1 name="heading 1" heading=1 align=left @2:1712
+  text "Tabela zagnieżdżona"
+p style=Heading1 name="heading 1" heading=1 align=left @2:7407
+  text "Pole tekstowe"
+p style=Normal name="Normal" align=left @2:7526
+  text "Akapit, do którego zakotwiczono pole tekstowe."
+p style=Heading1 name="heading 1" heading=1 align=left @2:7676
+  text "Równanie"
+p style=Heading1 name="heading 1" heading=1 align=left @2:7790
+p style=Normal name="Normal" align=left @2:11953
+  text "Równanie w wierszu tekstu powyżej."
+p style=Heading1 name="heading 1" heading=1 align=left @2:12091
+  text "Kształt i grafika WordArt"
+p style=Normal name="Normal" align=left @2:12222
+  text "Akapit z kształtem."
+p style=Heading1 name="heading 1" heading=1 align=left @2:12345
+  text "SmartArt"
+p style=Heading1 name="heading 1" heading=1 align=left @2:12459
+p style=Heading1 name="heading 1" heading=1 align=left @2:15077
+  text "Pola"
+p style=Normal name="Normal" align=left @2:15187
+  text "Data utworzenia: "
+  field "CREATEDATE \\@\"yyyy\\-MM\\-dd\""
+    text "2026-11-27"
+p style=Normal name="Normal" align=left @2:15681
+  text "Liczba stron: "
+  field "NUMPAGES"
+    text "3"
+p style=Normal name="Normal" align=left @2:16134
+  text "Pole z błędem: "
+  field "REF NieMaTakiejZakladki \\h"
+    text "Error: Reference source not found"
+p style=Normal name="Normal" align=left @2:16638
+  text "Symbol przez pole: "
+  sym font="Aptos" char=03A9
+p style=Heading1 name="heading 1" heading=1 align=left @2:16888
+  text "Sekcje i kolumny"
+p style=Normal name="Normal" align=left @2:17010
+  text "Tekst przed podziałem sekcji."
+p style=Normal name="Normal" align=left @2:17143
+p style=Normal name="Normal" align=left @2:17798
+  text "Tekst w dwóch kolumnach. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."
+p style=Normal name="Normal" align=left @2:18006
+  break column
+  text "Druga kolumna."
+p style=Normal name="Normal" align=left @2:18197
+p style=Normal name="Normal" align=left @2:18612
+  text "Sekcja pozioma."
+p style=Heading1 name="heading 1" heading=1 align=left @2:18731
+  text "Ramka, inicjał i tekst ukryty"
+p style=Normal name="Normal" align=left @2:18866
+  text "Tekst widoczny, "
+  text "tekst ukryty, " [hidden]
+  text "znowu widoczny. "
+  text "Kapitaliki" [smallcaps]
+  text " i "
+  text "wersaliki z atrybutu" [caps]
+  text "."
+p style=Normal name="Normal" align=left @2:19390
+  text "Akapit z inicjałem wpuszczonym na trzy wiersze, żeby sprawdzić ramkę tekstu w akapicie."
+p style=Normal name="Normal" align=left @2:19618
+p style=Normal name="Normal" align=left @2:20935
+p style=Normal name="Normal" align=left @2:21028
+  text "Koniec dokumentu."
+p style=Normal name="Normal" align=left @2:21149

@@ -2,7 +2,6 @@ package docx
 
 import (
 	"errors"
-	"fmt"
 	"os"
 	"path/filepath"
 	"testing"
@@ -38,10 +37,11 @@ func FuzzRead(f *testing.F) {
 			}
 		}
 		doc2, losses2, err2 := read(data)
-		if fmt.Sprint(doc, losses, err) != fmt.Sprint(doc2, losses2, err2) {
-			if doc == nil || doc2 == nil || *doc != *doc2 || fmt.Sprint(losses, err) != fmt.Sprint(losses2, err2) {
-				t.Fatal("drugi odczyt dał inny wynik")
-			}
+		if (err == nil) != (err2 == nil) || err != nil && err.Error() != err2.Error() {
+			t.Fatalf("drugi odczyt dał inny błąd: %v, %v", err, err2)
+		}
+		if err == nil && (dump(doc) != dump(doc2) || dumpLosses(losses) != dumpLosses(losses2)) {
+			t.Fatal("drugi odczyt dał inny wynik")
 		}
 	})
 }

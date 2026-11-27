@@ -6,8 +6,8 @@
 |---|---|---|
 | inwentarz | `TestElementInventory` (`internal/project`), `requirements/inventory.tsv` | każdy element ze schematów ECMA-376 dopuszczalny w treści ma werdykt: obsługę z wymaganiem albo kod straty z `losses.md` (K1); lista zgodna ze schematami, gdy są pobrane |
 | wymagania | `requirements/*.md`, `TestRequirementsCovered` (`internal/project`) | każde wymaganie ma test albo plik korpusu; każde `REQ:` wskazuje istniejące wymaganie |
-| korpus | `testdata/corpus/*.docx` + `*.md` + `*.losses.json`, `TestCorpus` | wzorcowy Markdown i raport strat co do bajta; zmiana wzorca przez `go test -update` i przegląd różnicy |
-| model | `testdata/corpus/*.model.json` | zrzut modelu dokumentu (tekst akapitów, tabele ze scaleniami, kontrolki treści) dla odbiorców modelu |
+| korpus | `testdata/corpus/*/*.model.txt` i `*.losses.txt` obok dokumentów, `TestCorpus` (`docx`) | wzorcowy zrzut modelu (jeden węzeł w wierszu) i raport strat co do bajta; zmiana wzorca przez `go test ./docx -run TestCorpus -update` i przegląd różnicy. Wzorcowy Markdown (`*.md`) dojdzie z etapem 6 |
+| inwentarz a kod | `TestElementTables` (`docx`) | tabele elementów, którymi kieruje się czytnik, zgadzają się z werdyktami inwentarza |
 | różnicowe | `tools/compare` (osobny moduł) | wzorce korpusu i wynik pandoc (`-t gfm`) rozłożone na bloki; udział tekstu i struktury, lista różnic (K3) |
 | zgodność wyjścia | `tools/check` (osobny moduł) | Markdown przez `gomdgo`: bez surowego HTML, adresy tylko z listy schematów, renderowanie bez błędu i stabilne (K6) |
 | bezpieczeństwo | `TestSafeByDefault`, `TestHostileArchives` | limity archiwum i XML, relacje zewnętrzne nie pobierane, makra i OLE zgłaszane |
@@ -23,6 +23,7 @@
 | Data | Commit | Inwentarz (obsłużone + straty / wszystkie) | Korpus | Zgodność z pandoc | Uwagi |
 |---|---|---|---|---|---|
 | 2026-11-27 | etap 0 | 0 + 0 / 322 (wszystkie bez werdyktu) | 23 dokumenty, wzorców jeszcze brak | — (pandoc 3.14: `results/compare-pandoc.tsv`) | inwentarz ze schematów ECMA-376 wyd. 5, część 4 |
+| 2026-11-27 | etap 2 | 77 + 0 / 322 (16 dalszych częściowo) | 23 dokumenty: model i raport strat zgodne ze wzorcami | — (wzorców Markdown jeszcze brak) | akapity, przebiegi, style, pola, odnośniki |
 
 ## Archiwum: czy `gozipgo` czyta korpus (K8 `gozipgo`)
 
@@ -84,3 +85,19 @@ Strict, liczby strat pakietu według kodu); odtwarzane przez `-update-opc-corpus
 Dwa pakiety nieotwarte to pliki OpenDocument z rozszerzeniem `.docx` (`differences.md`). Największy dokument korpusu
 (norma ECMA-376, część 4) ma 1842 wpisy, część o rozmiarze 61 MB i 112 MB treści łącznie; limity domyślne (10 000
 wpisów, 256 MiB, 1 GiB) zostawiają zapas co najmniej czterokrotny.
+
+## Treść: co czytnik przenosi, a co zgłasza (etap 2)
+
+`go test ./docx -run TestReadCorpus -v` wypisuje liczbę bloków i najczęstsze straty treści w całym korpusie (wiersze
+dziennika testu; do pliku wyników trafiają tylko straty pakietu, bo straty treści zmieniają się z każdym etapem).
+
+| Data | Commit | `Read` bez błędu | Bloki (akapity) | `unsupported-element` | `unknown-element` | `alternate-content-fallback` |
+|---|---|---|---|---|---|---|
+| 2026-11-27 | etap 2 | 3092 z 3126 | 203 776 | 98 072 | 514 | 522 |
+
+Najczęstsze elementy zgłaszane jako nieobsłużone, czyli kolejność prac następnych etapów: `w:numPr` 74 635 (etap 3),
+`w:tbl` 9313 (etap 4), `w:sectPr` 3599, `w:drawing` 1563, komentarze (`w:commentReference`, `w:commentRangeStart`,
+`w:commentRangeEnd`) 3814, `w:sdt` 1264, `w:pict` 990, zmiany śledzone (`w:ins`, `w:del`, `w:rPrChange`, `w:pPrChange`)
+1927, `w:footnoteReference` 521, `m:oMath` i `m:oMathPara` 512 (wszystkie etap 5).
+
+Cztery dokumenty, które etap 1 przyjmował, czytnik treści odrzuca błędem: `differences.md`.

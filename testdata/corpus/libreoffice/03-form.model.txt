@@ -1,0 +1,39 @@
+document conformance=transitional
+metadata {Title: Subject: Creator:Autor Testowy Keywords: Description: Category: ContentStatus: Language:pl-PL LastModifiedBy:Autor Testowy Revision:1 Created:2026-11-27T09:57:00Z Modified:2026-11-27T09:57:00Z Application:LibreOffice/26.8.3.1$MacOSX_AARCH64 LibreOffice_project/861effc5289d539f15c4c18d1ba8579ffd78728b AppVersion:15.0000 Company: DocumentTemplate:Normal.dotm}
+p style=Title name="Title" align=left @2:927
+  text "Karta przeglądu urządzenia"
+p style=Normal name="Normal" align=left @2:1056
+  text "Nazwa urządzenia: [[Nazwa urzą"
+  text "dzenia | te" [b]
+  text "xt | wymagane]]"
+p style=Normal name="Normal" align=left @2:1296
+  text "Data przeglądu: [["
+  text "Data" [i]
+  text " | date | wymagane]]"
+p style=Normal name="Normal" align=left @2:21130
+p style=Normal name="Normal" align=left @2:21223
+  text "Ocena końcowa: "
+p style=Normal name="Normal" align=left @2:21889
+  text "Rodzaj przeglądu: "
+p style=Normal name="Normal" align=left @2:22524
+  text "Następny przegląd: "
+p style=Normal name="Normal" align=left @2:23081
+  text "Wykonał: "
+p style=Normal name="Normal" align=left @2:23519
+  text "Zatwierdził (puste pole): "
+p style=Normal name="Normal" align=left @2:24073
+  text "Uwagi dodatkowe:"
+p style=Normal name="Normal" align=left @2:24193
+p style=Normal name="Normal" align=left @2:24589
+  text "Pole starszego typu: "
+  bookmark "PoleTekstowe_Copy_1"
+  field "FORMTEXT"
+    text "\u2002\u2002\u2002\u2002\u2002"
+  text " zaznaczenie: "
+  field "FORMCHECKBOX"
+    bookmark "PoleWyboru_Copy_1"
+    bookmark "PoleWyboru"
+    bookmark "PoleWyboru"
+p style=Normal name="Normal" align=left @2:25995
+  text "Podpis: ........................................    Data: ...................."
+p style=Normal name="Normal" align=left @2:26177

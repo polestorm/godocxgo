@@ -55,3 +55,17 @@ zaszyfrowanych hasłem i jeden plik w formacie `.doc`), `Read` zgłasza teraz ko
 Przyjmowane z uwagą, choć norma tego nie przewiduje: 33 dokumenty mają wpisy bez typu zawartości (pozostałości edytorów
 `document.xml~`, `.DS_Store`, katalog `[trash]`, obrazy bez wpisu `Default`); każdy taki wpis to
 `part-without-content-type`, a wpis zostaje dostępny, bo może na niego wskazywać relacja.
+
+## Treść: dokumenty odrzucane przy czytaniu części głównej
+
+Stan z 2026-11-27 (`results/read-corpus.tsv`). Wszystkie cztery to pliki testowe zbudowane po to, żeby sprawdzić
+zachowanie programu wobec złego wejścia:
+
+| Dokument | Kod | Przyczyna |
+|---|---|---|
+| `apache-poi/ExternalEntityInText.docx` | `opc-doctype` | część główna z deklaracją DOCTYPE i encją zewnętrzną (próba XXE) |
+| `apache-poi/deep-table-cell.docx` | `limit-depth` | tabele zagnieżdżone głębiej, niż pozwala limit czytnika XML |
+| `libreoffice/ooxmlimport/math-malformed_xml.docx` | `wfc-element-type-match` | część główna nie jest poprawnym XML (LibreOffice otwiera ją w trybie naprawy) |
+| `libreoffice/ooxmlimport/tdf165348_broken_package.docx` | `wfc-unique-att-spec` | atrybut powtórzony w znaczniku; jak wyżej |
+
+Naprawiania uszkodzonych dokumentów nie ma w zakresie: błąd ma stały kod, część i miejsce.

@@ -1,0 +1,119 @@
+package docx
+
+import (
+	"fmt"
+	"strings"
+)
+
+// dump zapisuje model dokumentu jako tekst, jeden węzeł w wierszu: postać wzorców korpusu (*.model.txt) i sposób
+// porównywania dokumentów w testach.
+func dump(doc *Document) string {
+	var b strings.Builder
+	fmt.Fprintf(&b, "document conformance=%s", doc.Conformance)
+	if doc.MacroEnabled {
+		b.WriteString(" macros")
+	}
+	if doc.Template {
+		b.WriteString(" template")
+	}
+	b.WriteByte('\n')
+	if doc.Metadata != (Metadata{}) {
+		fmt.Fprintf(&b, "metadata %+v\n", doc.Metadata)
+	}
+	for _, block := range doc.Body {
+		switch block := block.(type) {
+		case *Paragraph:
+			b.WriteString("p")
+			if block.Style != "" {
+				fmt.Fprintf(&b, " style=%s name=%q", block.Style, block.StyleName)
+			}
+			if block.HeadingLevel > 0 {
+				fmt.Fprintf(&b, " heading=%d", block.HeadingLevel)
+			}
+			if block.Alignment != "" {
+				fmt.Fprintf(&b, " align=%s", block.Alignment)
+			}
+			if block.PageBreakBefore {
+				b.WriteString(" page-break-before")
+			}
+			fmt.Fprintf(&b, " @%d:%d\n", block.Source.Line, block.Source.Column)
+			dumpInlines(&b, block.Inlines, "  ")
+		}
+	}
+	return b.String()
+}
+
+func formatFlags(f Format) string {
+	var flags []string
+	for _, x := range []struct {
+		on   bool
+		name string
+	}{{f.Bold, "b"}, {f.Italic, "i"}, {f.Underline, "u"}, {f.Strike, "strike"}, {f.Superscript, "sup"}, {f.Subscript, "sub"},
+		{f.SmallCaps, "smallcaps"}, {f.AllCaps, "caps"}, {f.Hidden, "hidden"}} {
+		if x.on {
+			flags = append(flags, x.name)
+		}
+	}
+	if f.Highlight != "" {
+		flags = append(flags, "highlight="+f.Highlight)
+	}
+	if f.Style != "" {
+		flags = append(flags, "style="+f.Style)
+	}
+	if len(flags) == 0 {
+		return ""
+	}
+	return " [" + strings.Join(flags, " ") + "]"
+}
+
+func dumpInlines(b *strings.Builder, inlines []Inline, indent string) {
+	for _, in := range inlines {
+		b.WriteString(indent)
+		switch in := in.(type) {
+		case *Text:
+			fmt.Fprintf(b, "text %q%s\n", in.Text, formatFlags(in.Format))
+		case *Tab:
+			b.WriteString("tab\n")
+		case *Break:
+			fmt.Fprintf(b, "break %s\n", in.Kind)
+		case *Symbol:
+			fmt.Fprintf(b, "sym font=%q char=%04X%s\n", in.Font, in.Char, formatFlags(in.Format))
+		case *Bookmark:
+			fmt.Fprintf(b, "bookmark %q\n", in.Name)
+		case *Link:
+			b.WriteString("link")
+			if in.URL != "" {
+				fmt.Fprintf(b, " url=%q", in.URL)
+			}
+			if in.Anchor != "" {
+				fmt.Fprintf(b, " anchor=%q", in.Anchor)
+			}
+			if in.Tooltip != "" {
+				fmt.Fprintf(b, " tooltip=%q", in.Tooltip)
+			}
+			b.WriteByte('\n')
+			dumpInlines(b, in.Inlines, indent+"  ")
+		case *Field:
+			fmt.Fprintf(b, "field %q", in.Instruction)
+			if in.Continued {
+				b.WriteString(" continued")
+			}
+			if in.Continues {
+				b.WriteString(" continues")
+			}
+			b.WriteByte('\n')
+			dumpInlines(b, in.Result, indent+"  ")
+		default:
+			fmt.Fprintf(b, "UNKNOWN %T\n", in)
+		}
+	}
+}
+
+// dumpLosses zapisuje raport strat, jeden wpis w wierszu.
+func dumpLosses(losses []Loss) string {
+	var b strings.Builder
+	for _, l := range losses {
+		fmt.Fprintf(&b, "%s\t%s\t%s\t%d:%d\t%s\n", l.Code, l.Part, l.Path, l.Line, l.Column, l.Detail)
+	}
+	return b.String()
+}

@@ -1,0 +1,156 @@
+package docx
+
+import "strings"
+
+// Position is a place in the file: the package part and the line and column in its XML, from 1.
+type Position struct {
+	Part         string
+	Line, Column int
+}
+
+// Block is a block of the document body. Today the only block is *Paragraph; tables and the other blocks are
+// reported as losses until they are read.
+type Block interface {
+	block()
+}
+
+// Paragraph is a paragraph or a heading.
+type Paragraph struct {
+	// Style is the identifier of the paragraph style and StyleName its name; the identifier depends on the
+	// language of the program that wrote the file ("Nagwek1"), the name does not ("heading 1"). Both are empty
+	// when the paragraph has the default style and the file does not define one.
+	Style     string
+	StyleName string
+	// HeadingLevel is 1 to 9 for a heading and 0 for other paragraphs. It comes from the outline level of the
+	// paragraph or its style, or from a style named "heading 1" to "heading 9".
+	HeadingLevel int
+	// Alignment is "left", "center", "right", "both" or another value of the justification property; empty when
+	// neither the paragraph nor its style sets one.
+	Alignment string
+	// PageBreakBefore: the paragraph starts a new page.
+	PageBreakBefore bool
+	// Inlines is the content of the paragraph. Neighbouring pieces of text with the same formatting are one Text,
+	// however the file splits them into runs.
+	Inlines []Inline
+	// Source is the place of the paragraph in the file.
+	Source Position
+}
+
+func (*Paragraph) block() {}
+
+// Text returns the visible text of the paragraph, independent of formatting and of how the file splits it into
+// runs: a tab is "\t", a line break "\n", hidden text is left out, a field gives its result, a link its text, and
+// a symbol from a symbol font U+FFFD.
+func (p *Paragraph) Text() string {
+	var b strings.Builder
+	writeText(&b, p.Inlines)
+	return b.String()
+}
+
+func writeText(b *strings.Builder, inlines []Inline) {
+	for _, in := range inlines {
+		switch in := in.(type) {
+		case *Text:
+			if !in.Format.Hidden {
+				b.WriteString(in.Text)
+			}
+		case *Tab:
+			b.WriteByte('\t')
+		case *Break:
+			if in.Kind == LineBreak {
+				b.WriteByte('\n')
+			}
+		case *Symbol:
+			b.WriteRune('�')
+		case *Link:
+			writeText(b, in.Inlines)
+		case *Field:
+			writeText(b, in.Result)
+		}
+	}
+}
+
+// Inline is a piece of the content of a paragraph: *Text, *Tab, *Break, *Symbol, *Link, *Field or *Bookmark.
+type Inline interface {
+	inline()
+}
+
+// Format is the formatting of text that the model keeps, after the styles of the document have been applied.
+// Fonts, sizes, colours and spacing are not kept.
+type Format struct {
+	Bold, Italic, Underline, Strike bool
+	Superscript, Subscript          bool
+	SmallCaps, AllCaps              bool
+	// Hidden: the text is marked as hidden and is not shown.
+	Hidden bool
+	// Highlight is the name of the highlight colour ("yellow"), empty for none.
+	Highlight string
+	// Style is the identifier of the character style of the run, empty for none.
+	Style string
+}
+
+// Text is text with one formatting.
+type Text struct {
+	Text   string
+	Format Format
+}
+
+// Tab is a tab character.
+type Tab struct{}
+
+// BreakKind tells the kinds of Break apart.
+type BreakKind string
+
+const (
+	LineBreak   BreakKind = "line"
+	PageBreak   BreakKind = "page"
+	ColumnBreak BreakKind = "column"
+)
+
+// Break is a line, page or column break inside a paragraph.
+type Break struct {
+	Kind BreakKind
+}
+
+// Symbol is a character from a symbol font (w:sym), as the file gives it: the name of the font and the character
+// code, usually in the private use area (U+F000 to U+F0FF).
+type Symbol struct {
+	Font   string
+	Char   rune
+	Format Format
+}
+
+// Link is a hyperlink.
+type Link struct {
+	// URL is the target outside the document, as written in the file; empty for a link inside the document. It is
+	// not checked: the caller decides which schemes to follow.
+	URL string
+	// Anchor is the name of a bookmark in the document, when the link points at one.
+	Anchor  string
+	Tooltip string
+	Inlines []Inline
+}
+
+// Field is a field: an instruction that the program evaluates (a page number, a cross-reference, a table of
+// contents) and the result it stored in the file. The result is not recomputed.
+type Field struct {
+	// Instruction is the field code, for example `PAGEREF _Toc1 \h`, with white space trimmed.
+	Instruction string
+	Result      []Inline
+	// Continued: the field began in an earlier paragraph. Continues: it goes on in the next one. A table of
+	// contents is one field over many paragraphs.
+	Continued, Continues bool
+}
+
+// Bookmark marks the start of a bookmark: a named place that links and cross-references point at.
+type Bookmark struct {
+	Name string
+}
+
+func (*Text) inline()     {}
+func (*Tab) inline()      {}
+func (*Break) inline()    {}
+func (*Symbol) inline()   {}
+func (*Link) inline()     {}
+func (*Field) inline()    {}
+func (*Bookmark) inline() {}

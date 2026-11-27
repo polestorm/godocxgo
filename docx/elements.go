@@ -1,0 +1,44 @@
+package docx
+
+// Tabele elementów WordprocessingML, którymi kieruje się czytnik. Test TestElementTables porównuje je
+// z inwentarzem requirements/inventory.tsv: element z werdyktem "handled" musi być w jednej z tabel, a element
+// z tabeli musi mieć werdykt "handled" z tym samym wymaganiem.
+
+// runPresentation to właściwości przebiegu, których model nie przenosi i których pominięcie nie jest stratą
+// (PAR-020): kroje, rozmiary, kolory, odstępy, język, układ pism. Element spoza tej listy i spoza właściwości
+// przenoszonych jest zgłaszany.
+var runPresentation = map[string]bool{
+	"bCs": true, "bdr": true, "color": true, "cs": true, "eastAsianLayout": true, "effect": true, "em": true,
+	"emboss": true, "fitText": true, "iCs": true, "imprint": true, "kern": true, "lang": true, "noProof": true,
+	"outline": true, "position": true, "rFonts": true, "rtl": true, "shadow": true, "shd": true, "snapToGrid": true,
+	"spacing": true, "specVanish": true, "sz": true, "szCs": true, "w": true, "webHidden": true,
+}
+
+// paraPresentation to właściwości akapitu, których model nie przenosi i których pominięcie nie jest stratą
+// (PAR-021): odstępy, wcięcia, obramowania, tabulatory, sterowanie łamaniem wierszy i stron.
+var paraPresentation = map[string]bool{
+	"adjustRightInd": true, "autoSpaceDE": true, "autoSpaceDN": true, "bidi": true, "cnfStyle": true,
+	"contextualSpacing": true, "divId": true, "framePr": true, "ind": true, "keepLines": true, "keepNext": true,
+	"kinsoku": true, "mirrorIndents": true, "overflowPunct": true, "pBdr": true, "shd": true, "snapToGrid": true,
+	"spacing": true, "suppressAutoHyphens": true, "suppressLineNumbers": true, "suppressOverlap": true, "tabs": true,
+	"textAlignment": true, "textDirection": true, "textboxTightWrap": true, "topLinePunct": true, "widowControl": true,
+	"wordWrap": true,
+}
+
+// handledElements to elementy, które czytnik obsługuje, z wymaganiem, które to opisuje.
+var handledElements = map[string]string{
+	"document": "PAR-001", "body": "PAR-001", "p": "PAR-001", "pPr": "PAR-002", "r": "PAR-003", "rPr": "PAR-004",
+	"t": "PAR-003", "tab": "PAR-008",
+	"pStyle": "PAR-005", "outlineLvl": "PAR-006", "jc": "PAR-002", "pageBreakBefore": "PAR-002",
+	"b": "PAR-004", "i": "PAR-004", "strike": "PAR-004", "dstrike": "PAR-004", "caps": "PAR-004", "smallCaps": "PAR-004",
+	"vanish": "PAR-004", "u": "PAR-004", "vertAlign": "PAR-004", "highlight": "PAR-004", "rStyle": "PAR-004",
+	"br": "PAR-008", "cr": "PAR-008", "ptab": "PAR-008", "noBreakHyphen": "PAR-008", "softHyphen": "PAR-008",
+	"sym": "PAR-009", "lastRenderedPageBreak": "PAR-010", "proofErr": "PAR-010",
+	"fldSimple": "PAR-011", "fldChar": "PAR-011", "instrText": "PAR-011",
+	"hyperlink": "PAR-012", "bookmarkStart": "PAR-013", "bookmarkEnd": "PAR-013",
+	"smartTag": "PAR-014", "smartTagPr": "PAR-014",
+}
+
+// nestedPresentation to elementy, które występują tylko wewnątrz pomijanych właściwości wyglądu i są pomijane razem
+// z nimi (PAR-021).
+var nestedPresentation = map[string]bool{"between": true, "bar": true, "tabs": true}

@@ -1,0 +1,10 @@
+document conformance=transitional
+metadata {Title: Subject: Creator:Autor Testowy Keywords: Description: Category: ContentStatus: Language:pl-PL LastModifiedBy:Autor Testowy Revision:1 Created:2026-11-27T09:57:00Z Modified:2026-11-27T09:58:00Z Application:LibreOffice/26.8.3.1$MacOSX_AARCH64 LibreOffice_project/861effc5289d539f15c4c18d1ba8579ffd78728b AppVersion:15.0000 Company: DocumentTemplate:Normal.dotm}
+p style=Title name="Title" align=left @2:927
+  text "Obiekty osadzone"
+p style=Heading1 name="heading 1" heading=1 align=left @2:1046
+  text "Wykres"
+p style=Normal name="Normal" align=left @2:1158
+p style=Normal name="Normal" align=left @2:1818
+  text "Koniec dokumentu."
+p style=Normal name="Normal" align=left @2:1939

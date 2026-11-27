@@ -9,6 +9,7 @@ fetched/apache-poi/60158.docm	ok	macros-dropped=1
 fetched/apache-poi/60316.docx	ok	external-relationship=1
 fetched/apache-poi/61745.docx	ok	embedded-object-dropped=2
 fetched/apache-poi/EmbeddedDocument.docx	ok	embedded-object-dropped=1
+fetched/apache-poi/ExternalEntityInText.docx	opc-doctype /word/document.xml	
 fetched/apache-poi/SimpleMacro.docm	ok	macros-dropped=1
 fetched/apache-poi/TestPoiXMLDocumentCorePropertiesGetKeywords.docx	ok	external-relationship=1
 fetched/apache-poi/WordWithAttachments.docx	ok	embedded-object-dropped=5
@@ -30,6 +31,7 @@ fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6442791109263360
 fetched/apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6733884933668864.docx	zip-local-header-mismatch	
 fetched/apache-poi/cpansearch.perl.org_src_tobyink_acme-rundoc-0.001_word-lib_hello_world.docm	opc-compound-file	
 fetched/apache-poi/crash-517626e815e0afa9decd0ebb6d1dee63fb9907dd.docx	zip-no-directory-end	
+fetched/apache-poi/deep-table-cell.docx	limit-depth /word/document.xml	
 fetched/apache-poi/drawing.docx	ok	embedded-object-dropped=1
 fetched/apache-poi/tika-3388.docx	ok	embedded-object-dropped=1
 fetched/apache-poi/truncated62886.docx	zip-no-directory-end	
@@ -191,6 +193,7 @@ fetched/libreoffice/ooxmlexport/testTcBorders.docx	ok	external-relationship=1
 fetched/libreoffice/ooxmlexport/testWordArtWithinDraingtool.docx	ok	external-relationship=1
 fetched/libreoffice/ooxmlexport/test_ole_object.docx	ok	embedded-object-dropped=1
 fetched/libreoffice/ooxmlimport/linked-picture.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlimport/math-malformed_xml.docx	wfc-element-type-match /word/document.xml	
 fetched/libreoffice/ooxmlimport/n764745-alignment.docx	ok	part-without-content-type=1
 fetched/libreoffice/ooxmlimport/n773061.docx	ok	part-without-content-type=1
 fetched/libreoffice/ooxmlimport/n777345.docx	ok	embedded-object-dropped=1
@@ -207,6 +210,7 @@ fetched/libreoffice/ooxmlimport/tdf121440.docx	ok	part-without-content-type=1
 fetched/libreoffice/ooxmlimport/tdf122224.docx	ok	part-without-content-type=1
 fetched/libreoffice/ooxmlimport/tdf124398.docx	ok	embedded-object-dropped=2
 fetched/libreoffice/ooxmlimport/tdf143219_ContourWrap_rotate.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlimport/tdf165348_broken_package.docx	wfc-unique-att-spec /word/document.xml	
 fetched/libreoffice/ooxmlimport/tdf82824.docx	ok	embedded-object-dropped=1
 fetched/open-xml-powertools/CU009-Chart-Embedded-Xlsx-01.docx	ok	embedded-object-dropped=1
 fetched/open-xml-powertools/CU010-Chart-Embedded-Xlsx-02.docx	ok	embedded-object-dropped=1

@@ -5,8 +5,10 @@ canonical form, with a report of everything that could not be carried over. No c
 dependencies outside the Go standard library are two modules of the same family, which have none themselves:
 [goxmlgo](https://github.com/polestorm/goxmlgo) (XML) and [gozipgo](https://github.com/polestorm/gozipgo) (ZIP).
 
-Status: in development. `docx.Read` opens the package, reads the document properties and reports what the package
-holds that will not be carried over; the document body is next ([plan](docs/roadmap.md)). The first release reads DOCX; writing (filling in and changing existing documents, then creating new ones) is
+Status: in development. `docx.Read` gives the paragraphs and headings of the document body, with text that does not
+depend on how the file splits it into runs, the formatting the model keeps, fields, links and bookmarks, and reports
+everything else with its place in the file. Lists, tables, images, notes and the Markdown writer are next
+([plan](docs/roadmap.md)). The first release reads DOCX; writing (filling in and changing existing documents, then creating new ones) is
 planned after it.
 
 Planned API:
@@ -22,7 +24,7 @@ md, assets, more := mdwriter.Write(doc, mdwriter.Options{   // canonical Markdow
 	ImageTarget: func(a docx.Asset) string { return "asset:" + a.SHA256 },
 })
 for _, l := range append(losses, more...) {
-	fmt.Println(l.Code, l.Part, l.Detail) // e.g. embedded-object-dropped /word/embeddings/oleObject1.bin oleObject
+	fmt.Println(l.Code, l.Part, l.Path, l.Detail) // e.g. unsupported-element /word/document.xml /w:document[1]/w:body[1]/w:tbl[3] w:tbl
 }
 ```
 

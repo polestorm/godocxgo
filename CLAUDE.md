@@ -50,7 +50,9 @@ kolumnę „Stan” w `docs/roadmap.md`.
   w `internal/project`, dokumenty minimalne z `internal/docxtest`, fuzzing przez `tools/fuzz` (`docs/fuzzing.md`),
   `tools/compare` (pandoc) i `tools/check` (`gomdgo`). Etap 1 też jest zrobiony (2026-11-27): `internal/opc`
   i `docx.Read` z faktami o pakiecie, właściwościami i stratami pakietu; kody błędów w `docs/errors.md`;
-  **następny krok: etap 2** (akapity i przebiegi);
+  etap 2 (akapity, przebiegi, style, pola, odnośniki;
+  wymagania `PAR`, wzorce `testdata/corpus/*/*.model.txt` zmieniane przez `go test ./docx -run TestCorpus -update`,
+  tabele elementów `docx/elements.go` zgodne z inwentarzem) także; **następny krok: etap 3** (numeracja i listy);
 - korpus własny buduje generator `tools/corpus` (Word przez automatyzację, treść wymyślona, kontrola danych
   osobowych `check-privacy.sh` przed każdym commitem korpusu); zestawy publiczne pobiera `tools/fetch` według
   `testdata/sources.json` do `testdata/fetched/` (poza repozytorium); pandoc i LibreOffice są zainstalowane lokalnie;

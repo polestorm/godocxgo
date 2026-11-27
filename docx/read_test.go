@@ -49,8 +49,8 @@ func TestReadMinimal(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if doc.Conformance != Transitional || doc.MacroEnabled || doc.Template || doc.Metadata != (Metadata{}) || len(losses) != 0 {
-		t.Errorf("dokument %+v, straty %+v", doc, losses)
+	if got, want := dump(doc), "document conformance=transitional\np @2:170\n  text \"a\"\n"; got != want || len(losses) != 0 {
+		t.Errorf("dokument:\n%s\noczekiwany:\n%s\nstraty %+v", got, want, losses)
 	}
 }
 
@@ -89,20 +89,20 @@ func TestReadPackageFacts(t *testing.T) {
 	want := Document{Conformance: Strict, MacroEnabled: true, Template: true, Metadata: Metadata{
 		Title: "Procedura & zał.", Creator: "Autor Testowy", Revision: "3", Created: "2026-11-27T09:57:00Z",
 		Application: "Microsoft Office Word", AppVersion: "16.0000"}}
-	if *doc != want {
-		t.Errorf("dokument:\n jest:       %+v\n oczekiwany: %+v", *doc, want)
+	if dump(doc) != dump(&want) {
+		t.Errorf("dokument:\n jest:       %s\n oczekiwany: %s", dump(doc), dump(&want))
 	}
 	wantLosses := []Loss{
-		{LossPartWithoutContentType, "/word/notes.txt", ""},
-		{LossMacrosDropped, "/word/vbaProject.bin", ""},
-		{LossExternalRelationship, "/word/document.xml", "image https://example.org/a.png"},
-		{LossEmbeddedObjectDropped, "/word/embeddings/oleObject1.bin", "oleObject"},
+		{Code: LossPartWithoutContentType, Part: "/word/notes.txt"},
+		{Code: LossMacrosDropped, Part: "/word/vbaProject.bin"},
+		{Code: LossExternalRelationship, Part: "/word/document.xml", Detail: "image https://example.org/a.png"},
+		{Code: LossEmbeddedObjectDropped, Part: "/word/embeddings/oleObject1.bin", Detail: "oleObject"},
 	}
 	if fmt.Sprint(losses) != fmt.Sprint(wantLosses) {
 		t.Errorf("straty:\n jest:       %+v\n oczekiwane: %+v", losses, wantLosses)
 	}
 	again, lossesAgain, _ := read(data)
-	if *again != *doc || fmt.Sprint(lossesAgain) != fmt.Sprint(losses) {
+	if dump(again) != dump(doc) || fmt.Sprint(lossesAgain) != fmt.Sprint(losses) {
 		t.Error("drugi odczyt dał inny wynik")
 	}
 }
@@ -166,7 +166,7 @@ func TestLossCodesInCatalogue(t *testing.T) {
 func TestReadCorpus(t *testing.T) {
 	var rows []string
 	files, read, strict := 0, 0, 0
-	codes := map[string]int{}
+	codes, details, blocks := map[string]int{}, map[string]int{}, 0
 	err := filepath.WalkDir(corpusRoot, func(p string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -208,8 +208,16 @@ func TestReadCorpus(t *testing.T) {
 		}
 		count := map[string]int{}
 		for _, l := range losses {
-			count[l.Code]++
 			codes[l.Code]++
+			if l.Path == "" {
+				count[l.Code]++ // do pliku wyników trafiają tylko straty pakietu; straty treści zmieniają się z etapami
+			} else {
+				detail, _, _ := strings.Cut(l.Detail, " ")
+				details[l.Code+" "+detail]++
+			}
+		}
+		if doc != nil {
+			blocks += len(doc.Body)
 		}
 		var summary []string
 		for code, n := range count {
@@ -225,7 +233,16 @@ func TestReadCorpus(t *testing.T) {
 		t.Fatal(err)
 	}
 	sort.Strings(rows)
-	t.Logf("pliki %d, przeczytane %d (w tym Strict %d); straty pakietu: %v", files, read, strict, codes)
+	t.Logf("pliki %d, przeczytane %d (w tym Strict %d), bloków %d; straty: %v", files, read, strict, blocks, codes)
+	var top []string
+	for d, n := range details {
+		top = append(top, fmt.Sprintf("%7d %s", n, d))
+	}
+	sort.Sort(sort.Reverse(sort.StringSlice(top)))
+	if len(top) > 45 {
+		top = top[:45]
+	}
+	t.Logf("najczęstsze straty treści:\n%s", strings.Join(top, "\n"))
 
 	_, statErr := os.Stat(filepath.Join(corpusRoot, "fetched"))
 	fetched := statErr == nil

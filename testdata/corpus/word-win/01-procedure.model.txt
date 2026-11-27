@@ -1,0 +1,209 @@
+document conformance=transitional
+metadata {Title: Subject: Creator:Autor Testowy Keywords: Description: Category: ContentStatus: Language: LastModifiedBy:Autor Testowy Revision:1 Created:2026-11-27T09:57:00Z Modified:2026-11-27T09:57:00Z Application:Microsoft Office Word AppVersion:16.0000 Company: DocumentTemplate:Normal.dotm}
+p style=Tytu name="Title" @2:2574
+  text "Nadzór nad dokumentami i zapisami"
+p style=Podtytu name="Subtitle" @2:2787
+  text "Procedura P-07, wydanie 3"
+p style=Normalny name="Normal" @2:2995
+  text "Dokument przykładowy o wymyślonej treści, przygotowany do testów oprogramowania."
+p style=Normalny name="Normal" @2:3216
+  break page
+p style=Normalny name="Normal" @2:3348
+  text "Spis treści"
+p style=Spistreci1 name="toc 1" @2:3526
+  field "TOC \\o \"1-3\"" continues
+    text "1"
+    tab
+    text "Cel i zakres"
+    tab
+    field "PAGEREF _Toc246669480 \\h"
+      text "3"
+p style=Spistreci1 name="toc 1" @2:4726
+  field "TOC \\o \"1-3\"" continued continues
+    text "2"
+    tab
+    text "Definicje"
+    tab
+    field "PAGEREF _Toc246669481 \\h"
+      text "3"
+p style=Spistreci2 name="toc 2" @2:5757
+  field "TOC \\o \"1-3\"" continued continues
+    text "2.1"
+    tab
+    text "Dokument nadzorowany"
+    tab
+    field "PAGEREF _Toc246669482 \\h"
+      text "3"
+p style=Spistreci2 name="toc 2" @2:6801
+  field "TOC \\o \"1-3\"" continued continues
+    text "2.2"
+    tab
+    text "Zapis"
+    tab
+    field "PAGEREF _Toc246669483 \\h"
+      text "3"
+p style=Spistreci1 name="toc 1" @2:7830
+  field "TOC \\o \"1-3\"" continued continues
+    text "3"
+    tab
+    text "Tryb postępowania"
+    tab
+    field "PAGEREF _Toc246669484 \\h"
+      text "3"
+p style=Spistreci2 name="toc 2" @2:8869
+  field "TOC \\o \"1-3\"" continued continues
+    text "3.1"
+    tab
+    text "Opracowanie"
+    tab
+    field "PAGEREF _Toc246669485 \\h"
+      text "3"
+p style=Spistreci3 name="toc 3" @2:9904
+  field "TOC \\o \"1-3\"" continued continues
+    text "3.1.1"
+    tab
+    text "Projekt dokumentu"
+    tab
+    field "PAGEREF _Toc246669486 \\h"
+      text "3"
+p style=Spistreci3 name="toc 3" @2:10948
+  field "TOC \\o \"1-3\"" continued continues
+    text "3.1.2"
+    tab
+    text "Sprawdzenie"
+    tab
+    field "PAGEREF _Toc246669487 \\h"
+      text "3"
+p style=Spistreci2 name="toc 2" @2:11986
+  field "TOC \\o \"1-3\"" continued continues
+    text "3.2"
+    tab
+    text "Zatwierdzenie"
+    tab
+    field "PAGEREF _Toc246669488 \\h"
+      text "4"
+p style=Spistreci1 name="toc 1" @2:13023
+  field "TOC \\o \"1-3\"" continued continues
+    text "4"
+    tab
+    text "Odpowiedzialność"
+    tab
+    field "PAGEREF _Toc246669489 \\h"
+      text "4"
+p style=Spistreci1 name="toc 1" @2:14061
+  field "TOC \\o \"1-3\"" continued continues
+    text "5" [highlight=yellow]
+    tab
+    text "Historia zmian" [highlight=yellow]
+    tab
+    field "PAGEREF _Toc246669490 \\h"
+      text "4"
+p style=Normalny name="Normal" @2:15197
+  field "TOC \\o \"1-3\"" continued
+p style=Normalny name="Normal" @2:15359
+  break page
+p style=Nagwek1 name="heading 1" heading=1 @2:15491
+  bookmark "_Ref246669468"
+  bookmark "_Toc246669480"
+  text "Cel i zakres"
+p style=Normalny name="Normal" @2:15862
+  text "Procedura ustala sposób opracowania, zatwierdzania, wydawania i wycofywania dokumentów systemu zarządzania."
+p style=Normalny name="Normal" @2:16110
+  text "Obowiązuje wszystkich pracowników wytwórni oraz podwykonawców wymienionych w rejestrze."
+p style=Nagwek1 name="heading 1" heading=1 @2:16603
+  bookmark "_Toc246669481"
+  text "Definicje"
+p style=Nagwek2 name="heading 2" heading=2 @2:16870
+  bookmark "_Toc246669482"
+  text "Dokument nadzorowany"
+p style=Normalny name="Normal" @2:17148
+  text "Dokument, którego każda kopia jest ewidencjonowana i wymieniana przy zmianie wydania."
+p style=Nagwek2 name="heading 2" heading=2 @2:17374
+  bookmark "_Toc246669483"
+  text "Zapis"
+p style=Normalny name="Normal" @2:17637
+  text "Dokument, w którym przedstawiono uzyskane wyniki lub dowody przeprowadzonych działań."
+p style=Nagwek1 name="heading 1" heading=1 @2:17863
+  bookmark "_Toc246669484"
+  text "Tryb postępowania"
+p style=Nagwek2 name="heading 2" heading=2 @2:18138
+  bookmark "_Toc246669485"
+  text "Opracowanie"
+p style=Nagwek3 name="heading 3" heading=3 @2:18407
+  bookmark "_Toc246669486"
+  text "Projekt dokumentu"
+p style=Normalny name="Normal" @2:18682
+  text "Autor przygotowuje projekt według wzoru. Kolejne kroki:"
+p style=Listanumerowana name="List Number" @2:18878
+  text "pobranie aktualnego wzoru,"
+p style=Listanumerowana name="List Number" @2:19095
+  text "opracowanie treści:"
+p style=Listanumerowana2 name="List Number 2" @2:19305
+  text "część opisowa,"
+p style=Listanumerowana2 name="List Number 2" @2:19511
+  text "załączniki:"
+p style=Listanumerowana3 name="List Number 3" @2:19714
+  text "formularze,"
+p style=Listanumerowana3 name="List Number 3" @2:19917
+  text "schematy,"
+p style=Listanumerowana name="List Number" @2:20118
+  text "przekazanie do sprawdzenia."
+p style=Nagwek3 name="heading 3" heading=3 @2:20336
+  bookmark "_Toc246669487"
+  text "Sprawdzenie"
+p style=Normalny name="Normal" @2:20605
+  text "Sprawdzający ocenia:"
+p style=Listapunktowana name="List Bullet" @2:20766
+  text "zgodność z wymaganiami,"
+p style=Listapunktowana name="List Bullet" @2:20980
+  text "kompletność:"
+p style=Listapunktowana2 name="List Bullet 2" @2:21209
+  text "odwołania do innych dokumentów,"
+p style=Listapunktowana2 name="List Bullet 2" @2:21432
+  text "numerację załączników,"
+p style=Listapunktowana3 name="List Bullet 3" @2:21646
+  text "pozycje dodatkowe,"
+p style=Listapunktowana name="List Bullet" @2:21856
+  text "czytelność."
+p style=Nagwek2 name="heading 2" heading=2 @2:22058
+  bookmark "_Toc246669488"
+  text "Zatwierdzenie"
+p style=Normalny name="Normal" @2:22329
+  text "Dokument zatwierdza kierownik jednostki. Zakres opisano w rozdziale "
+  field "REF _Ref246669468 \\h"
+    text "Cel i zakres"
+  text " (rozdział "
+  field "REF _Ref246669468 \\n \\h"
+    text "1"
+  text "), a wzory są dostępne pod adresem "
+  link url="https://example.com/wzory?typ=procedura&wersja=3" tooltip="Wzory dokumentów"
+    text "example.com/wzory" [u style=Hipercze]
+  text "."
+p style=Nagwek1 name="heading 1" heading=1 @2:23372
+  bookmark "_Toc246669489"
+  text "Odpowiedzialność"
+p style=Legenda name="caption" @2:30194
+  text "Tabela " [i]
+  field "SEQ Tabela \\* ARABIC"
+    text "1" [i]
+  text " Podział odpowiedzialności" [i]
+p style=Cytat name="Quote" align=center @2:30584
+  text "Cytat z polityki jakości: „Każdy dokument ma właściciela”." [i]
+p style=Normalny name="Normal" @2:30823
+  text "Tekst z wyróżnieniami: "
+  text "pogrubienie" [b]
+  text ", "
+  text "kursywa" [i]
+  text ", "
+  text "podkreślenie" [u]
+  text ", "
+  text "przekreślenie" [strike]
+  text ", H"
+  text "2" [sub]
+  text "O, m"
+  text "3" [sup]
+  text ", P-07/F-01, kolor czerwony."
+p style=Nagwek1 name="heading 1" heading=1 @2:32087
+  bookmark "_Toc246669490"
+  text "Historia zmian" [highlight=yellow]
+p style=Normalny name="Normal" @2:39207

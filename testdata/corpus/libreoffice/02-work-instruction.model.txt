@@ -1,0 +1,34 @@
+document conformance=transitional
+metadata {Title: Subject: Creator:Autor Testowy Keywords: Description: Category: ContentStatus: Language:pl-PL LastModifiedBy:Autor Testowy Revision:1 Created:2026-11-27T09:57:00Z Modified:2026-11-27T09:57:00Z Application:LibreOffice/26.8.3.1$MacOSX_AARCH64 LibreOffice_project/861effc5289d539f15c4c18d1ba8579ffd78728b AppVersion:15.0000 Company: DocumentTemplate:Normal.dotm}
+p style=Title name="Title" align=left @2:927
+  text "Pomiar przewodności wody oczyszczonej"
+p style=Subtitle name="Subtitle" align=left @2:1067
+  text "Instrukcja robocza I-12"
+p style=Normal name="Normal" align=left @2:2364
+  text "OSTRZEŻENIE: nie dotykaj elektrody palcami."
+p style=Heading1 name="heading 1" heading=1 align=left @2:2511
+  text "Przygotowanie"
+p style=ListNumber name="List Number" align=left @2:2630
+  text "Włącz konduktometr i odczekaj 15 minut."
+p style=ListNumber name="List Number" align=left @2:2835
+p style=Caption name="caption" align=left @2:4125
+  text "Rysunek " [i]
+  field "SEQ Rysunek \\* ARABIC"
+    text "1" [i]
+  text " Stanowisko pomiarowe" [i]
+p style=ListNumber name="List Number" align=left @2:4665
+  text "Przepłucz elektrodę wodą oczyszczoną."
+p style=ListNumber name="List Number" align=left @2:4868
+p style=ListNumber name="List Number" align=left @2:6068
+  text "Zanurz elektrodę w próbce na głębokość 3 cm."
+p style=Normal name="Normal" align=left @2:6278
+  text "Pierwszy wiersz akapitu"
+  break line
+  text "drugi wiersz po podziale"
+  tab
+  text "tekst po tabulatorze."
+p style=Heading1 name="heading 1" heading=1 align=left @2:6487
+  text "Parametry"
+p style=Normal name="Normal" align=left @2:18819
+  text "Wynik zapisz w formularzu F-12/01. Symbol: Ω, znak stopnia: 20 °C, ułamek: ½, strzałka: →."
+p style=Normal name="Normal" align=left @2:19013

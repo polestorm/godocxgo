@@ -1,0 +1,8 @@
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[1]	2:3695	w:tbl
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[5]/w:sdt[1]	2:14948	w:sdt
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[6]/w:sdt[1]	2:15626	w:sdt
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[7]/w:sdt[1]	2:16305	w:sdt
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[8]/w:sdt[1]	2:16931	w:sdt
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[9]/w:sdt[1]	2:17395	w:sdt
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:sdt[1]	2:17967	w:sdt
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:sectPr[1]	2:20064	w:sectPr

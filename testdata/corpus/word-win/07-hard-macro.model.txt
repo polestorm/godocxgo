@@ -1,0 +1,71 @@
+document conformance=transitional macros
+metadata {Title: Subject: Creator:Autor Testowy Keywords: Description: Category: ContentStatus: Language: LastModifiedBy:Autor Testowy Revision:1 Created:2026-11-27T09:57:00Z Modified:2026-11-27T09:57:00Z Application:Microsoft Office Word AppVersion:16.0000 Company: DocumentTemplate:Normal.dotm}
+p style=Tytu name="Title" @2:2574
+  text "Dokument trudny"
+p style=Nagwek1 name="heading 1" heading=1 @2:3480
+  text "Tabela zagnieżdżona"
+p style=Nagwek1 name="heading 1" heading=1 @2:8219
+  text "Pole tekstowe"
+p style=Normalny name="Normal" @2:8415
+  text "Akapit, do którego zakotwiczono pole tekstowe."
+p style=Nagwek1 name="heading 1" heading=1 @2:8602
+  text "Równanie"
+p style=Nagwek1 name="heading 1" heading=1 @2:8793
+p style=Normalny name="Normal" @2:15328
+  text "Równanie w wierszu tekstu powyżej."
+p style=Nagwek1 name="heading 1" heading=1 @2:15503
+  text "Kształt i grafika WordArt"
+p style=Normalny name="Normal" @2:15711
+  text "Akapit z kształtem."
+p style=Nagwek1 name="heading 1" heading=1 @2:15871
+  text "SmartArt"
+p style=Nagwek1 name="heading 1" heading=1 @2:16088
+p style=Nagwek1 name="heading 1" heading=1 @2:21641
+  text "Pola"
+p style=Normalny name="Normal" @2:21828
+  text "Data utworzenia: "
+  field "CREATEDATE \\@ \"yyyy-MM-dd\" \\* MERGEFORMAT"
+    text "2026-11-27"
+p style=Normalny name="Normal" @2:22304
+  text "Liczba stron: "
+  field "NUMPAGES  \\* MERGEFORMAT"
+    text "3"
+p style=Normalny name="Normal" @2:22594
+  text "Pole z błędem: "
+  field "REF NieMaTakiejZakladki \\* MERGEFORMAT"
+    text "Błąd! Nie można odnaleźć źródła odwołania." [b]
+p style=Normalny name="Normal" @2:23099
+  text "Symbol przez pole: "
+  field "SYMBOL 937 \\u \\* MERGEFORMAT"
+p style=Nagwek1 name="heading 1" heading=1 @2:23457
+  text "Sekcje i kolumny"
+p style=Normalny name="Normal" @2:23656
+  text "Tekst przed podziałem sekcji."
+p style=Normalny name="Normal" @2:23826
+p style=Normalny name="Normal" @2:24487
+  text "Tekst w dwóch kolumnach. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."
+p style=Normalny name="Normal" @2:24732
+  break column
+  text "Druga kolumna."
+p style=Normalny name="Normal" @2:24921
+p style=Normalny name="Normal" @2:25352
+  text "Sekcja pozioma."
+p style=Nagwek1 name="heading 1" heading=1 @2:25534
+  text "Ramka, inicjał i tekst ukryty"
+p style=Normalny name="Normal" @2:25746
+  text "Tekst widoczny, "
+  text "tekst ukryty, " [hidden]
+  text "znowu widoczny. "
+  text "Kapitaliki" [smallcaps]
+  text " i "
+  text "wersaliki z atrybutu" [caps]
+  text "."
+p style=Normalny name="Normal" @2:26262
+  text "A"
+p style=Normalny name="Normal" @2:26773
+  text "kapit z inicjałem wpuszczonym na trzy wiersze, żeby sprawdzić ramkę tekstu w akapicie."
+p style=Normalny name="Normal" @2:27000
+p style=Normalny name="Normal" @2:27299
+p style=Normalny name="Normal" @2:27413
+  text "Koniec dokumentu."
+p style=Normalny name="Normal" @2:27571

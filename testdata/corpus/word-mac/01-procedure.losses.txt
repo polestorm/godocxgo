@@ -1,0 +1,5 @@
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[21]/w:r[2]/w:footnoteReference[1]	2:16350	w:footnoteReference
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[21]/w:r[4]/w:endnoteReference[1]	2:16538	w:endnoteReference
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[1]	2:23648	w:tbl
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[2]	2:31884	w:tbl
+unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:sectPr[1]	2:38389	w:sectPr

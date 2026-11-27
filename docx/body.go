@@ -1,0 +1,827 @@
+package docx
+
+import (
+	"io"
+	"strconv"
+	"strings"
+
+	"github.com/polestorm/godocxgo/internal/opc"
+	"github.com/polestorm/goxmlgo/xmlreader"
+)
+
+const (
+	nsMC         = "http://schemas.openxmlformats.org/markup-compatibility/2006"
+	nsXML        = "http://www.w3.org/XML/1998/namespace"
+	nsRelAttr    = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+	nsRelAttrStr = "http://purl.oclc.org/ooxml/officeDocument/relationships"
+	relStyles    = relPrefix + "styles"
+)
+
+// Loss codes reported while the document body is read.
+const (
+	// LossUnsupportedElement: an element of WordprocessingML that is not read yet or not carried over; its content
+	// is left out. Detail is the name of the element.
+	LossUnsupportedElement = "unsupported-element"
+	// LossUnknownElement: an element from a namespace the reader does not know and the file does not mark as
+	// ignorable; its content is left out. Detail is the name and the namespace.
+	LossUnknownElement = "unknown-element"
+	// LossAlternateContentFallback: of the alternatives the file offers for a piece of content, the fallback was
+	// taken. Detail is what the preferred alternative requires.
+	LossAlternateContentFallback = "alternate-content-fallback"
+	// LossRelationshipMissing: an element refers to a relationship that the part does not have. Detail is the
+	// relationship identifier.
+	LossRelationshipMissing = "relationship-missing"
+)
+
+func isW(n xmlreader.Name) bool {
+	return n.Space == nsWordTransitional || n.Space == nsWordStrict
+}
+
+// wattr zwraca atrybut z przestrzeni WordprocessingML.
+func wattr(t xmlreader.Token, local string) (string, bool) {
+	for _, a := range t.Attrs {
+		if a.Name.Local == local && isW(a.Name) {
+			return a.Value, true
+		}
+	}
+	return "", false
+}
+
+func wval(t xmlreader.Token) string {
+	v, _ := wattr(t, "val")
+	return v
+}
+
+// onOff czyta właściwość logiczną (ST_OnOff): brak wartości oznacza włączenie.
+func onOff(t xmlreader.Token) tri {
+	switch v, ok := wattr(t, "val"); {
+	case !ok:
+		return on
+	case v == "0" || v == "false" || v == "off":
+		return off
+	}
+	return on
+}
+
+// frame to jeden element ścieżki: nazwa z numerem wśród rodzeństwa o tej samej nazwie i liczniki jego dzieci.
+type frame struct {
+	name   string
+	counts map[string]int
+}
+
+// container zbiera treść w wierszu: akapitu (na dnie stosu), odnośnika albo wyniku pola.
+type container struct {
+	inlines []Inline
+	field   *fieldState
+	link    *Link
+}
+
+// fieldState to pole złożone w trakcie czytania; może trwać przez wiele akapitów.
+type fieldState struct {
+	instr     strings.Builder
+	result    bool       // po znaczniku separate: treść jest wynikiem pola
+	open      *container // kontener wyniku w bieżącym akapicie
+	continued bool       // część wyniku została już wydana we wcześniejszym akapicie
+}
+
+// parser czyta jedną część XML.
+type parser struct {
+	r         *xmlreader.Reader
+	part      string
+	losses    *[]Loss
+	silent    bool // część stylów: nic nie zgłaszamy, definicje spoza modelu są pomijane
+	path      []frame
+	ignorable []ignorableScope
+	styles    *styleSheet
+	rels      map[string]opc.Relationship
+
+	stack     []*container
+	fields    []*fieldState
+	pending   []Inline // zakładki spoza akapitu, do dołączenia do następnego
+	paraStyle string
+}
+
+type ignorableScope struct {
+	depth  int
+	spaces map[string]bool
+}
+
+func newParser(src io.Reader, part string, losses *[]Loss) *parser {
+	return &parser{r: xmlreader.New(src, xmlreader.Options{}), part: part, losses: losses, path: []frame{{}}}
+}
+
+func qname(n xmlreader.Name) string {
+	if n.Prefix == "" {
+		return n.Local
+	}
+	return n.Prefix + ":" + n.Local
+}
+
+func (p *parser) push(t xmlreader.Token) {
+	parent := &p.path[len(p.path)-1]
+	if parent.counts == nil {
+		parent.counts = map[string]int{}
+	}
+	name := qname(t.Name)
+	parent.counts[name]++
+	p.path = append(p.path, frame{name: name + "[" + strconv.Itoa(parent.counts[name]) + "]"})
+	for _, a := range t.Attrs {
+		if a.Name.Space != nsMC || a.Name.Local != "Ignorable" {
+			continue
+		}
+		scope := ignorableScope{depth: len(p.path), spaces: map[string]bool{}}
+		for _, prefix := range strings.Fields(a.Value) {
+			if uri, ok := p.r.LookupNamespace(prefix); ok {
+				scope.spaces[uri] = true
+			}
+		}
+		p.ignorable = append(p.ignorable, scope)
+	}
+}
+
+func (p *parser) pop() {
+	if n := len(p.ignorable); n > 0 && p.ignorable[n-1].depth == len(p.path) {
+		p.ignorable = p.ignorable[:n-1]
+	}
+	p.path = p.path[:len(p.path)-1]
+}
+
+func (p *parser) isIgnorable(space string) bool {
+	for _, s := range p.ignorable {
+		if s.spaces[space] {
+			return true
+		}
+	}
+	return false
+}
+
+func (p *parser) pathString() string {
+	var b strings.Builder
+	for _, f := range p.path[1:] {
+		b.WriteByte('/')
+		b.WriteString(f.name)
+	}
+	return b.String()
+}
+
+func (p *parser) loss(code string, line, column int, detail string) {
+	if p.silent {
+		return
+	}
+	*p.losses = append(*p.losses, Loss{Code: code, Part: p.part, Path: p.pathString(), Line: line, Column: column, Detail: detail})
+}
+
+func (p *parser) skip() error {
+	return xmlError(p.part, p.r.Skip())
+}
+
+// unsupported zgłasza element, którego czytnik nie przenosi, i pomija go z zawartością.
+func (p *parser) unsupported(t xmlreader.Token) error {
+	if isW(t.Name) {
+		p.loss(LossUnsupportedElement, t.Line, t.Column, qname(t.Name))
+	} else {
+		p.loss(LossUnknownElement, t.Line, t.Column, qname(t.Name)+" "+t.Name.Space)
+	}
+	return p.skip()
+}
+
+// each woła fn dla każdego elementu potomnego elementu, którego znacznik otwierający został właśnie przeczytany.
+// fn musi zużyć element razem ze znacznikiem zamykającym (przez each albo skip). Elementy z przestrzeni nazw
+// oznaczonych jako Ignorable są pomijane, a mc:AlternateContent jest zastępowany treścią gałęzi zastępczej
+// (ECMA-376 część 3).
+func (p *parser) each(fn func(t xmlreader.Token) error) error {
+	for {
+		t, err := p.r.Next()
+		if err != nil {
+			if err == io.EOF {
+				return nil
+			}
+			return xmlError(p.part, err)
+		}
+		switch t.Kind {
+		case xmlreader.KindEndElement:
+			return nil
+		case xmlreader.KindDoctype:
+			return &Error{Code: opc.CodeDoctype, Part: p.part, Line: t.Line, Column: t.Column, Message: "DOCTYPE is not allowed in a package"}
+		case xmlreader.KindStartElement:
+			p.push(t)
+			switch {
+			case p.isIgnorable(t.Name.Space):
+				err = p.skip()
+			case t.Name.Space == nsMC && t.Name.Local == "AlternateContent":
+				err = p.alternate(t, fn)
+			default:
+				err = fn(t)
+			}
+			p.pop()
+			if err != nil {
+				return err
+			}
+		}
+	}
+}
+
+// alternate czyta mc:AlternateContent: gałęzie Choice wymagają rozszerzeń, których czytnik nie zna, więc bierze
+// Fallback i zgłasza to; bez Fallback treść przepada i jest zgłaszana jako element nieznany.
+func (p *parser) alternate(t xmlreader.Token, fn func(t xmlreader.Token) error) error {
+	line, column := t.Line, t.Column
+	var requires []string
+	found := false
+	err := p.each(func(c xmlreader.Token) error {
+		if c.Name.Space == nsMC && c.Name.Local == "Fallback" && !found {
+			found = true
+			return p.each(fn)
+		}
+		for _, a := range c.Attrs {
+			if a.Name.Local == "Requires" {
+				requires = append(requires, a.Value)
+			}
+		}
+		return p.skip()
+	})
+	detail := "requires " + strings.Join(requires, " ")
+	if found {
+		p.loss(LossAlternateContentFallback, line, column, detail)
+	} else {
+		p.loss(LossUnknownElement, line, column, "mc:AlternateContent "+detail)
+	}
+	return err
+}
+
+// text czyta tekst elementu, którego znacznik otwierający został właśnie przeczytany.
+func (p *parser) text() (string, error) {
+	var b strings.Builder
+	for {
+		t, err := p.r.Next()
+		if err != nil {
+			if err == io.EOF {
+				return b.String(), nil
+			}
+			return "", xmlError(p.part, err)
+		}
+		switch t.Kind {
+		case xmlreader.KindEndElement:
+			return b.String(), nil
+		case xmlreader.KindText:
+			b.Write(t.Data)
+		case xmlreader.KindStartElement:
+			if err := p.skip(); err != nil {
+				return "", err
+			}
+		}
+	}
+}
+
+// root czyta do elementu głównego części i zwraca jego znacznik.
+func (p *parser) root() (xmlreader.Token, error) {
+	for {
+		t, err := p.r.Next()
+		if err != nil {
+			if err == io.EOF {
+				return t, &Error{Code: ErrMainPartInvalid, Part: p.part, Message: "the part has no root element"}
+			}
+			return t, xmlError(p.part, err)
+		}
+		switch t.Kind {
+		case xmlreader.KindDoctype:
+			return t, &Error{Code: opc.CodeDoctype, Part: p.part, Line: t.Line, Column: t.Column, Message: "DOCTYPE is not allowed in a package"}
+		case xmlreader.KindStartElement:
+			p.push(t)
+			return t, nil
+		}
+	}
+}
+
+// readBody czyta część główną: style, relacje i treść w:body.
+func readBody(pkg *opc.Package, main string, losses *[]Loss) ([]Block, error) {
+	rels, err := pkg.Relationships(main)
+	if err != nil {
+		return nil, convertError(err)
+	}
+	relByID := map[string]opc.Relationship{}
+	styles := newStyleSheet()
+	for _, rel := range rels {
+		relByID[rel.ID] = rel
+		if rel.Type == relStyles && !rel.External {
+			if _, ok := pkg.Part(rel.TargetPart); ok {
+				if err := readStyles(pkg, rel.TargetPart, styles); err != nil {
+					return nil, err
+				}
+			}
+		}
+	}
+	rc, err := pkg.OpenPart(main)
+	if err != nil {
+		return nil, convertError(err)
+	}
+	defer rc.Close()
+	p := newParser(rc, main, losses)
+	p.styles, p.rels = styles, relByID
+	if _, err := p.root(); err != nil {
+		return nil, err
+	}
+	var blocks []Block
+	err = p.each(func(t xmlreader.Token) error {
+		if !isW(t.Name) || t.Name.Local != "body" {
+			return p.unsupported(t)
+		}
+		return p.each(func(t xmlreader.Token) error {
+			if !isW(t.Name) {
+				return p.unsupported(t)
+			}
+			switch t.Name.Local {
+			case "p":
+				para, err := p.paragraph(t)
+				if err == nil {
+					blocks = append(blocks, para)
+				}
+				return err
+			case "bookmarkStart":
+				if name, ok := wattr(t, "name"); ok {
+					p.pending = append(p.pending, &Bookmark{Name: name})
+				}
+				return p.skip()
+			case "bookmarkEnd", "proofErr":
+				return p.skip()
+			}
+			return p.unsupported(t)
+		})
+	})
+	return blocks, err
+}
+
+// readStyles czyta część stylów: ustawienia domyślne i style z właściwościami, które model przenosi.
+func readStyles(pkg *opc.Package, name string, sheet *styleSheet) error {
+	rc, err := pkg.OpenPart(name)
+	if err != nil {
+		return convertError(err)
+	}
+	defer rc.Close()
+	p := newParser(rc, name, nil)
+	p.silent = true
+	if _, err := p.root(); err != nil {
+		return err
+	}
+	return p.each(func(t xmlreader.Token) error {
+		if !isW(t.Name) {
+			return p.skip()
+		}
+		switch t.Name.Local {
+		case "docDefaults":
+			return p.each(func(t xmlreader.Token) error {
+				return p.each(func(t xmlreader.Token) (err error) {
+					switch {
+					case isW(t.Name) && t.Name.Local == "rPr":
+						sheet.docRun, err = p.runProps()
+					case isW(t.Name) && t.Name.Local == "pPr":
+						sheet.docPara, err = p.paraProps()
+					default:
+						err = p.skip()
+					}
+					return err
+				})
+			})
+		case "style":
+			st := &style{para: paraProps{outline: -1}}
+			st.id, _ = wattr(t, "styleId")
+			st.kind, _ = wattr(t, "type")
+			def, _ := wattr(t, "default")
+			err := p.each(func(t xmlreader.Token) (err error) {
+				if !isW(t.Name) {
+					return p.skip()
+				}
+				switch t.Name.Local {
+				case "name":
+					st.name = wval(t)
+				case "basedOn":
+					st.basedOn = wval(t)
+				case "pPr":
+					st.para, err = p.paraProps()
+					return err
+				case "rPr":
+					st.run, err = p.runProps()
+					return err
+				}
+				return p.skip()
+			})
+			if err != nil {
+				return err
+			}
+			if st.id != "" {
+				if _, dup := sheet.byID[st.id]; !dup {
+					sheet.byID[st.id] = st
+				}
+				if st.kind == "paragraph" && (def == "1" || def == "true" || def == "on") && sheet.defaultPara == "" {
+					sheet.defaultPara = st.id
+				}
+			}
+			return nil
+		}
+		return p.skip()
+	})
+}
+
+// runProps czyta w:rPr.
+func (p *parser) runProps() (runProps, error) {
+	var rp runProps
+	err := p.each(func(t xmlreader.Token) error {
+		if !isW(t.Name) {
+			return p.unsupported(t)
+		}
+		switch t.Name.Local {
+		case "b":
+			rp.bold = onOff(t)
+		case "i":
+			rp.italic = onOff(t)
+		case "strike":
+			rp.strike = onOff(t)
+		case "dstrike":
+			rp.dstrike = onOff(t)
+		case "caps":
+			rp.caps = onOff(t)
+		case "smallCaps":
+			rp.smallCaps = onOff(t)
+		case "vanish":
+			rp.vanish = onOff(t)
+		case "u":
+			if rp.underline = wval(t); rp.underline == "" {
+				rp.underline = "single"
+			}
+		case "vertAlign":
+			rp.vertAlign = wval(t)
+		case "highlight":
+			rp.highlight = wval(t)
+		case "rStyle":
+			rp.style = wval(t)
+		default:
+			if !runPresentation[t.Name.Local] {
+				return p.unsupported(t)
+			}
+		}
+		return p.skip()
+	})
+	return rp, err
+}
+
+// paraProps czyta w:pPr.
+func (p *parser) paraProps() (paraProps, error) {
+	pp := paraProps{outline: -1}
+	err := p.each(func(t xmlreader.Token) error {
+		if !isW(t.Name) {
+			return p.unsupported(t)
+		}
+		switch t.Name.Local {
+		case "pStyle":
+			pp.style = wval(t)
+		case "outlineLvl":
+			if n, err := strconv.Atoi(wval(t)); err == nil && n >= 0 && n <= 9 {
+				pp.outline = n
+			}
+		case "jc":
+			switch pp.alignment = wval(t); pp.alignment {
+			case "start":
+				pp.alignment = "left"
+			case "end":
+				pp.alignment = "right"
+			}
+		case "pageBreakBefore":
+			pp.pageBreakBefore = onOff(t)
+		case "rPr":
+			// Formatowanie znaku akapitu nie zmienia treści; znaczniki zmian śledzonych w nim są zgłaszane.
+			return p.each(func(t xmlreader.Token) error {
+				if isW(t.Name) {
+					switch t.Name.Local {
+					case "ins", "del", "moveFrom", "moveTo", "rPrChange":
+						return p.unsupported(t)
+					}
+				}
+				return p.skip()
+			})
+		default:
+			if !paraPresentation[t.Name.Local] {
+				return p.unsupported(t)
+			}
+		}
+		return p.skip()
+	})
+	return pp, err
+}
+
+// add dokłada treść do bieżącego kontenera; tekst o tym samym formatowaniu co poprzedni skleja z nim.
+func (p *parser) add(in Inline) {
+	c := p.stack[len(p.stack)-1]
+	if t, ok := in.(*Text); ok && len(c.inlines) > 0 {
+		if last, ok := c.inlines[len(c.inlines)-1].(*Text); ok && last.Format == t.Format {
+			last.Text += t.Text
+			return
+		}
+	}
+	c.inlines = append(c.inlines, in)
+}
+
+// closeTo zdejmuje kontenery ze stosu aż do c włącznie i wydaje ich treść do kontenera pod spodem. Pole zamykane
+// wcześniej, niż się kończy (koniec akapitu, koniec odnośnika), jest oznaczane jako ciąg dalszy nastąpi.
+func (p *parser) closeTo(c *container, fieldEnds bool) {
+	for len(p.stack) > 1 {
+		x := p.stack[len(p.stack)-1]
+		p.stack = p.stack[:len(p.stack)-1]
+		switch {
+		case x.link != nil:
+			x.link.Inlines = x.inlines
+			p.add(x.link)
+		case x.field != nil:
+			ends := fieldEnds && x == c
+			p.add(makeField(x.field.instr.String(), x.inlines, x.field.continued, !ends))
+			x.field.open = nil
+			x.field.continued = true
+		}
+		if x == c {
+			return
+		}
+	}
+}
+
+// reopen otwiera na nowo kontenery wyniku pól, które trwają, a zostały zamknięte przez koniec akapitu lub odnośnika.
+func (p *parser) reopen() {
+	for _, st := range p.fields {
+		if st.result && st.open == nil {
+			st.open = &container{field: st}
+			p.stack = append(p.stack, st.open)
+		}
+	}
+}
+
+func (p *parser) onStack(c *container) bool {
+	for _, x := range p.stack {
+		if x == c {
+			return true
+		}
+	}
+	return false
+}
+
+// paragraph czyta w:p.
+func (p *parser) paragraph(t xmlreader.Token) (*Paragraph, error) {
+	para := &Paragraph{Source: Position{Part: p.part, Line: t.Line, Column: t.Column}}
+	p.stack = []*container{{}}
+	props := paraProps{outline: -1}
+	styled := false
+	begin := func() {
+		if !styled {
+			styled = true
+			p.paraStyle = p.styles.paragraph(para, props)
+			p.reopen()
+			for _, in := range p.pending {
+				p.add(in)
+			}
+			p.pending = nil
+		}
+	}
+	err := p.each(func(t xmlreader.Token) (err error) {
+		if isW(t.Name) && t.Name.Local == "pPr" && !styled {
+			props, err = p.paraProps()
+			return err
+		}
+		begin()
+		return p.inline(t)
+	})
+	begin()
+	p.closeTo(nil, false)
+	para.Inlines = p.stack[0].inlines
+	p.stack = nil
+	return para, err
+}
+
+// inline czyta jeden element treści akapitu.
+func (p *parser) inline(t xmlreader.Token) error {
+	if !isW(t.Name) {
+		return p.unsupported(t)
+	}
+	switch t.Name.Local {
+	case "r":
+		return p.run()
+	case "hyperlink":
+		return p.hyperlink(t)
+	case "fldSimple":
+		st := &fieldState{result: true}
+		instr, _ := wattr(t, "instr")
+		st.instr.WriteString(instr)
+		st.open = &container{field: st}
+		c := st.open
+		p.stack = append(p.stack, c)
+		err := p.each(p.inline)
+		if p.onStack(c) {
+			p.closeTo(c, true)
+			p.reopen()
+		}
+		return err
+	case "bookmarkStart":
+		if name, ok := wattr(t, "name"); ok {
+			p.add(&Bookmark{Name: name})
+		}
+		return p.skip()
+	case "bookmarkEnd", "proofErr":
+		return p.skip()
+	case "smartTag":
+		return p.each(func(t xmlreader.Token) error {
+			if isW(t.Name) && t.Name.Local == "smartTagPr" {
+				return p.skip()
+			}
+			return p.inline(t)
+		})
+	}
+	return p.unsupported(t)
+}
+
+// hyperlink czyta w:hyperlink: cel z relacji albo zakładka w dokumencie.
+func (p *parser) hyperlink(t xmlreader.Token) error {
+	link := &Link{}
+	link.Anchor, _ = wattr(t, "anchor")
+	link.Tooltip, _ = wattr(t, "tooltip")
+	for _, a := range t.Attrs {
+		if a.Name.Local == "id" && (a.Name.Space == nsRelAttr || a.Name.Space == nsRelAttrStr) {
+			if rel, ok := p.rels[a.Value]; ok {
+				link.URL = rel.Target
+			} else {
+				p.loss(LossRelationshipMissing, t.Line, t.Column, a.Value)
+			}
+		}
+	}
+	c := &container{link: link}
+	p.stack = append(p.stack, c)
+	err := p.each(p.inline)
+	if p.onStack(c) {
+		p.closeTo(c, false)
+		p.reopen()
+	}
+	return err
+}
+
+// run czyta w:r.
+func (p *parser) run() error {
+	var props runProps
+	var format Format
+	formatted := false
+	get := func() Format {
+		if !formatted {
+			formatted = true
+			format = p.styles.format(p.paraStyle, props)
+		}
+		return format
+	}
+	return p.each(func(t xmlreader.Token) (err error) {
+		if !isW(t.Name) {
+			return p.unsupported(t)
+		}
+		switch t.Name.Local {
+		case "rPr":
+			props, err = p.runProps()
+			formatted = false
+			return err
+		case "t":
+			preserve := false
+			for _, a := range t.Attrs {
+				if a.Name.Space == nsXML && a.Name.Local == "space" && a.Value == "preserve" {
+					preserve = true
+				}
+			}
+			s, err := p.text()
+			if err != nil {
+				return err
+			}
+			if !preserve {
+				s = strings.Trim(s, " \t\r\n")
+			}
+			if s != "" {
+				p.add(&Text{Text: s, Format: get()})
+			}
+			return nil
+		case "tab", "ptab":
+			p.add(&Tab{})
+		case "br":
+			kind := LineBreak
+			switch v, _ := wattr(t, "type"); v {
+			case "page":
+				kind = PageBreak
+			case "column":
+				kind = ColumnBreak
+			}
+			p.add(&Break{Kind: kind})
+		case "cr":
+			p.add(&Break{Kind: LineBreak})
+		case "noBreakHyphen":
+			p.add(&Text{Text: "‑", Format: get()})
+		case "softHyphen":
+			p.add(&Text{Text: "­", Format: get()})
+		case "sym":
+			font, _ := wattr(t, "font")
+			code, _ := wattr(t, "char")
+			n, err := strconv.ParseUint(code, 16, 32)
+			if err != nil || n == 0 || n > 0x10ffff {
+				return p.unsupported(t)
+			}
+			p.add(&Symbol{Font: font, Char: rune(n), Format: get()})
+		case "lastRenderedPageBreak":
+		case "fldChar":
+			p.fieldChar(t)
+		case "instrText":
+			s, err := p.text()
+			if err != nil {
+				return err
+			}
+			if n := len(p.fields); n > 0 && !p.fields[n-1].result {
+				p.fields[n-1].instr.WriteString(s)
+			} else {
+				p.loss(LossUnsupportedElement, t.Line, t.Column, "w:instrText outside a field instruction")
+			}
+			return nil
+		default:
+			return p.unsupported(t)
+		}
+		return p.skip()
+	})
+}
+
+// fieldChar obsługuje znacznik pola złożonego: początek, rozdzielenie instrukcji od wyniku, koniec.
+func (p *parser) fieldChar(t xmlreader.Token) {
+	kind, _ := wattr(t, "fldCharType")
+	n := len(p.fields)
+	switch {
+	case kind == "begin":
+		p.fields = append(p.fields, &fieldState{})
+	case n == 0:
+		p.loss(LossUnsupportedElement, t.Line, t.Column, "w:fldChar "+kind+" without a field")
+	case kind == "separate":
+		if st := p.fields[n-1]; !st.result {
+			st.result = true
+			p.reopen()
+		}
+	case kind == "end":
+		st := p.fields[n-1]
+		p.fields = p.fields[:n-1]
+		switch {
+		case st.open != nil && p.onStack(st.open):
+			p.closeTo(st.open, true)
+			p.reopen()
+		case !st.result || st.continued:
+			p.add(makeField(st.instr.String(), nil, st.continued, false))
+		}
+	}
+}
+
+// makeField buduje pole albo, dla instrukcji HYPERLINK, odnośnik.
+func makeField(instr string, result []Inline, continued, continues bool) Inline {
+	instr = strings.TrimSpace(instr)
+	args := fieldArgs(instr)
+	if len(args) > 0 && strings.EqualFold(args[0], "HYPERLINK") {
+		link := &Link{Inlines: result}
+		for i := 1; i < len(args); i++ {
+			switch {
+			case args[i] == `\l` && i+1 < len(args):
+				i++
+				link.Anchor = args[i]
+			case args[i] == `\o` && i+1 < len(args):
+				i++
+				link.Tooltip = args[i]
+			case (args[i] == `\t` || args[i] == `\m`) && i+1 < len(args):
+				i++
+			case strings.HasPrefix(args[i], `\`):
+			case link.URL == "":
+				link.URL = args[i]
+			}
+		}
+		return link
+	}
+	return &Field{Instruction: instr, Result: result, Continued: continued, Continues: continues}
+}
+
+// fieldArgs dzieli instrukcję pola na argumenty: odstępy rozdzielają, cudzysłów obejmuje argument z odstępami,
+// a w cudzysłowie odwrotny ukośnik chroni następny znak (ECMA-376 część 1, 17.16.1). Przełącznik (\l) zostaje
+// z ukośnikiem.
+func fieldArgs(instr string) []string {
+	var args []string
+	for i := 0; i < len(instr); {
+		for i < len(instr) && (instr[i] == ' ' || instr[i] == '\t' || instr[i] == '\n' || instr[i] == '\r') {
+			i++
+		}
+		if i >= len(instr) {
+			break
+		}
+		var b strings.Builder
+		if instr[i] == '"' {
+			for i++; i < len(instr) && instr[i] != '"'; i++ {
+				if instr[i] == '\\' && i+1 < len(instr) {
+					i++
+				}
+				b.WriteByte(instr[i])
+			}
+			i++
+		} else {
+			for ; i < len(instr) && instr[i] != ' ' && instr[i] != '\t' && instr[i] != '\n' && instr[i] != '\r'; i++ {
+				b.WriteByte(instr[i])
+			}
+		}
+		args = append(args, b.String())
+	}
+	return args
+}

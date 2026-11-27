@@ -7,6 +7,11 @@ type Loss struct {
 	Code string
 	// Part is the name of the package part the item is in or refers to, for example "/word/document.xml".
 	Part string
+	// Path is the place of the element in the XML of the part, for example "/w:document[1]/w:body[1]/w:tbl[3]":
+	// each step is an element name as written and its number among the siblings of that name. Line and Column
+	// are the same place counted in characters, from 1. All three are empty or zero for a loss about the package.
+	Path         string
+	Line, Column int
 	// Detail names the item: an element, an option, a relationship type and target.
 	Detail string
 }
@@ -30,4 +35,5 @@ const (
 // lossCodes lists every code the package reports; a test compares it with the catalogue.
 var lossCodes = []string{
 	LossZipRelaxed, LossPartWithoutContentType, LossMacrosDropped, LossEmbeddedObjectDropped, LossExternalRelationship,
+	LossUnsupportedElement, LossUnknownElement, LossAlternateContentFallback, LossRelationshipMissing,
 }

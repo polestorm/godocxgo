@@ -3,8 +3,9 @@
 `docx.Read` returns three kinds of errors about the file, each with a stable code:
 
 - `*docx.Error` with one of the codes below, the name of the package part and, for errors in XML, the line and column;
-- `*docx.Error` with a code of the XML reader (`xml-…`, see the error list of
-  [goxmlgo](https://github.com/polestorm/goxmlgo)) when a part is not well-formed XML;
+- `*docx.Error` with a code of the XML reader (for example `wfc-element-type-match` or `limit-depth`; see the error
+  list of [goxmlgo](https://github.com/polestorm/goxmlgo)) when a part is not well-formed XML or exceeds a limit of
+  the XML reader;
 - `*zipreader.Error` of [gozipgo](https://github.com/polestorm/gozipgo), unchanged, when the file is not a ZIP archive
   that can be read in one way only (`zip-…`, `name-…`, `limit-…` and the other codes of its error list).
 
@@ -19,7 +20,7 @@ Errors of the `io.ReaderAt` the caller supplied are returned as they are.
 | `opc-part-name-duplicate` | two entries have names that differ only in the case of ASCII letters |
 | `opc-relationships-invalid` | a relationships part has an element outside its schema, a relationship without `Id`, `Type` or `Target`, or an `Id` used twice |
 | `opc-too-many-relationships` | one source has more relationships than the limit |
-| `opc-doctype` | a content types, relationships or properties part has a DOCTYPE declaration |
+| `opc-doctype` | a part has a DOCTYPE declaration (content types, relationships, properties, styles, the document) |
 | `opc-no-part` | a part that was asked for is not in the package |
 | `docx-no-main-part` | the package has no office document relationship, or its target is not in the package |
 | `docx-not-wordprocessing` | the main part is not a WordprocessingML document (for example a spreadsheet) |

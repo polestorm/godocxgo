@@ -1,0 +1,35 @@
+document conformance=transitional
+metadata {Title:Zażółć gęślą jaźń Subject:Polskie znaki wszędzie Creator:Autor Testowy Keywords:żółć gęśl jaźń Description: Category: ContentStatus: Language:pl-PL LastModifiedBy:Autor Testowy Revision:1 Created:2026-11-27T09:57:00Z Modified:2026-11-27T09:57:00Z Application:LibreOffice/26.8.3.1$MacOSX_AARCH64 LibreOffice_project/861effc5289d539f15c4c18d1ba8579ffd78728b AppVersion:15.0000 Company: DocumentTemplate:Normal.dotm}
+p style=Title name="Title" align=left @2:927
+  text "Zażółć gęślą jaźń — ZAŻÓŁĆ GĘŚLĄ JAŹŃ"
+p style=Normal name="Normal" align=left @2:1067
+  text "Pchnąć w tę łódź jeża lub ośm skrzyń fig."
+p style=Wanauwaga name="Ważna uwaga — żółć" align=left @2:1212
+  text "Akapit w stylu o polskiej nazwie." [b]
+p style=Nagwekwasnyczcy name="Nagłówek własny łączący" heading=2 align=left @2:1352
+  text "Nagłówek w stylu pochodnym od Nagłówka 2"
+p style=Normal name="Normal" align=left @2:1505
+  text "Zwykły tekst, a potem "
+  text "znaki w stylu znakowym i znowu zwykły." [i style=Wyrnienierda]
+p style=Normal name="Normal" align=left @2:1791
+  text "Znaki niełamiące: 10\u00a0kg, art.\u00a05, biało‑czerwony, prze\u00adniesienie, wąska spacja 5\u202f%."
+p style=Normal name="Normal" align=left @2:2210
+  text "Ligatury zapisane znakami: ﬁlm, ﬂota, oﬃce; cudzysłowy „polskie” i »francuskie«; myślnik — półpauza – wielokropek…"
+p style=Normal name="Normal" align=left @2:3854
+  text "Inne pisma: Ελληνικά, Кирилиця, 日本語, עברית, emoji 🙂 i znak spoza BMP 𝔘."
+p style=Normal name="Normal" align=left @2:4755
+  sym font="Wingdings" char=F0FC
+  text " znak z czcionki Wingdings."
+p style=Normal name="Normal" align=left @2:5102
+  bookmark "Zakładka_żółć_ąę"
+  text "Tekst z zakładką o polskiej nazwie."
+p style=Normal name="Normal" align=left @2:5319
+  text "Odsyłacz do zakładki: "
+  link anchor="Zakładka_żółć_ąę"
+    text "przejdź do zakładki" [u style=Hyperlink]
+p style=Normal name="Normal" align=left @2:5606
+  text "Adres z polskimi znakami: "
+  link url="https://example.com/zażółć/gęślą?jaźń=tak"
+    text "example.com/zażółć" [u style=Hyperlink]
+p style=Normal name="Normal" align=left @2:5880
+p style=Normal name="Normal" align=left @2:9984

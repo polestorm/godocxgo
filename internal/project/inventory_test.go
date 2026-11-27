@@ -121,35 +121,42 @@ func readSchema(path string) (types map[string]*xsdContent, roots map[string]str
 
 // schemaElements zwraca elementy osiągalne z części czytanych przez bibliotekę: "w:nazwa" → typy ze schematu,
 // a dla tego, co prowadzi poza WordprocessingML, nazwę z przedrostkiem schematu ("m:oMath", "any urn:…").
-func schemaElements(t *testing.T) map[string][]string {
+// Druga mapa podaje dla każdego elementu nazwy elementów, w których może wystąpić.
+func schemaElements(t *testing.T) (map[string][]string, map[string][]string) {
 	types, roots, err := readSchema(filepath.Join(schemaDir, "wml.xsd"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	found := map[string]map[string]bool{}
-	add := func(name, typ string) {
+	parents := map[string]map[string]bool{}
+	add := func(name, typ, parent string) {
 		if found[name] == nil {
-			found[name] = map[string]bool{}
+			found[name], parents[name] = map[string]bool{}, map[string]bool{}
 		}
 		found[name][typ] = true
+		if parent != "" {
+			parents[name][parent] = true
+		}
 	}
-	seen := map[string]bool{}
-	var walk func(typ string)
-	walk = func(typ string) {
+	// Typ odwiedzamy raz dla każdego elementu, który go ma (ten sam typ pod różnymi nazwami daje różnych rodziców);
+	// grupy i typy bazowe przekazują rodzica dalej.
+	seen := map[[2]string]bool{}
+	var walk func(typ, parent string)
+	walk = func(typ, parent string) {
 		c := types[typ]
-		if c == nil || seen[typ] {
+		if c == nil || seen[[2]string{typ, parent}] {
 			return
 		}
-		seen[typ] = true
+		seen[[2]string{typ, parent}] = true
 		for _, e := range c.elements {
-			add("w:"+e[0], e[1])
-			walk(e[1])
+			add("w:"+e[0], e[1], parent)
+			walk(e[1], "w:"+e[0])
 		}
 		for _, ref := range c.refs {
-			walk(ref)
+			walk(ref, parent)
 		}
 		for _, f := range c.foreign {
-			add(f, "")
+			add(f, "", parent)
 		}
 	}
 	for _, root := range inventoryRoots {
@@ -157,8 +164,8 @@ func schemaElements(t *testing.T) map[string][]string {
 		if !ok {
 			t.Fatalf("schemat nie ma elementu głównego %q", root)
 		}
-		add("w:"+root, typ)
-		walk(typ)
+		add("w:"+root, typ, "")
+		walk(typ, "w:"+root)
 	}
 	out := map[string][]string{}
 	for name, set := range found {
@@ -172,7 +179,14 @@ func schemaElements(t *testing.T) map[string][]string {
 			out[name] = []string{}
 		}
 	}
-	return out
+	parentList := map[string][]string{}
+	for name, set := range parents {
+		for parent := range set {
+			parentList[name] = append(parentList[name], parent)
+		}
+		sort.Strings(parentList[name])
+	}
+	return out, parentList
 }
 
 // lossCodes czyta kody z tabel docs/losses.md: pierwsza kolumna w odwróconych apostrofach.
@@ -199,7 +213,7 @@ func lossCodes(t *testing.T) map[string]bool {
 // musi zgadzać się ze schematem.
 // REQ: EVD-002
 func TestElementInventory(t *testing.T) {
-	type row struct{ types, verdict, note string }
+	type row struct{ types, parents, verdict, note string }
 	rows := map[string]row{}
 	var order []string
 	if b, err := os.ReadFile(inventoryPath); err == nil {
@@ -208,13 +222,13 @@ func TestElementInventory(t *testing.T) {
 				continue
 			}
 			f := strings.Split(line, "\t")
-			if len(f) != 4 {
-				t.Fatalf("%s:%d: %d kolumn zamiast 4", inventoryPath, i+1, len(f))
+			if len(f) != 5 {
+				t.Fatalf("%s:%d: %d kolumn zamiast 5", inventoryPath, i+1, len(f))
 			}
 			if _, dup := rows[f[0]]; dup {
 				t.Errorf("%s:%d: element %s dwa razy", inventoryPath, i+1, f[0])
 			}
-			rows[f[0]] = row{f[1], f[2], f[3]}
+			rows[f[0]] = row{f[1], f[2], f[3], f[4]}
 			order = append(order, f[0])
 		}
 	} else if !*updateInventory {
@@ -222,7 +236,7 @@ func TestElementInventory(t *testing.T) {
 	}
 
 	if _, err := os.Stat(schemaDir); err == nil {
-		schema := schemaElements(t)
+		schema, parents := schemaElements(t)
 		if *updateInventory {
 			names := make([]string, 0, len(schema))
 			for name := range schema {
@@ -230,13 +244,13 @@ func TestElementInventory(t *testing.T) {
 			}
 			sort.Strings(names)
 			var b strings.Builder
-			b.WriteString("# element\ttypy w schemacie\twerdykt\tuwagi\n")
+			b.WriteString("# element\ttypy w schemacie\tw elementach\twerdykt\tuwagi\n")
 			for _, name := range names {
 				old, ok := rows[name]
 				if !ok {
 					old.verdict = "pending"
 				}
-				fmt.Fprintf(&b, "%s\t%s\t%s\t%s\n", name, strings.Join(schema[name], " "), old.verdict, old.note)
+				fmt.Fprintf(&b, "%s\t%s\t%s\t%s\t%s\n", name, strings.Join(schema[name], " "), strings.Join(parents[name], " "), old.verdict, old.note)
 			}
 			if err := os.WriteFile(inventoryPath, []byte(b.String()), 0o644); err != nil {
 				t.Fatal(err)

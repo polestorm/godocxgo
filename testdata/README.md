@@ -82,3 +82,9 @@ generujemy sami w testach.
 
 Dokumenty odbiorców (procedury, formularze) są poufne. Wolno ich użyć lokalnie przez `GODOCXGO_PRIVATE_CORPUS`;
 do `docs/testing.md` trafiają tylko liczby i kody strat, bez nazw plików i treści.
+
+## Wzorce
+
+Obok każdego dokumentu korpusu własnego leżą `*.model.txt` (zrzut modelu dokumentu, jeden węzeł w wierszu) i
+`*.losses.txt` (raport strat: kod, część, ścieżka, wiersz i kolumna, szczegół). Zapisuje je i sprawdza `TestCorpus`
+(`go test ./docx -run TestCorpus -update`); zmianę wzorca przeglądamy jak zmianę kodu.

@@ -72,6 +72,8 @@ type Document struct {
 	Template bool
 	// Metadata holds the document properties.
 	Metadata Metadata
+	// Body is the content of the document, in document order.
+	Body []Block
 }
 
 const (
@@ -167,6 +169,9 @@ func Read(r io.ReaderAt, size int64, opts Options) (*Document, []Loss, error) {
 				losses = append(losses, Loss{Code: LossEmbeddedObjectDropped, Part: rel.TargetPart, Detail: short})
 			}
 		}
+	}
+	if doc.Body, err = readBody(pkg, main.Name, &losses); err != nil {
+		return nil, nil, err
 	}
 	return doc, losses, nil
 }

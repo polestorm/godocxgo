@@ -23,3 +23,7 @@
    `part-not-read` (pełny raport, ale szum w każdym dokumencie), czy tylko części o typie spoza listy znanych?
    Rekomendacja: lista znanych typów pomijanych bez wpisu (opisana w `docs/losses.md`), wpis tylko dla typu spoza
    listy. Do rozstrzygnięcia w etapie 5, gdy lista części czytanych będzie pełna.
+9. **Kolor i cieniowanie tekstu.** Etap 2 pomija kolor (`w:color`), cieniowanie (`w:shd`) i obramowanie znaków bez
+   zgłoszenia, jako wygląd (PAR-020); wyróżnienie tłem (`w:highlight`) jest w modelu. Jeśli u odbiorców kolor niesie
+   znaczenie (np. czerwony tekst jako uwaga), zamiast tego model powinien go przenosić albo zgłaszać
+   `formatting-dropped` raz na akapit. Rekomendacja: zostawić, sprawdzić na próbie u pierwszego odbiorcy (K8).
