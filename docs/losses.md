@@ -51,6 +51,8 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 
 | Kod | Waga | Kiedy |
 |---|---|---|
+| `numbering-undefined` | strata | akapit wskazuje numerację albo poziom, których definicji nie ma w pliku; akapit zostaje bez numeru; szczegół: identyfikator numeracji i poziom |
+| `number-format-approximated` | uproszczenie | format numeru, którego czytnik nie wytwarza (słownie, liczebniki porządkowe, pisma inne niż łacińskie); etykieta zapisana cyframi arabskimi; raz na poziom definicji; szczegół: nazwa formatu |
 | `list-format-simplified` | uproszczenie | format numeru bez odpowiednika (litery, cyfry rzymskie, własny tekst poziomu) zapisany jako lista zwykła |
 | `list-numbering-broken` | uwaga | numeracja wznowiona albo przerwana w sposób, którego Markdown nie odda |
 

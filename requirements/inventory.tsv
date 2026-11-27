@@ -137,7 +137,7 @@ w:hyperlink	CT_Hyperlink	w:bdo w:customXml w:dir w:fldSimple w:hyperlink w:p w:s
 w:i	CT_OnOff	w:rPr	handled PAR-004	
 w:iCs	CT_OnOff	w:rPr	handled PAR-020	
 w:id	CT_DecimalNumber	w:sdtPr	pending	
-w:ilvl	CT_DecimalNumber	w:numPr	pending	
+w:ilvl	CT_DecimalNumber	w:numPr	handled LST-001	
 w:imprint	CT_OnOff	w:rPr	handled PAR-020	
 w:ind	CT_Ind	w:pPr	handled PAR-021	
 w:ins	CT_RunTrackChange CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:numPr w:p w:rPr w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:trPr w:txbxContent	pending	
@@ -176,8 +176,8 @@ w:noEndnote	CT_OnOff	w:sectPr	pending
 w:noProof	CT_OnOff	w:rPr	handled PAR-020	
 w:noWrap	CT_OnOff	w:tcPr	pending	
 w:numFmt	CT_NumFmt	w:endnotePr w:footnotePr	pending	
-w:numId	CT_DecimalNumber	w:numPr	pending	
-w:numPr	CT_NumPr	w:pPr	pending	
+w:numId	CT_DecimalNumber	w:numPr	handled LST-001	
+w:numPr	CT_NumPr	w:pPr	handled LST-001	
 w:numRestart	CT_NumRestart	w:endnotePr w:footnotePr	pending	
 w:numStart	CT_DecimalNumber	w:endnotePr w:footnotePr	pending	
 w:numberingChange	CT_TrackChangeNumbering	w:fldChar w:numPr	pending	

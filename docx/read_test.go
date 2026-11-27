@@ -167,6 +167,7 @@ func TestReadCorpus(t *testing.T) {
 	var rows []string
 	files, read, strict := 0, 0, 0
 	codes, details, blocks := map[string]int{}, map[string]int{}, 0
+	numbered, formats := 0, map[string]int{}
 	err := filepath.WalkDir(corpusRoot, func(p string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -218,6 +219,12 @@ func TestReadCorpus(t *testing.T) {
 		}
 		if doc != nil {
 			blocks += len(doc.Body)
+			for _, b := range doc.Body {
+				if n := b.(*Paragraph).Numbering; n != nil {
+					numbered++
+					formats[n.Format]++
+				}
+			}
 		}
 		var summary []string
 		for code, n := range count {
@@ -234,6 +241,7 @@ func TestReadCorpus(t *testing.T) {
 	}
 	sort.Strings(rows)
 	t.Logf("pliki %d, przeczytane %d (w tym Strict %d), bloków %d; straty: %v", files, read, strict, blocks, codes)
+	t.Logf("akapity z numeracją: %d, formaty: %v", numbered, formats)
 	var top []string
 	for d, n := range details {
 		top = append(top, fmt.Sprintf("%7d %s", n, d))

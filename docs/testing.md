@@ -24,6 +24,7 @@
 |---|---|---|---|---|---|
 | 2026-11-27 | etap 0 | 0 + 0 / 322 (wszystkie bez werdyktu) | 23 dokumenty, wzorców jeszcze brak | — (pandoc 3.14: `results/compare-pandoc.tsv`) | inwentarz ze schematów ECMA-376 wyd. 5, część 4 |
 | 2026-11-27 | etap 2 | 77 + 0 / 322 (16 dalszych częściowo) | 23 dokumenty: model i raport strat zgodne ze wzorcami | — (wzorców Markdown jeszcze brak) | akapity, przebiegi, style, pola, odnośniki |
+| 2026-11-27 | etap 3 | 80 + 0 / 322 (16 dalszych częściowo) | 23 dokumenty: model (z numeracją) i raport strat zgodne ze wzorcami | — (wzorców Markdown jeszcze brak) | numeracja i listy; etykiety 10 dokumentów próbnych zgodne z Wordem dla macOS 16.109.3 |
 
 ## Archiwum: czy `gozipgo` czyta korpus (K8 `gozipgo`)
 
@@ -94,8 +95,16 @@ dziennika testu; do pliku wyników trafiają tylko straty pakietu, bo straty tre
 | Data | Commit | `Read` bez błędu | Bloki (akapity) | `unsupported-element` | `unknown-element` | `alternate-content-fallback` |
 |---|---|---|---|---|---|---|
 | 2026-11-27 | etap 2 | 3092 z 3126 | 203 776 | 98 072 | 514 | 522 |
+| 2026-11-27 | etap 3 | 3092 z 3126 | 203 776 | 23 441 | 514 | 522 |
 
-Najczęstsze elementy zgłaszane jako nieobsłużone, czyli kolejność prac następnych etapów: `w:numPr` 74 635 (etap 3),
+Etap 3: 83 459 akapitów dostało numerację (najczęstsze formaty: `decimal` 21 435, `ordinalText` 10 524, `ordinal`
+7028, `cardinalText` 7025, `decimalZero` 7005, `bullet` 5308, `lowerLetter` 3746; formaty słowne pochodzą z kilku
+dużych plików testowych). `numbering-undefined` 14 razy, `number-format-approximated` 30 razy (raz na poziom
+definicji). Etykiety są porównane z Wordem na dziesięciu dokumentach próbnych (`TestNumberingAgainstWord`,
+`docx/testdata/probes/numbering`): poziomy, pominięte poziomy, wspólna definicja, nadpisania początku i poziomu,
+`w:lvlRestart`, formaty, punktory, numeracja ze stylu, `w:numStyleLink`.
+
+Najczęstsze elementy zgłaszane jako nieobsłużone po etapie 3, czyli kolejność prac następnych etapów:
 `w:tbl` 9313 (etap 4), `w:sectPr` 3599, `w:drawing` 1563, komentarze (`w:commentReference`, `w:commentRangeStart`,
 `w:commentRangeEnd`) 3814, `w:sdt` 1264, `w:pict` 990, zmiany śledzone (`w:ins`, `w:del`, `w:rPrChange`, `w:pPrChange`)
 1927, `w:footnoteReference` 521, `m:oMath` i `m:oMathPara` 512 (wszystkie etap 5).

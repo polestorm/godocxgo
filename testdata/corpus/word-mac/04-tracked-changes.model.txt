@@ -10,12 +10,12 @@ p style=Normalny name="Normal" @2:4303
   text "Towar uszkodzony odkłada się do strefy "
   text "kwarantanny" [b]
   text "."
-p style=Listanumerowana name="List Number" @2:4730
+p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=1 label="1." @2:4730
   text "Sprawdź opakowania."
-p style=Listanumerowana name="List Number" @2:4940
+p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=2 label="2." @2:4940
   text "Policz sztuki."
-p style=Listanumerowana name="List Number" @2:5145
-p style=Listanumerowana name="List Number" @2:5581
+p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=3 label="3." @2:5145
+p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=4 label="4." @2:5581
   text "Podpisz dokument przewozowy."
 p style=Normalny name="Normal" @2:14556
 p style=Normalny name="Normal" @2:15022

@@ -8,18 +8,18 @@ p style=Normalny name="Normal" @2:4186
   text "OSTRZEŻENIE: nie dotykaj elektrody palcami."
 p style=Nagwek1 name="heading 1" heading=1 @2:4370
   text "Przygotowanie"
-p style=Listanumerowana name="List Number" @2:4566
+p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=1 label="1." @2:4566
   text "Włącz konduktometr i odczekaj 15 minut."
-p style=Listanumerowana name="List Number" @2:4796
+p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=2 label="2." @2:4796
 p style=Legenda name="caption" @2:6135
   text "Rysunek " [i]
   field "SEQ Rysunek \\* ARABIC"
     text "1" [i]
   text " Stanowisko pomiarowe" [i]
-p style=Listanumerowana name="List Number" @2:6522
+p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=3 label="3." @2:6522
   text "Przepłucz elektrodę wodą oczyszczoną."
-p style=Listanumerowana name="List Number" @2:6750
-p style=Listanumerowana name="List Number" @2:7992
+p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=4 label="4." @2:6750
+p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=5 label="5." @2:7992
   text "Zanurz elektrodę w próbce na głębokość 3 cm."
 p style=Normalny name="Normal" @2:8227
   text "Pierwszy wiersz akapitu"

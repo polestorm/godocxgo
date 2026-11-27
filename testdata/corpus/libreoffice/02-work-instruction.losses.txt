@@ -1,10 +1,5 @@
 unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[1]	2:1196	w:tbl
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[5]/w:pPr[1]/w:numPr[1]	2:2672	w:numPr
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[6]/w:pPr[1]/w:numPr[1]	2:2877	w:numPr
 unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[6]/w:r[1]/w:drawing[1]	2:2978	w:drawing
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[8]/w:pPr[1]/w:numPr[1]	2:4707	w:numPr
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[9]/w:pPr[1]/w:numPr[1]	2:4910	w:numPr
 unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[9]/w:r[1]/w:drawing[1]	2:5011	w:drawing
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[10]/w:pPr[1]/w:numPr[1]	2:6110	w:numPr
 unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[2]	2:6602	w:tbl
 unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:sectPr[1]	2:19232	w:sectPr

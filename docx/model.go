@@ -29,6 +29,9 @@ type Paragraph struct {
 	Alignment string
 	// PageBreakBefore: the paragraph starts a new page.
 	PageBreakBefore bool
+	// Numbering is set when the paragraph is an item of a numbered or bulleted list or a numbered heading; nil
+	// otherwise.
+	Numbering *Numbering
 	// Inlines is the content of the paragraph. Neighbouring pieces of text with the same formatting are one Text,
 	// however the file splits them into runs.
 	Inlines []Inline
@@ -38,9 +41,28 @@ type Paragraph struct {
 
 func (*Paragraph) block() {}
 
-// Text returns the visible text of the paragraph, independent of formatting and of how the file splits it into
-// runs: a tab is "\t", a line break "\n", hidden text is left out, a field gives its result, a link its text, and
-// a symbol from a symbol font U+FFFD.
+// Numbering is the automatic number or bullet of a paragraph. The file stores the definition of the list, not the
+// numbers: they are counted while the document is read, in document order.
+type Numbering struct {
+	// List is the identifier of the numbering the paragraph points at (w:numId). Paragraphs of one list share it;
+	// a list that starts again usually has a new one.
+	List int
+	// Level is the depth of the item, from 0 to 8.
+	Level int
+	// Format is the number format of the level as the file names it: "decimal", "lowerLetter", "upperRoman",
+	// "bullet", "none" and others.
+	Format string
+	// Number is the value of the counter of the level for this paragraph. Bullets are counted too.
+	Number int
+	// Label is the text the program shows before the paragraph, built from the pattern of the level: "3.", "2.1",
+	// "b)". For a bullet it is the bullet character as written in the file, often a private use character of a
+	// symbol font. A format the reader does not produce is written with decimal numbers and reported.
+	Label string
+}
+
+// Text returns the visible text of the paragraph without its automatic number, independent of formatting and of
+// how the file splits it into runs: a tab is "\t", a line break "\n", hidden text is left out, a field gives its
+// result, a link its text, and a symbol from a symbol font U+FFFD.
 func (p *Paragraph) Text() string {
 	var b strings.Builder
 	writeText(&b, p.Inlines)

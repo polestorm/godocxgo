@@ -52,7 +52,10 @@ kolumnę „Stan” w `docs/roadmap.md`.
   i `docx.Read` z faktami o pakiecie, właściwościami i stratami pakietu; kody błędów w `docs/errors.md`;
   etap 2 (akapity, przebiegi, style, pola, odnośniki;
   wymagania `PAR`, wzorce `testdata/corpus/*/*.model.txt` zmieniane przez `go test ./docx -run TestCorpus -update`,
-  tabele elementów `docx/elements.go` zgodne z inwentarzem) także; **następny krok: etap 3** (numeracja i listy);
+  tabele elementów `docx/elements.go` zgodne z inwentarzem) także; etap 3 (numeracja i listy: `docx/numbering.go`,
+  wymagania `LST`, etykiety porównane z Wordem na dokumentach próbnych `docx/testdata/probes/numbering`, które
+  zapisuje `go test ./docx -run TestNumberingAgainstWord -update-probes`, a etykiety Worda `tools/corpus/labels-mac.sh`)
+  również; **następny krok: etap 4** (tabele);
 - korpus własny buduje generator `tools/corpus` (Word przez automatyzację, treść wymyślona, kontrola danych
   osobowych `check-privacy.sh` przed każdym commitem korpusu); zestawy publiczne pobiera `tools/fetch` według
   `testdata/sources.json` do `testdata/fetched/` (poza repozytorium); pandoc i LibreOffice są zainstalowane lokalnie;

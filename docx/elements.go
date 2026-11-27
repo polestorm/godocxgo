@@ -37,6 +37,7 @@ var handledElements = map[string]string{
 	"fldSimple": "PAR-011", "fldChar": "PAR-011", "instrText": "PAR-011",
 	"hyperlink": "PAR-012", "bookmarkStart": "PAR-013", "bookmarkEnd": "PAR-013",
 	"smartTag": "PAR-014", "smartTagPr": "PAR-014",
+	"numPr": "LST-001", "ilvl": "LST-001", "numId": "LST-001",
 }
 
 // nestedPresentation to elementy, które występują tylko wewnątrz pomijanych właściwości wyglądu i są pomijane razem

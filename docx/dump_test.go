@@ -36,6 +36,9 @@ func dump(doc *Document) string {
 			if block.PageBreakBefore {
 				b.WriteString(" page-break-before")
 			}
+			if n := block.Numbering; n != nil {
+				fmt.Fprintf(&b, " list=%d level=%d format=%s number=%d label=%q", n.List, n.Level, n.Format, n.Number, n.Label)
+			}
 			fmt.Fprintf(&b, " @%d:%d\n", block.Source.Line, block.Source.Column)
 			dumpInlines(&b, block.Inlines, "  ")
 		}

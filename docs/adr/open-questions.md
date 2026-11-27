@@ -27,3 +27,17 @@
    zgłoszenia, jako wygląd (PAR-020); wyróżnienie tłem (`w:highlight`) jest w modelu. Jeśli u odbiorców kolor niesie
    znaczenie (np. czerwony tekst jako uwaga), zamiast tego model powinien go przenosić albo zgłaszać
    `formatting-dropped` raz na akapit. Rekomendacja: zostawić, sprawdzić na próbie u pierwszego odbiorcy (K8).
+10. **Drugi pisarz: model → HTML (`htmlwriter`).** Markdown gubi to, czego nie wyraża (scalone komórki, wyrównanie,
+    kolor, sekcje, nagłówki i stopki strony). Pisarz HTML nad tym samym modelem przeniósłby to wprost, a razem
+    z `gopdfgo` dałby DOCX → PDF bez przejścia przez Markdown: przypisy jako `float: footnote`, nagłówki i stopki
+    w polach marginesów `@page`, pola `PAGE` i `NUMPAGES` jako liczniki, spis treści przez `target-counter()`. Wynik ma
+    treść i strukturę dokumentu, wygląd z arkusza stylów odbiorcy; wierność wyglądowi Worda (łamanie wierszy i stron,
+    tabulatory, opływanie, metryki krojów) nie jest celem i byłaby osobnym projektem liczonym w miesiącach.
+    Rekomendacja: po MVP jako osobny etap z własnym ADR i wymaganiami (zakres wykracza poza ADR 0001), jeśli odbiorcy
+    chcą PDF-a prosto z dokumentu Worda; zależność od `gopdfgo` tylko w osobnym module narzędzia, nie w bibliotece.
+    Wpływa na pytanie 9: pisarz HTML umiałby przenieść kolor i cieniowanie, więc model powinien je wtedy nieść.
+11. **Zagnieżdżenie list widoczne tylko po wcięciu.** Wbudowane style Worda „List Number 2”, „List Bullet 3” to osobne
+    numeracje na poziomie 0; to, że lista jest podrzędna, wynika wyłącznie z wcięcia (`w:ind` poziomu albo akapitu),
+    które model pomija jako wygląd (PAR-021). Pisarz Markdown nie odróżni wtedy listy podrzędnej od nowej listy.
+    Rekomendacja: w etapie 6 dodać do `Numbering` wcięcie etykiety (z poziomu definicji, stylu i akapitu) i wyznaczać
+    zagnieżdżenie w Markdown z poziomu, a gdy poziomy są równe, z wcięcia; sprawdzić na porównaniu z pandoc (K3).

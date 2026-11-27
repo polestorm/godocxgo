@@ -93,6 +93,7 @@ type parser struct {
 	path      []frame
 	ignorable []ignorableScope
 	styles    *styleSheet
+	numbering *numbering
 	rels      map[string]opc.Relationship
 
 	stack     []*container
@@ -155,9 +156,10 @@ func (p *parser) isIgnorable(space string) bool {
 	return false
 }
 
-func (p *parser) pathString() string {
+// pathString zwraca ścieżkę elementu na głębokości depth (liczonej jak len(p.path)).
+func (p *parser) pathString(depth int) string {
 	var b strings.Builder
-	for _, f := range p.path[1:] {
+	for _, f := range p.path[1:depth] {
 		b.WriteByte('/')
 		b.WriteString(f.name)
 	}
@@ -165,10 +167,15 @@ func (p *parser) pathString() string {
 }
 
 func (p *parser) loss(code string, line, column int, detail string) {
+	p.lossAt(len(p.path), code, line, column, detail)
+}
+
+// lossAt zgłasza stratę dla elementu nadrzędnego bieżącego, leżącego na głębokości depth.
+func (p *parser) lossAt(depth int, code string, line, column int, detail string) {
 	if p.silent {
 		return
 	}
-	*p.losses = append(*p.losses, Loss{Code: code, Part: p.part, Path: p.pathString(), Line: line, Column: column, Detail: detail})
+	*p.losses = append(*p.losses, Loss{Code: code, Part: p.part, Path: p.pathString(depth), Line: line, Column: column, Detail: detail})
 }
 
 func (p *parser) skip() error {
@@ -299,9 +306,16 @@ func readBody(pkg *opc.Package, main string, losses *[]Loss) ([]Block, error) {
 		return nil, convertError(err)
 	}
 	relByID := map[string]opc.Relationship{}
-	styles := newStyleSheet()
+	styles, num := newStyleSheet(), newNumbering()
 	for _, rel := range rels {
 		relByID[rel.ID] = rel
+		if rel.Type == relNumbering && !rel.External {
+			if _, ok := pkg.Part(rel.TargetPart); ok {
+				if err := readNumbering(pkg, rel.TargetPart, num); err != nil {
+					return nil, err
+				}
+			}
+		}
 		if rel.Type == relStyles && !rel.External {
 			if _, ok := pkg.Part(rel.TargetPart); ok {
 				if err := readStyles(pkg, rel.TargetPart, styles); err != nil {
@@ -316,7 +330,7 @@ func readBody(pkg *opc.Package, main string, losses *[]Loss) ([]Block, error) {
 	}
 	defer rc.Close()
 	p := newParser(rc, main, losses)
-	p.styles, p.rels = styles, relByID
+	p.styles, p.numbering, p.rels = styles, num, relByID
 	if _, err := p.root(); err != nil {
 		return nil, err
 	}
@@ -382,7 +396,7 @@ func readStyles(pkg *opc.Package, name string, sheet *styleSheet) error {
 				})
 			})
 		case "style":
-			st := &style{para: paraProps{outline: -1}}
+			st := &style{para: newParaProps()}
 			st.id, _ = wattr(t, "styleId")
 			st.kind, _ = wattr(t, "type")
 			def, _ := wattr(t, "default")
@@ -465,7 +479,7 @@ func (p *parser) runProps() (runProps, error) {
 
 // paraProps czyta w:pPr.
 func (p *parser) paraProps() (paraProps, error) {
-	pp := paraProps{outline: -1}
+	pp := newParaProps()
 	err := p.each(func(t xmlreader.Token) error {
 		if !isW(t.Name) {
 			return p.unsupported(t)
@@ -486,6 +500,25 @@ func (p *parser) paraProps() (paraProps, error) {
 			}
 		case "pageBreakBefore":
 			pp.pageBreakBefore = onOff(t)
+		case "numPr":
+			return p.each(func(t xmlreader.Token) error {
+				if !isW(t.Name) {
+					return p.unsupported(t)
+				}
+				switch t.Name.Local {
+				case "numId":
+					if n, ok := number(wval(t)); ok && n >= 0 {
+						pp.numID = n
+					}
+				case "ilvl":
+					if n, ok := number(wval(t)); ok && n >= 0 {
+						pp.ilvl = n
+					}
+				default:
+					return p.unsupported(t) // zmiana śledzona numeracji
+				}
+				return p.skip()
+			})
 		case "rPr":
 			// Formatowanie znaku akapitu nie zmienia treści; znaczniki zmian śledzonych w nim są zgłaszane.
 			return p.each(func(t xmlreader.Token) error {
@@ -564,12 +597,16 @@ func (p *parser) onStack(c *container) bool {
 func (p *parser) paragraph(t xmlreader.Token) (*Paragraph, error) {
 	para := &Paragraph{Source: Position{Part: p.part, Line: t.Line, Column: t.Column}}
 	p.stack = []*container{{}}
-	props := paraProps{outline: -1}
-	styled := false
+	props := newParaProps()
+	styled, depth := false, len(p.path)
 	begin := func() {
 		if !styled {
 			styled = true
-			p.paraStyle = p.styles.paragraph(para, props)
+			var chain []*style
+			p.paraStyle, chain = p.styles.paragraph(para, props)
+			if code, detail := p.numbering.numberParagraph(para, props, chain, p.styles); code != "" {
+				p.lossAt(depth, code, t.Line, t.Column, detail)
+			}
 			p.reopen()
 			for _, in := range p.pending {
 				p.add(in)

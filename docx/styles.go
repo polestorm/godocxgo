@@ -22,8 +22,13 @@ type runProps struct {
 type paraProps struct {
 	style           string
 	outline         int // -1 = nieustawione
+	numID, ilvl     int // w:numPr; -1 = nieustawione
 	alignment       string
 	pageBreakBefore tri
+}
+
+func newParaProps() paraProps {
+	return paraProps{outline: -1, numID: -1, ilvl: -1}
 }
 
 // style to jeden styl z części stylów.
@@ -43,7 +48,7 @@ type styleSheet struct {
 }
 
 func newStyleSheet() *styleSheet {
-	return &styleSheet{byID: map[string]*style{}, docPara: paraProps{outline: -1}, chains: map[string][]*style{}}
+	return &styleSheet{byID: map[string]*style{}, docPara: newParaProps(), chains: map[string][]*style{}}
 }
 
 // chain zwraca styl i jego style bazowe, od najbliższego; pętla w basedOn kończy łańcuch.
@@ -139,8 +144,8 @@ func (s *styleSheet) format(paraStyle string, direct runProps) Format {
 }
 
 // paragraph uzupełnia akapit o to, co wynika ze stylu: nazwę stylu, poziom nagłówka, wyrównanie, podział strony.
-// Zwraca identyfikator stylu, którego łańcuch obowiązuje przebiegi akapitu.
-func (s *styleSheet) paragraph(p *Paragraph, direct paraProps) string {
+// Zwraca łańcuch stylu, który obowiązuje akapit i jego przebiegi.
+func (s *styleSheet) paragraph(p *Paragraph, direct paraProps) (string, []*style) {
 	id := direct.style
 	if id == "" || s.byID[id] == nil || s.byID[id].kind != "paragraph" {
 		id = s.defaultPara
@@ -179,7 +184,7 @@ func (s *styleSheet) paragraph(p *Paragraph, direct paraProps) string {
 	}
 	p.Alignment = alignment
 	p.PageBreakBefore = pageBreak == on
-	return id
+	return id, chain
 }
 
 // headingName zwraca N dla nazwy stylu "heading N" (N od 1 do 9, bez względu na wielkość liter), inaczej 0.

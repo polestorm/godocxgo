@@ -105,7 +105,7 @@ func TestStyles(t *testing.T) {
 	styles := `<w:docDefaults><w:rPrDefault><w:rPr><w:sz w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:jc w:val="both"/></w:pPr></w:pPrDefault></w:docDefaults>` +
 		`<w:latentStyles w:count="1"><w:lsdException w:name="Normal"/></w:latentStyles>` +
 		`<w:style w:type="paragraph" w:default="1" w:styleId="Normalny"><w:name w:val="Normal"/></w:style>` +
-		`<w:style w:type="paragraph" w:styleId="Baza"><w:name w:val="Base"/><w:basedOn w:val="Normalny"/><w:pPr><w:jc w:val="center"/><w:numPr><w:numId w:val="1"/></w:numPr></w:pPr><w:rPr><w:b/><w:i/></w:rPr></w:style>` +
+		`<w:style w:type="paragraph" w:styleId="Baza"><w:name w:val="Base"/><w:basedOn w:val="Normalny"/><w:pPr><w:jc w:val="center"/><w:ind w:left="720"/></w:pPr><w:rPr><w:b/><w:i/></w:rPr></w:style>` +
 		`<w:style w:type="paragraph" w:styleId="Pochodny"><w:name w:val="Derived"/><w:basedOn w:val="Baza"/><w:rPr><w:i w:val="0"/></w:rPr></w:style>` +
 		`<w:style w:type="paragraph" w:styleId="Petla"><w:name w:val="Loop"/><w:basedOn w:val="Petla"/></w:style>` +
 		`<w:style w:type="character" w:styleId="Mocny"><w:name w:val="Strong"/><w:rPr><w:b/><w:u w:val="single"/></w:rPr></w:style>` +
@@ -239,14 +239,14 @@ func TestHyperlinksAndBookmarks(t *testing.T) {
 }
 
 // TestParagraphProperties: wyrównanie w odmianie Strict sprowadzone do nazw Transitional, właściwości układu
-// pomijane bez zgłoszenia, numeracja i zmiany śledzone zgłaszane do czasu ich obsługi.
+// pomijane bez zgłoszenia, zmiany śledzone zgłaszane do czasu ich obsługi, numeracja bez definicji zgłaszana.
 // REQ: PAR-002 PAR-021
 func TestParagraphProperties(t *testing.T) {
 	got, losses := body(t, `<w:p><w:pPr><w:keepNext/><w:spacing w:after="120"/><w:ind w:left="720"/><w:tabs><w:tab w:val="left" w:pos="100"/></w:tabs>`+
 		`<w:pBdr><w:top w:val="single"/></w:pBdr><w:jc w:val="start"/><w:rPr><w:b/><w:ins w:id="1" w:author="Autor Testowy"/></w:rPr>`+
 		`<w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr><w:pPrChange w:id="3"/></w:pPr><w:r><w:t>x</w:t></w:r></w:p>`, "", "")
 	check(t, "bloki", got, "p align=left\n  text \"x\"")
-	check(t, "straty", lossCodesOf(losses), "unsupported-element w:ins; unsupported-element w:numPr; unsupported-element w:pPrChange")
+	check(t, "straty", lossCodesOf(losses), "unsupported-element w:ins; unsupported-element w:pPrChange; numbering-undefined numId 2")
 }
 
 // TestMarkupCompatibility: przestrzeń nazw oznaczona jako Ignorable jest pomijana bez zgłoszenia; z AlternateContent

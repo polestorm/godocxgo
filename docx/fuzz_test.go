@@ -21,6 +21,9 @@ func FuzzRead(f *testing.F) {
 		docxtest.Part{Name: "word/document.xml", Content: docxtest.DocumentXML("")},
 		rels("word/_rels/document.xml.rels", `<Relationship Id="rId1" Type="`+relPrefix+`image" Target="http://example.org/a.png" TargetMode="External"/>`),
 		docxtest.Part{Name: "docProps/core.xml", Content: `<a xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>t</dc:title></a>`}))
+	for _, probe := range numberingProbes {
+		f.Add(probe.document())
+	}
 	files, _ := filepath.Glob(filepath.Join(corpusRoot, "corpus", "*", "*.doc[xm]"))
 	for _, p := range files {
 		if b, err := os.ReadFile(p); err == nil && len(b) < 64<<10 {
