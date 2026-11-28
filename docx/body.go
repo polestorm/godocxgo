@@ -87,6 +87,9 @@ type fieldState struct {
 	result    bool       // po znaczniku separate: treść jest wynikiem pola
 	open      *container // kontener wyniku w bieżącym akapicie
 	continued bool       // część wyniku została już wydana we wcześniejszym akapicie
+	// parent: pole stoi w instrukcji innego pola; jego wynik jest częścią tamtej instrukcji, a nie treścią
+	parent *fieldState
+	form   *FormField
 }
 
 // parser czyta jedną część XML.
@@ -566,7 +569,11 @@ func (p *parser) closeTo(c *container, fieldEnds bool) {
 			}
 		case x.field != nil:
 			ends := fieldEnds && x == c
-			p.add(makeField(x.field.instr.String(), x.inlines, x.field.continued, !ends))
+			if x.field.parent != nil {
+				writeText(&x.field.parent.instr, x.inlines)
+			} else {
+				p.add(makeField(x.field.instr.String(), x.inlines, x.field.continued, !ends, x.field.form))
+			}
 			x.field.open = nil
 			x.field.continued = true
 		}
@@ -665,7 +672,7 @@ func (p *parser) inline(t xmlreader.Token) error {
 			p.add(&Bookmark{Name: name})
 		}
 		return p.skip()
-	case "bookmarkEnd", "proofErr":
+	case "bookmarkEnd", "proofErr", "fldData", "permStart", "permEnd":
 		return p.skip()
 	case "ins", "del", "moveFrom", "moveTo":
 		c := &container{change: &Change{Revision: *revision(t)}}
@@ -819,18 +826,27 @@ func (p *parser) run() error {
 		case "object":
 			return p.pict(true)
 		case "fldChar":
-			p.fieldChar(t)
+			return p.fieldChar(t)
 		case "instrText", "delInstrText":
 			s, err := p.text()
 			if err != nil {
 				return err
 			}
-			if n := len(p.fields); n > 0 && !p.fields[n-1].result {
+			switch n := len(p.fields); {
+			case n > 0 && !p.fields[n-1].result:
 				p.fields[n-1].instr.WriteString(s)
-			} else {
+			case n > 0 && p.fields[n-1].parent != nil:
+				p.add(&Text{Text: s}) // wynik pola zagnieżdżonego w instrukcji: trafi do instrukcji pola nadrzędnego
+			default:
 				p.loss(LossUnsupportedElement, t.Line, t.Column, "w:instrText outside a field instruction")
 			}
 			return nil
+		case "ruby":
+			return p.ruby()
+		case "contentPart":
+			p.loss(LossDrawingDropped, t.Line, t.Column, "ink")
+		case "dayShort", "dayLong", "monthShort", "monthLong", "yearShort", "yearLong", "pgNum":
+			p.loss(LossFieldWithoutResult, t.Line, t.Column, qname(t.Name))
 		default:
 			return p.unsupported(t)
 		}
@@ -838,15 +854,37 @@ func (p *parser) run() error {
 	})
 }
 
-// fieldChar obsługuje znacznik pola złożonego: początek, rozdzielenie instrukcji od wyniku, koniec.
-func (p *parser) fieldChar(t xmlreader.Token) {
+// fieldChar obsługuje znacznik pola złożonego: początek, rozdzielenie instrukcji od wyniku, koniec. Pole, które
+// zaczyna się w instrukcji innego pola, jest jej częścią: do modelu trafia pole zewnętrzne z instrukcją, w której
+// pole wewnętrzne zastąpił jego zapisany wynik.
+func (p *parser) fieldChar(t xmlreader.Token) error {
 	kind, _ := wattr(t, "fldCharType")
+	line, column := t.Line, t.Column
+	var form *FormField
+	err := p.each(func(t xmlreader.Token) (err error) {
+		if isW(t.Name) {
+			switch t.Name.Local {
+			case "ffData":
+				form, err = p.formField()
+				return err
+			case "fldData":
+				return p.skip() // dane prywatne programu; treść pola jest w instrukcji i wyniku
+			case "numberingChange":
+				return p.propertyChange(t)
+			}
+		}
+		return p.unsupported(t)
+	})
 	n := len(p.fields)
 	switch {
 	case kind == "begin":
-		p.fields = append(p.fields, &fieldState{})
+		st := &fieldState{form: form}
+		if n > 0 && !p.fields[n-1].result {
+			st.parent = p.fields[n-1]
+		}
+		p.fields = append(p.fields, st)
 	case n == 0:
-		p.loss(LossUnsupportedElement, t.Line, t.Column, "w:fldChar "+kind+" without a field")
+		p.loss(LossUnsupportedElement, line, column, "w:fldChar "+kind+" without a field")
 	case kind == "separate":
 		if st := p.fields[n-1]; !st.result {
 			st.result = true
@@ -859,14 +897,16 @@ func (p *parser) fieldChar(t xmlreader.Token) {
 		case st.open != nil && p.onStack(st.open):
 			p.closeTo(st.open, true)
 			p.reopen()
+		case st.parent != nil:
 		case !st.result || st.continued:
-			p.add(makeField(st.instr.String(), nil, st.continued, false))
+			p.add(makeField(st.instr.String(), nil, st.continued, false, st.form))
 		}
 	}
+	return err
 }
 
 // makeField buduje pole albo, dla instrukcji HYPERLINK, odnośnik.
-func makeField(instr string, result []Inline, continued, continues bool) Inline {
+func makeField(instr string, result []Inline, continued, continues bool, form *FormField) Inline {
 	instr = strings.TrimSpace(instr)
 	args := fieldArgs(instr)
 	if len(args) > 0 && strings.EqualFold(args[0], "HYPERLINK") {
@@ -888,7 +928,7 @@ func makeField(instr string, result []Inline, continued, continues bool) Inline 
 		}
 		return link
 	}
-	return &Field{Instruction: instr, Result: result, Continued: continued, Continues: continues}
+	return &Field{Instruction: instr, Result: result, Continued: continued, Continues: continues, Form: form}
 }
 
 // fieldArgs dzieli instrukcję pola na argumenty: odstępy rozdzielają, cudzysłów obejmuje argument z odstępami,

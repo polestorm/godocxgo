@@ -165,3 +165,17 @@ Stan z 2026-11-28 (część 5e).
 | wzór | znaki wzoru w `Math.Text` (ułamek `a/b` daje „ab”), w tekście akapitu znak U+FFFC i strata `math-dropped`; pandoc zapisuje wzór w LaTeX | przekład Office Math na zapis wzorów w Markdown to pytanie otwarte 12; do tego czasu odbiorca dostaje zgłoszenie z miejscem |
 | podgląd obiektu osadzonego | obraz podglądu w modelu (`Image.Object`), obiekt zgłoszony na poziomie pakietu | obiekt OLE nie jest treścią do przeniesienia; podgląd jest tym, co widzi czytelnik |
 | wybór gałęzi w `mc:AlternateContent` | gałąź z kształtem Worda 2010 jest czytana wprost, bez uwagi; wewnątrz rysunku gałąź zastępcza brana bez uwagi | po obu stronach jest ta sama treść; uwaga przy każdym polu tekstowym była szumem (764 → 13 w korpusie) |
+
+## Pola formularzy, pola zagnieżdżone i elementy rzadkie
+
+Stan z 2026-11-28 (część 5f).
+
+| Przypadek | Co robi `godocxgo` | Uzasadnienie |
+|---|---|---|
+| pole w instrukcji innego pola (`IF { MERGEFIELD x } = …`) | w modelu jest pole zewnętrzne; w jego instrukcji stoi zapisany wynik pola wewnętrznego, a instrukcja pola wewnętrznego przepada | tak instrukcję widzi Word po przeliczeniu; pole wewnętrzne nie jest treścią dokumentu |
+| wartość pola formularza | pole tekstowe: wynik pola; pole wyboru i lista: stan w `Field.Form` | tak przechowuje je plik |
+| scalenie poziome starszego typu `w:hMerge` | komórki zostają osobne, zgłoszenie `unsupported-element` | zapis sprzed `w:gridSpan`; dwa wystąpienia w korpusie |
+| treść dołączona `w:altChunk` (HTML, RTF, inny dokument) | `unsupported-element`; część z treścią nie jest czytana | Word zastępuje ją treścią przy pierwszym zapisie; czytanie HTML albo RTF to inny format |
+| elementy bieżącej daty i numeru strony (`w:dayLong`, `w:pgNum`) | `field-without-result`, nic w modelu | plik nie zapisuje wartości |
+| część pakietu nieznanego typu | `part-not-read`; części znane a nieczytane bez wpisu | pytanie otwarte 8: pełny raport byłby szumem w każdym dokumencie |
+| odpowiedzi i stan komentarzy (`commentsExtended`) | nieczytane, bez wpisu | rozszerzenie Worda; komentarze są w modelu jako lista płaska |

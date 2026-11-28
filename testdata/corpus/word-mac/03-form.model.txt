@@ -131,11 +131,11 @@ control kind=rich-text tag="uwagi" title="Uwagi"
 p style=Normalny name="Normal" @2:18378
   text "Pole starszego typu: "
   bookmark "PoleTekstowe"
-  field "FORMTEXT"
+  field "FORMTEXT" form=text name="PoleTekstowe" type= default="" format="" max=0
     text "\u2002\u2002\u2002\u2002\u2002"
   text " zaznaczenie: "
   bookmark "PoleWyboru"
-  field "FORMCHECKBOX"
+  field "FORMCHECKBOX" form=checkbox name="PoleWyboru" checked=true
 p style=Normalny name="Normal" @2:19710
   text "Podpis: ........................................    Data: ...................."
 p style=Normalny name="Normal" @2:19929

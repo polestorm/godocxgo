@@ -91,6 +91,7 @@ const (
 	relOfficeDocument  = relPrefix + "officeDocument"
 	relExtendedProps   = relPrefix + "extended-properties"
 	relHyperlink       = relPrefix + "hyperlink"
+	relAltChunk        = relPrefix + "aFChunk"
 	relCoreProps       = "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties"
 	typeVBA            = "application/vnd.ms-office.vbaproject"
 	nsWordTransitional = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -158,6 +159,7 @@ func Read(r io.ReaderAt, size int64, opts Options) (*Document, []Loss, error) {
 			losses = append(losses, Loss{Code: LossMacrosDropped, Part: part.Name})
 		}
 	}
+	reported := map[string]bool{} // części zgłoszone w inny sposób: obiekt osadzony, treść dołączona
 	sources := []string{""}
 	for _, part := range pkg.Parts() {
 		sources = append(sources, part.Name)
@@ -171,6 +173,9 @@ func Read(r io.ReaderAt, size int64, opts Options) (*Document, []Loss, error) {
 			return nil, nil, convertError(err)
 		}
 		for _, rel := range rels {
+			if !rel.External && (embeddedTypes[rel.Type] || rel.Type == relAltChunk) {
+				reported[opc.FoldName(rel.TargetPart)] = true
+			}
 			short := rel.Type[strings.LastIndexByte(rel.Type, '/')+1:]
 			switch {
 			case rel.External && rel.Type != relHyperlink:
@@ -178,6 +183,11 @@ func Read(r io.ReaderAt, size int64, opts Options) (*Document, []Loss, error) {
 			case !rel.External && embeddedTypes[rel.Type]:
 				losses = append(losses, Loss{Code: LossEmbeddedObjectDropped, Part: rel.TargetPart, Detail: short})
 			}
+		}
+	}
+	for _, part := range pkg.Parts() {
+		if !knownPart(part.ContentType) && !reported[opc.FoldName(part.Name)] {
+			losses = append(losses, Loss{Code: LossPartNotRead, Part: part.Name, Detail: part.ContentType})
 		}
 	}
 	if err = readContent(pkg, main.Name, doc, &losses); err != nil {

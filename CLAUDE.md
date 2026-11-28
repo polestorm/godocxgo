@@ -61,8 +61,9 @@ kolumnę „Stan” w `docs/roadmap.md`.
   `Paragraph.Text` po przyjęciu zmian) i 5b (kontrolki treści `w:sdt` na poziomie bloku, wiersza, komórki i tekstu:
   `docx/control.go`) i 5c (przypisy i komentarze z osobnych części: `docx/notes.go`, wspólny stan części w `content`)
   i 5d (sekcje, nagłówki i stopki jako bloki: `docx/section.go`) i 5e (obrazy z zasobami czytanymi na żądanie,
-  pola tekstowe, VML, wzory: `docx/drawing.go`, ADR 0005) zrobione; **następny krok: 5f** (domknięcie inwentarza K1,
-  części pakietu, których nie czytamy);
+  pola tekstowe, VML, wzory: `docx/drawing.go`, ADR 0005) i 5f (inwentarz K1 bez elementów bez werdyktu, pola formularzy
+  starszego typu i zapis wymowy: `docx/form.go`, lista znanych typów części: `docx/parts.go`) zrobione, więc etap 5
+  jest zamknięty; **następny krok: etap 6** (`mdwriter`: zapis modelu jako Markdown, pytania otwarte 4, 9 i 11);
 - korpus własny buduje generator `tools/corpus` (Word przez automatyzację, treść wymyślona, kontrola danych
   osobowych `check-privacy.sh` przed każdym commitem korpusu); zestawy publiczne pobiera `tools/fetch` według
   `testdata/sources.json` do `testdata/fetched/` (poza repozytorium); pandoc i LibreOffice są zainstalowane lokalnie;

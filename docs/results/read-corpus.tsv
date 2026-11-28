@@ -8,6 +8,7 @@ fetched/apache-poi/52449.docx	ok	external-relationship=1
 fetched/apache-poi/60158.docm	ok	macros-dropped=1
 fetched/apache-poi/60316.docx	ok	external-relationship=1
 fetched/apache-poi/61745.docx	ok	embedded-object-dropped=2
+fetched/apache-poi/Bug51170.docx	ok	part-not-read=1
 fetched/apache-poi/EmbeddedDocument.docx	ok	embedded-object-dropped=1
 fetched/apache-poi/ExternalEntityInText.docx	opc-doctype /word/document.xml	
 fetched/apache-poi/SimpleMacro.docm	ok	macros-dropped=1
@@ -52,12 +53,14 @@ fetched/apache-tika/testWORD_macros.docm	ok	macros-dropped=1
 fetched/apache-tika/testWORD_no_format.docx	ok	external-relationship=1
 fetched/apache-tika/testWORD_null_style.docx	ok	part-without-content-type=4
 fetched/apache-tika/testWORD_protected_passtika.docx	opc-compound-file	
+fetched/apache-tika/testWORD_signed.docx	ok	part-not-read=2
 fetched/apache-tika/testWORD_template.docx	ok	external-relationship=1
 fetched/apache-tika/testWORD_truncated.docx	zip-no-directory-end	
 fetched/apache-tika/testWPSAttachment.docx	ok	embedded-object-dropped=9
 fetched/apache-tika/test_recursive_embedded.docx	ok	embedded-object-dropped=1
 fetched/apache-tika/test_recursive_embedded_npe.docx	ok	embedded-object-dropped=1
 fetched/ecma-376-1/Office Open XML Part 3 - Primer.docx	ok	embedded-object-dropped=2
+fetched/fedramp/sap-template.docx	ok	part-not-read=1
 fetched/libreoffice/ooxmlexport/1_page.docx	ok	external-relationship=1
 fetched/libreoffice/ooxmlexport/2129393649.docx	ok	embedded-object-dropped=2 external-relationship=1
 fetched/libreoffice/ooxmlexport/Chart_BorderLine_Style.docx	ok	embedded-object-dropped=1
@@ -169,6 +172,7 @@ fetched/libreoffice/ooxmlexport/tdf150966_regularInset.docx	ok	external-relation
 fetched/libreoffice/ooxmlexport/tdf151548_activeContentDemo.docm	ok	embedded-object-dropped=1 macros-dropped=1
 fetched/libreoffice/ooxmlexport/tdf153255.docx	ok	part-without-content-type=1
 fetched/libreoffice/ooxmlexport/tdf153613_sdtAfterPgBreak.docx	ok	external-relationship=1
+fetched/libreoffice/ooxmlexport/tdf153891.docx	ok	part-not-read=1
 fetched/libreoffice/ooxmlexport/tdf158451.docx	ok	external-relationship=1
 fetched/libreoffice/ooxmlexport/tdf158661_blockSDT.docx	ok	external-relationship=1
 fetched/libreoffice/ooxmlexport/tdf159158_zOrder_headerBehind2.docx	ok	part-without-content-type=1
@@ -197,6 +201,7 @@ fetched/libreoffice/ooxmlimport/math-malformed_xml.docx	wfc-element-type-match /
 fetched/libreoffice/ooxmlimport/n764745-alignment.docx	ok	part-without-content-type=1
 fetched/libreoffice/ooxmlimport/n773061.docx	ok	part-without-content-type=1
 fetched/libreoffice/ooxmlimport/n777345.docx	ok	embedded-object-dropped=1
+fetched/libreoffice/ooxmlimport/n820504.docx	ok	part-not-read=2
 fetched/libreoffice/ooxmlimport/ole-anchor.docx	ok	embedded-object-dropped=1
 fetched/libreoffice/ooxmlimport/strict-lockedcanvas.docx	ok strict	
 fetched/libreoffice/ooxmlimport/tdf101627.docx	ok	zip-relaxed=1
@@ -221,6 +226,7 @@ fetched/open-xml-powertools/CU014-Chart-Embedded-Xlsx-06.docx	ok	embedded-object
 fetched/open-xml-powertools/CU015-Chart-Embedded-Xlsx-07.docx	ok	embedded-object-dropped=1
 fetched/open-xml-powertools/CU016-Chart-Embedded-Xlsx-08.docx	ok	embedded-object-dropped=1
 fetched/open-xml-powertools/CU017-Chart-Embedded-Xlsx-10.docx	ok	embedded-object-dropped=1
+fetched/open-xml-powertools/DB014-WebExtensions.docx	ok	part-not-read=3
 fetched/open-xml-powertools/HC006-Test-01.docx	ok	external-relationship=1
 fetched/open-xml-powertools/HC007-Test-02.docx	ok	external-relationship=1
 fetched/open-xml-powertools/HC008-Test-03.docx	ok	external-relationship=1
@@ -348,6 +354,7 @@ fetched/open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/unable to norm
 fetched/open-xml-sdk/TestFiles/AnnotationRef.docx	ok strict	external-relationship=1
 fetched/open-xml-sdk/TestFiles/Complex01.docx	ok	embedded-object-dropped=2
 fetched/open-xml-sdk/TestFiles/Document.docx	ok	embedded-object-dropped=2
+fetched/open-xml-sdk/TestFiles/InvalidDocPropsct.docx	ok	part-not-read=2
 fetched/open-xml-sdk/TestFiles/Of16-01.docx	ok	embedded-object-dropped=1
 fetched/open-xml-sdk/TestFiles/Of16-02.docx	ok	embedded-object-dropped=1
 fetched/open-xml-sdk/TestFiles/Of16-03.docx	ok	embedded-object-dropped=1
@@ -361,6 +368,7 @@ fetched/open-xml-sdk/TestFiles/Strict01.docx	ok strict	embedded-object-dropped=2
 fetched/open-xml-sdk/TestFiles/complex0.docx	ok	embedded-object-dropped=2
 fetched/open-xml-sdk/TestFiles/complex2010.docx	ok	embedded-object-dropped=1 external-relationship=1
 fetched/open-xml-sdk/TestFiles/mailmerge.docx	ok	external-relationship=2
+fetched/open-xml-sdk/TestFiles/mcdoc.docx	ok	part-not-read=1
 fetched/python-docx/steps/shp-inline-shape-access.docx	ok	embedded-object-dropped=1 external-relationship=2
 fetched/sejm/1107/1107-uzasadnienie.docx	ok	external-relationship=1
 fetched/sejm/1176/1176-ustawa.docx	ok	external-relationship=1

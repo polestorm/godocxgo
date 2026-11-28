@@ -12,7 +12,8 @@ and tables inside cells, and tracked changes (both versions; the text of a parag
 and content controls with their tags, kinds and values (checkboxes, lists, dates, repeating rows); it reports
 everything else with its place in the file. Footnotes, endnotes and reviewers' comments are read too. Sections with
 their page headers and footers are in the model as well, and so are images (their data is read from the file on
-request), text boxes and the characters of equations. The Markdown writer is next
+request), text boxes, form fields of the older kind and the characters of equations. Every element of the
+WordprocessingML schema that can occur in content is now either read or reported. The Markdown writer is next
 ([plan](docs/roadmap.md)). The first release reads DOCX; writing (filling in and changing existing documents, then creating new ones) is
 planned after it. Requires Go 1.26 or newer.
 

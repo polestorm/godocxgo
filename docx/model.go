@@ -118,6 +118,8 @@ func Paragraphs(blocks []Block) []*Paragraph {
 				boxes(in.Inlines)
 			case *ControlInline:
 				boxes(in.Inlines)
+			case *Ruby:
+				boxes(in.Base)
 			}
 		}
 	}
@@ -163,7 +165,7 @@ type Numbering struct {
 
 // Text returns the visible text of the paragraph without its automatic number, independent of formatting and of
 // how the file splits it into runs: a tab is "\t", a line break "\n", hidden text is left out, a field gives its
-// result, a link its text, and a symbol from a symbol font U+FFFD. Tracked changes are read as accepted: inserted
+// result, a link its text, ruby its base text, and a symbol from a symbol font U+FFFD. Tracked changes are read as accepted: inserted
 // text is included and deleted text left out. An equation gives U+FFFC, the object replacement character:
 // the text shows that something stood there without passing off the characters of the equation as prose.
 // Images and the content of text boxes are not part of the text.
@@ -200,12 +202,14 @@ func writeText(b *strings.Builder, inlines []Inline) {
 			writeText(b, in.Inlines)
 		case *Math:
 			b.WriteRune('\uFFFC')
+		case *Ruby:
+			writeText(b, in.Base)
 		}
 	}
 }
 
 // Inline is a piece of the content of a paragraph: *Text, *Tab, *Break, *Symbol, *Link, *Field, *Bookmark,
-// *Change, *ControlInline, *NoteRef, *CommentMark, *Image, *TextBox or *Math.
+// *Change, *ControlInline, *NoteRef, *CommentMark, *Image, *TextBox, *Math or *Ruby.
 type Inline interface {
 	inline()
 }
@@ -275,7 +279,48 @@ type Field struct {
 	// Continued: the field began in an earlier paragraph. Continues: it goes on in the next one. A table of
 	// contents is one field over many paragraphs.
 	Continued, Continues bool
+	// Form is set when the field is a form field of the older kind (FORMTEXT, FORMCHECKBOX, FORMDROPDOWN).
+	Form *FormField
 }
+
+// FormFieldKind tells the kinds of FormField apart.
+type FormFieldKind string
+
+const (
+	FormText     FormFieldKind = "text"
+	FormCheckbox FormFieldKind = "checkbox"
+	FormDropDown FormFieldKind = "drop-down"
+)
+
+// FormField describes a form field of the older kind, kept in a field: a text input, a checkbox or a drop-down
+// list. The value of a text input is the result of the field.
+type FormField struct {
+	// Name is the name of the field, which is also a bookmark.
+	Name string
+	Kind FormFieldKind
+	// Disabled: the field cannot be filled in.
+	Disabled bool
+	// Help and Status are the help text and the status bar text written by the author of the form.
+	Help, Status string
+	// TextType, Default, Format and MaxLength describe a text input: its type as the file names it ("regular",
+	// "number", "date", "currentDate", "currentTime", "calculated"), the default text, the format pattern and
+	// the length limit, 0 for none.
+	TextType, Default, Format string
+	MaxLength                 int
+	// Checked is the state of a checkbox: the stored state, or the default when none is stored.
+	Checked bool
+	// Items are the entries of a drop-down list and Selected the index of the chosen one.
+	Items    []string
+	Selected int
+}
+
+// Ruby is text with a pronunciation guide set above it, as used in East Asian writing. Base is the text itself
+// and Text the guide.
+type Ruby struct {
+	Base, Text []Inline
+}
+
+func (*Ruby) inline() {}
 
 // Bookmark marks the start of a bookmark: a named place that links and cross-references point at.
 type Bookmark struct {

@@ -31,6 +31,7 @@
 | 2026-11-27 | etap 5c | 152 + 9 / 322 (41 dalszych częściowo) | jak wyżej, wzorce z przypisami i komentarzami | — | przypisy dolne i końcowe, komentarze |
 | 2026-11-27 | etap 5d | 182 + 10 / 322 (36 dalszych częściowo) | jak wyżej, wzorce z sekcjami, nagłówkami i stopkami | — | sekcje, nagłówki i stopki jako bloki |
 | 2026-11-28 | etap 5e | 196 + 13 / 322 (34 dalsze częściowo) | jak wyżej, wzorce z obrazami, polami tekstowymi i wzorami | — | obrazy z zasobami, pola tekstowe, VML, obiekty osadzone, wzory |
+| 2026-11-28 | etap 5f | 295 + 27 / 322 (bez werdyktu: 0) | jak wyżej, wzorce z polami formularzy | — | K1 domknięte: każdy element inwentarza obsłużony albo zgłaszany |
 
 ## Archiwum: czy `gozipgo` czyta korpus (K8 `gozipgo`)
 
@@ -108,6 +109,7 @@ dziennika testu; do pliku wyników trafiają tylko straty pakietu, bo straty tre
 | 2026-11-27 | etap 5c | 3092 z 3126 | 213 855 (jak wyżej; przypisy i komentarze osobno) | 9006 | 1022 | 583 |
 | 2026-11-27 | etap 5d | 3092 z 3126 | 213 855 (oraz 3601 sekcji, 2553 części nagłówków i stopek, 646 przypisów, 1413 komentarzy) | 5862 | 1025 | 764 |
 | 2026-11-28 | etap 5e | 3092 z 3126 | 213 856 (akapity z polami tekstowymi: 380 098; 3968 obrazów, 923 pola tekstowe) | 245 | 3 | 13 |
+| 2026-11-28 | etap 5f | 3092 z 3126 | 213 856 (jak wyżej) | 33 | 3 | 13 |
 
 Etap 3: 83 459 akapitów dostało numerację (najczęstsze formaty: `decimal` 21 435, `ordinalText` 10 524, `ordinal`
 7028, `cardinalText` 7025, `decimalZero` 7005, `bullet` 5308, `lowerLetter` 3746; formaty słowne pochodzą z kilku

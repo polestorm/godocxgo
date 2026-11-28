@@ -137,10 +137,10 @@ p style=Normal name="Normal" align=left @2:24193
 p style=Normal name="Normal" align=left @2:24589
   text "Pole starszego typu: "
   bookmark "PoleTekstowe_Copy_1"
-  field "FORMTEXT"
+  field "FORMTEXT" form=text name="PoleTekstowe" type= default="" format="" max=0
     text "\u2002\u2002\u2002\u2002\u2002"
   text " zaznaczenie: "
-  field "FORMCHECKBOX"
+  field "FORMCHECKBOX" form=checkbox name="PoleWyboru" checked=true
     bookmark "PoleWyboru_Copy_1"
     bookmark "PoleWyboru"
     bookmark "PoleWyboru"

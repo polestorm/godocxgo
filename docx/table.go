@@ -56,7 +56,7 @@ func (p *parser) marker(t xmlreader.Token) error {
 				p.pending = append(p.pending, m)
 			}
 			return p.skip()
-		case t.Name.Local == "bookmarkEnd" || t.Name.Local == "proofErr" || rangeMarkers[t.Name.Local]:
+		case t.Name.Local == "bookmarkEnd" || t.Name.Local == "proofErr" || t.Name.Local == "permStart" || t.Name.Local == "permEnd" || rangeMarkers[t.Name.Local]:
 			return p.skip()
 		}
 	}

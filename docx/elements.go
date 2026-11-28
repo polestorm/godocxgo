@@ -50,6 +50,18 @@ var handledElements = map[string]string{
 	"background": "OBJ-011",
 	"drawing":    "OBJ-012", "txbxContent": "OBJ-013", "pict": "OBJ-015", "object": "OBJ-016", "control": "OBJ-016",
 	"objectEmbed": "OBJ-016", "objectLink": "OBJ-016",
+	"sdt": "OBJ-005", "sdtContent": "OBJ-005", "sdtPr": "OBJ-006", "sdtEndPr": "OBJ-006", "alias": "OBJ-006", "tag": "OBJ-006",
+	"showingPlcHdr": "OBJ-006", "text": "OBJ-006", "richText": "OBJ-006", "date": "OBJ-006", "dateFormat": "OBJ-006",
+	"comboBox": "OBJ-006", "dropDownList": "OBJ-006", "listItem": "OBJ-006", "lock": "OBJ-006", "dataBinding": "OBJ-006",
+	"docPartGallery": "OBJ-006", "docPartList": "OBJ-006", "docPartObj": "OBJ-006", "group": "OBJ-006", "equation": "OBJ-006",
+	"citation": "OBJ-006", "bibliography": "OBJ-006", "picture": "OBJ-006",
+	"customXml": "OBJ-007", "customXmlPr": "OBJ-007", "bdo": "OBJ-007", "dir": "OBJ-007",
+	"footnotes": "OBJ-008", "endnotes": "OBJ-008", "comments": "OBJ-009", "hdr": "OBJ-010", "ftr": "OBJ-010",
+	"ffData": "OBJ-019", "name": "OBJ-019", "enabled": "OBJ-019", "helpText": "OBJ-019", "statusText": "OBJ-019",
+	"textInput": "OBJ-019", "default": "OBJ-019", "maxLength": "OBJ-019", "format": "OBJ-019", "checkBox": "OBJ-019",
+	"checked": "OBJ-019", "ddList": "OBJ-019", "listEntry": "OBJ-019", "result": "OBJ-019", "fldData": "PAR-011",
+	"ruby": "OBJ-020", "rubyBase": "OBJ-020", "rt": "OBJ-020", "rubyPr": "OBJ-020",
+	"permStart": "OBJ-021", "permEnd": "OBJ-021",
 	"ins": "OBJ-001", "del": "OBJ-001", "moveFrom": "OBJ-002", "moveTo": "OBJ-002", "delText": "OBJ-001",
 	"delInstrText": "OBJ-001", "cellIns": "OBJ-003", "cellDel": "OBJ-003",
 	"moveFromRangeStart": "OBJ-002", "moveFromRangeEnd": "OBJ-002", "moveToRangeStart": "OBJ-002", "moveToRangeEnd": "OBJ-002",
@@ -76,7 +88,7 @@ var tablePresentation = map[string]bool{
 
 // tableNested to elementy, które występują tylko wewnątrz pomijanych właściwości tabeli (TBL-005).
 var tableNested = map[string]bool{
-	"top": true, "left": true, "start": true, "bottom": true, "right": true, "end": true, "insideH": true,
+	"header": true, "top": true, "left": true, "start": true, "bottom": true, "right": true, "end": true, "insideH": true,
 	"insideV": true, "tl2br": true, "tr2bl": true,
 }
 
@@ -122,3 +134,16 @@ var sectionNested = map[string]bool{
 	"col": true, "pos": true, "numFmt": true, "numStart": true, "numRestart": true, "top": true, "left": true,
 	"bottom": true, "right": true,
 }
+
+// formPresentation to właściwości pola formularza starszego typu, których model nie przenosi i których pominięcie
+// nie jest stratą (OBJ-019): przeliczanie przy wyjściu, makra wejścia i wyjścia, etykieta i kolejność klawisza Tab.
+var formPresentation = map[string]bool{
+	"calcOnExit": true, "entryMacro": true, "exitMacro": true, "label": true, "tabIndex": true,
+}
+
+// formNested to elementy występujące tylko wewnątrz obsłużonych elementów pola formularza (OBJ-019): rozmiar pola
+// wyboru.
+var formNested = map[string]bool{"size": true, "sizeAuto": true}
+
+// rubyNested to układ zapisu wymowy w w:rubyPr, pomijany razem z nim (OBJ-020).
+var rubyNested = map[string]bool{"rubyAlign": true, "hps": true, "hpsRaise": true, "hpsBaseText": true, "dirty": true}

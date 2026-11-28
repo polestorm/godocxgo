@@ -303,8 +303,30 @@ func dumpInlines(b *strings.Builder, inlines []Inline, indent string) {
 			if in.Continues {
 				b.WriteString(" continues")
 			}
+			if f := in.Form; f != nil {
+				fmt.Fprintf(b, " form=%s name=%q", f.Kind, f.Name)
+				if f.Disabled {
+					b.WriteString(" disabled")
+				}
+				if f.Help != "" || f.Status != "" {
+					fmt.Fprintf(b, " help=%q status=%q", f.Help, f.Status)
+				}
+				switch f.Kind {
+				case FormText:
+					fmt.Fprintf(b, " type=%s default=%q format=%q max=%d", f.TextType, f.Default, f.Format, f.MaxLength)
+				case FormCheckbox:
+					fmt.Fprintf(b, " checked=%v", f.Checked)
+				case FormDropDown:
+					fmt.Fprintf(b, " items=%q selected=%d", f.Items, f.Selected)
+				}
+			}
 			b.WriteByte('\n')
 			dumpInlines(b, in.Result, indent+"  ")
+		case *Ruby:
+			b.WriteString("ruby\n")
+			dumpInlines(b, in.Base, indent+"  ")
+			fmt.Fprintf(b, "%s  guide\n", indent)
+			dumpInlines(b, in.Text, indent+"    ")
 		default:
 			fmt.Fprintf(b, "UNKNOWN %T\n", in)
 		}

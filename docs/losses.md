@@ -21,7 +21,7 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 | `macros-dropped` | strata | pakiet ma projekt VBA (`vbaProject.bin`); makra nie są przenoszone |
 | `embedded-object-dropped` | strata | obiekt OLE albo osadzony pakiet (arkusz, inny dokument); przechodzi najwyżej obraz zastępczy |
 | `external-relationship` | uwaga | relacja z celem zewnętrznym (obraz, szablon, dane); nigdy nie jest pobierana |
-| `part-not-read` | uwaga | część pakietu, której biblioteka nie czyta (np. `customXml`, motyw, ustawienia) |
+| `part-not-read` | uwaga | część pakietu o typie zawartości, którego biblioteka nie zna (podpis cyfrowy, rozszerzenie programu); części znane a nieczytane (motyw, ustawienia, kroje, dane własne XML i inne z listy w PKG-012) nie dają wpisu; szczegół: typ zawartości |
 
 ## Treść ogólnie
 
@@ -40,7 +40,7 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 | `formatting-dropped` | uproszczenie | formatowanie bez odpowiednika w Markdown (kolor, krój, rozmiar, podkreślenie, wyróżnienie tłem, wyrównanie, wcięcia) |
 | `heading-number-dropped` | uproszczenie | numer nagłówka z numeracji automatycznej pominięty (pytanie otwarte 4) |
 | `field-result-used` | uwaga | pole (spis treści, odsyłacz, numer strony, data) przeniesione jako zapisany wynik, bez przeliczenia |
-| `field-without-result` | strata | pole bez zapisanego wyniku |
+| `field-without-result` | strata | wartość wyliczana przez program bez zapisanego wyniku: element bieżącej daty albo numeru strony (`w:dayLong`, `w:pgNum` i pokrewne); szczegół: nazwa elementu |
 | `tab-replaced` | uproszczenie | tabulator zastąpiony odstępem |
 | `break-dropped` | uproszczenie | podział strony, kolumny albo sekcji pominięty |
 | `symbol-font` | strata | znak z kroju symbolicznego (`w:sym`, obszar prywatny) bez odpowiednika w Unicode |

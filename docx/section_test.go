@@ -40,7 +40,7 @@ func TestSections(t *testing.T) {
 			`<w:r><w:t>b</w:t></w:r></w:p><w:p><w:r><w:t>c</w:t></w:r></w:p>`+
 			`<w:sectPr><w:headerReference w:type="default" r:id="header1"/><w:headerReference w:type="even" r:id="brak"/>`+
 			`<w:headerReference w:type="first" r:id="ext"/><w:pgSz w:w="1"/><w:sectPrChange w:id="1"/><w:nieznany/></w:sectPr>`,
-		"header1", `<w:tbl><w:tr><w:tc><w:p><w:r><w:t>P-07</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:ruby/></w:r></w:p>`,
+		"header1", `<w:tbl><w:tr><w:tc><w:p><w:r><w:t>P-07</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:nieznany/></w:r></w:p>`,
 		"footer1", `<w:p><w:r><w:t xml:space="preserve">Strona </w:t></w:r><w:fldSimple w:instr=" PAGE "><w:r><w:t>1</w:t></w:r></w:fldSimple></w:p>`))
 	if err != nil {
 		t.Fatal(err)
@@ -76,8 +76,8 @@ section 2
 		t.Errorf("część nagłówka wskazana przez dwie sekcje powinna być czytana raz")
 	}
 	check(t, "straty", lossCodesOf(losses), "external-relationship header http://example.org/h.xml; relationship-missing brak; relationship-missing ext; property-change-dropped w:sectPrChange; "+
-		"unsupported-element w:nieznany; unsupported-element w:ruby")
-	if l := losses[5]; l.Part != "/word/header1.xml" || l.Path != "/w:hdr[1]/w:p[1]/w:r[1]/w:ruby[1]" {
+		"unsupported-element w:nieznany; unsupported-element w:nieznany")
+	if l := losses[5]; l.Part != "/word/header1.xml" || l.Path != "/w:hdr[1]/w:p[1]/w:r[1]/w:nieznany[1]" {
 		t.Errorf("miejsce straty w nagłówku: %+v", l)
 	}
 }

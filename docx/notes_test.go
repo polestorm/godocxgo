@@ -42,7 +42,7 @@ func TestNotes(t *testing.T) {
 			`<w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:r><w:continuationSeparator/></w:r></w:p></w:footnote>`+
 			`<w:footnote w:id="2"><w:p><w:r><w:footnoteRef/></w:r><w:r><w:t xml:space="preserve"> pierwszy </w:t></w:r>`+
 			`<w:hyperlink r:id="rId9"><w:r><w:t>adres</w:t></w:r></w:hyperlink></w:p><w:tbl><w:tr><w:tc><w:p/></w:tc></w:tr></w:tbl></w:footnote>`+
-			`<w:footnote w:id="3"><w:p><w:r><w:t>z własnym znakiem</w:t></w:r><w:r><w:ruby/></w:r></w:p></w:footnote>`+
+			`<w:footnote w:id="3"><w:p><w:r><w:t>z własnym znakiem</w:t></w:r><w:r><w:nieznany/></w:r></w:p></w:footnote>`+
 			`<w:footnote w:id="4"><w:p><w:r><w:t>bez odsyłacza</w:t></w:r></w:p></w:footnote>`,
 		`<w:endnote w:id="1"><w:p><w:r><w:endnoteRef/></w:r><w:r><w:t>końcowy</w:t></w:r></w:p></w:endnote>`, ""))
 	if err != nil {
@@ -80,8 +80,8 @@ endnote id=1
 	if ref.Note != doc.Footnotes[0] || ref.Note.Blocks[0].(*Paragraph).Text() != " pierwszy adres" {
 		t.Errorf("odsyłacz nie wskazuje przypisu: %+v", ref)
 	}
-	check(t, "straty", lossCodesOf(losses), "reference-missing footnote 9; unsupported-element w:ruby")
-	if l := losses[1]; l.Part != "/word/footnotes.xml" || l.Path != "/w:footnotes[1]/w:footnote[4]/w:p[1]/w:r[2]/w:ruby[1]" {
+	check(t, "straty", lossCodesOf(losses), "reference-missing footnote 9; unsupported-element w:nieznany")
+	if l := losses[1]; l.Part != "/word/footnotes.xml" || l.Path != "/w:footnotes[1]/w:footnote[4]/w:p[1]/w:r[2]/w:nieznany[1]" {
 		t.Errorf("miejsce straty w przypisie: %+v", l)
 	}
 }

@@ -47,6 +47,18 @@ func TestElementTables(t *testing.T) {
 			}
 		}
 	}
+	for _, m := range []map[string]bool{formPresentation, formNested} {
+		for name := range m {
+			if _, other := tables[name]; !other {
+				tables[name] = "OBJ-019"
+			}
+		}
+	}
+	for name := range rubyNested {
+		if _, other := tables[name]; !other {
+			tables[name] = "OBJ-020"
+		}
+	}
 	losses := map[string]string{}
 	for name := range propertyChanges {
 		losses[name] = "loss " + LossPropertyChangeDropped
