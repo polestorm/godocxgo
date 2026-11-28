@@ -147,3 +147,21 @@ Stan z 2026-11-27 (część 5d).
 | układ strony (rozmiar, marginesy, kolumny, orientacja) | pomijany bez zgłoszenia | wygląd; przeniesienie to nowe wydanie dokumentu (ADR 0001) |
 | numeracja w nagłówkach i stopkach | akapity numerowane w nagłówku zwiększają liczniki w chwili, gdy czytnik dociera do sekcji, która go wskazuje | rzadkie; Word liczy je osobno na każdej stronie |
 | pola `PAGE` i `NUMPAGES` w stopce | pole z zapisanym wynikiem, jak każde inne | wynik zależy od strony; pisarz zdecyduje, co z nim zrobić |
+
+## Obrazy, rysunki i wzory
+
+Stan z 2026-11-28 (część 5e).
+
+| Przypadek | Co robi `godocxgo` | Uzasadnienie |
+|---|---|---|
+| rozmiar i położenie obrazu | pomijane; model mówi tylko, czy obraz stoi w wierszu, czy jest zakotwiczony | wygląd; Markdown nie ma rozmiaru obrazu |
+| obraz z wersją SVG (rozszerzenie `asvg:svgBlip`) | w modelu jest obraz rastrowy wskazany przez `a:blip`; wersja SVG nie jest wskazywana | rozszerzenie spoza ECMA-376; obraz rastrowy jest zawsze obok |
+| format obrazu (EMF, WMF, TIFF) | zasób wydawany bez zmiany, z typem z pakietu | czytnik nie dekoduje obrazów; o tym, czy format nadaje się do wyniku, decyduje pisarz (`image-format-unsupported`, etap 6) |
+| grupa kształtów | obrazy i pola tekstowe grupy trafiają do akapitu po kolei; grupa nie jest węzłem | układ w grupie to wygląd |
+| kształt z tekstem, który w Wordzie jest etykietą na rysunku (schemat blokowy) | każde pole tekstowe osobno, w kolejności zapisu; strzałki i linie zgłoszone jako `drawing-dropped` | schemat jako całość nie ma odpowiednika w modelu; tekst nie ginie |
+| znak wodny i napis WordArt (`v:textpath`) | `drawing-dropped` | napis jest atrybutem kształtu, nie treścią dokumentu |
+| pole tekstowe w numeracji | akapity pola liczą się w numeracji w chwili, gdy czytnik dociera do kotwicy | rzadkie; nie porównane z Wordem (dokumenty próbne numeracji nie mają pól tekstowych) |
+| tekst w kształcie zapisany jako DrawingML (`a:txBody` w kanwie zablokowanej) | `drawing-dropped shape` | to nie jest treść WordprocessingML, tylko tekst rysunku; strata jest zgłoszona z miejscem |
+| wzór | znaki wzoru w `Math.Text` (ułamek `a/b` daje „ab”) i strata `math-dropped`; pandoc zapisuje wzór w LaTeX | przekład Office Math na LaTeX to osobny zakres; odbiorca dostaje zgłoszenie z miejscem |
+| podgląd obiektu osadzonego | obraz podglądu w modelu (`Image.Object`), obiekt zgłoszony na poziomie pakietu | obiekt OLE nie jest treścią do przeniesienia; podgląd jest tym, co widzi czytelnik |
+| wybór gałęzi w `mc:AlternateContent` | gałąź z kształtem Worda 2010 jest czytana wprost, bez uwagi; wewnątrz rysunku gałąź zastępcza brana bez uwagi | po obu stronach jest ta sama treść; uwaga przy każdym polu tekstowym była szumem (764 → 13 w korpusie) |

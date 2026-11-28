@@ -11,7 +11,8 @@ numbers and bullets of lists and numbered headings, counted the way Word shows t
 and tables inside cells, and tracked changes (both versions; the text of a paragraph is the accepted one); it
 and content controls with their tags, kinds and values (checkboxes, lists, dates, repeating rows); it reports
 everything else with its place in the file. Footnotes, endnotes and reviewers' comments are read too. Sections with
-their page headers and footers are in the model as well. Images and the Markdown writer are next
+their page headers and footers are in the model as well, and so are images (their data is read from the file on
+request), text boxes and the characters of equations. The Markdown writer is next
 ([plan](docs/roadmap.md)). The first release reads DOCX; writing (filling in and changing existing documents, then creating new ones) is
 planned after it. Requires Go 1.26 or newer.
 
@@ -25,7 +26,7 @@ import (
 
 doc, losses, err := docx.Read(f, size, docx.Options{})       // document model; limits against zip bombs
 md, assets, more := mdwriter.Write(doc, mdwriter.Options{   // canonical Markdown, images as assets
-	ImageTarget: func(a docx.Asset) string { return "asset:" + a.SHA256 },
+	ImageTarget: func(r *docx.Resource) string { return "asset:" + r.Part },
 })
 for _, l := range append(losses, more...) {
 	fmt.Println(l.Code, l.Part, l.Path, l.Detail) // e.g. unsupported-element /word/document.xml /w:document[1]/w:body[1]/w:tbl[3] w:tbl

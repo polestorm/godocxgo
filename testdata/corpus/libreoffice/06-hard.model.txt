@@ -37,6 +37,10 @@ p style=Normal name="Normal" align=left @2:7526
 p style=Heading1 name="heading 1" heading=1 align=left @2:7676
   text "Równanie"
 p style=Heading1 name="heading 1" heading=1 align=left @2:7790
+  math "x=-b±b2-4ac2a" display
+  textbox name="Pole tekstowe 1" floating
+    p style=FrameContents name="Frame Contents" align=left @2:10862
+      text "Tekst w polu tekstowym, poza głównym tokiem dokumentu."
 p style=Normal name="Normal" align=left @2:11953
   text "Równanie w wierszu tekstu powyżej."
 p style=Heading1 name="heading 1" heading=1 align=left @2:12091
@@ -46,6 +50,9 @@ p style=Normal name="Normal" align=left @2:12222
 p style=Heading1 name="heading 1" heading=1 align=left @2:12345
   text "SmartArt"
 p style=Heading1 name="heading 1" heading=1 align=left @2:12459
+  textbox name="Prostokąt 2" descr="Prostokąt z napisem" floating
+    p style=FrameContents name="Frame Contents" align=center @2:13893
+      text "Prostokąt"
 p style=Heading1 name="heading 1" heading=1 align=left @2:15077
   text "Pola"
 p style=Normal name="Normal" align=left @2:15187

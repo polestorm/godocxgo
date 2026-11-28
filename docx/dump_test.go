@@ -53,6 +53,9 @@ func dump(doc *Document) string {
 		fmt.Fprintf(&b, "comment id=%s author=%q initials=%q date=%s\n", c.ID, c.Author, c.Initials, c.Date)
 		dumpBlocks(&b, c.Blocks, "  ")
 	}
+	for _, r := range doc.Resources {
+		fmt.Fprintf(&b, "resource %s type=%s size=%d\n", r.Part, r.ContentType, r.Size)
+	}
 	return b.String()
 }
 
@@ -174,6 +177,23 @@ func controlText(c *ContentControl) string {
 	return s
 }
 
+func drawingText(name, title, description string, floating bool) string {
+	s := ""
+	if name != "" {
+		s += fmt.Sprintf(" name=%q", name)
+	}
+	if title != "" {
+		s += fmt.Sprintf(" title=%q", title)
+	}
+	if description != "" {
+		s += fmt.Sprintf(" descr=%q", description)
+	}
+	if floating {
+		s += " floating"
+	}
+	return s
+}
+
 func controlsText(controls []*ContentControl) string {
 	s := ""
 	for _, c := range controls {
@@ -253,6 +273,28 @@ func dumpInlines(b *strings.Builder, inlines []Inline, indent string) {
 		case *Change:
 			fmt.Fprintf(b, "%s%s\n", in.Kind, revisionText(&in.Revision))
 			dumpInlines(b, in.Inlines, indent+"  ")
+		case *Image:
+			b.WriteString("image")
+			if in.Resource != nil {
+				fmt.Fprintf(b, " part=%s type=%s", in.Resource.Part, in.Resource.ContentType)
+			}
+			if in.URL != "" {
+				fmt.Fprintf(b, " url=%q", in.URL)
+			}
+			b.WriteString(drawingText(in.Name, in.Title, in.Description, in.Floating))
+			if in.Object {
+				b.WriteString(" object")
+			}
+			b.WriteByte('\n')
+		case *TextBox:
+			fmt.Fprintf(b, "textbox%s\n", drawingText(in.Name, in.Title, in.Description, in.Floating))
+			dumpBlocks(b, in.Blocks, indent+"  ")
+		case *Math:
+			fmt.Fprintf(b, "math %q", in.Text)
+			if in.Display {
+				b.WriteString(" display")
+			}
+			b.WriteByte('\n')
 		case *Field:
 			fmt.Fprintf(b, "field %q", in.Instruction)
 			if in.Continued {

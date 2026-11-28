@@ -1,1 +1,0 @@
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[13]/w:r[1]/w:drawing[1]	2:8013	w:drawing

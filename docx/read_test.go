@@ -170,6 +170,7 @@ func TestReadCorpus(t *testing.T) {
 	numbered, formats := 0, map[string]int{}
 	tables, cells, merged, paragraphs, controls := 0, 0, 0, 0, 0
 	sectionCount, headerParts, notes, comments := 0, 0, 0, 0
+	images, boxes, equations, resources := 0, 0, 0, 0
 	err := filepath.WalkDir(corpusRoot, func(p string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -255,6 +256,40 @@ func TestReadCorpus(t *testing.T) {
 				}
 			}
 			notes += len(doc.Footnotes) + len(doc.Endnotes)
+			resources += len(doc.Resources)
+			var inlines func(list []Inline)
+			inlines = func(list []Inline) {
+				for _, in := range list {
+					switch in := in.(type) {
+					case *Image:
+						images++
+					case *TextBox:
+						boxes++
+					case *Math:
+						equations++
+					case *Link:
+						inlines(in.Inlines)
+					case *Field:
+						inlines(in.Result)
+					case *Change:
+						inlines(in.Inlines)
+					case *ControlInline:
+						inlines(in.Inlines)
+					}
+				}
+			}
+			all := append([]Block{}, doc.Body...)
+			for _, sec := range doc.Sections {
+				for _, hf := range append(append([]*HeaderFooter{}, sec.Headers...), sec.Footers...) {
+					all = append(all, hf.Blocks...)
+				}
+			}
+			for _, n := range append(append([]*Note{}, doc.Footnotes...), doc.Endnotes...) {
+				all = append(all, n.Blocks...)
+			}
+			for _, para := range Paragraphs(all) {
+				inlines(para.Inlines)
+			}
 			comments += len(doc.Comments)
 			for _, para := range Paragraphs(doc.Body) {
 				if n := para.Numbering; n != nil {
@@ -281,6 +316,7 @@ func TestReadCorpus(t *testing.T) {
 	t.Logf("akapity z numeracją: %d, formaty: %v", numbered, formats)
 	t.Logf("akapity %d, tabele %d, komórki %d (scalające %d), kontrolki blokowe %d", paragraphs, tables, cells, merged, controls)
 	t.Logf("sekcje %d, części nagłówków i stopek %d, przypisy %d, komentarze %d", sectionCount, headerParts, notes, comments)
+	t.Logf("obrazy %d (zasoby %d), pola tekstowe %d, wzory w akapitach %d", images, resources, boxes, equations)
 	var top []string
 	for d, n := range details {
 		top = append(top, fmt.Sprintf("%7d %s", n, d))

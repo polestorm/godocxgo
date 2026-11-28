@@ -102,6 +102,8 @@ type parser struct {
 	content   *content
 	rels      map[string]opc.Relationship
 
+	quiet bool // wewnątrz rysunku i wzoru: wybór gałęzi zastępczej dotyczy wyglądu i nie jest zgłaszany
+
 	stack     []*container
 	fields    []*fieldState
 	pending   []Inline // zakładki spoza akapitu, do dołączenia do następnego
@@ -252,28 +254,46 @@ func (p *parser) each(fn func(t xmlreader.Token) error) error {
 	}
 }
 
-// alternate czyta mc:AlternateContent: gałęzie Choice wymagają rozszerzeń, których czytnik nie zna, więc bierze
-// Fallback i zgłasza to; bez Fallback treść przepada i jest zgłaszana jako element nieznany.
+// alternate czyta mc:AlternateContent: bierze pierwszą gałąź Choice, która wymaga tylko rozszerzeń czytanych przez
+// czytnik (choiceNamespaces); gdy takiej nie ma, bierze Fallback i zgłasza to; bez Fallback treść przepada i jest
+// zgłaszana jako element nieznany.
 func (p *parser) alternate(t xmlreader.Token, fn func(t xmlreader.Token) error) error {
 	line, column := t.Line, t.Column
 	var requires []string
-	found := false
+	found, chosen := false, false
 	err := p.each(func(c xmlreader.Token) error {
-		if c.Name.Space == nsMC && c.Name.Local == "Fallback" && !found {
+		if c.Name.Space != nsMC || found {
+			return p.skip()
+		}
+		if c.Name.Local == "Fallback" {
 			found = true
 			return p.each(fn)
 		}
 		for _, a := range c.Attrs {
-			if a.Name.Local == "Requires" {
-				requires = append(requires, a.Value)
+			if a.Name.Local != "Requires" {
+				continue
+			}
+			requires = append(requires, a.Value)
+			prefixes := strings.Fields(a.Value)
+			known := len(prefixes) > 0
+			for _, prefix := range prefixes {
+				if uri, ok := p.r.LookupNamespace(prefix); !ok || !choiceNamespaces[uri] {
+					known = false
+				}
+			}
+			if known && c.Name.Local == "Choice" {
+				found, chosen = true, true
+				return p.each(fn)
 			}
 		}
 		return p.skip()
 	})
 	detail := "requires " + strings.Join(requires, " ")
-	if found {
+	switch {
+	case chosen || found && p.quiet:
+	case found:
 		p.loss(LossAlternateContentFallback, line, column, detail)
-	} else {
+	default:
 		p.loss(LossUnknownElement, line, column, "mc:AlternateContent "+detail)
 	}
 	return err
@@ -614,6 +634,11 @@ func (p *parser) paragraph(t xmlreader.Token) (*Paragraph, error) {
 
 // inline czyta jeden element treści akapitu.
 func (p *parser) inline(t xmlreader.Token) error {
+	if isMath(t.Name) && (t.Name.Local == "oMath" || t.Name.Local == "oMathPara") {
+		m, err := p.math(t)
+		p.add(m)
+		return err
+	}
 	if !isW(t.Name) {
 		return p.unsupported(t)
 	}
@@ -696,13 +721,11 @@ func (p *parser) hyperlink(t xmlreader.Token) error {
 	link := &Link{}
 	link.Anchor, _ = wattr(t, "anchor")
 	link.Tooltip, _ = wattr(t, "tooltip")
-	for _, a := range t.Attrs {
-		if a.Name.Local == "id" && (a.Name.Space == nsRelAttr || a.Name.Space == nsRelAttrStr) {
-			if rel, ok := p.rels[a.Value]; ok {
-				link.URL = rel.Target
-			} else {
-				p.loss(LossRelationshipMissing, t.Line, t.Column, a.Value)
-			}
+	if id := relAttr(t, "id"); id != "" {
+		if rel, ok := p.rels[id]; ok {
+			link.URL = rel.Target
+		} else {
+			p.loss(LossRelationshipMissing, t.Line, t.Column, id)
 		}
 	}
 	c := &container{link: link}
@@ -789,6 +812,12 @@ func (p *parser) run() error {
 			}
 		case "lastRenderedPageBreak", "footnoteRef", "endnoteRef", "annotationRef", "separator", "continuationSeparator":
 			// znak numeru przypisu i komentarza w jego treści oraz linie oddzielające przypisy: układ, nie treść
+		case "drawing":
+			return p.drawing(false)
+		case "pict":
+			return p.pict(false)
+		case "object":
+			return p.pict(true)
 		case "fldChar":
 			p.fieldChar(t)
 		case "instrText", "delInstrText":

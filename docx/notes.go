@@ -27,6 +27,7 @@ type content struct {
 	noteCount map[NoteKind]int
 	doc       *Document
 	headers   map[string][]Block // części nagłówków i stopek już przeczytane
+	resources map[string]*Resource
 	// straty z części nagłówków i stopek, w kolejności pierwszego wskazania
 	headerLosses []Loss
 }
@@ -111,7 +112,7 @@ func readContent(pkg *opc.Package, main string, doc *Document, losses *[]Loss) e
 		return convertError(err)
 	}
 	c := &content{pkg: pkg, styles: newStyleSheet(), numbering: newNumbering(), noteCount: map[NoteKind]int{},
-		doc: doc, headers: map[string][]Block{}}
+		doc: doc, headers: map[string][]Block{}, resources: map[string]*Resource{}}
 	parts := map[string]string{}
 	for _, rel := range rels {
 		if rel.External {

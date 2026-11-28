@@ -1,8 +1,4 @@
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[1]/w:r[1]/w:drawing[1]	2:2758	w:drawing
-unknown-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[6]/m:oMath[1]	2:8948	m:oMath http://schemas.openxmlformats.org/officeDocument/2006/math
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[6]/w:r[1]/mc:AlternateContent[1]/mc:Fallback[1]/w:pict[1]	2:11806	w:pict
-alternate-content-fallback	/word/document.xml	/w:document[1]/w:body[1]/w:p[6]/w:r[1]/mc:AlternateContent[1]	2:10068	requires wps
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[11]/w:r[1]/mc:AlternateContent[1]/mc:Fallback[1]/w:pict[1]	2:18242	w:pict
-alternate-content-fallback	/word/document.xml	/w:document[1]/w:body[1]/w:p[11]/w:r[1]/mc:AlternateContent[1]	2:16274	requires wps
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[28]/w:r[1]/w:pict[1]	2:27117	w:pict
-unsupported-element	/word/header2.xml	/w:hdr[1]/w:p[1]/w:r[1]/w:pict[1]	2:2728	w:pict
+drawing-dropped	/word/document.xml	/w:document[1]/w:body[1]/w:p[1]/w:r[1]/w:drawing[1]/wp:inline[1]/a:graphic[1]/a:graphicData[1]/dgm:relIds[1]	2:3171	diagram
+math-dropped	/word/document.xml	/w:document[1]/w:body[1]/w:p[6]/m:oMath[1]	2:8948	m:oMath
+drawing-dropped	/word/document.xml	/w:document[1]/w:body[1]/w:p[28]/w:r[1]/w:pict[1]/v:rect[1]	2:27149	v:rect
+drawing-dropped	/word/header2.xml	/w:hdr[1]/w:p[1]/w:r[1]/w:pict[1]/v:shape[1]	2:3534	v:shape

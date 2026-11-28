@@ -16,6 +16,7 @@ p style=Nagwek1 name="heading 1" heading=1 @2:4257
 p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=1 label="1." @2:4453
   text "Włącz konduktometr i odczekaj 15 minut."
 p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=2 label="2." @2:4683
+  image part=/word/media/image1.png type=image/png name="Obraz 1" descr="Konduktometr na stole laboratoryjnym"
 p style=Legenda name="caption" @2:6022
   text "Rysunek " [i]
   field "SEQ Rysunek \\* ARABIC"
@@ -24,6 +25,7 @@ p style=Legenda name="caption" @2:6022
 p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=3 label="3." @2:6409
   text "Przepłucz elektrodę wodą oczyszczoną."
 p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=4 label="4." @2:6637
+  image part=/word/media/image2.jpg type=image/jpeg name="Obraz 2"
 p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=5 label="5." @2:7879
   text "Zanurz elektrodę w próbce na głębokość 3 cm."
 p style=Normalny name="Normal" @2:8114
@@ -104,3 +106,5 @@ p style=Normalny name="Normal" @2:14570
   text "Wynik zapisz w formularzu F-12/01. Symbol: Ω, znak stopnia: 20 °C, ułamek: ½, strzałka: →."
 p style=Normalny name="Normal" @2:14801
 section 1
+resource /word/media/image1.png type=image/png size=2760
+resource /word/media/image2.jpg type=image/jpeg size=9689

@@ -10,7 +10,7 @@ package docx
 var runPresentation = map[string]bool{
 	"bCs": true, "bdr": true, "color": true, "cs": true, "eastAsianLayout": true, "effect": true, "em": true,
 	"emboss": true, "fitText": true, "iCs": true, "imprint": true, "kern": true, "lang": true, "noProof": true,
-	"outline": true, "position": true, "rFonts": true, "rtl": true, "shadow": true, "shd": true, "snapToGrid": true,
+	"oMath": true, "outline": true, "position": true, "rFonts": true, "rtl": true, "shadow": true, "shd": true, "snapToGrid": true,
 	"spacing": true, "specVanish": true, "sz": true, "szCs": true, "w": true, "webHidden": true,
 }
 
@@ -48,7 +48,9 @@ var handledElements = map[string]string{
 	"comment": "OBJ-009",
 	"sectPr":  "OBJ-010", "headerReference": "OBJ-010", "footerReference": "OBJ-010", "type": "OBJ-010", "titlePg": "OBJ-010",
 	"background": "OBJ-011",
-	"ins":        "OBJ-001", "del": "OBJ-001", "moveFrom": "OBJ-002", "moveTo": "OBJ-002", "delText": "OBJ-001",
+	"drawing":    "OBJ-012", "txbxContent": "OBJ-013", "pict": "OBJ-015", "object": "OBJ-016", "control": "OBJ-016",
+	"objectEmbed": "OBJ-016", "objectLink": "OBJ-016",
+	"ins": "OBJ-001", "del": "OBJ-001", "moveFrom": "OBJ-002", "moveTo": "OBJ-002", "delText": "OBJ-001",
 	"delInstrText": "OBJ-001", "cellIns": "OBJ-003", "cellDel": "OBJ-003",
 	"moveFromRangeStart": "OBJ-002", "moveFromRangeEnd": "OBJ-002", "moveToRangeStart": "OBJ-002", "moveToRangeEnd": "OBJ-002",
 	"customXmlInsRangeStart": "OBJ-002", "customXmlInsRangeEnd": "OBJ-002", "customXmlDelRangeStart": "OBJ-002",

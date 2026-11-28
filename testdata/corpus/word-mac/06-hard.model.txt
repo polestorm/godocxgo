@@ -37,6 +37,10 @@ p style=Normalny name="Normal" @2:7967
 p style=Nagwek1 name="heading 1" heading=1 @2:8154
   text "Równanie"
 p style=Nagwek1 name="heading 1" heading=1 @2:8345
+  math "x=-b±b2-4ac2a"
+  textbox name="Pole tekstowe 1" floating
+    p style=Normalny name="Normal" @2:10714
+      text "Tekst w polu tekstowym, poza głównym tokiem dokumentu."
 p style=Normalny name="Normal" @2:14879
   text "Równanie w wierszu tekstu powyżej."
 p style=Nagwek1 name="heading 1" heading=1 @2:15054
@@ -46,6 +50,9 @@ p style=Normalny name="Normal" @2:15262
 p style=Nagwek1 name="heading 1" heading=1 @2:15422
   text "SmartArt"
 p style=Nagwek1 name="heading 1" heading=1 @2:15639
+  textbox name="Prostokąt 2" descr="Prostokąt z napisem" floating
+    p style=Normalny name="Normal" align=center @2:17137
+      text "Prostokąt"
 p style=Nagwek1 name="heading 1" heading=1 @2:21192
   text "Pola"
 p style=Normalny name="Normal" @2:21379

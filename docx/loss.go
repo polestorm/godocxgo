@@ -37,4 +37,5 @@ var lossCodes = []string{
 	LossZipRelaxed, LossPartWithoutContentType, LossMacrosDropped, LossEmbeddedObjectDropped, LossExternalRelationship,
 	LossUnsupportedElement, LossUnknownElement, LossAlternateContentFallback, LossRelationshipMissing,
 	LossNumberingUndefined, LossNumberFormatApproximated, LossPropertyChangeDropped, LossReferenceMissing,
+	LossImageMissing, LossDrawingDropped, LossMathDropped,
 }

@@ -27,12 +27,7 @@ func (p *parser) section() (*Section, error) {
 			if v, ok := wattr(t, "type"); ok {
 				hf.Kind = v
 			}
-			id := ""
-			for _, a := range t.Attrs {
-				if a.Name.Local == "id" && (a.Name.Space == nsRelAttr || a.Name.Space == nsRelAttrStr) {
-					id = a.Value
-				}
-			}
+			id := relAttr(t, "id")
 			footer := t.Name.Local == "footerReference"
 			line, column := t.Line, t.Column
 			if err := p.skip(); err != nil {

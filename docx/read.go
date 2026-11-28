@@ -82,6 +82,8 @@ type Document struct {
 	// Sections are the sections of the document in document order, with their page headers and footers. A
 	// document always has at least the last one when the file describes it.
 	Sections []*Section
+	// Resources are the image files the content points at, each once, in the order of first use.
+	Resources []*Resource
 }
 
 const (

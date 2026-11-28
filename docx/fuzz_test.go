@@ -31,6 +31,10 @@ func FuzzRead(f *testing.F) {
 		`<w:comment w:id="0" w:author="a"><w:p/></w:comment>`))
 	f.Add(sectionDoc(`<w:p><w:pPr><w:sectPr><w:headerReference w:type="default" r:id="header1"/></w:sectPr></w:pPr></w:p>`+
 		`<w:sectPr><w:footerReference w:type="first" r:id="footer1"/><w:titlePg/></w:sectPr>`, "header1", `<w:p/>`, "footer1", `<w:p/>`))
+	f.Add(drawingDoc(graphic("anchor", `<wp:docPr id="1" name="a" descr="b"/>`, pic("p", `<a:blip r:embed="img" r:link="ext"/>`)+
+		`<wps:wsp><wps:txbx><w:txbxContent><w:p/></w:txbxContent></wps:txbx></wps:wsp>`) +
+		`<w:r><w:pict><v:shape alt="a"><v:imagedata r:id="img"/><v:textbox><w:txbxContent><w:p/></w:txbxContent></v:textbox></v:shape></w:pict></w:r>` +
+		`<m:oMath><m:r><m:t>x</m:t></m:r></m:oMath>`))
 	files, _ := filepath.Glob(filepath.Join(corpusRoot, "corpus", "*", "*.doc[xm]"))
 	for _, p := range files {
 		if b, err := os.ReadFile(p); err == nil && len(b) < 64<<10 {

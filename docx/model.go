@@ -1,6 +1,10 @@
 package docx
 
-import "strings"
+import (
+	"strings"
+
+	"github.com/polestorm/godocxgo/internal/opc"
+)
 
 // Position is a place in the file: the package part and the line and column in its XML, from 1.
 type Position struct {
@@ -8,8 +12,7 @@ type Position struct {
 	Line, Column int
 }
 
-// Block is a block of the document body or of a table cell: *Paragraph, *Table or *ControlBlock. Other blocks are
-// reported as losses until they are read.
+// Block is a block of the document body, of a table cell or of a text box: *Paragraph, *Table or *ControlBlock.
 type Block interface {
 	block()
 }
@@ -96,16 +99,34 @@ type Cell struct {
 	Blocks   []Block
 }
 
-// Paragraphs returns every paragraph of the blocks in document order, including the paragraphs in table cells
-// and in content controls.
+// Paragraphs returns every paragraph of the blocks in document order, including the paragraphs in table cells,
+// in content controls and in text boxes; the paragraphs of a text box follow the paragraph it is anchored in.
 func Paragraphs(blocks []Block) []*Paragraph {
 	var out []*Paragraph
 	var walk func(blocks []Block)
+	var boxes func(inlines []Inline)
+	boxes = func(inlines []Inline) {
+		for _, in := range inlines {
+			switch in := in.(type) {
+			case *TextBox:
+				walk(in.Blocks)
+			case *Link:
+				boxes(in.Inlines)
+			case *Field:
+				boxes(in.Result)
+			case *Change:
+				boxes(in.Inlines)
+			case *ControlInline:
+				boxes(in.Inlines)
+			}
+		}
+	}
 	walk = func(blocks []Block) {
 		for _, b := range blocks {
 			switch b := b.(type) {
 			case *Paragraph:
 				out = append(out, b)
+				boxes(b.Inlines)
 			case *Table:
 				for _, r := range b.Rows {
 					for _, c := range r.Cells {
@@ -143,7 +164,8 @@ type Numbering struct {
 // Text returns the visible text of the paragraph without its automatic number, independent of formatting and of
 // how the file splits it into runs: a tab is "\t", a line break "\n", hidden text is left out, a field gives its
 // result, a link its text, and a symbol from a symbol font U+FFFD. Tracked changes are read as accepted: inserted
-// text is included and deleted text left out.
+// text is included and deleted text left out. Images, equations and the content of text boxes are not part of
+// the text.
 func (p *Paragraph) Text() string {
 	var b strings.Builder
 	writeText(&b, p.Inlines)
@@ -180,7 +202,7 @@ func writeText(b *strings.Builder, inlines []Inline) {
 }
 
 // Inline is a piece of the content of a paragraph: *Text, *Tab, *Break, *Symbol, *Link, *Field, *Bookmark,
-// *Change, *ControlInline, *NoteRef or *CommentMark.
+// *Change, *ControlInline, *NoteRef, *CommentMark, *Image, *TextBox or *Math.
 type Inline interface {
 	inline()
 }
@@ -256,6 +278,55 @@ type Field struct {
 type Bookmark struct {
 	Name string
 }
+
+// Resource is a file stored in the document that the content points at: the data of an image. It is given out
+// unchanged, in the format the file holds it (PNG, JPEG, EMF and others).
+type Resource struct {
+	// Part is the name of the package part, for example "/word/media/image1.png", and ContentType its media type
+	// as the package declares it, empty when it declares none.
+	Part        string
+	ContentType string
+	// Size is the size of the content in bytes.
+	Size int64
+	pkg  *opc.Package
+}
+
+// Image is a picture in the text.
+type Image struct {
+	// Resource is the image stored in the file; nil when the picture is only linked or its data is missing (a
+	// missing image is reported as a loss).
+	Resource *Resource
+	// URL is the address of a linked picture as written in the file. It is never fetched.
+	URL string
+	// Name is the name the program gave the object ("Picture 1"); Title and Description are the alternative
+	// text written by the author.
+	Name, Title, Description string
+	// Floating: the picture is anchored to the paragraph and positioned on the page, not placed in the line.
+	Floating bool
+	// Object: the picture is the preview of an embedded object (a spreadsheet, an equation of an older editor);
+	// the object itself is not carried over.
+	Object bool
+}
+
+// TextBox is a text box anchored in the paragraph: a shape with content of its own.
+type TextBox struct {
+	Name, Title, Description string
+	// Floating: the box is positioned on the page, not placed in the line.
+	Floating bool
+	Blocks   []Block
+}
+
+// Math stands for an equation. Its structure (fractions, roots, indices) is not carried over and is reported as
+// a loss; Text holds the characters of the equation in the order of the file.
+type Math struct {
+	Text string
+	// Display: the equation is set on a line of its own.
+	Display bool
+}
+
+func (*Image) inline()   {}
+func (*TextBox) inline() {}
+func (*Math) inline()    {}
 
 // Section is a part of the document with its own page layout, headers and footers. Document.Sections lists the
 // sections in document order; the last one runs to the end of the document, each of the others ends at the

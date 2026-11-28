@@ -1,2 +1,2 @@
 embedded-object-dropped	/word/embeddings/Microsoft_Excel_Worksheet.xlsx		0:0	package
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[3]/w:r[1]/w:drawing[1]	2:3104	w:drawing
+drawing-dropped	/word/document.xml	/w:document[1]/w:body[1]/w:p[3]/w:r[1]/w:drawing[1]/wp:inline[1]/a:graphic[1]/a:graphicData[1]/c:chart[1]	2:3511	chart

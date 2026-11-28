@@ -32,6 +32,7 @@ p style=Normalny name="Normal" @2:7544
   link url="https://example.com/zażółć/gęślą?jaźń=tak"
     text "example.com/zażółć" [u style=Hipercze]
 p style=Normalny name="Normal" @2:7868
+  image part=/word/media/image1.png type=image/png name="Obraz 1" title="Tytuł obrazu: łąka" descr="Zdjęcie żółtej gęśli"
 table cols=2 @2:9177
   row
     cell col=0
@@ -49,3 +50,4 @@ table cols=2 @2:9177
         text "ul. Żółkiewskiego 5/7"
 p style=Normalny name="Normal" @2:10988
 section 1
+resource /word/media/image1.png type=image/png size=2295

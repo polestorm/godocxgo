@@ -31,7 +31,7 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 | `unsupported-element` | strata | element z inwentarza, którego treść nie jest przenoszona; szczegół: nazwa |
 | `reference-missing` | strata | tekst odsyła do przypisu albo komentarza, którego plik nie ma; szczegół: rodzaj i identyfikator |
 | `relationship-missing` | strata | element wskazuje relację, której część nie ma (odnośnik, obraz); szczegół: identyfikator relacji |
-| `alternate-content-fallback` | uwaga | z `mc:AlternateContent` wzięto gałąź zastępczą |
+| `alternate-content-fallback` | uwaga | z `mc:AlternateContent` wzięto gałąź zastępczą (poza rysunkiem; gałąź z kształtem, grupą albo kanwą Worda 2010 jest czytana wprost) |
 
 ## Akapity i tekst
 
@@ -73,10 +73,10 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 |---|---|---|
 | `image-position-dropped` | uproszczenie | obraz zakotwiczony (oblewany tekstem) zapisany w miejscu kotwicy |
 | `image-format-unsupported` | strata | obraz w formacie, którego przeglądarka nie pokaże (EMF, WMF); zasób jest wydawany bez zmiany |
-| `image-missing` | strata | obraz wskazuje część, której nie ma w pakiecie |
-| `drawing-dropped` | strata | kształt, diagram SmartArt, wykres albo pismo odręczne; przechodzi najwyżej obraz zastępczy |
+| `image-missing` | strata | obraz nie wskazuje danych albo wskazuje część, której nie ma w pakiecie; obraz zostaje w modelu bez zasobu; szczegół: nazwa części (pusty, gdy obraz nie wskazuje żadnej) |
+| `drawing-dropped` | strata | rysunek, który nie jest obrazem ani polem tekstowym: kształt bez tekstu, diagram SmartArt, wykres, pismo odręczne, napis WordArt; szczegół: rodzaj (`shape`, `chart`, `diagram`, `ink`) albo nazwa elementu (`v:rect`) |
 | `text-box-flattened` | uproszczenie | pole tekstowe zapisane jako zwykłe akapity w miejscu kotwicy |
-| `math-dropped` | strata | wzór (Office Math) |
+| `math-dropped` | strata | wzór (Office Math): budowa wzoru nie jest przenoszona, w modelu zostają same znaki (`Math.Text`); szczegół: nazwa elementu |
 | `content-control-flattened` | uproszczenie | kontrolka treści zapisana jako jej zawartość (kontrolka jest w modelu) |
 | `header-footer-omitted` | uwaga | nagłówki i stopki stron nie trafiają do Markdown (są w modelu) |
 | `footnote-inlined` | uproszczenie | przypis zapisany w sposób wybrany opcją, inaczej niż w dokumencie |
