@@ -7,7 +7,11 @@ import (
 
 // dump zapisuje model dokumentu jako tekst, jeden węzeł w wierszu: postać wzorców korpusu (*.model.txt) i sposób
 // porównywania dokumentów w testach.
+// sections to sekcje dokumentu właśnie zrzucanego: akapit kończący sekcję podaje jej numer.
+var sections []*Section
+
 func dump(doc *Document) string {
+	sections = doc.Sections
 	var b strings.Builder
 	fmt.Fprintf(&b, "document conformance=%s", doc.Conformance)
 	if doc.MacroEnabled {
@@ -21,6 +25,24 @@ func dump(doc *Document) string {
 		fmt.Fprintf(&b, "metadata %+v\n", doc.Metadata)
 	}
 	dumpBlocks(&b, doc.Body, "")
+	for i, sec := range doc.Sections {
+		fmt.Fprintf(&b, "section %d", i+1)
+		if sec.Break != "" {
+			fmt.Fprintf(&b, " break=%s", sec.Break)
+		}
+		if sec.TitlePage {
+			b.WriteString(" title-page")
+		}
+		b.WriteByte('\n')
+		for _, hf := range sec.Headers {
+			fmt.Fprintf(&b, "  header %s %s\n", hf.Kind, hf.Part)
+			dumpBlocks(&b, hf.Blocks, "    ")
+		}
+		for _, hf := range sec.Footers {
+			fmt.Fprintf(&b, "  footer %s %s\n", hf.Kind, hf.Part)
+			dumpBlocks(&b, hf.Blocks, "    ")
+		}
+	}
 	for _, list := range [][]*Note{doc.Footnotes, doc.Endnotes} {
 		for _, n := range list {
 			fmt.Fprintf(&b, "%s id=%s\n", n.Kind, n.ID)
@@ -51,6 +73,13 @@ func dumpBlocks(b *strings.Builder, blocks []Block, indent string) {
 			}
 			if block.PageBreakBefore {
 				b.WriteString(" page-break-before")
+			}
+			if block.EndsSection != nil {
+				for i, sec := range sections {
+					if sec == block.EndsSection {
+						fmt.Fprintf(b, " ends-section=%d", i+1)
+					}
+				}
 			}
 			if block.Mark != nil {
 				fmt.Fprintf(b, " mark-%s%s", block.Mark.Kind, revisionText(block.Mark))

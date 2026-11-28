@@ -35,6 +35,9 @@ type Paragraph struct {
 	// Mark is set when the end of the paragraph is a tracked change: an inserted mark means the paragraph was
 	// split off here, a deleted mark that it is to be joined with the next one. Nil otherwise.
 	Mark *Revision
+	// EndsSection is set on the last paragraph of a section that is not the last one of the document: the
+	// section ends, and the next one begins, after this paragraph. Nil otherwise.
+	EndsSection *Section
 	// Inlines is the content of the paragraph. Neighbouring pieces of text with the same formatting are one Text,
 	// however the file splits them into runs.
 	Inlines []Inline
@@ -252,6 +255,30 @@ type Field struct {
 // Bookmark marks the start of a bookmark: a named place that links and cross-references point at.
 type Bookmark struct {
 	Name string
+}
+
+// Section is a part of the document with its own page layout, headers and footers. Document.Sections lists the
+// sections in document order; the last one runs to the end of the document, each of the others ends at the
+// paragraph whose EndsSection points at it.
+type Section struct {
+	// Break says where the section starts, as the file names it: "nextPage", "continuous", "evenPage", "oddPage",
+	// "nextColumn"; empty means the default, a new page.
+	Break string
+	// TitlePage: the first page of the section uses the headers and footers of kind "first".
+	TitlePage bool
+	// Headers and Footers are those the section names itself. A section that names none of a kind uses that of
+	// the previous section.
+	Headers, Footers []*HeaderFooter
+}
+
+// HeaderFooter is a page header or footer.
+type HeaderFooter struct {
+	// Kind is "default", "first" (the first page) or "even" (even pages).
+	Kind string
+	// Part is the name of the package part that holds the content; sections that share a header name the same
+	// part.
+	Part   string
+	Blocks []Block
 }
 
 // NoteKind tells footnotes and endnotes apart.

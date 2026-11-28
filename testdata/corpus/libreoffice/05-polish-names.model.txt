@@ -48,3 +48,4 @@ table cols=2 @2:7122
       p style=Normal name="Normal" align=left @2:9711
         text "ul. Żółkiewskiego 5/7"
 p style=Normal name="Normal" align=left @2:9984
+section 1 break=nextPage

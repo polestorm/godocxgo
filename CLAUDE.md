@@ -60,7 +60,8 @@ kolumnę „Stan” w `docs/roadmap.md`.
   etap 5 idzie w częściach 5a–5f (`docs/roadmap.md`, wymagania `OBJ`): 5a (zmiany śledzone, obie wersje w modelu,
   `Paragraph.Text` po przyjęciu zmian) i 5b (kontrolki treści `w:sdt` na poziomie bloku, wiersza, komórki i tekstu:
   `docx/control.go`) i 5c (przypisy i komentarze z osobnych części: `docx/notes.go`, wspólny stan części w `content`)
-  zrobione; **następny krok: 5d** (sekcje, nagłówki i stopki);
+  i 5d (sekcje, nagłówki i stopki jako bloki: `docx/section.go`) zrobione; **następny krok: 5e** (obrazy i rysunki,
+  pola tekstowe, wzory);
 - korpus własny buduje generator `tools/corpus` (Word przez automatyzację, treść wymyślona, kontrola danych
   osobowych `check-privacy.sh` przed każdym commitem korpusu); zestawy publiczne pobiera `tools/fetch` według
   `testdata/sources.json` do `testdata/fetched/` (poza repozytorium); pandoc i LibreOffice są zainstalowane lokalnie;

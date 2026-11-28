@@ -135,3 +135,15 @@ Stan z 2026-11-27 (część 5c).
 | straty w przypisach i komentarzach | w raporcie po stratach części głównej, z nazwą swojej części | kolejność raportu jest stała (LOSS-004) |
 | odpowiedzi na komentarze i stan „rozwiązany” | nie są czytane: odpowiedź jest zwykłym komentarzem bez powiązania | powiązania trzyma część rozszerzeń Worda (`commentsExtended.xml`); do części 5f razem z listą części nieczytanych |
 | znacznik zakładki albo komentarza po ostatnim akapicie części | nie trafia do modelu | nie ma akapitu, do którego mógłby należeć; nie niesie treści |
+
+## Sekcje, nagłówki i stopki
+
+Stan z 2026-11-27 (część 5d).
+
+| Przypadek | Co robi `godocxgo` | Uzasadnienie |
+|---|---|---|
+| sekcja bez własnego nagłówka | `Headers` puste; Word używa nagłówka poprzedniej sekcji | model opisuje plik; dziedziczenie jest jedną pętlą po stronie pisarza albo odbiorcy |
+| nagłówki stron parzystych | są w modelu, gdy sekcja je wskazuje, niezależnie od ustawienia dokumentu, które je włącza (`w:evenAndOddHeaders` w części ustawień) | części ustawień czytnik nie czyta; treść nie ginie |
+| układ strony (rozmiar, marginesy, kolumny, orientacja) | pomijany bez zgłoszenia | wygląd; przeniesienie to nowe wydanie dokumentu (ADR 0001) |
+| numeracja w nagłówkach i stopkach | akapity numerowane w nagłówku zwiększają liczniki w chwili, gdy czytnik dociera do sekcji, która go wskazuje | rzadkie; Word liczy je osobno na każdej stronie |
+| pola `PAGE` i `NUMPAGES` w stopce | pole z zapisanym wynikiem, jak każde inne | wynik zależy od strony; pisarz zdecyduje, co z nim zrobić |

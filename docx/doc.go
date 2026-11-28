@@ -3,8 +3,8 @@
 // The package is being built in stages. Today Read gives the paragraphs, headings and tables of the document body:
 // text that does not depend on how the file splits it into runs, the formatting the model keeps, fields, links and
 // bookmarks, the numbers and bullets of lists, tables with merged cells, tracked changes, content controls, and
-// the document properties; footnotes, endnotes and comments are in the Document next to the body. Sections,
-// headers, footers and images come next; until then they are reported as losses.
+// the document properties; footnotes, endnotes, comments and the sections with their page headers and footers
+// are in the Document next to the body. Images and drawings come next; until then they are reported as losses.
 //
 //	doc, losses, err := docx.Read(f, size, docx.Options{})
 //	for _, p := range docx.Paragraphs(doc.Body) { // the paragraphs in table cells too

@@ -79,6 +79,9 @@ type Document struct {
 	Footnotes []*Note
 	Endnotes  []*Note
 	Comments  []*Comment
+	// Sections are the sections of the document in document order, with their page headers and footers. A
+	// document always has at least the last one when the file describes it.
+	Sections []*Section
 }
 
 const (

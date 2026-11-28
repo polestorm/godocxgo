@@ -91,6 +91,7 @@ p style=Normal name="Normal" align=left mark-deleted author="Jan Testowy" date=2
 p style=Normal name="Normal" align=left @2:12184
   text "Akapit końcowy."
 p style=Normal name="Normal" align=left @2:12303
+section 1 break=nextPage
 comment id=1 author="Jan Testowy" initials="JT" date=2026-11-27T10:57:00Z
   p style=Normal name="Normal" align=left @2:1008
     text "Tytuł do uzgodnienia z działem jakości."

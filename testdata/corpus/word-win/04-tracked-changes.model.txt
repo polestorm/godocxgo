@@ -91,6 +91,7 @@ p style=Normalny name="Normal" mark-deleted author="Jan Testowy" date=2026-11-27
 p style=Normalny name="Normal" @2:16777
   text "Akapit końcowy."
 p style=Normalny name="Normal" @2:16933
+section 1
 comment id=0 author="Jan Testowy" initials="JT" date=2026-11-27T10:57:00Z
   p style=Tekstkomentarza name="annotation text" @2:2655
     text "Tytuł do uzgodnienia z działem jakości."

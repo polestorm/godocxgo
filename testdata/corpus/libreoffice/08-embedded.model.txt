@@ -8,3 +8,4 @@ p style=Normal name="Normal" align=left @2:1158
 p style=Normal name="Normal" align=left @2:1818
   text "Koniec dokumentu."
 p style=Normal name="Normal" align=left @2:1939
+section 1 break=nextPage

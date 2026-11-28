@@ -330,6 +330,44 @@ table cols=4 @2:32449
       p style=Normalny name="Normal" @2:38931
         text "J. Testowy" [highlight=yellow]
 p style=Normalny name="Normal" @2:39207
+section 1
+  header even /word/header1.xml
+    p style=Nagwek name="header" @2:2561
+  header default /word/header2.xml
+    table cols=3 @2:2561
+      row
+        cell col=0 rowspan=2
+          p style=Nagwek name="header" @2:3631
+            text "Wytwórnia Przykładowa Sp. z o.o."
+          p style=Nagwek name="header" @2:3826
+            text "Nadzór nad dokumentami"
+        cell col=1
+          p style=Nagwek name="header" @2:4092
+            text "PROCEDURA"
+        cell col=2
+          p style=Nagwek name="header" @2:4326
+            text "Nr: P-07"
+      row
+        cell col=0 merged-above
+          p style=Nagwek name="header" @2:4779
+        cell col=1
+          p style=Nagwek name="header" @2:4982
+            text "Wydanie: 3"
+        cell col=2
+          p style=Nagwek name="header" @2:5217
+            text "Data: 2026-03-02"
+    p style=Nagwek name="header" @2:5418
+  header first /word/header3.xml
+    p style=Nagwek name="header" @2:2561
+  footer even /word/footer1.xml
+    p style=Stopka name="footer" @2:2561
+  footer default /word/footer2.xml
+    p style=Stopka name="footer" @2:2561
+      text "Strona "
+      field "PAGE  \\* MERGEFORMAT"
+        text "1"
+  footer first /word/footer3.xml
+    p style=Stopka name="footer" @2:2561
 footnote id=1
   p style=Tekstprzypisudolnego name="footnote text" @2:3147
     text " Z wyłączeniem praktykantów, których obowiązuje instrukcja I-02."

@@ -40,6 +40,13 @@ func TestElementTables(t *testing.T) {
 			}
 		}
 	}
+	for _, m := range []map[string]bool{sectionPresentation, sectionNested} {
+		for name := range m {
+			if _, other := tables[name]; !other {
+				tables[name] = "OBJ-011"
+			}
+		}
+	}
 	losses := map[string]string{}
 	for name := range propertyChanges {
 		losses[name] = "loss " + LossPropertyChangeDropped

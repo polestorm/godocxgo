@@ -12,9 +12,10 @@
    zachować jako tekst? Rekomendacja: opcja, domyślnie pomijać i zgłaszać stratę informacyjną `heading-number-dropped`.
 5. **ODT.** Czy czytnik OpenDocument Text (LibreOffice) wchodzi do zakresu jako druga warstwa wejścia do tego samego
    modelu? Rekomendacja: po 1.0, jeśli pojawi się odbiorca.
-6. **Nagłówki i stopki jako metadane.** Procedury mają w nagłówku strony tabelę z numerem, wydaniem, datą. Czy model
-   wystawia gotowe pary „etykieta: wartość” z tabel nagłówka (heurystyka), czy tylko surowe tabele? Rekomendacja:
-   surowe tabele w modelu; heurystyka po stronie odbiorcy.
+6. ~~**Nagłówki i stopki jako metadane.**~~ Rozstrzygnięte 2026-11-27 w części 5d według rekomendacji: model wystawia
+   treść nagłówków i stopek jako surowe bloki (tabele, akapity, pola) w `Document.Sections`; wyciąganie par
+   „etykieta: wartość” z tabeli metryczki należy do odbiorcy (OBJ-010). Do zmiany, gdyby kilku odbiorców pisało tę
+   samą heurystykę.
 7. ~~**Zestawy publiczne.**~~ Rozstrzygnięte 2026-11-27 (decyzja właściciela): pobieramy według manifestu
    (`testdata/sources.json`, `tools/fetch`); do repozytorium trafiają tylko zbiory, których licencja pozwala na
    publikację i których rozmiar oraz metadane tego nie wykluczają, na dziś żaden (`testdata/README.md`). Pliki testowe

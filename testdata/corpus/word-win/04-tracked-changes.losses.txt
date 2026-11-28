@@ -17,4 +17,3 @@ property-change-dropped	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[1]/w:t
 property-change-dropped	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[1]/w:tr[4]/w:tc[1]/w:tcPr[1]/w:tcPrChange[1]	2:14409	w:tcPrChange
 property-change-dropped	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[1]/w:tr[4]/w:tc[2]/w:tcPr[1]/w:tcPrChange[1]	2:15049	w:tcPrChange
 property-change-dropped	/word/document.xml	/w:document[1]/w:body[1]/w:tbl[1]/w:tr[4]/w:tc[3]/w:tcPr[1]/w:tcPrChange[1]	2:15685	w:tcPrChange
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:sectPr[1]	2:17068	w:sectPr

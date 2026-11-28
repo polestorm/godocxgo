@@ -497,6 +497,13 @@ func (p *parser) paraProps() (paraProps, error) {
 			})
 		case "pPrChange":
 			return p.propertyChange(t)
+		case "sectPr":
+			if p.silent || p.content == nil {
+				return p.skip()
+			}
+			sec, err := p.section()
+			pp.section = sec
+			return err
 		default:
 			if !paraPresentation[t.Name.Local] {
 				return p.unsupported(t)
@@ -579,7 +586,7 @@ func (p *parser) paragraph(t xmlreader.Token) (*Paragraph, error) {
 			styled = true
 			var chain []*style
 			p.paraStyle, chain = p.styles.paragraph(para, props)
-			para.Mark = props.mark
+			para.Mark, para.EndsSection = props.mark, props.section
 			if code, detail := p.numbering.numberParagraph(para, props, chain, p.styles); code != "" {
 				p.lossAt(depth, code, t.Line, t.Column, detail)
 			}

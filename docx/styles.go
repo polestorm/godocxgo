@@ -26,6 +26,7 @@ type paraProps struct {
 	alignment       string
 	pageBreakBefore tri
 	mark            *Revision // zmiana śledzona znaku akapitu
+	section         *Section  // akapit kończy sekcję
 }
 
 func newParaProps() paraProps {

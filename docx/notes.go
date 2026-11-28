@@ -25,6 +25,10 @@ type content struct {
 	endnotes  map[string]*Note
 	comments  map[string]*Comment
 	noteCount map[NoteKind]int
+	doc       *Document
+	headers   map[string][]Block // części nagłówków i stopek już przeczytane
+	// straty z części nagłówków i stopek, w kolejności pierwszego wskazania
+	headerLosses []Loss
 }
 
 // open otwiera część treści i czyta do jej elementu głównego; zwraca czytnik z relacjami tej części i funkcję
@@ -98,14 +102,16 @@ func (c *content) notes(part, local string, kind NoteKind, losses *[]Loss) ([]*N
 	return list, byID, err
 }
 
-// readContent czyta treść dokumentu: style i numerację, komentarze, przypisy i część główną. Straty są w kolejności:
-// część główna, przypisy dolne, przypisy końcowe, komentarze.
+// readContent czyta treść dokumentu: style i numerację, komentarze, przypisy i część główną, a z niej nagłówki
+// i stopki sekcji. Straty są w kolejności: część główna, nagłówki i stopki, przypisy dolne, przypisy końcowe,
+// komentarze.
 func readContent(pkg *opc.Package, main string, doc *Document, losses *[]Loss) error {
 	rels, err := pkg.Relationships(main)
 	if err != nil {
 		return convertError(err)
 	}
-	c := &content{pkg: pkg, styles: newStyleSheet(), numbering: newNumbering(), noteCount: map[NoteKind]int{}}
+	c := &content{pkg: pkg, styles: newStyleSheet(), numbering: newNumbering(), noteCount: map[NoteKind]int{},
+		doc: doc, headers: map[string][]Block{}}
 	parts := map[string]string{}
 	for _, rel := range rels {
 		if rel.External {
@@ -165,14 +171,21 @@ func readContent(pkg *opc.Package, main string, doc *Document, losses *[]Loss) e
 	}
 	defer done()
 	err = p.each(func(t xmlreader.Token) error {
-		if !isW(t.Name) || t.Name.Local != "body" {
+		switch {
+		case isW(t.Name) && t.Name.Local == "background":
+			return p.skip() // tło strony: wygląd (OBJ-011)
+		case !isW(t.Name) || t.Name.Local != "body":
 			return p.unsupported(t)
 		}
 		return p.each(func(t xmlreader.Token) error {
+			if isW(t.Name) && t.Name.Local == "sectPr" {
+				_, err := p.section()
+				return err
+			}
 			return p.block(t, func(b Block) { doc.Body = append(doc.Body, b) })
 		})
 	})
-	*losses = append(append(append(*losses, footnoteLosses...), endnoteLosses...), commentLosses...)
+	*losses = append(append(append(append(*losses, c.headerLosses...), footnoteLosses...), endnoteLosses...), commentLosses...)
 	return err
 }
 

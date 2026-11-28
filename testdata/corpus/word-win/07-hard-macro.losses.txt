@@ -4,7 +4,5 @@ unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[6]/w:r[1]/mc
 alternate-content-fallback	/word/document.xml	/w:document[1]/w:body[1]/w:p[6]/w:r[1]/mc:AlternateContent[1]	2:10068	requires wps
 unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[11]/w:r[1]/mc:AlternateContent[1]/mc:Fallback[1]/w:pict[1]	2:18243	w:pict
 alternate-content-fallback	/word/document.xml	/w:document[1]/w:body[1]/w:p[11]/w:r[1]/mc:AlternateContent[1]	2:16275	requires wps
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[19]/w:pPr[1]/w:sectPr[1]	2:23946	w:sectPr
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[22]/w:pPr[1]/w:sectPr[1]	2:25041	w:sectPr
 unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:p[28]/w:r[1]/w:pict[1]	2:27118	w:pict
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:sectPr[1]	2:27706	w:sectPr
+unsupported-element	/word/header2.xml	/w:hdr[1]/w:p[1]/w:r[1]/w:pict[1]	2:2728	w:pict

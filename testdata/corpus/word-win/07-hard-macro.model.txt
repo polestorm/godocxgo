@@ -67,13 +67,13 @@ p style=Nagwek1 name="heading 1" heading=1 @2:23457
   text "Sekcje i kolumny"
 p style=Normalny name="Normal" @2:23656
   text "Tekst przed podziałem sekcji."
-p style=Normalny name="Normal" @2:23826
+p style=Normalny name="Normal" ends-section=1 @2:23826
 p style=Normalny name="Normal" @2:24487
   text "Tekst w dwóch kolumnach. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."
 p style=Normalny name="Normal" @2:24732
   break column
   text "Druga kolumna."
-p style=Normalny name="Normal" @2:24921
+p style=Normalny name="Normal" ends-section=2 @2:24921
 p style=Normalny name="Normal" @2:25352
   text "Sekcja pozioma."
 p style=Nagwek1 name="heading 1" heading=1 @2:25534
@@ -95,3 +95,18 @@ p style=Normalny name="Normal" @2:27299
 p style=Normalny name="Normal" @2:27413
   text "Koniec dokumentu."
 p style=Normalny name="Normal" @2:27571
+section 1
+  header even /word/header1.xml
+    p style=Nagwek name="header" @2:2561
+  header default /word/header2.xml
+    p style=Nagwek name="header" @2:2561
+  header first /word/header3.xml
+    p style=Nagwek name="header" @2:2561
+  footer even /word/footer1.xml
+    p style=Stopka name="footer" @2:2561
+  footer default /word/footer2.xml
+    p style=Stopka name="footer" @2:2561
+  footer first /word/footer3.xml
+    p style=Stopka name="footer" @2:2561
+section 2 break=continuous
+section 3

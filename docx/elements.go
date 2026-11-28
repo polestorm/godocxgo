@@ -46,7 +46,9 @@ var handledElements = map[string]string{
 	"separator": "OBJ-008", "continuationSeparator": "OBJ-008", "footnote": "OBJ-008", "endnote": "OBJ-008",
 	"commentRangeStart": "OBJ-009", "commentRangeEnd": "OBJ-009", "commentReference": "OBJ-009", "annotationRef": "OBJ-009",
 	"comment": "OBJ-009",
-	"ins":     "OBJ-001", "del": "OBJ-001", "moveFrom": "OBJ-002", "moveTo": "OBJ-002", "delText": "OBJ-001",
+	"sectPr":  "OBJ-010", "headerReference": "OBJ-010", "footerReference": "OBJ-010", "type": "OBJ-010", "titlePg": "OBJ-010",
+	"background": "OBJ-011",
+	"ins":        "OBJ-001", "del": "OBJ-001", "moveFrom": "OBJ-002", "moveTo": "OBJ-002", "delText": "OBJ-001",
 	"delInstrText": "OBJ-001", "cellIns": "OBJ-003", "cellDel": "OBJ-003",
 	"moveFromRangeStart": "OBJ-002", "moveFromRangeEnd": "OBJ-002", "moveToRangeStart": "OBJ-002", "moveToRangeEnd": "OBJ-002",
 	"customXmlInsRangeStart": "OBJ-002", "customXmlInsRangeEnd": "OBJ-002", "customXmlDelRangeStart": "OBJ-002",
@@ -86,9 +88,9 @@ var rangeMarkers = map[string]bool{
 }
 
 // propertyChanges to zapisy właściwości sprzed zmiany śledzonej: zgłaszane jako property-change-dropped (OBJ-004).
-// Czytnik zna je w miejscach, które czyta; w:sectPrChange dojdzie z sekcjami.
+// Czytnik zna je w miejscach, które czyta.
 var propertyChanges = map[string]bool{
-	"rPrChange": true, "pPrChange": true, "numberingChange": true, "tblPrChange": true, "tblGridChange": true,
+	"rPrChange": true, "pPrChange": true, "sectPrChange": true, "numberingChange": true, "tblPrChange": true, "tblGridChange": true,
 	"tblPrExChange": true, "trPrChange": true, "tcPrChange": true, "cellMerge": true,
 }
 
@@ -103,4 +105,18 @@ var controlPresentation = map[string]bool{
 var controlNested = map[string]bool{
 	"docPart": true, "lid": true, "calendar": true, "storeMappedDataAs": true, "docPartCategory": true,
 	"docPartUnique": true, "attr": true,
+}
+
+// sectionPresentation to właściwości sekcji, które opisują układ strony i których pominięcie nie jest stratą
+// (OBJ-011): rozmiar i marginesy, kolumny, obramowanie strony, numeracja wierszy, stron i przypisów, siatka.
+var sectionPresentation = map[string]bool{
+	"pgSz": true, "pgMar": true, "paperSrc": true, "pgBorders": true, "lnNumType": true, "pgNumType": true, "cols": true,
+	"formProt": true, "vAlign": true, "noEndnote": true, "textDirection": true, "bidi": true, "rtlGutter": true,
+	"docGrid": true, "printerSettings": true, "footnotePr": true, "endnotePr": true,
+}
+
+// sectionNested to elementy występujące tylko wewnątrz pomijanych właściwości sekcji (OBJ-011).
+var sectionNested = map[string]bool{
+	"col": true, "pos": true, "numFmt": true, "numStart": true, "numRestart": true, "top": true, "left": true,
+	"bottom": true, "right": true,
 }

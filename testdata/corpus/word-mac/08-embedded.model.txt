@@ -8,3 +8,4 @@ p style=Normalny name="Normal" @2:2959
 p style=Normalny name="Normal" @2:3740
   text "Koniec dokumentu."
 p style=Normalny name="Normal" @2:3898
+section 1

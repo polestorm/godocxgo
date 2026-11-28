@@ -103,3 +103,4 @@ table cols=4 @2:8600
 p style=Normalny name="Normal" @2:14570
   text "Wynik zapisz w formularzu F-12/01. Symbol: Ω, znak stopnia: 20 °C, ułamek: ½, strzałka: →."
 p style=Normalny name="Normal" @2:14801
+section 1

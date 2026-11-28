@@ -1,2 +1,1 @@
 property-change-dropped	/word/document.xml	/w:document[1]/w:body[1]/w:p[4]/w:r[2]/w:rPr[1]/w:rPrChange[1]	2:2441	w:rPrChange
-unsupported-element	/word/document.xml	/w:document[1]/w:body[1]/w:sectPr[1]	2:12522	w:sectPr

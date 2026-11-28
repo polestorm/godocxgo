@@ -139,3 +139,4 @@ p style=Normalny name="Normal" @2:18197
 p style=Normalny name="Normal" @2:19529
   text "Podpis: ........................................    Data: ...................."
 p style=Normalny name="Normal" @2:19748
+section 1

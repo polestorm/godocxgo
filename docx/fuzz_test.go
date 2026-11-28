@@ -29,6 +29,8 @@ func FuzzRead(f *testing.F) {
 	f.Add(notesDoc(`<w:p><w:commentRangeStart w:id="0"/><w:r><w:footnoteReference w:id="1"/></w:r><w:r><w:commentReference w:id="0"/></w:r></w:p>`,
 		`<w:footnote w:id="1"><w:p><w:r><w:t>a</w:t></w:r></w:p></w:footnote>`, `<w:endnote w:id="1"><w:p/></w:endnote>`,
 		`<w:comment w:id="0" w:author="a"><w:p/></w:comment>`))
+	f.Add(sectionDoc(`<w:p><w:pPr><w:sectPr><w:headerReference w:type="default" r:id="header1"/></w:sectPr></w:pPr></w:p>`+
+		`<w:sectPr><w:footerReference w:type="first" r:id="footer1"/><w:titlePg/></w:sectPr>`, "header1", `<w:p/>`, "footer1", `<w:p/>`))
 	files, _ := filepath.Glob(filepath.Join(corpusRoot, "corpus", "*", "*.doc[xm]"))
 	for _, p := range files {
 		if b, err := os.ReadFile(p); err == nil && len(b) < 64<<10 {

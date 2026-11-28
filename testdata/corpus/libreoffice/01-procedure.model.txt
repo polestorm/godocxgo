@@ -319,6 +319,69 @@ table cols=4 @2:29448
       p style=Normal name="Normal" align=left @2:38716
         text "J. Testowy" [highlight=yellow]
 p style=Normal name="Normal" align=left @2:38949
+section 1 break=nextPage
+  header even /word/header1.xml
+    p style=Header name="header" align=left @2:914
+  header default /word/header2.xml
+    table cols=3 @2:914
+      row
+        cell col=0 rowspan=2
+          p style=Header name="header" align=left @2:1799
+            text "Wytwórnia Przykładowa Sp. z o.o."
+          p style=Header name="header" align=left @2:1935
+            text "Nadzór nad dokumentami"
+        cell col=1
+          p style=Header name="header" align=left @2:2400
+            text "PROCEDURA"
+        cell col=2
+          p style=Header name="header" align=left @2:2852
+            text "Nr: P-07"
+      row
+        cell col=0 merged-above
+          p style=Header name="header" align=left @2:3361
+        cell col=1
+          p style=Header name="header" align=left @2:3793
+            text "Wydanie: 3"
+        cell col=2
+          p style=Header name="header" align=left @2:4246
+            text "Data: 2026-03-02"
+    p style=Header name="header" align=left @2:4388
+  header first /word/header3.xml
+    table cols=3 @2:914
+      row
+        cell col=0 rowspan=2
+          p style=Header name="header" align=left @2:1799
+            text "Wytwórnia Przykładowa Sp. z o.o."
+          p style=Header name="header" align=left @2:1935
+            text "Nadzór nad dokumentami"
+        cell col=1
+          p style=Header name="header" align=left @2:2400
+            text "PROCEDURA"
+        cell col=2
+          p style=Header name="header" align=left @2:2852
+            text "Nr: P-07"
+      row
+        cell col=0 merged-above
+          p style=Header name="header" align=left @2:3361
+        cell col=1
+          p style=Header name="header" align=left @2:3793
+            text "Wydanie: 3"
+        cell col=2
+          p style=Header name="header" align=left @2:4246
+            text "Data: 2026-03-02"
+    p style=Header name="header" align=left @2:4388
+  footer even /word/footer1.xml
+    p style=Footer name="footer" align=left @2:914
+  footer default /word/footer2.xml
+    p style=Footer name="footer" align=left @2:914
+      text "Strona "
+      field "PAGE"
+        text "4"
+  footer first /word/footer3.xml
+    p style=Footer name="footer" align=left @2:914
+      text "Strona "
+      field "PAGE"
+        text "4"
 footnote id=2
   p style=FootnoteText name="footnote text" align=left @2:1143
     text " Z wyłączeniem praktykantów, których obowiązuje instrukcja I-02."
