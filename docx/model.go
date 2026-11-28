@@ -164,8 +164,9 @@ type Numbering struct {
 // Text returns the visible text of the paragraph without its automatic number, independent of formatting and of
 // how the file splits it into runs: a tab is "\t", a line break "\n", hidden text is left out, a field gives its
 // result, a link its text, and a symbol from a symbol font U+FFFD. Tracked changes are read as accepted: inserted
-// text is included and deleted text left out. Images, equations and the content of text boxes are not part of
-// the text.
+// text is included and deleted text left out. An equation gives U+FFFC, the object replacement character:
+// the text shows that something stood there without passing off the characters of the equation as prose.
+// Images and the content of text boxes are not part of the text.
 func (p *Paragraph) Text() string {
 	var b strings.Builder
 	writeText(&b, p.Inlines)
@@ -197,6 +198,8 @@ func writeText(b *strings.Builder, inlines []Inline) {
 			}
 		case *ControlInline:
 			writeText(b, in.Inlines)
+		case *Math:
+			b.WriteRune('\uFFFC')
 		}
 	}
 }

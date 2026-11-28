@@ -187,7 +187,7 @@ resource /word/media/image1.png type=image/png size=28`)
 		"drawing-dropped v:shape; drawing-dropped v:shape; unsupported-element w:binData")
 }
 
-// TestMath: wzór w akapicie daje węzeł ze znakami wzoru i stratę; wzór nie wchodzi do tekstu akapitu; wzór
+// TestMath: wzór w akapicie daje węzeł ze znakami wzoru i stratę; w tekście akapitu stoi za niego U+FFFC; wzór
 // między blokami jest zgłaszany; właściwość przebiegu w:oMath to wygląd.
 // REQ: OBJ-018
 func TestMath(t *testing.T) {
@@ -205,7 +205,7 @@ func TestMath(t *testing.T) {
   math "ab" display
 p`)
 	check(t, "straty", lossCodesOf(losses), "external-relationship image http://example.org/a.png; math-dropped m:oMath; math-dropped m:oMathPara; math-dropped m:oMathPara")
-	if got := doc.Body[0].(*Paragraph).Text(); got != "pole " {
+	if got := doc.Body[0].(*Paragraph).Text(); got != "pole \uFFFC\uFFFC" {
 		t.Errorf("tekst akapitu: %q", got)
 	}
 }

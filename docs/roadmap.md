@@ -33,6 +33,8 @@ Decyzje, które zapadają w częściach (każda z rekomendacją w `adr/open-ques
 śledzonych w modelu (5a), nagłówki i stopki jako surowe bloki (5d, pytanie 6), sposób wydawania zasobów obrazów (5e, ADR 0005),
 lista części pomijanych bez wpisu (5f, pytanie 8).
 
+Wzory (Office Math → zapis wzorów w Markdown, razem z `gomdgo`): pytanie otwarte 12, osobny etap po etapie 6.
+
 Po 1.0: zapis DOCX (edycja istniejącego dokumentu, potem nowy dokument z modelu), osobnymi decyzjami: ADR 0004.
 
 Rozmiar docelowy: 5–7 tys. linii kodu bez testów.

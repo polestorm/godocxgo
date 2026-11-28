@@ -42,3 +42,16 @@
     które model pomija jako wygląd (PAR-021). Pisarz Markdown nie odróżni wtedy listy podrzędnej od nowej listy.
     Rekomendacja: w etapie 6 dodać do `Numbering` wcięcie etykiety (z poziomu definicji, stylu i akapitu) i wyznaczać
     zagnieżdżenie w Markdown z poziomu, a gdy poziomy są równe, z wcięcia; sprawdzić na porównaniu z pandoc (K3).
+12. **Wzory: Office Math → zapis wzorów w Markdown.** Część 5e zgłasza wzór jako `math-dropped` i zostawia w modelu
+    same znaki (`Math.Text`), a w tekście akapitu znak U+FFFC (decyzja właściciela z 2026-11-28). Kierunek wskazany
+    przez właściciela: wzór ma docelowo przejść do Markdown, więc potrzebne są dwie rzeczy naraz: (a) `gomdgo`
+    rozumie zapis wzorów (dziś celowo go nie ma: wiersz „Math” w jego README) i `gopdfgo` umie je złożyć,
+    (b) `godocxgo` dostaje osobną funkcję albo pakiet, który zamienia drzewo Office Math (ułamki, indeksy,
+    pierwiastki, macierze, ograniczniki, n-arne) na ten zapis; czego nie umie zamienić wiernie, zgłasza jak dziś.
+    Do rozstrzygnięcia: jaki zapis (podzbiór LaTeX w `$…$` i `$$…$$`, jak pandoc i GitHub, czy coś własnego),
+    czy model niesie drzewo wzoru (`Math` z węzłami), czy tylko gotowy zapis, oraz kto składa wzór do PDF.
+    Rekomendacja: podzbiór LaTeX, bo jest zapisem zastanym (porównanie z pandoc w K3 staje się możliwe także dla
+    wzorów); model niesie drzewo, a zamiana na LaTeX jest w pisarzu Markdown, żeby pisarz HTML (pytanie 10) mógł
+    z tego samego drzewa wydać MathML; kolejność: najpierw decyzja i składnia w `gomdgo`, potem konwersja tutaj,
+    jako osobny etap po etapie 6 z własnymi wymaganiami i pomiarem pokrycia na 1020 wzorach korpusu. Ryzyko:
+    konwersja nie będzie pełna; miarą jest odsetek wzorów korpusu zamienionych bez zgłoszenia.

@@ -162,6 +162,6 @@ Stan z 2026-11-28 (część 5e).
 | znak wodny i napis WordArt (`v:textpath`) | `drawing-dropped` | napis jest atrybutem kształtu, nie treścią dokumentu |
 | pole tekstowe w numeracji | akapity pola liczą się w numeracji w chwili, gdy czytnik dociera do kotwicy | rzadkie; nie porównane z Wordem (dokumenty próbne numeracji nie mają pól tekstowych) |
 | tekst w kształcie zapisany jako DrawingML (`a:txBody` w kanwie zablokowanej) | `drawing-dropped shape` | to nie jest treść WordprocessingML, tylko tekst rysunku; strata jest zgłoszona z miejscem |
-| wzór | znaki wzoru w `Math.Text` (ułamek `a/b` daje „ab”) i strata `math-dropped`; pandoc zapisuje wzór w LaTeX | przekład Office Math na LaTeX to osobny zakres; odbiorca dostaje zgłoszenie z miejscem |
+| wzór | znaki wzoru w `Math.Text` (ułamek `a/b` daje „ab”), w tekście akapitu znak U+FFFC i strata `math-dropped`; pandoc zapisuje wzór w LaTeX | przekład Office Math na zapis wzorów w Markdown to pytanie otwarte 12; do tego czasu odbiorca dostaje zgłoszenie z miejscem |
 | podgląd obiektu osadzonego | obraz podglądu w modelu (`Image.Object`), obiekt zgłoszony na poziomie pakietu | obiekt OLE nie jest treścią do przeniesienia; podgląd jest tym, co widzi czytelnik |
 | wybór gałęzi w `mc:AlternateContent` | gałąź z kształtem Worda 2010 jest czytana wprost, bez uwagi; wewnątrz rysunku gałąź zastępcza brana bez uwagi | po obu stronach jest ta sama treść; uwaga przy każdym polu tekstowym była szumem (764 → 13 w korpusie) |

@@ -1,6 +1,6 @@
 # 0005 Zasoby obrazów: opis w modelu, dane czytane na żądanie
 
-Status: przyjęta · 2026-11-28 (część 5e; do potwierdzenia przez właściciela przy etapie 6)
+Status: przyjęta · 2026-11-28 (część 5e; potwierdzona przez właściciela tego samego dnia)
 
 ## Kontekst
 
