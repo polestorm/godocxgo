@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -295,14 +296,102 @@ func TestSymbols(t *testing.T) {
 	})
 }
 
+// li buduje pozycję listy: numeracja, poziom, format, numer, etykieta i wcięcie etykiety.
+func li(text string, list, level int, format string, number int, label string, indent int) *docx.Paragraph {
+	p := para(txt(text))
+	p.Numbering = &docx.Numbering{List: list, Level: level, Format: format, Number: number, Label: label, Indent: indent}
+	return p
+}
+
+// dec i dot to pozycje listy numerowanej z etykietą "N." i punktowanej na poziomie zero.
+func dec(text string, list, number int) *docx.Paragraph {
+	return li(text, list, 0, "decimal", number, strconv.Itoa(number)+".", 0)
+}
+
+func dot(text string, list int) *docx.Paragraph { return li(text, list, 0, "bullet", 1, "\uf0b7", 0) }
+
+// TestLists: pozycje list jako listy zwarte, numer z modelu, znak po numerze z etykiety, osobne listy rozdzielone
+// tak, żeby czytnik ich nie połączył, etykiety bez odpowiednika zgłoszone raz.
+// REQ: MD-012
+func TestLists(t *testing.T) {
+	run(t, Options{}, []sample{
+		{"punktowana", []docx.Block{para(txt("przed")), dot("a", 1), dot("b", 1), para(txt("po"))}, "przed\n\n- a\n- b\n\npo\n", ""},
+		{"numerowana", []docx.Block{dec("a", 1, 1), dec("b", 1, 2), dec("c", 1, 3)}, "1. a\n2. b\n3. c\n", ""},
+		{"numer początkowy i nawias", []docx.Block{li("a", 1, 0, "decimal", 7, "7)", 0), li("b", 1, 0, "decimal", 8, "8)", 0)}, "7) a\n8) b\n", ""},
+		{"akapit przerywa listę", []docx.Block{dec("a", 1, 1), para(txt("uwaga")), dec("b", 1, 2)}, "1. a\n\nuwaga\n\n2. b\n", ""},
+		{"pusty akapit nie przerywa", []docx.Block{dec("a", 1, 1), para(), dec("b", 1, 2)}, "1. a\n2. b\n", ""},
+		{"numeracja od nowa", []docx.Block{dec("a", 1, 1), dec("b", 1, 2), dec("c", 2, 1), dec("d", 2, 2), dec("e", 3, 1)},
+			"1. a\n2. b\n\n1) c\n2) d\n\n1. e\n", ""},
+		{"pusta pozycja zabiera numer", []docx.Block{dec("a", 1, 1), dec("", 1, 2), dec("c", 1, 3)}, "1. a\n\n3) c\n", ""},
+		{"inna numeracja z kolejnym numerem", []docx.Block{dec("a", 1, 1), dec("b", 2, 2)}, "1. a\n2. b\n", ""},
+		{"rodzaj listy", []docx.Block{dot("a", 1), dec("b", 2, 1), dot("c", 1), dot("d", 3)}, "- a\n\n1. b\n\n- c\n- d\n", ""},
+		{"etykieta literowa zostaje", []docx.Block{li("a", 1, 0, "lowerLetter", 1, "a)", 0), li("b", 1, 0, "lowerLetter", 2, "b)", 0), li("c", 2, 0, "upperRoman", 4, "IV.", 0), dec("d", 3, 4)},
+			"a) a\n\nb) b\n\nIV. c\n\n4. d\n", ""},
+		{"etykieta wielopoziomowa zostaje", []docx.Block{li("a", 1, 0, "decimal", 1, "§ 1", 0), li("b", 1, 1, "decimal", 1, "1.1.", 360), li("c", 1, 2, "bullet", 1, "o", 720), li("d", 1, 1, "decimal", 2, "1.2.", 360)},
+			"§ 1 a\n\n1.1. b\n\n- c\n\n1.2. d\n", ""},
+		{"etykieta w pozycji listy", []docx.Block{dec("a", 1, 1), li("b", 1, 1, "lowerLetter", 1, "a)", 360), &docx.Paragraph{Inlines: []docx.Inline{txt("c"), br(), txt("d")},
+			Numbering: &docx.Numbering{List: 1, Level: 1, Format: "lowerLetter", Number: 2, Label: "b)", Indent: 360}}, li("e", 1, 2, "bullet", 1, "o", 720), li("f", 1, 2, "bullet", 1, "o", 720), dec("g", 1, 2), dec("h", 1, 3)},
+			"1. a\n\n   a) b\n\n   b) c\\\n   d\n\n   - e\n   - f\n2. g\n3. h\n", ""},
+		{"podział wiersza", []docx.Block{dec("a", 1, 9), li("b", 1, 1, "bullet", 1, "o", 0), &docx.Paragraph{Inlines: []docx.Inline{txt("c"), br(), txt("- d")},
+			Numbering: &docx.Numbering{List: 1, Format: "decimal", Number: 10, Label: "10."}}, li("e", 1, 1, "bullet", 1, "o", 0)},
+			"9. a\n   - b\n10. c\\\n    \\- d\n    - e\n", ""},
+		{"lista podrzędna nie od 1", []docx.Block{dot("a", 1), li("b", 2, 1, "decimal", 3, "3.", 0), li("c", 2, 1, "decimal", 4, "4.", 0), dot("d", 1), li("e", 2, 1, "decimal", 1, "1.", 0)},
+			"- a\n\n  3. b\n  4. c\n- d\n  1. e\n", ""},
+		{"treść jak składnia", []docx.Block{dot("- a", 1), dot("1. b", 1), dot("[ ] c", 1), dot("# d", 1)}, "- \\- a\n- 1\\. b\n- \\[ \\] c\n- \\# d\n", ""},
+		{"bez numeru i poza zakresem", []docx.Block{li("a", 1, 0, "none", 1, "Uwaga:", 0), li("b", 1, 0, "none", 1, "", 0), li("c", 1, 0, "decimal", -1, "-1.", 0),
+			li("d", 1, 0, "decimal", 1000000000, "1000000000.", 0), li("e", 1, 0, "bullet", 1, "", 0)},
+			"Uwaga: a\n\nb\n\n\\-1. c\n\n1000000000. d\n\ne\n", ""},
+		{"nagłówek z numeracją nie jest pozycją", []docx.Block{dec("a", 1, 1), numbered(heading(2, txt("b")), "decimal", "2."), dec("c", 1, 3)},
+			"1. a\n\n## 2. b\n\n3. c\n", ""},
+	})
+}
+
+// TestListLabelsSimplified: z opcją SimplifyListLabels etykieta bez odpowiednika daje pozycję listy numerowanej
+// z samym numerem i zgłoszenie raz na numerację i poziom.
+// REQ: MD-012
+func TestListLabelsSimplified(t *testing.T) {
+	run(t, Options{SimplifyListLabels: true}, []sample{
+		{"etykieta literowa", []docx.Block{li("a", 1, 0, "lowerLetter", 1, "a)", 0), li("b", 1, 0, "lowerLetter", 2, "b)", 0), li("c", 2, 0, "upperRoman", 4, "IV.", 0)},
+			"1. a\n2. b\n\n4) c\n", "list-format-simplified a); list-format-simplified IV."},
+		{"etykieta z tekstem", []docx.Block{li("a", 1, 0, "decimal", 1, "§ 1", 0), li("b", 1, 1, "decimal", 1, "1.1.", 0)},
+			"1. a\n   1. b\n", "list-format-simplified § 1; list-format-simplified 1.1."},
+		{"bez numeru", []docx.Block{li("a", 1, 0, "none", 1, "Uwaga:", 0), li("b", 1, 0, "decimal", -1, "-1.", 0)}, "Uwaga: a\n\n\\-1. b\n", ""},
+	})
+}
+
+// TestListNesting: głębokość pozycji z poziomu numeracji, a między numeracjami o równym poziomie z wcięcia
+// etykiety, ze zgłoszeniem.
+// REQ: MD-013
+func TestListNesting(t *testing.T) {
+	n := func(text string, level, number int) *docx.Paragraph {
+		return li(text, 1, level, "decimal", number, strconv.Itoa(number)+".", 360*level)
+	}
+	b := func(text string, list, level, indent int) *docx.Paragraph {
+		return li(text, list, level, "bullet", 1, "-", indent)
+	}
+	run(t, Options{}, []sample{
+		{"poziomy", []docx.Block{n("a", 0, 1), n("b", 1, 1), n("c", 2, 1), n("d", 1, 2), n("e", 0, 2), n("f", 1, 1)},
+			"1. a\n   1. b\n      1. c\n   2. d\n2. e\n   1. f\n", ""},
+		{"poziom pominięty", []docx.Block{n("a", 0, 1), n("b", 2, 1), n("c", 1, 1), n("d", 0, 2)}, "1. a\n   1. b\n   1) c\n2. d\n", ""},
+		{"lista zaczyna się głębiej", []docx.Block{n("a", 1, 1), n("b", 1, 2), n("c", 0, 1), n("d", 1, 1)}, "1. a\n2. b\n\n1) c\n   1. d\n", ""},
+		{"inna numeracja głębszego poziomu", []docx.Block{n("a", 0, 1), b("b", 2, 1, 0), b("c", 2, 1, 0), n("d", 0, 2)}, "1. a\n   - b\n   - c\n2. d\n", ""},
+		{"wcięcie przy równych poziomach", []docx.Block{n("a", 0, 1), b("b", 2, 0, 283), b("c", 2, 0, 283), b("d", 3, 0, 566), n("e", 0, 2), b("f", 2, 0, 283), b("g", 4, 0, 50)},
+			"1. a\n   - b\n   - c\n     - d\n2. e\n   - f\n\n- g\n",
+			"list-nesting-inferred 0 < 283; list-nesting-inferred 283 < 566; list-nesting-inferred 0 < 283"},
+		{"mała różnica wcięć", []docx.Block{b("a", 1, 0, 0), b("b", 2, 0, 99), b("c", 3, 0, 100)}, "- a\n- b\n  - c\n", "list-nesting-inferred 0 < 100"},
+		{"powrót według wcięcia", []docx.Block{b("a", 1, 0, 0), b("b", 2, 0, 300), b("c", 3, 0, 600), b("d", 4, 0, 320), b("e", 5, 0, -200)},
+			"- a\n  - b\n    - c\n  - d\n- e\n", "list-nesting-inferred 0 < 300; list-nesting-inferred 300 < 600"},
+		{"płytszy poziom innej numeracji", []docx.Block{n("a", 0, 1), n("b", 1, 1), b("c", 2, 0, 5000), b("d", 3, 1, 0)},
+			"1. a\n   1. b\n   - c\n     - d\n", "list-nesting-inferred 0 < 5000"},
+	})
+}
+
 // TestNotWrittenYet: to, czego pisarz jeszcze nie zapisuje, jest zgłaszane kodem tymczasowym, a treść, którą da
-// się zapisać akapitami, przechodzi: pozycja listy jako akapit z numerem, komórki tabeli jako akapity.
+// się zapisać akapitami, przechodzi: komórki tabeli jako akapity.
 // REQ: MD-011
 func TestNotWrittenYet(t *testing.T) {
 	table := &docx.Table{Rows: []*docx.Row{{Cells: []*docx.Cell{{Blocks: []docx.Block{para(txt("a"))}}, {Blocks: []docx.Block{para(txt("b"))}}}}}}
 	run(t, Options{}, []sample{
-		{"lista", []docx.Block{numbered(para(txt("raz")), "decimal", "1."), numbered(para(txt("dwa")), "lowerLetter", "a)"), numbered(para(txt("trzy")), "bullet", "\uf0b7")},
-			"1\\. raz\n\na) dwa\n\n• trzy\n", ""},
 		{"tabela", one(table), "a\n\nb\n", "not-written table"},
 		{"obiekty w tekście", one(para(txt("a"), &docx.NoteRef{Kind: docx.Footnote}, &docx.Image{}, &docx.TextBox{}, &docx.Math{Text: "x"},
 			&docx.CommentMark{Kind: docx.CommentStart}, &docx.CommentMark{Kind: docx.CommentReference}, &docx.Bookmark{Name: "z"},

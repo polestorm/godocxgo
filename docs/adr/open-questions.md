@@ -45,9 +45,10 @@
     Rekomendacja: po MVP jako osobny etap z własnym ADR i wymaganiami (zakres wykracza poza ADR 0001), jeśli odbiorcy
     chcą PDF-a prosto z dokumentu Worda; zależność od `gopdfgo` tylko w osobnym module narzędzia, nie w bibliotece.
     Wpływa na pytanie 9: pisarz HTML umiałby przenieść kolor i cieniowanie, więc model powinien je wtedy nieść.
-11. **Zagnieżdżenie list widoczne tylko po wcięciu.** Decyzja właściciela z 2026-11-28: według rekomendacji, do
-    zrobienia w części 6b (najpierw poziom listy, wcięcie dopiero przy równych poziomach sąsiednich list; przypadek
-    rozstrzygnięty wcięciem zgłaszany jako uwaga). Wbudowane style Worda „List Number 2”, „List Bullet 3” to osobne
+11. ~~**Zagnieżdżenie list widoczne tylko po wcięciu.**~~ Rozstrzygnięte 2026-11-29 w części 6b (decyzja
+    właściciela z 2026-11-28, według rekomendacji): `Numbering.Indent` (LST-010), głębokość z poziomu, a przy
+    równych poziomach sąsiednich list z wcięcia, ze zgłoszeniem `list-nesting-inferred` (MD-013); w korpusie 117
+    takich list. Porównanie z pandoc w części 6e. Opis sprzed decyzji: Wbudowane style Worda „List Number 2”, „List Bullet 3” to osobne
     numeracje na poziomie 0; to, że lista jest podrzędna, wynika wyłącznie z wcięcia (`w:ind` poziomu albo akapitu),
     które model pomija jako wygląd (PAR-021). Pisarz Markdown nie odróżni wtedy listy podrzędnej od nowej listy.
     Rekomendacja: w etapie 6 dodać do `Numbering` wcięcie etykiety (z poziomu definicji, stylu i akapitu) i wyznaczać
@@ -65,3 +66,16 @@
     z tego samego drzewa wydać MathML; kolejność: najpierw decyzja i składnia w `gomdgo`, potem konwersja tutaj,
     jako osobny etap po etapie 6 z własnymi wymaganiami i pomiarem pokrycia na 1020 wzorach korpusu. Ryzyko:
     konwersja nie będzie pełna; miarą jest odsetek wzorów korpusu zamienionych bez zgłoszenia.
+13. ~~**Etykiety list, których Markdown nie pokaże.**~~ Rozstrzygnięte 2026-11-29 (decyzja właściciela): tak jak
+    przy numerach nagłówków (pytanie 4) wierność treści jest ważniejsza niż zwięzły zapis w składni Markdown.
+    Zasada dla całego pisarza: składnię Markdown stosujemy tam, gdzie oddaje dokument bez zmiany treści; to, do
+    czego treść może odsyłać (numery, etykiety), zostaje tekstem, a uproszczenie jest opcją ze zgłoszeniem.
+    Pierwszy odbiorca przenosi procedury i instrukcje, w których punkty są adresami („pkt 5.2 lit. b”). Skutek
+    (MD-012): „3.”, „3)” i punktor to listy; „b)”, „IV.”, „2.1” to akapity z etykietą w tekście, z zachowaną
+    głębokością; `Options.SimplifyListLabels` daje listę z samym numerem i `list-format-simplified` (w korpusie
+    271 wpisów przy włączonej opcji).
+14. **Akapit bez numeru między pozycjami listy.** W Wordzie ciąg dalszy pozycji to zwykły akapit z wcięciem; model
+    wcięć takich akapitów nie niesie (PAR-021), więc pisarz traktuje go jako koniec listy, a następna pozycja
+    zaczyna nową listę od swojego numeru (numery się zgadzają, ale akapit nie jest częścią pozycji). Tak samo
+    tabela między pozycjami. Rekomendacja: zostawić; ocenić na porównaniu z pandoc w części 6e, czy warto nieść
+    wcięcie każdego akapitu i wciągać akapit do pozycji.

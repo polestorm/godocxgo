@@ -6,6 +6,6 @@
 //	md, writeLosses := mdwriter.Write(doc, mdwriter.Options{})
 //
 // The package is being built in stages. Today Write gives paragraphs and headings with bold, italic and
-// struck-through text, links, line breaks and the stored results of fields; lists are written as paragraphs
-// that begin with their number, and tables, images, notes and equations are reported as not written yet.
+// struck-through text, links, line breaks, the stored results of fields and bulleted and numbered lists with
+// their nesting; tables, images, notes and equations are reported as not written yet.
 package mdwriter

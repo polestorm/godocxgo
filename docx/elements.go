@@ -18,7 +18,7 @@ var runPresentation = map[string]bool{
 // (PAR-021): odstępy, wcięcia, obramowania, tabulatory, sterowanie łamaniem wierszy i stron.
 var paraPresentation = map[string]bool{
 	"adjustRightInd": true, "autoSpaceDE": true, "autoSpaceDN": true, "bidi": true, "cnfStyle": true,
-	"contextualSpacing": true, "divId": true, "framePr": true, "ind": true, "keepLines": true, "keepNext": true,
+	"contextualSpacing": true, "divId": true, "framePr": true, "keepLines": true, "keepNext": true,
 	"kinsoku": true, "mirrorIndents": true, "overflowPunct": true, "pBdr": true, "shd": true, "snapToGrid": true,
 	"spacing": true, "suppressAutoHyphens": true, "suppressLineNumbers": true, "suppressOverlap": true, "tabs": true,
 	"textAlignment": true, "textDirection": true, "textboxTightWrap": true, "topLinePunct": true, "widowControl": true,
@@ -38,7 +38,7 @@ var handledElements = map[string]string{
 	"fldSimple": "PAR-011", "fldChar": "PAR-011", "instrText": "PAR-011",
 	"hyperlink": "PAR-012", "bookmarkStart": "PAR-013", "bookmarkEnd": "PAR-013",
 	"smartTag": "PAR-014", "smartTagPr": "PAR-014",
-	"numPr": "LST-001", "ilvl": "LST-001", "numId": "LST-001",
+	"numPr": "LST-001", "ilvl": "LST-001", "numId": "LST-001", "ind": "LST-010",
 	"tbl": "TBL-001", "tr": "TBL-001", "tc": "TBL-001", "tblPr": "TBL-002", "trPr": "TBL-004", "tcPr": "TBL-003",
 	"tblStyle": "TBL-002", "tblCaption": "TBL-002", "tblDescription": "TBL-002", "tblGrid": "TBL-002", "gridCol": "TBL-002",
 	"gridSpan": "TBL-003", "vMerge": "TBL-003", "tblHeader": "TBL-004", "gridBefore": "TBL-004", "gridAfter": "TBL-004",

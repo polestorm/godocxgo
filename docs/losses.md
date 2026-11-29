@@ -64,8 +64,8 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 |---|---|---|
 | `numbering-undefined` | strata | akapit wskazuje numerację albo poziom, których definicji nie ma w pliku; akapit zostaje bez numeru; szczegół: identyfikator numeracji i poziom |
 | `number-format-approximated` | uproszczenie | format numeru, którego czytnik nie wytwarza (słownie, liczebniki porządkowe, pisma inne niż łacińskie); etykieta zapisana cyframi arabskimi; raz na poziom definicji; szczegół: nazwa formatu |
-| `list-format-simplified` | uproszczenie | format numeru bez odpowiednika (litery, cyfry rzymskie, własny tekst poziomu) zapisany jako lista zwykła |
-| `list-numbering-broken` | uwaga | numeracja wznowiona albo przerwana w sposób, którego Markdown nie odda |
+| `list-format-simplified` | uproszczenie | etykieta pozycji listy, której Markdown nie pokaże (litery, cyfry rzymskie, numer wielopoziomowy „2.1”, tekst przy numerze), zapisana na życzenie (`Options.SimplifyListLabels`) jako pozycja listy numerowanej z samym numerem; domyślnie etykieta zostaje tekstem i wpisu nie ma; raz na numerację i poziom; szczegół: etykieta pierwszej takiej pozycji (MD-012) |
+| `list-nesting-inferred` | uwaga | lista zapisana jako podrzędna wobec poprzedniej pozycji, bo jest głębiej wcięta, choć plik daje obu ten sam poziom (style „List Number 2”, „List Bullet 3”); raz na listę podrzędną; szczegół: oba wcięcia etykiet w dwudziestych częściach punktu (MD-013) |
 
 ## Tabele
 

@@ -248,3 +248,34 @@ func TestNumberingLosses(t *testing.T) {
 		t.Errorf("numeracja akapitu: %+v, tekst %q", n, p.Text())
 	}
 }
+
+// TestNumberingIndent sprawdza wcięcie etykiety: z poziomu numeracji, z akapitu (osobno wcięcie i pierwszy wiersz)
+// i ze stylu, który nadaje numerację.
+// REQ: LST-010
+func TestNumberingIndent(t *testing.T) {
+	ind := func(attrs string) string { return `<w:pPr><w:ind ` + attrs + `/></w:pPr>` }
+	numberingXML := abstract("0",
+		lvl("0", "1", "decimal", "%1.", ind(`w:left="720" w:hanging="360"`)),
+		lvl("1", "1", "decimal", "%2)", ind(`w:start="1440" w:firstLine="100"`)),
+		lvl("2", "1", "decimal", "%3", "")) + num("1", "0", "")
+	styles := `<w:docDefaults><w:pPrDefault><w:pPr><w:ind w:left="50"/></w:pPr></w:pPrDefault></w:docDefaults>` +
+		`<w:style w:type="paragraph" w:styleId="Own"><w:pPr><w:numPr><w:numId w:val="1"/></w:numPr><w:ind w:left="900" w:hanging="200"/></w:pPr></w:style>` +
+		`<w:style w:type="paragraph" w:styleId="Child"><w:basedOn w:val="Own"/><w:pPr><w:ind w:hanging="0"/></w:pPr></w:style>` +
+		`<w:style w:type="paragraph" w:styleId="Plain"><w:pPr><w:ind w:left="3000"/></w:pPr></w:style>`
+	direct := func(more, text string) string {
+		return `<w:p><w:pPr>` + more + `<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr><w:ind w:left="1000"/></w:pPr><w:r><w:t>` + text + `</w:t></w:r></w:p>`
+	}
+	doc, _, err := read(numberingProbe{numbering: numberingXML, styles: styles,
+		body: items("1/0 1/1 1/2") + direct("", "d") + direct(`<w:pStyle w:val="Plain"/>`, "e") +
+			styled("Own", "f") + styled("Child", "g")}.document())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for _, p := range Paragraphs(doc.Body) {
+		got = append(got, itoa(p.Numbering.Indent))
+	}
+	// poziom: 720-360; 1440+100; bez wcięcia poziomu zostaje domyślne dokumentu; akapit zmienia samo wcięcie,
+	// wysunięcie zostaje z poziomu; styl bez numeracji ustępuje poziomowi; styl z numeracją ma pierwszeństwo.
+	check(t, "wcięcia", strings.Join(got, " "), "360 1540 50 640 640 700 900")
+}

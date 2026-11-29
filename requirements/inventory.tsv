@@ -139,7 +139,7 @@ w:iCs	CT_OnOff	w:rPr	handled PAR-020
 w:id	CT_DecimalNumber	w:sdtPr	handled OBJ-006	
 w:ilvl	CT_DecimalNumber	w:numPr	handled LST-001	
 w:imprint	CT_OnOff	w:rPr	handled PAR-020	
-w:ind	CT_Ind	w:pPr	handled PAR-021	
+w:ind	CT_Ind	w:pPr	handled LST-010	
 w:ins	CT_RunTrackChange CT_TrackChange	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:numPr w:p w:rPr w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:trPr w:txbxContent	handled OBJ-001	
 w:insideH	CT_Border	w:tblBorders w:tcBorders	handled TBL-005	
 w:insideV	CT_Border	w:tblBorders w:tcBorders	handled TBL-005	

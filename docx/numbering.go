@@ -32,6 +32,7 @@ type numLevel struct {
 	restart int    // w:lvlRestart; -1 = nieustawione
 	legal   bool   // w:isLgl: numery wyższych poziomów zapisane cyframi arabskimi
 	style   string // w:pStyle: styl akapitu związany z poziomem
+	ind     indent // w:pPr/w:ind: wcięcie akapitów poziomu
 }
 
 // abstractNum to definicja numeracji (w:abstractNum) i stan jej liczników w trakcie czytania treści.
@@ -189,6 +190,10 @@ func (p *parser) numLevel() (*numLevel, error) {
 				lvl.legal = onOff(t) == on
 			case "pStyle":
 				lvl.style = wval(t)
+			case "pPr":
+				pp, err := p.paraProps()
+				lvl.ind = pp.ind
+				return err
 			}
 		}
 		return p.skip()
@@ -348,10 +353,10 @@ func roman(n int) string {
 // ze stylu, poziomem jest ten, który definicja wiąże ze stylem (w:pStyle w w:lvl), potem w:ilvl stylu, potem zero.
 // Zwraca kod straty i szczegół, gdy numeracji nie da się nadać albo format numeru jest przybliżony.
 func (n *numbering) numberParagraph(para *Paragraph, direct paraProps, chain []*style, sheet *styleSheet) (code, detail string) {
-	id, level, fromStyle := direct.numID, direct.ilvl, false
-	for _, st := range chain {
+	id, level, fromStyle, owner := direct.numID, direct.ilvl, false, 0
+	for i, st := range chain {
 		if id < 0 && st.para.numID >= 0 {
-			id, fromStyle = st.para.numID, true
+			id, fromStyle, owner = st.para.numID, true, i
 		}
 	}
 	if id <= 0 {
@@ -381,6 +386,20 @@ func (n *numbering) numberParagraph(para *Paragraph, direct paraProps, chain []*
 	}
 	num, format := advance(inst, counters, a, level)
 	num.List = id
+	// Wcięcie etykiety (LST-010): akapit, potem poziom numeracji, potem style. Gdy numerację nadaje styl,
+	// wcięcie tego stylu i stylów bliższych akapitowi ma pierwszeństwo przed poziomem.
+	ind := direct.ind
+	if fromStyle {
+		for _, st := range chain[:owner+1] {
+			ind.fill(st.para.ind)
+		}
+	}
+	ind.fill(levelOf(inst, a, level).ind)
+	for _, st := range chain {
+		ind.fill(st.para.ind)
+	}
+	ind.fill(sheet.docPara.ind)
+	num.Indent = ind.left + ind.first
 	para.Numbering = num
 	if format != "" {
 		return LossNumberFormatApproximated, format

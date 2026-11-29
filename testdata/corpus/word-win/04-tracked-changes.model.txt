@@ -26,14 +26,14 @@ p style=Normalny name="Normal" @2:4336
   text "Towar uszkodzony odkłada się do strefy "
   text "kwarantanny" [b]
   text "."
-p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=1 label="1." @2:4769
+p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=1 label="1." indent=0 @2:4769
   text "Sprawdź opakowania."
-p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=2 label="2." @2:4979
+p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=2 label="2." indent=0 @2:4979
   text "Policz sztuki."
-p style=Listanumerowana name="List Number" mark-inserted author="Jan Testowy" date=2026-11-27T10:57:00Z list=1 level=0 format=decimal number=3 label="3." @2:5184
+p style=Listanumerowana name="List Number" mark-inserted author="Jan Testowy" date=2026-11-27T10:57:00Z list=1 level=0 format=decimal number=3 label="3." indent=0 @2:5184
   inserted author="Jan Testowy" date=2026-11-27T10:57:00Z
     text "Sprawdź numer partii."
-p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=4 label="4." @2:5632
+p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=4 label="4." indent=0 @2:5632
   text "Podpisz dokument przewozowy."
 table cols=3 @2:5851
   row

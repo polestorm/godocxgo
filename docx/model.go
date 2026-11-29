@@ -161,6 +161,10 @@ type Numbering struct {
 	// "b)". For a bullet it is the bullet character as written in the file, often a private use character of a
 	// symbol font. A format the reader does not produce is written with decimal numbers and reported.
 	Label string
+	// Indent is the distance of the label from the start margin in twentieths of a point, as the paragraph, the
+	// list level and the style set it (the indentation of the text plus that of its first line). It can be
+	// negative. It tells a list drawn under another from a new list when their levels are the same.
+	Indent int
 }
 
 // Text returns the visible text of the paragraph without its automatic number, independent of formatting and of

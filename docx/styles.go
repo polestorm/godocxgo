@@ -24,10 +24,27 @@ type paraProps struct {
 	style           string
 	outline         int // -1 = nieustawione
 	numID, ilvl     int // w:numPr; -1 = nieustawione
+	ind             indent
 	alignment       string
 	pageBreakBefore tri
 	mark            *Revision // zmiana śledzona znaku akapitu
 	section         *Section  // akapit kończy sekcję
+}
+
+// indent to wcięcie z jednego w:ind: lewe i pierwszego wiersza (ujemne przy wysunięciu), każde osobno ustawiane.
+type indent struct {
+	left, first       int
+	hasLeft, hasFirst bool
+}
+
+// fill uzupełnia nieustawione jeszcze wartości tymi z from.
+func (i *indent) fill(from indent) {
+	if !i.hasLeft && from.hasLeft {
+		i.left, i.hasLeft = from.left, true
+	}
+	if !i.hasFirst && from.hasFirst {
+		i.first, i.hasFirst = from.first, true
+	}
 }
 
 func newParaProps() paraProps {

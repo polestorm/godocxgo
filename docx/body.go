@@ -483,6 +483,30 @@ func (p *parser) runProps() (runProps, error) {
 	return rp, err
 }
 
+// indentOf czyta w:ind: wcięcie od strony początku tekstu (w:start, starsza nazwa w:left) i pierwszego wiersza
+// (w:hanging ma pierwszeństwo przed w:firstLine), w dwudziestych częściach punktu. Wcięcia w znakach pomijamy.
+func indentOf(t xmlreader.Token) indent {
+	var in indent
+	for _, name := range []string{"start", "left"} {
+		if v, ok := wattr(t, name); ok && !in.hasLeft {
+			if n, ok := number(v); ok {
+				in.left, in.hasLeft = n, true
+			}
+		}
+	}
+	if v, ok := wattr(t, "hanging"); ok {
+		if n, ok := number(v); ok {
+			in.first, in.hasFirst = -n, true
+		}
+	}
+	if v, ok := wattr(t, "firstLine"); ok && !in.hasFirst {
+		if n, ok := number(v); ok {
+			in.first, in.hasFirst = n, true
+		}
+	}
+	return in
+}
+
 // paraProps czyta w:pPr.
 func (p *parser) paraProps() (paraProps, error) {
 	pp := newParaProps()
@@ -506,6 +530,8 @@ func (p *parser) paraProps() (paraProps, error) {
 			}
 		case "pageBreakBefore":
 			pp.pageBreakBefore = onOff(t)
+		case "ind":
+			pp.ind = indentOf(t)
 		case "numPr":
 			return p.each(func(t xmlreader.Token) error {
 				if !isW(t.Name) {

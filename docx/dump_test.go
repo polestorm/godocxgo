@@ -88,7 +88,7 @@ func dumpBlocks(b *strings.Builder, blocks []Block, indent string) {
 				fmt.Fprintf(b, " mark-%s%s", block.Mark.Kind, revisionText(block.Mark))
 			}
 			if n := block.Numbering; n != nil {
-				fmt.Fprintf(b, " list=%d level=%d format=%s number=%d label=%q", n.List, n.Level, n.Format, n.Number, n.Label)
+				fmt.Fprintf(b, " list=%d level=%d format=%s number=%d label=%q indent=%d", n.List, n.Level, n.Format, n.Number, n.Label, n.Indent)
 			}
 			fmt.Fprintf(b, " @%d:%d\n", block.Source.Line, block.Source.Column)
 			dumpInlines(b, block.Inlines, indent+"  ")

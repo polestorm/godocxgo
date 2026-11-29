@@ -14,6 +14,10 @@ type Options struct {
 	// reports each as LossHeadingNumberDropped. By default the number is written as text in front of the
 	// heading, so that references in the text ("see 4.2") stay true.
 	DropHeadingNumbers bool
+	// SimplifyListLabels writes a list item whose label Markdown cannot show ("b)", "IV.", "2.1") as an item of an
+	// ordered list with its number alone and reports LossListFormatSimplified. By default such a paragraph keeps
+	// its label as text and is not a list item, so that references in the text ("see 5.2 b") stay true.
+	SimplifyListLabels bool
 	// Schemes lists the schemes a link may have, in lower case and without the colon. Nil means http, https,
 	// mailto and tel. A link with another scheme is written as its text alone and reported; an address without
 	// a scheme (a relative one) is always written.
@@ -50,6 +54,15 @@ const (
 	// LossLinkAnchorDropped: a link to a place in the document was written as its text alone, because Markdown
 	// has no anchors; Detail is the name of the bookmark.
 	LossLinkAnchorDropped = "link-anchor-dropped"
+	// LossListFormatSimplified: a list item whose label Markdown cannot show (letters, Roman numerals, a number
+	// of several levels such as "2.1", text around the number) was written as an item of an ordered list with
+	// its number alone (Options.SimplifyListLabels). Reported once per list and level; Detail is the label of
+	// the first such item.
+	LossListFormatSimplified = "list-format-simplified"
+	// LossListNestingInferred: a list was written as nested in the item before it because it is indented
+	// further, although the file gives both the same level. Reported once per nested list; Detail is the two
+	// indentations in twentieths of a point.
+	LossListNestingInferred = "list-nesting-inferred"
 	// LossNotWritten: a part of the model that Write does not write yet; Detail is its kind. The code is
 	// temporary and goes away when the writer is complete.
 	LossNotWritten = "not-written"
@@ -59,6 +72,7 @@ const (
 var lossCodes = []string{
 	LossFormattingDropped, LossHeadingNumberDropped, LossHeadingLevelLimited, LossFieldResultUsed, LossTabReplaced,
 	LossBreakDropped, LossHiddenTextDropped, LossSymbolFont, LossLinkSchemeBlocked, LossLinkAnchorDropped,
+	LossListFormatSimplified, LossListNestingInferred,
 	LossNotWritten,
 }
 
@@ -91,6 +105,10 @@ type writer struct {
 	out     bytes.Buffer
 	losses  []docx.Loss
 	at      docx.Position // miejsce bieżącego bloku, dla strat
+
+	lists      []listLevel     // otwarte listy, od zewnętrznej; pusty poza listą
+	afterLabel bool            // ostatnio zapisano akapit z etykietą w tekście
+	simplified map[[2]int]bool // numeracja i poziom, dla których zgłoszono już uproszczenie etykiety
 }
 
 func (w *writer) loss(code, detail string) {
@@ -106,6 +124,7 @@ func (w *writer) block(text string) {
 		w.out.WriteString("\n\n")
 	}
 	w.out.WriteString(text)
+	w.lists, w.afterLabel = nil, false
 }
 
 func (w *writer) blocks(blocks []docx.Block) {
@@ -119,9 +138,11 @@ func (w *writer) blocks(blocks []docx.Block) {
 			w.loss(LossNotWritten, "table")
 			for _, r := range b.Rows {
 				for _, c := range r.Cells {
+					w.lists = nil
 					w.blocks(c.Blocks)
 				}
 			}
+			w.lists = nil
 		case *docx.ControlBlock:
 			w.blocks(b.Blocks)
 		}
@@ -142,17 +163,16 @@ func (w *writer) paragraph(p *docx.Paragraph) {
 	st := &paraState{heading: p.HeadingLevel > 0, formatting: map[string]bool{}, once: map[string]bool{},
 		colors: map[string]bool{}, shadings: map[string]bool{}}
 	var items []item
-	if n := p.Numbering; n != nil && n.Label != "" {
-		label := n.Label
-		if n.Format == "bullet" {
-			label = "•" // do części 6b: lista punktowana
-		}
-		if st.heading && (w.opts.DropHeadingNumbers || n.Format == "bullet") {
-			if n.Format != "bullet" {
-				w.loss(LossHeadingNumberDropped, n.Label)
-			}
+	kind := noItem
+	if !st.heading {
+		kind = itemKind(p.Numbering, w.opts.SimplifyListLabels)
+	}
+	if n := p.Numbering; n != nil && n.Label != "" && (st.heading && n.Format != "bullet" || kind == labelled) {
+		// Etykieta jako tekst: numer nagłówka (MD-002) i etykieta, której lista Markdown nie pokaże (MD-012).
+		if st.heading && w.opts.DropHeadingNumbers {
+			w.loss(LossHeadingNumberDropped, n.Label)
 		} else {
-			for _, r := range label {
+			for _, r := range n.Label {
 				items = append(items, item{kind: char, r: r})
 			}
 			items = append(items, item{kind: char, r: ' '})
@@ -175,6 +195,10 @@ func (w *writer) paragraph(p *docx.Paragraph) {
 		w.loss(LossFormattingDropped, strings.Join(names, ", "))
 	}
 	if line == "" {
+		return
+	}
+	if kind != noItem {
+		w.item(p.Numbering, kind, line)
 		return
 	}
 	if st.heading {

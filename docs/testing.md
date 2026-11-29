@@ -33,6 +33,7 @@
 | 2026-11-28 | etap 5e | 196 + 13 / 322 (34 dalsze częściowo) | jak wyżej, wzorce z obrazami, polami tekstowymi i wzorami | — | obrazy z zasobami, pola tekstowe, VML, obiekty osadzone, wzory |
 | 2026-11-28 | etap 5f | 295 + 27 / 322 (bez werdyktu: 0) | jak wyżej, wzorce z polami formularzy | — | K1 domknięte: każdy element inwentarza obsłużony albo zgłaszany |
 | 2026-11-28 | etap 6a | jak wyżej (`w:color` i `w:shd` przebiegu w modelu) | wzorce modelu z kolorem; wzorce Markdown w części 6e | — | pisarz: akapity, nagłówki, wyróżnienia, odnośniki; zgodność z `gomdgo` niżej (K6) |
+| 2026-11-29 | etap 6b | jak wyżej (`w:ind` czytane dla etykiety numeracji) | wzorce modelu z wcięciem etykiety; wzorce Markdown w części 6e | — | pisarz: listy z zagnieżdżeniem; zgodność z `gomdgo` niżej (K6) |
 
 ## Archiwum: czy `gozipgo` czyta korpus (K8 `gozipgo`)
 
@@ -85,12 +86,18 @@ Testy tego samego modułu (`go -C tools/check test .`) mierzą pisarza niezależ
   z każdym zestawem pogrubienia, kursywy i przekreślenia, jako akapit, nagłówek i tekst odnośnika: wszystkie pary
   kawałków i 100 000 dłuższych układów losowych ze stałym ziarnem. Dla każdego `gomdgo` musi odczytać jeden blok
   z tym samym tekstem i z tymi samymi wyróżnieniami liter; wyróżnienie wolno pominąć tylko ze zgłoszeniem;
+- `TestListRoundtrip` (od części 6b, z opcją `SimplifyListLabels`, żeby każda pozycja była listą) składa losowe
+  ciągi pozycji list ze stałym ziarnem: poziom, rodzaj, numer
+  i znak po numerze każdej pozycji losowe, treść z tych samych kawałków, między pozycjami zwykłe akapity. `gomdgo`
+  musi odczytać te same pozycje: głębokość, rodzaj, numer i tekst, w listach zwartych (luźna tylko tam, gdzie
+  lista podrzędna numerowana nie zaczyna się od 1);
 - `TestWrittenCorpus` czyta każdy dokument z `testdata/` (korpus własny i pobrane zestawy publiczne), zapisuje go
   przez `mdwriter` i sprawdza wynik tak jak plik `.md`.
 
 | Data | Commit | `TestRoundtrip` | Dokumenty zapisane | Ze znaleziskami | Straty zapisu (wpisy) |
 |---|---|---|---|---|---|
 | 2026-11-28 | etap 6a | 762 590 akapitów, 0 różnic | 3002 z 3036 plików `.docx` i `.docm` | 0 | `tab-replaced` 38 409, `field-result-used` 26 548, `not-written` 16 864, `formatting-dropped` 3475 (z tego `underline` 953, `superscript` 998, `highlight` 642, `shading` 393, `color` 340, `subscript` 221, `small-caps` 129, `italic` 8), `break-dropped` 557, `symbol-font` 295, `hidden-text-dropped` 88, `link-scheme-blocked` 73, `link-anchor-dropped` 43, `heading-level-limited` 24 |
+| 2026-11-29 | etap 6b | 762 590 akapitów, 0 różnic; `TestListRoundtrip`: 20 000 dokumentów, 105 057 pozycji list, 0 różnic | 3002 z 3036 | 0 | jak wyżej oraz `list-nesting-inferred` 117 (`list-format-simplified`: 0 domyślnie, 271 z opcją `SimplifyListLabels`) |
 
 ## Pakiet: czy warstwa OPC i `Read` czytają korpus (etap 1)
 

@@ -36,7 +36,7 @@ commicie o tym samym kodzie biblioteki.
 |---|---|---|---|
 | `FuzzZipPackage` | `internal/opc` | bez paniki; wynik to odczyt wszystkich wpisów albo błąd `zipreader` ze stałym kodem; archiwum czytane ściśle jest czytane także z opcjami warstwy OPC | 0 |
 | `FuzzRead` | `docx` | bez paniki; błąd to `*docx.Error` albo `*zipreader.Error`; drugi odczyt tych samych bajtów daje ten sam dokument, te same straty i ten sam błąd | 1 |
-| `FuzzWrite` | `mdwriter` | Markdown z dowolnego modelu jest w postaci kanonicznej i nie zawiera surowego HTML | 6 (plan) |
+| `FuzzWrite` | `mdwriter` | dowolna treść `w:body` i dowolne definicje numeracji: bez paniki; dwa zapisy dają te same bajty i straty; wynik w postaci kanonicznej (bloki, końce wiersza, bez znaków sterujących), każdy znak `<` z ukośnikiem albo jako początek adresu odnośnika (bez surowego HTML); kody strat z katalogu pisarza | 6b |
 
 Wejścia startowe: dokumenty minimalne z `internal/docxtest` i korpus własny (`testdata/corpus`).
 
@@ -52,3 +52,6 @@ Ta tabela musi być ostatnia w pliku: `tools/fuzz` dopisuje wiersze na jego koń
 
 | Data | Commit | Host i sprzęt | Fuzzer | Czas zegarowy | Wykonania | Wynik |
 |---|---|---|---|---|---|---|
+| 2026-11-29 11:59 | `b5fc363` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzRead` (./docx) | 6m43s | 15158214 | ok |
+| 2026-11-29 12:05 | `b5fc363` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzZipPackage` (./internal/opc) | 6m42s | 934838 | ok |
+| 2026-11-29 12:12 | `b5fc363` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzWrite` (./mdwriter) | 6m42s | 1423236 | ok |

@@ -15,8 +15,8 @@ their page headers and footers are in the model as well, and so are images (thei
 request), text boxes, form fields of the older kind and the characters of equations. Every element of the
 WordprocessingML schema that can occur in content is now either read or reported. The Markdown writer is being
 built in parts ([plan](docs/roadmap.md)): `mdwriter.Write` gives paragraphs and headings with bold, italic and
-struck-through text, links and line breaks, escaped so that a CommonMark reader gives the same text back; lists,
-tables, images and notes are next and are reported as not written until then. The first release reads DOCX; writing (filling in and changing existing documents, then creating new ones) is
+struck-through text, links, line breaks and nested lists, escaped so that a CommonMark reader gives the same text
+back; tables, images and notes are next and are reported as not written until then. The first release reads DOCX; writing (filling in and changing existing documents, then creating new ones) is
 planned after it. Requires Go 1.26 or newer.
 
 Planned API:
