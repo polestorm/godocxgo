@@ -91,9 +91,21 @@
     Możliwości: (a) jak dziś; (b) widoczny znak rozdziału zamiast odstępu; (c) podział wiersza w komórce jako
     rozszerzenie `gomdgo` (bez surowego HTML), wtedy zapis bez straty. Rekomendacja: (a) teraz, (c) rozważyć
     razem z `gomdgo`, jeśli odbiorca zgłosi tabele, w których granice akapitów mają znaczenie.
-17. **Nazwy plików obrazów.** Plan etapu 6 mówił o zasobach nazwanych skrótem SHA-256 treści. Część 6d zapisuje
-    adres z nazwy części pakietu (`media/image1.png`) i nie czyta danych obrazów, bo `Write` nie zwraca błędu,
-    a czytanie zasobu może się nie udać (MD-015); odbiorca podaje własne adresy przez `Options.ImageURL`. Nazwy
-    z pakietu powtarzają się między dokumentami, więc odbiorca, który trzyma obrazy wielu dokumentów w jednym
-    katalogu, musi nadać własne. Rekomendacja: funkcja pomocnicza albo narzędzie wiersza poleceń w etapie 7, które
-    zapisuje zasoby pod nazwą ze skrótu i podaje te nazwy pisarzowi; biblioteka zostaje bez czytania danych w `Write`.
+17. ~~**Nazwy plików obrazów.**~~ Rozstrzygnięte 2026-11-29 (decyzja właściciela): obrazy są przechowywane razem
+    z dokumentem (folder albo rekord wydania), nie we wspólnym katalogu, więc domyślny adres z nazwy części pakietu
+    (`media/image1.png`, MD-015) zostaje, a `Write` nie czyta danych obrazów. Powody: wydanie dokumentu jest
+    zamkniętą całością (kopiowanie, archiwizacja i usuwanie bez parsowania i bez liczenia odwołań), uprawnienia
+    idą za dokumentem, a współdzielenie obrazów między dokumentami jest rzadkie. Odbiorca pilnuje, żeby adres
+    zawierał wydanie (pamięć podręczna przeglądarki). Nazwy ze skrótu SHA-256 treści (plan etapu 6) nie wchodzą
+    do biblioteki ([ADR 0006](0006-why-markdown.md)); funkcja pomocnicza najwcześniej w etapie 7 i tylko na prośbę odbiorcy, który trzyma obrazy
+    wielu dokumentów razem; własne adresy daje `Options.ImageURL`.
+18. **Jeden plik na wydanie: treść z obrazami w archiwum.** Właściciel nie chce zamykać drogi do trzymania pliku
+    Markdown razem z obrazami w jednym pliku fizycznym (ZIP przez `gozipgo` albo inny kontener): nie zmienia to
+    postulatów z ADR 0006 (wersje poza plikiem, porównywanie tekstu, wygląd osobno), oszczędza miejsce i daje
+    jeden plik na wydanie, kosztem wyszukiwania i porównywania tekstu bez rozpakowania. Poza MVP: właściciel
+    potwierdził 2026-11-29, że wersja zero nie łączy dokumentu i obrazów w jeden plik. Do rozstrzygnięcia,
+    gdy temat wróci: czy to konwencja odbiorcy, czy pakiet w rodzinie (zapis i odczyt, nazwy wpisów, manifest
+    z listą zasobów i raportem strat), czy przyjąć format zastany o tej budowie zamiast własnego, i czy wpis
+    z tekstem zostaje nieskompresowany, żeby dało się go czytać bez rozpakowania. Rekomendacja: wrócić po 1.0
+    z potrzebą konkretnego odbiorcy; do tego czasu wynik pisarza (tekst i adresy względne) pozostaje zgodny
+    z każdą z tych dróg.

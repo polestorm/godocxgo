@@ -7,7 +7,7 @@ zgłoszony ze stałym kodem i miejscem), powtarzalny wynik co do bajta, bezpiecz
 który da się przeczytać i zwalidować. Projekt jest agnostyczny wobec odbiorców.
 
 Zacznij od `README.md`, potem `docs/roadmap.md`, `docs/adr/0001-scope-and-acceptance.md`,
-`docs/adr/0002-xml-reader.md`, `docs/adr/0003-zip-reader.md`, `docs/adr/0004-read-first-write-later.md`, `docs/adr/0005-image-resources.md`, `docs/provenance.md` i `docs/adr/open-questions.md`.
+`docs/adr/0002-xml-reader.md`, `docs/adr/0003-zip-reader.md`, `docs/adr/0004-read-first-write-later.md`, `docs/adr/0005-image-resources.md`, `docs/adr/0006-why-markdown.md`, `docs/provenance.md` i `docs/adr/open-questions.md`.
 
 ## Po co i w jakim układzie (stan 2026-11-26)
 
@@ -74,7 +74,7 @@ kolumnę „Stan” w `docs/roadmap.md`.
   i 6d (obrazy z adresem z nazwy części albo z `Options.ImageURL`, przypisy `[^n]`, zmiany śledzone po przyjęciu,
   komentarze, kontrolki, pola tekstowe, wzory jako znaki: `mdwriter/objects.go`; `tools/check` czyta wynik
   z włączonymi przypisami `gomdgo`; kod `not-written` usunięty); **następny krok: część 6e** (wzorce Markdown
-  korpusu, porównanie z pandoc, `docs/differences.md`, idempotencja; pytania 14 do 17 do oceny przy porównaniu);
+  korpusu, porównanie z pandoc, `docs/differences.md`, idempotencja; pytania 14 do 16 do oceny przy porównaniu);
 - korpus własny buduje generator `tools/corpus` (Word przez automatyzację, treść wymyślona, kontrola danych
   osobowych `check-privacy.sh` przed każdym commitem korpusu); zestawy publiczne pobiera `tools/fetch` według
   `testdata/sources.json` do `testdata/fetched/` (poza repozytorium); pandoc i LibreOffice są zainstalowane lokalnie;
