@@ -386,13 +386,76 @@ func TestListNesting(t *testing.T) {
 	})
 }
 
-// TestNotWrittenYet: to, czego pisarz jeszcze nie zapisuje, jest zgłaszane kodem tymczasowym, a treść, którą da
-// się zapisać akapitami, przechodzi: komórki tabeli jako akapity.
+// Konstruktory tabel: komórka z akapitami, wiersz, tabela o liczbie kolumn najszerszego wiersza.
+func tc(blocks ...docx.Block) *docx.Cell { return &docx.Cell{ColSpan: 1, RowSpan: 1, Blocks: blocks} }
+
+func cells(texts ...string) *docx.Row {
+	r := &docx.Row{}
+	for _, text := range texts {
+		r.Cells = append(r.Cells, tc(para(txt(text))))
+	}
+	return r
+}
+
+func tbl(rows ...*docx.Row) *docx.Table {
+	t := &docx.Table{Rows: rows, Source: docx.Position{Part: "/word/document.xml", Line: 9, Column: 1}}
+	for _, r := range rows {
+		width := r.GridBefore
+		for _, c := range r.Cells {
+			c.Column = width
+			width += c.ColSpan
+		}
+		t.Columns = max(t.Columns, width)
+	}
+	return t
+}
+
+// TestTables: tabela jako tabela GFM z pierwszym wierszem w roli nagłówka; treść komórki w jednym wierszu; to,
+// czego siatka nie odda (scalenia, kilka akapitów, lista, tabela w komórce), zgłoszone raz na tabelę.
+// REQ: MD-014
+func TestTables(t *testing.T) {
+	span := func(c *docx.Cell, cols, rows int) *docx.Cell { c.ColSpan, c.RowSpan = cols, rows; return c }
+	above := tc(para())
+	above.MergedAbove = true
+	deleted := cells("x", "y")
+	deleted.Revision = &docx.Revision{Kind: docx.Deleted}
+	shifted := cells("d")
+	shifted.GridBefore = 1
+	run(t, Options{}, []sample{
+		{"prosta", []docx.Block{para(txt("przed")), tbl(cells("A", "B"), cells("1", "2"), cells("3", "4")), para(txt("po"))},
+			"przed\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n| 3 | 4 |\n\npo\n", ""},
+		{"jeden wiersz i puste komórki", []docx.Block{tbl(cells("A", "")), tbl(&docx.Row{Cells: []*docx.Cell{tc(), tc(para())}})},
+			"| A | |\n| --- | --- |\n\n| | |\n| --- | --- |\n", ""},
+		{"bez wierszy", []docx.Block{tbl(), para(txt("a"))}, "a\n", ""},
+		{"znaki składni", one(tbl(cells("a|b", "- c", "# d"), cells("1. e", "\\", "*f* `g`"))),
+			"| a\\|b | - c | # d |\n| --- | --- | --- |\n| 1. e | \\\\ | \\*f\\* \\`g\\` |\n", ""},
+		{"wyróżnienia i odnośnik", one(tbl(&docx.Row{Cells: []*docx.Cell{tc(para(txt("a ", "b"), txt("b"), &docx.Link{URL: "https://example.org/x|y", Inlines: []docx.Inline{txt("c")}}))}})),
+			"| **a** b[c](https://example.org/x\\|y) |\n| --- |\n", ""},
+		{"scalenia", one(tbl(&docx.Row{Cells: []*docx.Cell{span(tc(para(txt("A"))), 2, 1), span(tc(para(txt("B"))), 1, 2)}}, &docx.Row{Cells: []*docx.Cell{tc(para(txt("1"))), tc(para(txt("2"))), above}})),
+			"| A | | B |\n| --- | --- | --- |\n| 1 | 2 | |\n", "table-merged-cells"},
+		{"krótszy i przesunięty wiersz", one(tbl(cells("A", "B", "C"), cells("1"), shifted)),
+			"| A | B | C |\n| --- | --- | --- |\n| 1 | | |\n| | d | |\n", ""},
+		{"treść blokowa", one(tbl(&docx.Row{Cells: []*docx.Cell{tc(para(txt("a")), para(), para(txt("b"))), tc(para(txt("c"), br(), txt("d"))),
+			tc(dec("e", 1, 1), dot("f", 2), li("g", 3, 0, "lowerLetter", 2, "b)", 0)), tc(numbered(heading(2, txt("h")), "decimal", "1.2"))}})),
+			"| a b | c d | 1. e • f b) g | 1.2 h |\n| --- | --- | --- | --- |\n", "table-block-content heading, line break, list, paragraphs"},
+		{"tabela w komórce", one(tbl(&docx.Row{Cells: []*docx.Cell{tc(para(txt("a")), tbl(cells("b", "c"), cells("d", "e"))), tc(&docx.ControlBlock{Blocks: []docx.Block{para(txt("f"))}})}})),
+			"| a b c d e | f |\n| --- | --- |\n", "table-block-content paragraphs; table-nested"},
+		{"wiersz usunięty zmianą śledzoną", one(tbl(cells("A", "B"), deleted, cells("1", "2"))), "| A | B |\n| --- | --- |\n| 1 | 2 |\n", ""},
+		{"straty akapitów komórek", one(tbl(&docx.Row{Cells: []*docx.Cell{tc(para(txt("a", "u"), &docx.Tab{}, txt("b")))}})), "| a b |\n| --- |\n", "tab-replaced; formatting-dropped underline"},
+		{"lista przed i po tabeli", []docx.Block{dec("a", 1, 1), tbl(cells("A")), dec("b", 1, 2)}, "1. a\n\n| A |\n| --- |\n\n2. b\n", ""},
+	})
+	run(t, Options{OmitComplexTables: true}, []sample{
+		{"prosta zostaje", one(tbl(cells("A", "B"), cells("1", "2"))), "| A | B |\n| --- | --- |\n| 1 | 2 |\n", ""},
+		{"złożona pominięta", []docx.Block{para(txt("a")), tbl(&docx.Row{Cells: []*docx.Cell{span(tc(para(txt("A", "u")), para(txt("B"))), 2, 1)}}, cells("1", "2")), para(txt("b"))},
+			"a\n\nb\n", "table-omitted block content, merged cells"},
+		{"z tabelą w komórce pominięta", one(tbl(&docx.Row{Cells: []*docx.Cell{tc(tbl(cells("b")))}})), "", "table-omitted nested table"},
+	})
+}
+
+// TestNotWrittenYet: to, czego pisarz jeszcze nie zapisuje, jest zgłaszane kodem tymczasowym.
 // REQ: MD-011
 func TestNotWrittenYet(t *testing.T) {
-	table := &docx.Table{Rows: []*docx.Row{{Cells: []*docx.Cell{{Blocks: []docx.Block{para(txt("a"))}}, {Blocks: []docx.Block{para(txt("b"))}}}}}}
 	run(t, Options{}, []sample{
-		{"tabela", one(table), "a\n\nb\n", "not-written table"},
 		{"obiekty w tekście", one(para(txt("a"), &docx.NoteRef{Kind: docx.Footnote}, &docx.Image{}, &docx.TextBox{}, &docx.Math{Text: "x"},
 			&docx.CommentMark{Kind: docx.CommentStart}, &docx.CommentMark{Kind: docx.CommentReference}, &docx.Bookmark{Name: "z"},
 			&docx.ControlInline{Inlines: []docx.Inline{txt(" b")}}, &docx.Ruby{Base: []docx.Inline{txt(" c")}, Text: []docx.Inline{txt("d")}})),

@@ -18,6 +18,10 @@ type Options struct {
 	// ordered list with its number alone and reports LossListFormatSimplified. By default such a paragraph keeps
 	// its label as text and is not a list item, so that references in the text ("see 5.2 b") stay true.
 	SimplifyListLabels bool
+	// OmitComplexTables leaves out a table that has merged cells, a table in a cell or a cell with more than one
+	// line of text, and reports it as LossTableOmitted, for a caller that takes such tables from the model. By
+	// default the table is written in the grid of a Markdown table and what the grid cannot hold is reported.
+	OmitComplexTables bool
 	// Schemes lists the schemes a link may have, in lower case and without the colon. Nil means http, https,
 	// mailto and tel. A link with another scheme is written as its text alone and reported; an address without
 	// a scheme (a relative one) is always written.
@@ -63,6 +67,20 @@ const (
 	// further, although the file gives both the same level. Reported once per nested list; Detail is the two
 	// indentations in twentieths of a point.
 	LossListNestingInferred = "list-nesting-inferred"
+	// LossTableMergedCells: a table with merged cells was written in the grid of a Markdown table: the content
+	// of a merged cell is in its first cell and the other cells it covers are empty. Reported once per table.
+	LossTableMergedCells = "table-merged-cells"
+	// LossTableBlockContent: a table cell holds what a cell of a Markdown table cannot (several paragraphs,
+	// a list, a heading, a line break); it was written in one line with spaces in between. Reported once per
+	// table; Detail lists what: "heading", "line break", "list", "paragraphs".
+	LossTableBlockContent = "table-block-content"
+	// LossTableNested: a table inside a table cell was written as the text of its cells in that cell. Reported
+	// once per outer table.
+	LossTableNested = "table-nested"
+	// LossTableOmitted: a table that a Markdown table cannot hold without the simplifications above was left
+	// out (Options.OmitComplexTables); it is in the model. Detail lists the reasons: "block content", "merged
+	// cells", "nested table".
+	LossTableOmitted = "table-omitted"
 	// LossNotWritten: a part of the model that Write does not write yet; Detail is its kind. The code is
 	// temporary and goes away when the writer is complete.
 	LossNotWritten = "not-written"
@@ -72,7 +90,8 @@ const (
 var lossCodes = []string{
 	LossFormattingDropped, LossHeadingNumberDropped, LossHeadingLevelLimited, LossFieldResultUsed, LossTabReplaced,
 	LossBreakDropped, LossHiddenTextDropped, LossSymbolFont, LossLinkSchemeBlocked, LossLinkAnchorDropped,
-	LossListFormatSimplified, LossListNestingInferred,
+	LossListFormatSimplified, LossListNestingInferred, LossTableMergedCells, LossTableBlockContent, LossTableNested,
+	LossTableOmitted,
 	LossNotWritten,
 }
 
@@ -133,16 +152,7 @@ func (w *writer) blocks(blocks []docx.Block) {
 		case *docx.Paragraph:
 			w.paragraph(b)
 		case *docx.Table:
-			// Do części 6c: treść komórek jako kolejne bloki, tabela zgłoszona.
-			w.at = b.Source
-			w.loss(LossNotWritten, "table")
-			for _, r := range b.Rows {
-				for _, c := range r.Cells {
-					w.lists = nil
-					w.blocks(c.Blocks)
-				}
-			}
-			w.lists = nil
+			w.table(b)
 		case *docx.ControlBlock:
 			w.blocks(b.Blocks)
 		}
@@ -152,6 +162,7 @@ func (w *writer) blocks(blocks []docx.Block) {
 // paraState zbiera to, co zgłaszamy raz na akapit.
 type paraState struct {
 	heading    bool
+	cell       map[string]bool // akapit w komórce tabeli: zbiór tego, czego siatka nie oddała
 	formatting map[string]bool
 	once       map[string]bool // kod i szczegół już zgłoszone
 	colors     map[string]bool
@@ -159,27 +170,55 @@ type paraState struct {
 }
 
 func (w *writer) paragraph(p *docx.Paragraph) {
+	line, kind := w.line(p, nil)
+	if line == "" {
+		return
+	}
+	if kind != noItem {
+		w.item(p.Numbering, kind, line)
+		return
+	}
+	if p.HeadingLevel > 0 {
+		level := p.HeadingLevel
+		if level > 6 {
+			w.loss(LossHeadingLevelLimited, string(rune('0'+level)))
+			level = 6
+		}
+		line = strings.Repeat("#", level) + " " + line
+	}
+	w.block(line)
+}
+
+// line zapisuje treść akapitu jako jeden blok tekstu i zgłasza jego straty. kind mówi, czym akapit jest wśród list
+// (MD-012); etykieta zapisywana jako tekst jest już w wierszu. Z cell akapit jest częścią komórki tabeli (MD-014):
+// każda etykieta jest tekstem (punktor jako „•”), nagłówek jest zwykłym tekstem, podział wiersza odstępem,
+// a cell zbiera to, czego siatka tabeli nie oddała.
+func (w *writer) line(p *docx.Paragraph, cell map[string]bool) (line string, kind int) {
 	w.at = p.Source
-	st := &paraState{heading: p.HeadingLevel > 0, formatting: map[string]bool{}, once: map[string]bool{},
+	st := &paraState{heading: p.HeadingLevel > 0 && cell == nil, cell: cell, formatting: map[string]bool{}, once: map[string]bool{},
 		colors: map[string]bool{}, shadings: map[string]bool{}}
 	var items []item
-	kind := noItem
-	if !st.heading {
+	if !st.heading && cell == nil {
 		kind = itemKind(p.Numbering, w.opts.SimplifyListLabels)
 	}
-	if n := p.Numbering; n != nil && n.Label != "" && (st.heading && n.Format != "bullet" || kind == labelled) {
-		// Etykieta jako tekst: numer nagłówka (MD-002) i etykieta, której lista Markdown nie pokaże (MD-012).
+	if n := p.Numbering; n != nil && n.Label != "" && (st.heading && n.Format != "bullet" || kind == labelled || cell != nil) {
+		// Etykieta jako tekst: numer nagłówka (MD-002), etykieta, której lista Markdown nie pokaże (MD-012),
+		// i każda etykieta w komórce tabeli.
+		label := n.Label
+		if n.Format == "bullet" {
+			label = "•"
+		}
 		if st.heading && w.opts.DropHeadingNumbers {
 			w.loss(LossHeadingNumberDropped, n.Label)
 		} else {
-			for _, r := range n.Label {
+			for _, r := range label {
 				items = append(items, item{kind: char, r: r})
 			}
 			items = append(items, item{kind: char, r: ' '})
 		}
 	}
 	items = w.flatten(items, p.Inlines, st, context{})
-	line := w.render(items, st, !st.heading)
+	line = w.render(items, st, !st.heading && cell == nil)
 	if len(st.colors) > 1 {
 		st.formatting["color"] = true
 	}
@@ -194,22 +233,14 @@ func (w *writer) paragraph(p *docx.Paragraph) {
 		sort.Strings(names)
 		w.loss(LossFormattingDropped, strings.Join(names, ", "))
 	}
-	if line == "" {
-		return
-	}
-	if kind != noItem {
-		w.item(p.Numbering, kind, line)
-		return
-	}
-	if st.heading {
-		level := p.HeadingLevel
-		if level > 6 {
-			w.loss(LossHeadingLevelLimited, string(rune('0'+level)))
-			level = 6
+	if cell != nil && line != "" {
+		if p.HeadingLevel > 0 {
+			cell["heading"] = true
+		} else if p.Numbering != nil && p.Numbering.Label != "" {
+			cell["list"] = true
 		}
-		line = strings.Repeat("#", level) + " " + line
 	}
-	w.block(line)
+	return line, kind
 }
 
 // once zgłasza stratę raz na akapit i szczegół.

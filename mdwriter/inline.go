@@ -116,9 +116,15 @@ func (w *writer) flatten(items []item, inlines []docx.Inline, st *paraState, ctx
 			items = append(items, item{kind: char, r: ' '})
 		case *docx.Break:
 			switch {
+			case in.Kind != docx.LineBreak && st.cell != nil:
+				w.once(st, LossBreakDropped, string(in.Kind))
+				items = append(items, item{kind: char, r: ' '})
 			case in.Kind != docx.LineBreak:
 				w.once(st, LossBreakDropped, string(in.Kind))
 				items = append(items, item{kind: brk})
+			case st.cell != nil:
+				st.cell["line break"] = true
+				items = append(items, item{kind: char, r: ' '})
 			case st.heading:
 				w.once(st, LossBreakDropped, "line in heading")
 				items = append(items, item{kind: char, r: ' '})

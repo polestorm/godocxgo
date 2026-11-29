@@ -71,10 +71,10 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 
 | Kod | Waga | Kiedy |
 |---|---|---|
-| `table-merged-cells` | uproszczenie | komórki scalone zapisane w siatce GFM (treść w pierwszej komórce scalenia) |
-| `table-nested` | uproszczenie | tabela w komórce tabeli |
-| `table-block-content` | uproszczenie | komórka z wieloma akapitami, listą albo obrazem zapisana w jednym wierszu |
-| `table-formatting-dropped` | uproszczenie | szerokości, obramowania, cieniowanie, wiersz nagłówka powtarzany na stronach |
+| `table-merged-cells` | uproszczenie | tabela z komórkami scalonymi zapisana w siatce GFM: treść jest w pierwszej komórce scalenia, pozostałe zajęte przez nią komórki są puste; raz na tabelę (MD-014) |
+| `table-block-content` | uproszczenie | komórka z treścią, której komórka GFM nie pomieści, zapisana w jednym wierszu z odstępami; raz na tabelę; szczegół: lista z `heading`, `line break`, `list` (etykiety jako tekst, punktor jako „•”), `paragraphs` |
+| `table-nested` | uproszczenie | tabela w komórce tabeli zapisana jako tekst swoich komórek w tej komórce; raz na tabelę zewnętrzną |
+| `table-omitted` | strata | tabela, która wymagałaby uproszczeń powyżej, pominięta na życzenie (`Options.OmitComplexTables`; jest w modelu); szczegół: powody z `block content`, `merged cells`, `nested table` |
 
 ## Obiekty
 

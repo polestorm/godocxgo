@@ -1,0 +1,153 @@
+package mdwriter
+
+import (
+	"sort"
+	"strings"
+
+	"github.com/polestorm/godocxgo/docx"
+)
+
+// table zapisuje tabelę jako tabelę GFM (MD-014): pierwszy wiersz jest wierszem nagłówka, bo składnia go wymaga,
+// każdy wiersz ma tyle komórek, ile kolumn ma siatka tabeli. Komórka scalona ma treść w pierwszej komórce,
+// a pozostałe, które zajmuje, są puste. To, czego siatka nie odda, jest zgłaszane raz na tabelę.
+func (w *writer) table(t *docx.Table) {
+	mark := len(w.losses)
+	content := map[string]bool{} // czego nie oddały komórki: "paragraphs", "list", "heading", "line break"
+	merged, nested := false, false
+	var rows [][]string
+	for _, r := range t.Rows {
+		if r.Revision != nil && (r.Revision.Kind == docx.Deleted || r.Revision.Kind == docx.MovedFrom) {
+			continue // wiersz usunięty zmianą śledzoną: zapis po przyjęciu zmian
+		}
+		row := make([]string, 0, t.Columns)
+		for i := 0; i < r.GridBefore; i++ {
+			row = append(row, "")
+		}
+		for _, c := range r.Cells {
+			for len(row) < c.Column {
+				row = append(row, "")
+			}
+			if c.ColSpan > 1 || c.RowSpan > 1 || c.MergedAbove {
+				merged = true
+			}
+			row = append(row, w.cell(c.Blocks, content, &nested))
+			for i := 1; i < c.ColSpan; i++ {
+				row = append(row, "")
+			}
+		}
+		rows = append(rows, row)
+	}
+	columns := t.Columns
+	for _, row := range rows {
+		columns = max(columns, len(row))
+	}
+	if len(rows) == 0 || columns == 0 {
+		return
+	}
+	w.at = t.Source
+	var reasons []string
+	if len(content) > 0 {
+		reasons = append(reasons, "block content")
+	}
+	if merged {
+		reasons = append(reasons, "merged cells")
+	}
+	if nested {
+		reasons = append(reasons, "nested table")
+	}
+	if w.opts.OmitComplexTables && len(reasons) > 0 {
+		w.losses = w.losses[:mark] // straty treści, której nie zapisano, nie dotyczą wyniku
+		w.loss(LossTableOmitted, strings.Join(reasons, ", "))
+		return
+	}
+	if merged {
+		w.loss(LossTableMergedCells, "")
+	}
+	if len(content) > 0 {
+		var kinds []string
+		for kind := range content {
+			kinds = append(kinds, kind)
+		}
+		sort.Strings(kinds)
+		w.loss(LossTableBlockContent, strings.Join(kinds, ", "))
+	}
+	if nested {
+		w.loss(LossTableNested, "")
+	}
+	var b strings.Builder
+	line := func(cells []string) {
+		b.WriteByte('|')
+		for i := 0; i < columns; i++ {
+			b.WriteByte(' ')
+			if i < len(cells) && cells[i] != "" {
+				b.WriteString(cells[i])
+				b.WriteByte(' ')
+			}
+			b.WriteByte('|')
+		}
+	}
+	line(rows[0])
+	b.WriteString("\n|" + strings.Repeat(" --- |", columns))
+	for _, row := range rows[1:] {
+		b.WriteByte('\n')
+		line(row)
+	}
+	w.block(b.String())
+}
+
+// cell zapisuje treść komórki w jednym wierszu: akapity kolejno, oddzielone odstępem; tabela w komórce jako
+// tekst swoich komórek.
+func (w *writer) cell(blocks []docx.Block, content map[string]bool, nested *bool) string {
+	var parts []string
+	var walk func(blocks []docx.Block)
+	walk = func(blocks []docx.Block) {
+		for _, b := range blocks {
+			switch b := b.(type) {
+			case *docx.Paragraph:
+				if line, _ := w.line(b, content); line != "" {
+					parts = append(parts, escapePipes(line))
+				}
+			case *docx.Table:
+				*nested = true
+				for _, r := range b.Rows {
+					for _, c := range r.Cells {
+						walk(c.Blocks)
+					}
+				}
+			case *docx.ControlBlock:
+				walk(b.Blocks)
+			}
+		}
+	}
+	walk(blocks)
+	if len(parts) > 1 {
+		content["paragraphs"] = true
+	}
+	return strings.Join(parts, " ")
+}
+
+// escapePipes stawia ukośnik przed każdym znakiem "|", który go nie ma: w tekście pisarz stawia go zawsze, ale
+// w adresie i podpowiedzi odnośnika nie, a podział wiersza tabeli na komórki dzieje się przed czytaniem treści
+// (GFM 4.10), więc dzieli go każdy znak "|" bez ukośnika.
+func escapePipes(s string) string {
+	if !strings.Contains(s, "|") {
+		return s
+	}
+	var b strings.Builder
+	slashes := 0
+	for i := 0; i < len(s); i++ {
+		switch s[i] {
+		case '\\':
+			slashes++
+		case '|':
+			if slashes%2 == 0 {
+				b.WriteByte('\\')
+			}
+			slashes = 0
+		default:
+			slashes = 0
+		}
+		b.WriteByte(s[i])
+	}
+	return b.String()
+}

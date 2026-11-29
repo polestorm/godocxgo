@@ -79,3 +79,15 @@
     zaczyna nową listę od swojego numeru (numery się zgadzają, ale akapit nie jest częścią pozycji). Tak samo
     tabela między pozycjami. Rekomendacja: zostawić; ocenić na porównaniu z pandoc w części 6e, czy warto nieść
     wcięcie każdego akapitu i wciągać akapit do pozycji.
+15. **Wiersz nagłówka tabeli.** Tabela GFM musi mieć wiersz nagłówka, a plik nie mówi wiarygodnie, czy pierwszy
+    wiersz nim jest (`w:tblHeader` oznacza tylko powtarzanie na stronach, a wyróżnienie pierwszego wiersza w stylu
+    tabeli jest włączone prawie zawsze). Część 6c zapisuje pierwszy wiersz jako nagłówek bez zgłoszenia (MD-014):
+    treść zostaje, zmienia się wyróżnienie; w tabeli bez nagłówka (etykieta i wartość) pierwszy wiersz wyjdzie
+    wyróżniony. Możliwość druga: pusty wiersz nagłówka nad tabelą bez `w:tblHeader` (tak pisze pandoc), co daje
+    pusty wiersz w HTML. Rekomendacja: zostawić; ocenić na porównaniu z pandoc w części 6e.
+16. **Kilka akapitów w komórce tabeli.** Komórka GFM to jeden wiersz, a podział wiersza w komórce wymagałby
+    surowego HTML (`<br>`), którego wynik nie może zawierać (K6). Część 6c łączy akapity komórki odstępem
+    i zgłasza `table-block-content` raz na tabelę (w korpusie 2640 tabel); granice akapitów w komórce giną.
+    Możliwości: (a) jak dziś; (b) widoczny znak rozdziału zamiast odstępu; (c) podział wiersza w komórce jako
+    rozszerzenie `gomdgo` (bez surowego HTML), wtedy zapis bez straty. Rekomendacja: (a) teraz, (c) rozważyć
+    razem z `gomdgo`, jeśli odbiorca zgłosi tabele, w których granice akapitów mają znaczenie.

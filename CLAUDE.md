@@ -65,11 +65,14 @@ kolumnę „Stan” w `docs/roadmap.md`.
   starszego typu i zapis wymowy: `docx/form.go`, lista znanych typów części: `docx/parts.go`) zrobione, więc etap 5
   jest zamknięty; etap 6 (`mdwriter`, wymagania `MD`) idzie w częściach 6a–6e: 6a zrobione (akapity, nagłówki,
   wyróżnienia, escapowanie, odnośniki, pola; zgodność z niezależnym czytnikiem mierzy `tools/check`:
-  `TestRoundtrip`, `TestListRoundtrip` i `TestWrittenCorpus`; kod tymczasowy `not-written` ma zniknąć przed końcem
+  `TestRoundtrip`, `TestListRoundtrip`, `TestTableRoundtrip` i `TestWrittenCorpus`; kod tymczasowy `not-written` ma zniknąć przed końcem
   etapu) i 6b (listy: `mdwriter/list.go`, zagnieżdżenie z poziomu, a przy równych poziomach z wcięcia etykiety
   `Numbering.Indent`; etykieta bez odpowiednika w Markdown zostaje tekstem: decyzja właściciela z 2026-11-29,
   pytanie 13: wierność treści przed zwięzłym zapisem, uproszczenie tylko jako opcja ze zgłoszeniem; pytanie 14
-  czeka na porównanie z pandoc); **następny krok: część 6c** (tabele GFM);
+  czeka na porównanie z pandoc) i 6c (tabele GFM: `mdwriter/table.go`, pierwszy wiersz jako nagłówek, uproszczenia
+  zgłaszane raz na tabelę, opcja `OmitComplexTables`; pytania 15 i 16 czekają na decyzję);
+  **następny krok: część 6d** (obrazy, przypisy, zmiany śledzone, komentarze, kontrolki, pola tekstowe, wzory;
+  usunięcie `not-written`);
 - korpus własny buduje generator `tools/corpus` (Word przez automatyzację, treść wymyślona, kontrola danych
   osobowych `check-privacy.sh` przed każdym commitem korpusu); zestawy publiczne pobiera `tools/fetch` według
   `testdata/sources.json` do `testdata/fetched/` (poza repozytorium); pandoc i LibreOffice są zainstalowane lokalnie;
