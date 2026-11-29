@@ -32,6 +32,7 @@
 | 2026-11-27 | etap 5d | 182 + 10 / 322 (36 dalszych częściowo) | jak wyżej, wzorce z sekcjami, nagłówkami i stopkami | — | sekcje, nagłówki i stopki jako bloki |
 | 2026-11-28 | etap 5e | 196 + 13 / 322 (34 dalsze częściowo) | jak wyżej, wzorce z obrazami, polami tekstowymi i wzorami | — | obrazy z zasobami, pola tekstowe, VML, obiekty osadzone, wzory |
 | 2026-11-28 | etap 5f | 295 + 27 / 322 (bez werdyktu: 0) | jak wyżej, wzorce z polami formularzy | — | K1 domknięte: każdy element inwentarza obsłużony albo zgłaszany |
+| 2026-11-28 | etap 6a | jak wyżej (`w:color` i `w:shd` przebiegu w modelu) | wzorce modelu z kolorem; wzorce Markdown w części 6e | — | pisarz: akapity, nagłówki, wyróżnienia, odnośniki; zgodność z `gomdgo` niżej (K6) |
 
 ## Archiwum: czy `gozipgo` czyta korpus (K8 `gozipgo`)
 
@@ -77,6 +78,19 @@ dokument nie ma wzorca, wiersz podaje same liczby pandoc (stan z etapu 0: 23 dok
 (`raw-html`), adresy odnośników i obrazów ze schematem spoza `http`, `https`, `mailto`, `tel` (`scheme-not-allowed`;
 adres względny jest dozwolony), błąd renderowania (`render-failed`) i dwa renderowania o różnych bajtach
 (`render-unstable`). Kod wyjścia 1 przy pierwszym znalezisku.
+
+Testy tego samego modułu (`go -C tools/check test .`) mierzą pisarza niezależnym czytnikiem:
+
+- `TestRoundtrip` składa akapity z kawałków tekstu (litery, odstępy, interpunkcja i każdy znak składni Markdown)
+  z każdym zestawem pogrubienia, kursywy i przekreślenia, jako akapit, nagłówek i tekst odnośnika: wszystkie pary
+  kawałków i 100 000 dłuższych układów losowych ze stałym ziarnem. Dla każdego `gomdgo` musi odczytać jeden blok
+  z tym samym tekstem i z tymi samymi wyróżnieniami liter; wyróżnienie wolno pominąć tylko ze zgłoszeniem;
+- `TestWrittenCorpus` czyta każdy dokument z `testdata/` (korpus własny i pobrane zestawy publiczne), zapisuje go
+  przez `mdwriter` i sprawdza wynik tak jak plik `.md`.
+
+| Data | Commit | `TestRoundtrip` | Dokumenty zapisane | Ze znaleziskami | Straty zapisu (wpisy) |
+|---|---|---|---|---|---|
+| 2026-11-28 | etap 6a | 762 590 akapitów, 0 różnic | 3002 z 3036 plików `.docx` i `.docm` | 0 | `tab-replaced` 38 409, `field-result-used` 26 548, `not-written` 16 864, `formatting-dropped` 3475 (z tego `underline` 953, `superscript` 998, `highlight` 642, `shading` 393, `color` 340, `subscript` 221, `small-caps` 129, `italic` 8), `break-dropped` 557, `symbol-font` 295, `hidden-text-dropped` 88, `link-scheme-blocked` 73, `link-anchor-dropped` 43, `heading-level-limited` 24 |
 
 ## Pakiet: czy warstwa OPC i `Read` czytają korpus (etap 1)
 

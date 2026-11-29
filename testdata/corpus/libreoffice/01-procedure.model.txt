@@ -3,7 +3,7 @@ metadata {Title: Subject: Creator:Autor Testowy Keywords: Description: Category:
 p style=Title name="Title" align=left @2:927
   text "Nadzór nad dokumentami i zapisami"
 p style=Subtitle name="Subtitle" align=left @2:1063
-  text "Procedura P-07, wydanie 3"
+  text "Procedura P-07, wydanie 3" [color=595959]
 p style=Normal name="Normal" align=left @2:1194
   text "Dokument przykładowy o wymyślonej treści, przygotowany do testów oprogramowania."
 p style=Normal name="Normal" align=left @2:1378
@@ -94,7 +94,7 @@ p style=Normal name="Normal" align=left @2:8096
 p style=Heading1 name="heading 1" heading=1 align=left list=1 level=0 format=decimal number=1 label="1" @2:8221
   bookmark "_Toc246669480"
   bookmark "_Ref246669468"
-  text "Cel i zakres"
+  text "Cel i zakres" [color=0F4761]
 p style=Normal name="Normal" align=left @2:8527
   text "Procedura ustala sposób opracowania, zatwierdzania, wydawania i wycofywania dokumentów systemu zarządzania."
 p style=Normal name="Normal" align=left @2:8738
@@ -105,26 +105,26 @@ p style=Normal name="Normal" align=left @2:8738
   text "."
 p style=Heading1 name="heading 1" heading=1 align=left list=1 level=0 format=decimal number=2 label="2" @2:9210
   bookmark "_Toc246669481"
-  text "Definicje"
+  text "Definicje" [color=0F4761]
 p style=Heading2 name="heading 2" heading=2 align=left list=1 level=1 format=decimal number=1 label="2.1" @2:9400
   bookmark "_Toc246669482"
-  text "Dokument nadzorowany"
+  text "Dokument nadzorowany" [color=0F4761]
 p style=Normal name="Normal" align=left @2:9601
   text "Dokument, którego każda kopia jest ewidencjonowana i wymieniana przy zmianie wydania."
 p style=Heading2 name="heading 2" heading=2 align=left list=1 level=1 format=decimal number=2 label="2.2" @2:9790
   bookmark "_Toc246669483"
-  text "Zapis"
+  text "Zapis" [color=0F4761]
 p style=Normal name="Normal" align=left @2:9976
   text "Dokument, w którym przedstawiono uzyskane wyniki lub dowody przeprowadzonych działań."
 p style=Heading1 name="heading 1" heading=1 align=left list=1 level=0 format=decimal number=3 label="3" @2:10165
   bookmark "_Toc246669484"
-  text "Tryb postępowania"
+  text "Tryb postępowania" [color=0F4761]
 p style=Heading2 name="heading 2" heading=2 align=left list=1 level=1 format=decimal number=1 label="3.1" @2:10363
   bookmark "_Toc246669485"
-  text "Opracowanie"
+  text "Opracowanie" [color=0F4761]
 p style=Heading3 name="heading 3" heading=3 align=left list=1 level=2 format=decimal number=1 label="3.1.1" @2:10555
   bookmark "_Toc246669486"
-  text "Projekt dokumentu"
+  text "Projekt dokumentu" [color=0F4761]
 p style=Normal name="Normal" align=left @2:10753
   text "Autor przygotowuje projekt według wzoru. Kolejne kroki:"
 p style=ListNumber name="List Number" align=left list=2 level=0 format=decimal number=1 label="1." @2:10912
@@ -143,7 +143,7 @@ p style=ListNumber name="List Number" align=left list=2 level=0 format=decimal n
   text "przekazanie do sprawdzenia."
 p style=Heading3 name="heading 3" heading=3 align=left list=1 level=2 format=decimal number=2 label="3.1.2" @2:12195
   bookmark "_Toc246669487"
-  text "Sprawdzenie"
+  text "Sprawdzenie" [color=0F4761]
 p style=Normal name="Normal" align=left @2:12387
   text "Sprawdzający ocenia:"
 p style=ListBullet name="List Bullet" align=left list=5 level=0 format=bullet number=1 label="\uf0b7" @2:12511
@@ -160,7 +160,7 @@ p style=ListBullet name="List Bullet" align=left list=5 level=0 format=bullet nu
   text "czytelność."
 p style=Heading2 name="heading 2" heading=2 align=left list=1 level=1 format=decimal number=2 label="3.2" @2:13627
   bookmark "_Toc246669488"
-  text "Zatwierdzenie"
+  text "Zatwierdzenie" [color=0F4761]
 p style=Normal name="Normal" align=left @2:13821
   text "Dokument zatwierdza kierownik jednostki. Zakres opisano w rozdziale "
   field "REF _Ref246669468 \\h"
@@ -170,11 +170,11 @@ p style=Normal name="Normal" align=left @2:13821
     text "1"
   text "), a wzory są dostępne pod adresem "
   link url="https://example.com/wzory?typ=procedura&wersja=3" tooltip="Wzory dokumentów"
-    text "example.com/wzory" [u style=Hyperlink]
+    text "example.com/wzory" [u color=467886 style=Hyperlink]
   text "."
 p style=Heading1 name="heading 1" heading=1 align=left list=1 level=0 format=decimal number=4 label="4" @2:15034
   bookmark "_Toc246669489"
-  text "Odpowiedzialność"
+  text "Odpowiedzialność" [color=0F4761]
 table cols=4 @2:15233
   row header
     cell col=0
@@ -242,12 +242,12 @@ table cols=4 @2:15233
       p style=Normal name="Normal" align=left @2:26941
         text "nadzoruje"
 p style=Caption name="caption" align=left @2:27202
-  text "Tabela " [i]
+  text "Tabela " [i color=0E2841]
   field "SEQ Tabela \\* ARABIC"
-    text "1" [i]
-  text " Podział odpowiedzialności" [i]
+    text "1" [i color=0E2841]
+  text " Podział odpowiedzialności" [i color=0E2841]
 p style=Quote name="Quote" align=center @2:27745
-  text "Cytat z polityki jakości: „Każdy dokument ma właściciela”." [i]
+  text "Cytat z polityki jakości: „Każdy dokument ma właściciela”." [i color=404040]
 p style=Normal name="Normal" align=left @2:27906
   text "Tekst z wyróżnieniami: "
   text "pogrubienie" [b]
@@ -261,10 +261,12 @@ p style=Normal name="Normal" align=left @2:27906
   text "2" [sub]
   text "O, m"
   text "3" [sup]
-  text ", P-07/F-01, kolor czerwony."
+  text ", P-07/F-01, "
+  text "kolor czerwony" [color=FF0000]
+  text "."
 p style=Heading1 name="heading 1" heading=1 align=left list=1 level=0 format=decimal number=5 label="5" @2:29193
   bookmark "_Toc246669490"
-  text "Historia zmian" [highlight=yellow]
+  text "Historia zmian" [highlight=yellow color=0F4761]
 table cols=4 @2:29448
   row header
     cell col=0

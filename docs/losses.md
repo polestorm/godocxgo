@@ -37,17 +37,26 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 
 | Kod | Waga | Kiedy |
 |---|---|---|
-| `formatting-dropped` | uproszczenie | formatowanie bez odpowiednika w Markdown (kolor, krój, rozmiar, podkreślenie, wyróżnienie tłem, wyrównanie, wcięcia) |
-| `heading-number-dropped` | uproszczenie | numer nagłówka z numeracji automatycznej pominięty (pytanie otwarte 4) |
-| `field-result-used` | uwaga | pole (spis treści, odsyłacz, numer strony, data) przeniesione jako zapisany wynik, bez przeliczenia |
+| `formatting-dropped` | uproszczenie | formatowanie znaków bez odpowiednika w Markdown, raz na akapit; szczegół: lista z `underline`, `highlight`, `superscript`, `subscript`, `small-caps`, `color` i `shading` (kolor tekstu albo tła tylko wtedy, gdy ma go część tekstu akapitu, MD-007) oraz `bold`, `italic`, `strikethrough`, gdy reguły ograniczników nie pozwalają zapisać wyróżnienia w środku wyrazu (MD-006). Kroje, rozmiary, wyrównanie i wcięcia to wygląd pomijany bez wpisu (PAR-020, PAR-021) |
+| `heading-number-dropped` | uproszczenie | numer nagłówka z numeracji automatycznej pominięty na życzenie (`Options.DropHeadingNumbers`; domyślnie numer jest zapisany jako tekst); szczegół: numer |
+| `heading-level-limited` | uproszczenie | nagłówek poziomu 7 do 9 zapisany na poziomie 6, najgłębszym w Markdown; szczegół: poziom |
+| `field-result-used` | uwaga | pole (spis treści, odsyłacz, numer strony, data) zapisane jako wynik z pliku, bez przeliczenia; raz na pole, w miejscu jego początku, bez pól w wyniku innego pola; szczegół: rodzaj pola (`TOC`, `REF`, `PAGE`) |
 | `field-without-result` | strata | wartość wyliczana przez program bez zapisanego wyniku: element bieżącej daty albo numeru strony (`w:dayLong`, `w:pgNum` i pokrewne); szczegół: nazwa elementu |
-| `tab-replaced` | uproszczenie | tabulator zastąpiony odstępem |
-| `break-dropped` | uproszczenie | podział strony, kolumny albo sekcji pominięty |
-| `symbol-font` | strata | znak z kroju symbolicznego (`w:sym`, obszar prywatny) bez odpowiednika w Unicode |
-| `link-scheme-blocked` | strata | odnośnik ze schematem spoza listy dozwolonych; zostaje sam tekst |
+| `tab-replaced` | uproszczenie | tabulator zastąpiony odstępem; raz na akapit |
+| `break-dropped` | uproszczenie | podział strony albo kolumny zapisany jako podział wiersza (na końcu akapitu pominięty), podział wiersza w nagłówku zapisany jako odstęp; raz na akapit i rodzaj; szczegół: `page`, `column`, `line in heading` |
+| `hidden-text-dropped` | strata | tekst oznaczony jako ukryty nie trafił do Markdown (jest w modelu); raz na akapit |
+| `symbol-font` | strata | znak z kroju symbolicznego (`w:sym`, obszar prywatny) bez odpowiednika w Unicode, zapisany jako U+FFFD; szczegół: krój i kod znaku |
+| `link-scheme-blocked` | strata | odnośnik ze schematem spoza listy dozwolonych; zostaje sam tekst; szczegół: adres |
+| `link-anchor-dropped` | uproszczenie | odnośnik do zakładki w dokumencie zapisany jako sam tekst, bo Markdown nie ma kotwic; odnośniki w wyniku pola (spis treści, odsyłacz) nie dają wpisu; szczegół: nazwa zakładki |
 | `property-change-dropped` | uwaga | zmiana śledzona formatowania albo układu: zapis właściwości sprzed zmiany nie jest przenoszony, obowiązują właściwości bieżące; szczegół: nazwa elementu (`w:rPrChange`, `w:pPrChange`, `w:tblPrChange` i pokrewne) |
 | `tracked-change-resolved` | uwaga | zmiany śledzone: wstawienia przyjęte, usunięcia pominięte |
 | `comment-dropped` | strata | komentarz recenzenta nie trafił do Markdown (jest w modelu) |
+
+## Pisarz w budowie
+
+| Kod | Waga | Kiedy |
+|---|---|---|
+| `not-written` | strata | element modelu, którego pisarz Markdown jeszcze nie zapisuje (etap 6 w toku: tabele, obrazy, przypisy, komentarze, pola tekstowe, wzory); szczegół: rodzaj. Kod tymczasowy: znika przed zamknięciem etapu 6 |
 
 ## Listy
 

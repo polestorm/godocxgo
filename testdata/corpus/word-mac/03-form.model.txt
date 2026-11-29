@@ -9,7 +9,9 @@ p style=Normalny name="Normal" @2:2780
 p style=Normalny name="Normal" @2:3213
   text "Data przeglądu: [["
   text "Data" [i]
-  text " | date | wymagane]]"
+  text " | date | wyma"
+  text "gane" [color=FF0000]
+  text "]]"
 table cols=5 @2:3695
   row header
     cell col=0 rowspan=2
@@ -110,7 +112,7 @@ p style=Normalny name="Normal" @2:14777
 p style=Normalny name="Normal" @2:15452
   text "Rodzaj przeglądu: "
   control kind=combo-box tag="rodzaj" title="Rodzaj" placeholder items=[{"okresowy" "okresowy"} {"po naprawie" "naprawa"}]
-    text "Wybierz element." [style=Tekstzastpczy]
+    text "Wybierz element." [color=666666 style=Tekstzastpczy]
 p style=Normalny name="Normal" @2:16130
   text "Następny przegląd: "
   control kind=date tag="nastepny" title="Następny przegląd" date=2027-03-02T00:00:00Z format="yyyy-MM-dd"
@@ -122,7 +124,7 @@ p style=Normalny name="Normal" @2:16766
 p style=Normalny name="Normal" @2:17213
   text "Zatwierdził (puste pole): "
   control kind=text tag="zatwierdzil" title="Zatwierdził" placeholder
-    text "Kliknij lub naciśnij tutaj, aby wprowadzić tekst." [style=Tekstzastpczy]
+    text "Kliknij lub naciśnij tutaj, aby wprowadzić tekst." [color=666666 style=Tekstzastpczy]
 p style=Normalny name="Normal" @2:17810
   text "Uwagi dodatkowe:"
 control kind=rich-text tag="uwagi" title="Uwagi"

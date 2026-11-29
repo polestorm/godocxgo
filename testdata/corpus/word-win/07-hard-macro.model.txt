@@ -3,7 +3,7 @@ metadata {Title: Subject: Creator:Autor Testowy Keywords: Description: Category:
 p style=Tytu name="Title" @2:2574
   text "Dokument trudny"
 p style=Nagwek1 name="heading 1" heading=1 @2:3480
-  text "Tabela zagnieżdżona"
+  text "Tabela zagnieżdżona" [color=0F4761]
 table cols=2 @2:3682
   row
     cell col=0
@@ -31,11 +31,11 @@ table cols=2 @2:3682
             p style=Normalny name="Normal" @2:7947
       p style=Normalny name="Normal" @2:8083
 p style=Nagwek1 name="heading 1" heading=1 @2:8219
-  text "Pole tekstowe"
+  text "Pole tekstowe" [color=0F4761]
 p style=Normalny name="Normal" @2:8415
   text "Akapit, do którego zakotwiczono pole tekstowe."
 p style=Nagwek1 name="heading 1" heading=1 @2:8602
-  text "Równanie"
+  text "Równanie" [color=0F4761]
 p style=Nagwek1 name="heading 1" heading=1 @2:8793
   math "x=-b±b2-4ac2a"
   textbox name="Pole tekstowe 1" floating
@@ -44,17 +44,17 @@ p style=Nagwek1 name="heading 1" heading=1 @2:8793
 p style=Normalny name="Normal" @2:15328
   text "Równanie w wierszu tekstu powyżej."
 p style=Nagwek1 name="heading 1" heading=1 @2:15503
-  text "Kształt i grafika WordArt"
+  text "Kształt i grafika WordArt" [color=0F4761]
 p style=Normalny name="Normal" @2:15711
   text "Akapit z kształtem."
 p style=Nagwek1 name="heading 1" heading=1 @2:15871
-  text "SmartArt"
+  text "SmartArt" [color=0F4761]
 p style=Nagwek1 name="heading 1" heading=1 @2:16088
   textbox name="Prostokąt 2" descr="Prostokąt z napisem" floating
     p style=Normalny name="Normal" align=center @2:17586
       text "Prostokąt"
 p style=Nagwek1 name="heading 1" heading=1 @2:21641
-  text "Pola"
+  text "Pola" [color=0F4761]
 p style=Normalny name="Normal" @2:21828
   text "Data utworzenia: "
   field "CREATEDATE \\@ \"yyyy-MM-dd\" \\* MERGEFORMAT"
@@ -71,7 +71,7 @@ p style=Normalny name="Normal" @2:23099
   text "Symbol przez pole: "
   field "SYMBOL 937 \\u \\* MERGEFORMAT"
 p style=Nagwek1 name="heading 1" heading=1 @2:23457
-  text "Sekcje i kolumny"
+  text "Sekcje i kolumny" [color=0F4761]
 p style=Normalny name="Normal" @2:23656
   text "Tekst przed podziałem sekcji."
 p style=Normalny name="Normal" ends-section=1 @2:23826
@@ -84,7 +84,7 @@ p style=Normalny name="Normal" ends-section=2 @2:24921
 p style=Normalny name="Normal" @2:25352
   text "Sekcja pozioma."
 p style=Nagwek1 name="heading 1" heading=1 @2:25534
-  text "Ramka, inicjał i tekst ukryty"
+  text "Ramka, inicjał i tekst ukryty" [color=0F4761]
 p style=Normalny name="Normal" @2:25746
   text "Tekst widoczny, "
   text "tekst ukryty, " [hidden]

@@ -10,7 +10,7 @@ Szacunki z 2026-11-26, w godzinach pracy z asystentem. Kryteria zakończenia ca�
 | 3 | numeracja i listy: `numbering.xml`, poziomy, wznawianie, listy wielopoziomowe, numerowane nagłówki | 6–9 h | zrobione 2026-11-27: 83 459 akapitów korpusu z numeracją, etykiety dokumentów próbnych zgodne z Wordem (`docs/testing.md`) |
 | 4 | tabele: siatka, `gridSpan`, `vMerge`, tabele zagnieżdżone, komórki z wieloma akapitami; zapis GFM albo strata według opcji | 6–9 h | czytanie zrobione 2026-11-27: 9698 tabel i 113 342 komórki korpusu w modelu (`docs/testing.md`); zapis GFM i jego straty razem z etapem 6 |
 | 5 | reszta treści: obrazy (DrawingML inline i zakotwiczone, VML w starszych plikach), przypisy, przypisy końcowe, komentarze, zmiany śledzone, kontrolki treści, nagłówki i stopki, pola tekstowe | 8–12 h | zrobione 2026-11-28 w częściach 5a–5f (niżej) |
-| 6 | `mdwriter`: postać kanoniczna, escapowanie, opcje (przypisy, numeracja nagłówków, tabele), obrazy jako zasoby z SHA-256, raport strat | 5–8 h | — |
+| 6 | `mdwriter`: postać kanoniczna, escapowanie, opcje (przypisy, numeracja nagłówków, tabele), obrazy jako zasoby z SHA-256, raport strat | 5–8 h | w toku: części 6a–6e (niżej), 6a zrobione 2026-11-28 |
 | 7 | utwardzanie i odbiór: złośliwe archiwa, fuzzing, wydajność, porównanie z pandoc, `differences.md`, pakiet dowodów, próba u odbiorcy | 5–8 h | — |
 | | **razem** | **47–72 h** | |
 
@@ -32,6 +32,19 @@ i `unknown-element` w korpusie po etapie 4) i co odblokowuje następne części.
 Decyzje, które zapadają w częściach (każda z rekomendacją w `adr/open-questions.md` albo jako ADR): postać zmian
 śledzonych w modelu (5a), nagłówki i stopki jako surowe bloki (5d, pytanie 6), sposób wydawania zasobów obrazów (5e, ADR 0005),
 lista części pomijanych bez wpisu (5f, pytanie 8).
+
+## Etap 6 w częściach
+
+Plan z 2026-11-28. Każda część kończy się wymaganiami `MD`, testami i wierszem pomiaru; wynik każdej części
+przechodzi przez `gomdgo` bez ostrzeżeń (`tools/check`, K6).
+
+| Część | Zakres | Zależy od decyzji | Szacunek | Stan |
+|---|---|---|---|---|
+| 6a | szkielet pisarza: `mdwriter.Write`, akapity, nagłówki ATX, wyróżnienia w wierszu (pogrubienie, kursywa, przekreślenie), escapowanie znaków Markdown, odnośniki z listą dozwolonych schematów, podziały wiersza, tabulatory, pola (zapisany wynik), tekst ukryty; straty `formatting-dropped`, `tab-replaced`, `break-dropped`, `link-scheme-blocked`, `symbol-font`; powtarzalność co do bajta | pytanie 4 (numery nagłówków), pytanie 9 (kolor) | 2–3 h | zrobione 2026-11-28: wymagania MD-001…MD-011, kolor tekstu i tła w modelu (PAR-004); to, czego pisarz jeszcze nie zapisuje, zgłasza kod tymczasowy `not-written` |
+| 6b | listy: numerowane i punktowane, zagnieżdżenie, akapity i tabele w pozycji listy, wznowienie i przerwanie numeracji, formaty bez odpowiednika (litery, cyfry rzymskie, tekst własny poziomu) | pytanie 11 (zagnieżdżenie z wcięcia) | 2–3 h | — |
+| 6c | tabele GFM: wiersz nagłówka, komórki scalone, komórki z wieloma akapitami, listą albo obrazem, tabele w komórkach; opcja zachowania przy treści, której siatka GFM nie odda | — | 2–3 h | — |
+| 6d | reszta modelu: obrazy (adres z funkcji odbiorcy, zasoby), przypisy (składnia przypisów `gomdgo`), zmiany śledzone (wersja po przyjęciu), komentarze, kontrolki treści i pola formularzy (zawartość), pola tekstowe (akapity w miejscu kotwicy), wzory (znacznik i strata do czasu pytania 12), nagłówki i stopki stron (pomijane z uwagą) | — | 2–3 h | — |
+| 6e | wzorce Markdown korpusu (`*.md`, K2), porównanie z pandoc (K3, `tools/compare`), `docs/differences.md`, idempotencja Markdown → `gomdgo` → HTML (K8) | — | 2–3 h | — |
 
 Wzory (Office Math → zapis wzorów w Markdown, razem z `gomdgo`): pytanie otwarte 12, osobny etap po etapie 6.
 

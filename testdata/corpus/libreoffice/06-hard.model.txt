@@ -3,7 +3,7 @@ metadata {Title: Subject: Creator:Autor Testowy Keywords: Description: Category:
 p style=Title name="Title" align=left @2:927
   text "Dokument trudny"
 p style=Heading1 name="heading 1" heading=1 align=left @2:1712
-  text "Tabela zagnieżdżona"
+  text "Tabela zagnieżdżona" [color=0F4761]
 table cols=2 @2:1837
   row
     cell col=0
@@ -31,11 +31,11 @@ table cols=2 @2:1837
             p style=Normal name="Normal" align=left @2:6925
       p style=Normal name="Normal" align=left @2:7166
 p style=Heading1 name="heading 1" heading=1 align=left @2:7407
-  text "Pole tekstowe"
+  text "Pole tekstowe" [color=0F4761]
 p style=Normal name="Normal" align=left @2:7526
   text "Akapit, do którego zakotwiczono pole tekstowe."
 p style=Heading1 name="heading 1" heading=1 align=left @2:7676
-  text "Równanie"
+  text "Równanie" [color=0F4761]
 p style=Heading1 name="heading 1" heading=1 align=left @2:7790
   math "x=-b±b2-4ac2a" display
   textbox name="Pole tekstowe 1" floating
@@ -44,17 +44,17 @@ p style=Heading1 name="heading 1" heading=1 align=left @2:7790
 p style=Normal name="Normal" align=left @2:11953
   text "Równanie w wierszu tekstu powyżej."
 p style=Heading1 name="heading 1" heading=1 align=left @2:12091
-  text "Kształt i grafika WordArt"
+  text "Kształt i grafika WordArt" [color=0F4761]
 p style=Normal name="Normal" align=left @2:12222
   text "Akapit z kształtem."
 p style=Heading1 name="heading 1" heading=1 align=left @2:12345
-  text "SmartArt"
+  text "SmartArt" [color=0F4761]
 p style=Heading1 name="heading 1" heading=1 align=left @2:12459
   textbox name="Prostokąt 2" descr="Prostokąt z napisem" floating
     p style=FrameContents name="Frame Contents" align=center @2:13893
-      text "Prostokąt"
+      text "Prostokąt" [color=FFFFFF]
 p style=Heading1 name="heading 1" heading=1 align=left @2:15077
-  text "Pola"
+  text "Pola" [color=0F4761]
 p style=Normal name="Normal" align=left @2:15187
   text "Data utworzenia: "
   field "CREATEDATE \\@\"yyyy\\-MM\\-dd\""
@@ -71,7 +71,7 @@ p style=Normal name="Normal" align=left @2:16638
   text "Symbol przez pole: "
   sym font="Aptos" char=03A9
 p style=Heading1 name="heading 1" heading=1 align=left @2:16888
-  text "Sekcje i kolumny"
+  text "Sekcje i kolumny" [color=0F4761]
 p style=Normal name="Normal" align=left @2:17010
   text "Tekst przed podziałem sekcji."
 p style=Normal name="Normal" align=left ends-section=1 @2:17143
@@ -84,7 +84,7 @@ p style=Normal name="Normal" align=left ends-section=2 @2:18197
 p style=Normal name="Normal" align=left @2:18612
   text "Sekcja pozioma."
 p style=Heading1 name="heading 1" heading=1 align=left @2:18731
-  text "Ramka, inicjał i tekst ukryty"
+  text "Ramka, inicjał i tekst ukryty" [color=0F4761]
 p style=Normal name="Normal" align=left @2:18866
   text "Tekst widoczny, "
   text "tekst ukryty, " [hidden]

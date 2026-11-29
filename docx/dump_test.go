@@ -220,6 +220,12 @@ func formatFlags(f Format) string {
 	if f.Highlight != "" {
 		flags = append(flags, "highlight="+f.Highlight)
 	}
+	if f.Color != "" {
+		flags = append(flags, "color="+f.Color)
+	}
+	if f.Shading != "" {
+		flags = append(flags, "shading="+f.Shading)
+	}
 	if f.Style != "" {
 		flags = append(flags, "style="+f.Style)
 	}

@@ -39,7 +39,7 @@ w:checked	CT_OnOff	w:checkBox	handled OBJ-019
 w:citation	CT_Empty	w:sdtPr	handled OBJ-006	
 w:cnfStyle	CT_Cnf	w:pPr w:tcPr w:trPr	handled PAR-021	
 w:col	CT_Column	w:cols	handled OBJ-011	
-w:color	CT_Color	w:rPr	handled PAR-020	
+w:color	CT_Color	w:rPr	handled PAR-004	
 w:cols	CT_Columns	w:sectPr	handled OBJ-011	
 w:comboBox	CT_SdtComboBox	w:sdtPr	handled OBJ-006	
 w:comment	CT_Comment	w:comments	handled OBJ-009	
@@ -233,7 +233,7 @@ w:sectPr	CT_SectPr CT_SectPrBase	w:body w:pPr w:sectPrChange	handled OBJ-010
 w:sectPrChange	CT_SectPrChange	w:sectPr	loss property-change-dropped	
 w:separator	CT_Empty	w:r	handled OBJ-008	
 w:shadow	CT_OnOff	w:rPr	handled PAR-020	
-w:shd	CT_Shd	w:pPr w:rPr w:tblPr w:tblPrEx w:tcPr	handled PAR-020	
+w:shd	CT_Shd	w:pPr w:rPr w:tblPr w:tblPrEx w:tcPr	handled PAR-004	w przebiegu kolor tła w modelu (PAR-004); w akapicie i tabeli wygląd (PAR-021, TBL-005)
 w:showingPlcHdr	CT_OnOff	w:sdtPr	handled OBJ-006	
 w:size	CT_HpsMeasure	w:checkBox	handled OBJ-019	
 w:sizeAuto	CT_OnOff	w:checkBox	handled OBJ-019	

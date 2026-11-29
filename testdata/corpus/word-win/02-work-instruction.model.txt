@@ -3,7 +3,7 @@ metadata {Title: Subject: Creator:Autor Testowy Keywords: Description: Category:
 p style=Tytu name="Title" @2:2574
   text "Pomiar przewodności wody oczyszczonej"
 p style=Podtytu name="Subtitle" @2:2791
-  text "Instrukcja robocza I-12"
+  text "Instrukcja robocza I-12" [color=595959]
 table cols=1 @2:2997
   row
     cell col=0
@@ -12,16 +12,16 @@ table cols=1 @2:2997
 p style=Normalny name="Normal" @2:4186
   text "OSTRZEŻENIE: nie dotykaj elektrody palcami."
 p style=Nagwek1 name="heading 1" heading=1 @2:4370
-  text "Przygotowanie"
+  text "Przygotowanie" [color=0F4761]
 p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=1 label="1." @2:4566
   text "Włącz konduktometr i odczekaj 15 minut."
 p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=2 label="2." @2:4796
   image part=/word/media/image1.png type=image/png name="Obraz 1" descr="Konduktometr na stole laboratoryjnym"
 p style=Legenda name="caption" @2:6135
-  text "Rysunek " [i]
+  text "Rysunek " [i color=0E2841]
   field "SEQ Rysunek \\* ARABIC"
-    text "1" [i]
-  text " Stanowisko pomiarowe" [i]
+    text "1" [i color=0E2841]
+  text " Stanowisko pomiarowe" [i color=0E2841]
 p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=3 label="3." @2:6522
   text "Przepłucz elektrodę wodą oczyszczoną."
 p style=Listanumerowana name="List Number" list=1 level=0 format=decimal number=4 label="4." @2:6750
@@ -35,7 +35,7 @@ p style=Normalny name="Normal" @2:8227
   tab
   text "tekst po tabulatorze."
 p style=Nagwek1 name="heading 1" heading=1 @2:8495
-  text "Parametry"
+  text "Parametry" [color=0F4761]
 table cols=4 @2:8713
   row header
     cell col=0

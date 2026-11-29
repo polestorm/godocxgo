@@ -7,7 +7,7 @@ p style=Normalny name="Normal" @2:2791
 p style=Wanauwaga name="Ważna uwaga — żółć" @2:2973
   text "Akapit w stylu o polskiej nazwie." [b]
 p style=Nagwekwasnyczcy name="Nagłówek własny łączący" heading=2 @2:3191
-  text "Nagłówek w stylu pochodnym od Nagłówka 2"
+  text "Nagłówek w stylu pochodnym od Nagłówka 2" [color=0F4761]
 p style=Normalny name="Normal" @2:3422
   text "Zwykły tekst, a potem "
   text "znaki w stylu znakowym i znowu zwykły." [i style=Wyrnienierda]
@@ -26,11 +26,11 @@ p style=Normalny name="Normal" @2:6848
 p style=Normalny name="Normal" @2:7102
   text "Odsyłacz do zakładki: "
   link anchor="Zakładka_żółć_ąę"
-    text "przejdź do zakładki" [u style=Hipercze]
+    text "przejdź do zakładki" [u color=467886 style=Hipercze]
 p style=Normalny name="Normal" @2:7439
   text "Adres z polskimi znakami: "
   link url="https://example.com/zażółć/gęślą?jaźń=tak"
-    text "example.com/zażółć" [u style=Hipercze]
+    text "example.com/zażółć" [u color=467886 style=Hipercze]
 p style=Normalny name="Normal" @2:7763
   image part=/word/media/image1.png type=image/png name="Obraz 1" title="Tytuł obrazu: łąka" descr="Zdjęcie żółtej gęśli"
 table cols=2 @2:9072

@@ -3,7 +3,7 @@ metadata {Title: Subject: Creator: Keywords: Description: Category: ContentStatu
 p style=Tytu name="Title" @2:2574
   text "Nadzór nad dokumentami i zapisami"
 p style=Podtytu name="Subtitle" @2:2787
-  text "Procedura P-07, wydanie 3"
+  text "Procedura P-07, wydanie 3" [color=595959]
 p style=Normalny name="Normal" @2:2995
   text "Dokument przykładowy o wymyślonej treści, przygotowany do testów oprogramowania."
 p style=Normalny name="Normal" @2:3216
@@ -105,7 +105,7 @@ p style=Normalny name="Normal" @2:15359
 p style=Nagwek1 name="heading 1" heading=1 list=1 level=0 format=decimal number=1 label="1" @2:15491
   bookmark "_Ref246669468"
   bookmark "_Toc246669480"
-  text "Cel i zakres"
+  text "Cel i zakres" [color=0F4761]
 p style=Normalny name="Normal" @2:15862
   text "Procedura ustala sposób opracowania, zatwierdzania, wydawania i wycofywania dokumentów systemu zarządzania."
 p style=Normalny name="Normal" @2:16110
@@ -116,26 +116,26 @@ p style=Normalny name="Normal" @2:16110
   text "."
 p style=Nagwek1 name="heading 1" heading=1 list=1 level=0 format=decimal number=2 label="2" @2:16603
   bookmark "_Toc246669481"
-  text "Definicje"
+  text "Definicje" [color=0F4761]
 p style=Nagwek2 name="heading 2" heading=2 list=1 level=1 format=decimal number=1 label="2.1" @2:16870
   bookmark "_Toc246669482"
-  text "Dokument nadzorowany"
+  text "Dokument nadzorowany" [color=0F4761]
 p style=Normalny name="Normal" @2:17148
   text "Dokument, którego każda kopia jest ewidencjonowana i wymieniana przy zmianie wydania."
 p style=Nagwek2 name="heading 2" heading=2 list=1 level=1 format=decimal number=2 label="2.2" @2:17374
   bookmark "_Toc246669483"
-  text "Zapis"
+  text "Zapis" [color=0F4761]
 p style=Normalny name="Normal" @2:17637
   text "Dokument, w którym przedstawiono uzyskane wyniki lub dowody przeprowadzonych działań."
 p style=Nagwek1 name="heading 1" heading=1 list=1 level=0 format=decimal number=3 label="3" @2:17863
   bookmark "_Toc246669484"
-  text "Tryb postępowania"
+  text "Tryb postępowania" [color=0F4761]
 p style=Nagwek2 name="heading 2" heading=2 list=1 level=1 format=decimal number=1 label="3.1" @2:18138
   bookmark "_Toc246669485"
-  text "Opracowanie"
+  text "Opracowanie" [color=0F4761]
 p style=Nagwek3 name="heading 3" heading=3 list=1 level=2 format=decimal number=1 label="3.1.1" @2:18407
   bookmark "_Toc246669486"
-  text "Projekt dokumentu"
+  text "Projekt dokumentu" [color=0F4761]
 p style=Normalny name="Normal" @2:18682
   text "Autor przygotowuje projekt według wzoru. Kolejne kroki:"
 p style=Listanumerowana name="List Number" list=2 level=0 format=decimal number=1 label="1." @2:18878
@@ -154,7 +154,7 @@ p style=Listanumerowana name="List Number" list=2 level=0 format=decimal number=
   text "przekazanie do sprawdzenia."
 p style=Nagwek3 name="heading 3" heading=3 list=1 level=2 format=decimal number=2 label="3.1.2" @2:20336
   bookmark "_Toc246669487"
-  text "Sprawdzenie"
+  text "Sprawdzenie" [color=0F4761]
 p style=Normalny name="Normal" @2:20605
   text "Sprawdzający ocenia:"
 p style=Listapunktowana name="List Bullet" list=5 level=0 format=bullet number=1 label="\uf0b7" @2:20766
@@ -171,7 +171,7 @@ p style=Listapunktowana name="List Bullet" list=5 level=0 format=bullet number=3
   text "czytelność."
 p style=Nagwek2 name="heading 2" heading=2 list=1 level=1 format=decimal number=2 label="3.2" @2:22058
   bookmark "_Toc246669488"
-  text "Zatwierdzenie"
+  text "Zatwierdzenie" [color=0F4761]
 p style=Normalny name="Normal" @2:22329
   text "Dokument zatwierdza kierownik jednostki. Zakres opisano w rozdziale "
   field "REF _Ref246669468 \\h"
@@ -181,11 +181,11 @@ p style=Normalny name="Normal" @2:22329
     text "1"
   text "), a wzory są dostępne pod adresem "
   link url="https://example.com/wzory?typ=procedura&wersja=3" tooltip="Wzory dokumentów"
-    text "example.com/wzory" [u style=Hipercze]
+    text "example.com/wzory" [u color=467886 style=Hipercze]
   text "."
 p style=Nagwek1 name="heading 1" heading=1 list=1 level=0 format=decimal number=4 label="4" @2:23372
   bookmark "_Toc246669489"
-  text "Odpowiedzialność"
+  text "Odpowiedzialność" [color=0F4761]
 table cols=4 @2:23648
   row header
     cell col=0
@@ -253,12 +253,12 @@ table cols=4 @2:23648
       p style=Normalny name="Normal" @2:29457
         text "nadzoruje"
 p style=Legenda name="caption" @2:29629
-  text "Tabela " [i]
+  text "Tabela " [i color=0E2841]
   field "SEQ Tabela \\* ARABIC"
-    text "1" [i]
-  text " Podział odpowiedzialności" [i]
+    text "1" [i color=0E2841]
+  text " Podział odpowiedzialności" [i color=0E2841]
 p style=Cytat name="Quote" align=center @2:30019
-  text "Cytat z polityki jakości: „Każdy dokument ma właściciela”." [i]
+  text "Cytat z polityki jakości: „Każdy dokument ma właściciela”." [i color=404040]
 p style=Normalny name="Normal" @2:30258
   text "Tekst z wyróżnieniami: "
   text "pogrubienie" [b]
@@ -272,10 +272,12 @@ p style=Normalny name="Normal" @2:30258
   text "2" [sub]
   text "O, m"
   text "3" [sup]
-  text ", P-07/F-01, kolor czerwony."
+  text ", P-07/F-01, "
+  text "kolor czerwony" [color=FF0000]
+  text "."
 p style=Nagwek1 name="heading 1" heading=1 list=1 level=0 format=decimal number=5 label="5" @2:31522
   bookmark "_Toc246669490"
-  text "Historia zmian" [highlight=yellow]
+  text "Historia zmian" [highlight=yellow color=0F4761]
 table cols=4 @2:31884
   row header
     cell col=0

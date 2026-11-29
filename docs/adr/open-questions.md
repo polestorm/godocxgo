@@ -8,8 +8,10 @@
 3. **Odbiorca formularzy.** Czy rozpoznawanie znaczników pól (`[[Etykieta | typ | atrybuty]]`) robi odbiorca na modelu
    (rekomendacja: tak, składnia znaczników należy do odbiorcy), czy `godocxgo` oferuje ogólne „wyszukaj znaczniki
    według wyrażenia z mapą pozycji w tabelach”?
-4. **Numeracja nagłówków w Markdown.** Pomijać („1.2 Zakres” → „## Zakres”, numer generuje szablon odbiorcy) czy
-   zachować jako tekst? Rekomendacja: opcja, domyślnie pomijać i zgłaszać stratę informacyjną `heading-number-dropped`.
+4. ~~**Numeracja nagłówków w Markdown.**~~ Rozstrzygnięte 2026-11-28 (decyzja właściciela): numer zostaje jako tekst
+   („## 1.2 Zakres”), bo odsyłacze w treści („patrz pkt 4.2”) wskazują numer, a zgubiony numer to błąd merytoryczny,
+   podczas gdy podwójny numer w szablonie z własną numeracją widać od razu. Opcja `DropHeadingNumbers` pomija numer
+   i zgłasza `heading-number-dropped` (MD-002).
 5. **ODT.** Czy czytnik OpenDocument Text (LibreOffice) wchodzi do zakresu jako druga warstwa wejścia do tego samego
    modelu? Rekomendacja: po 1.0, jeśli pojawi się odbiorca.
 6. ~~**Nagłówki i stopki jako metadane.**~~ Rozstrzygnięte 2026-11-27 w części 5d według rekomendacji: model wystawia
@@ -24,7 +26,13 @@
    typów zawartości pomijanych bez wpisu (motyw, ustawienia, kroje, dane własne XML, galeria bloków, dane wykresów
    i diagramów i inne: `docx/parts.go`, PKG-012), a `part-not-read` tylko dla typu spoza listy. W korpusie daje to
    13 wpisów w 8 dokumentach z 3092 (podpisy cyfrowe, rozszerzenia sieciowe, typy błędne).
-9. **Kolor i cieniowanie tekstu.** Etap 2 pomija kolor (`w:color`), cieniowanie (`w:shd`) i obramowanie znaków bez
+9. ~~**Kolor i cieniowanie tekstu.**~~ Rozstrzygnięte 2026-11-28 (decyzja właściciela): model niesie kolor tekstu
+   i kolor tła z cieniowania znaków (`Format.Color`, `Format.Shading`, PAR-004), a pisarz Markdown zgłasza
+   `formatting-dropped` raz na akapit tylko wtedy, gdy kolor ma część tekstu akapitu (MD-007). Pomiar na korpusie
+   (3002 dokumenty, 310 870 niepustych akapitów): kolor inny niż automatyczny ma 92 239 akapitów, z tego w całości
+   jeden kolor 91 893 (wygląd stylu, bez wpisu), a kolor na części tekstu 340 akapitów w 88 dokumentach (wpis).
+   Czy wpisy trafiają w miejsca, gdzie kolor niesie znaczenie, sprawdzi próba u pierwszego odbiorcy (K8).
+   Obramowanie znaków zostaje wyglądem pomijanym bez wpisu. Treść pytania przed decyzją: etap 2 pomija kolor (`w:color`), cieniowanie (`w:shd`) i obramowanie znaków bez
    zgłoszenia, jako wygląd (PAR-020); wyróżnienie tłem (`w:highlight`) jest w modelu. Jeśli u odbiorców kolor niesie
    znaczenie (np. czerwony tekst jako uwaga), zamiast tego model powinien go przenosić albo zgłaszać
    `formatting-dropped` raz na akapit. Rekomendacja: zostawić, sprawdzić na próbie u pierwszego odbiorcy (K8).
@@ -37,7 +45,9 @@
     Rekomendacja: po MVP jako osobny etap z własnym ADR i wymaganiami (zakres wykracza poza ADR 0001), jeśli odbiorcy
     chcą PDF-a prosto z dokumentu Worda; zależność od `gopdfgo` tylko w osobnym module narzędzia, nie w bibliotece.
     Wpływa na pytanie 9: pisarz HTML umiałby przenieść kolor i cieniowanie, więc model powinien je wtedy nieść.
-11. **Zagnieżdżenie list widoczne tylko po wcięciu.** Wbudowane style Worda „List Number 2”, „List Bullet 3” to osobne
+11. **Zagnieżdżenie list widoczne tylko po wcięciu.** Decyzja właściciela z 2026-11-28: według rekomendacji, do
+    zrobienia w części 6b (najpierw poziom listy, wcięcie dopiero przy równych poziomach sąsiednich list; przypadek
+    rozstrzygnięty wcięciem zgłaszany jako uwaga). Wbudowane style Worda „List Number 2”, „List Bullet 3” to osobne
     numeracje na poziomie 0; to, że lista jest podrzędna, wynika wyłącznie z wcięcia (`w:ind` poziomu albo akapitu),
     które model pomija jako wygląd (PAR-021). Pisarz Markdown nie odróżni wtedy listy podrzędnej od nowej listy.
     Rekomendacja: w etapie 6 dodać do `Numbering` wcięcie etykiety (z poziomu definicji, stylu i akapitu) i wyznaczać

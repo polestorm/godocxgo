@@ -15,6 +15,7 @@ const (
 type runProps struct {
 	bold, italic, strike, dstrike, caps, smallCaps, vanish tri
 	underline, vertAlign, highlight                        string // "" = nieustawione
+	color, shading                                         string // jak wyżej; "auto" = ustawione na automatyczne
 	style                                                  string
 }
 
@@ -85,7 +86,8 @@ func (s *styleSheet) chainRun(id string) runProps {
 				*pair[0] = *pair[1]
 			}
 		}
-		for _, pair := range [][2]*string{{&out.underline, &r.underline}, {&out.vertAlign, &r.vertAlign}, {&out.highlight, &r.highlight}} {
+		for _, pair := range [][2]*string{{&out.underline, &r.underline}, {&out.vertAlign, &r.vertAlign}, {&out.highlight, &r.highlight},
+			{&out.color, &r.color}, {&out.shading, &r.shading}} {
 			if *pair[0] == "" {
 				*pair[0] = *pair[1]
 			}
@@ -141,6 +143,12 @@ func (s *styleSheet) format(paraStyle string, direct runProps) Format {
 	}
 	if highlight != "none" {
 		f.Highlight = highlight
+	}
+	if c := first(direct.color, cs.color, ps.color, dd.color); c != "auto" {
+		f.Color = c
+	}
+	if c := first(direct.shading, cs.shading, ps.shading, dd.shading); c != "auto" {
+		f.Shading = c
 	}
 	return f
 }

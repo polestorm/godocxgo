@@ -63,7 +63,11 @@ kolumnę „Stan” w `docs/roadmap.md`.
   i 5d (sekcje, nagłówki i stopki jako bloki: `docx/section.go`) i 5e (obrazy z zasobami czytanymi na żądanie,
   pola tekstowe, VML, wzory: `docx/drawing.go`, ADR 0005) i 5f (inwentarz K1 bez elementów bez werdyktu, pola formularzy
   starszego typu i zapis wymowy: `docx/form.go`, lista znanych typów części: `docx/parts.go`) zrobione, więc etap 5
-  jest zamknięty; **następny krok: etap 6** (`mdwriter`: zapis modelu jako Markdown, pytania otwarte 4, 9 i 11);
+  jest zamknięty; etap 6 (`mdwriter`, wymagania `MD`) idzie w częściach 6a–6e: 6a zrobione (akapity, nagłówki,
+  wyróżnienia, escapowanie, odnośniki, pola; zgodność z niezależnym czytnikiem mierzy `tools/check`:
+  `TestRoundtrip` i `TestWrittenCorpus`; kod tymczasowy `not-written` ma zniknąć przed końcem etapu);
+  **następny krok: część 6b** (listy; zagnieżdżenie z poziomu, a przy równych poziomach z wcięcia, które trzeba
+  dodać do `Numbering`: decyzja właściciela z 2026-11-28, pytanie 11);
 - korpus własny buduje generator `tools/corpus` (Word przez automatyzację, treść wymyślona, kontrola danych
   osobowych `check-privacy.sh` przed każdym commitem korpusu); zestawy publiczne pobiera `tools/fetch` według
   `testdata/sources.json` do `testdata/fetched/` (poza repozytorium); pandoc i LibreOffice są zainstalowane lokalnie;

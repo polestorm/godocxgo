@@ -85,7 +85,7 @@ func TestParagraphText(t *testing.T) {
 }
 
 // TestRunFormatting: formatowanie bezpośrednie, wartości wyłączające, sklejanie przebiegów o tym samym formatowaniu,
-// właściwości wyglądu pomijane bez zgłoszenia, nieznana właściwość zgłaszana.
+// kolor tekstu i tła, właściwości wyglądu pomijane bez zgłoszenia, nieznana właściwość zgłaszana.
 // REQ: PAR-004 PAR-020
 func TestRunFormatting(t *testing.T) {
 	got, losses := body(t, `<w:p>`+
@@ -93,14 +93,15 @@ func TestRunFormatting(t *testing.T) {
 		run(`<w:b w:val="1"/><w:noProof/>`, "dalej")+
 		run(`<w:b w:val="0"/><w:i w:val="true"/><w:u w:val="single"/>`, " kursywa")+
 		run(`<w:strike/><w:vertAlign w:val="superscript"/><w:highlight w:val="yellow"/><w:smallCaps/><w:caps/>`, "x")+
-		run(`<w:dstrike/><w:vertAlign w:val="subscript"/><w:u w:val="none"/><w:highlight w:val="none"/>`, "y")+
+		run(`<w:dstrike/><w:vertAlign w:val="subscript"/><w:u w:val="none"/><w:highlight w:val="none"/><w:color w:val="auto" w:themeColor="text1"/><w:shd w:val="clear" w:color="auto" w:fill="ffff00"/>`, "y")+
 		run(`<w:rPrChange w:id="1"/><x:other/>`, "z")+
 		`</w:p>`, "", "")
 	check(t, "bloki", got, `p
-  text "gruby dalej" [b]
+  text "gruby " [b color=FF0000]
+  text "dalej" [b]
   text " kursywa" [i u]
   text "x" [strike sup smallcaps caps highlight=yellow]
-  text "y" [strike sub]
+  text "y" [strike sub shading=FFFF00]
   text "z"`)
 	check(t, "straty", lossCodesOf(losses), "property-change-dropped w:rPrChange; unknown-element x:other urn:x")
 }

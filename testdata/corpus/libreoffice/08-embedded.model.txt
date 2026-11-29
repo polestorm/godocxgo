@@ -3,7 +3,7 @@ metadata {Title: Subject: Creator:Autor Testowy Keywords: Description: Category:
 p style=Title name="Title" align=left @2:927
   text "Obiekty osadzone"
 p style=Heading1 name="heading 1" heading=1 align=left @2:1046
-  text "Wykres"
+  text "Wykres" [color=0F4761]
 p style=Normal name="Normal" align=left @2:1158
 p style=Normal name="Normal" align=left @2:1818
   text "Koniec dokumentu."

@@ -55,6 +55,23 @@ func wval(t xmlreader.Token) string {
 	return v
 }
 
+// colorValue czyta kolor (ST_HexColor): sześć cyfr szesnastkowych wielkimi literami, "auto" dla koloru
+// automatycznego i dla wartości, która kolorem nie jest. Pusta wartość to brak ustawienia.
+func colorValue(v string) string {
+	if v == "" {
+		return ""
+	}
+	if len(v) != 6 {
+		return "auto"
+	}
+	for i := 0; i < len(v); i++ {
+		if c := v[i]; !(c >= '0' && c <= '9' || c >= 'a' && c <= 'f' || c >= 'A' && c <= 'F') {
+			return "auto"
+		}
+	}
+	return strings.ToUpper(v)
+}
+
 // onOff czyta właściwość logiczną (ST_OnOff): brak wartości oznacza włączenie.
 func onOff(t xmlreader.Token) tri {
 	switch v, ok := wattr(t, "val"); {
@@ -447,6 +464,11 @@ func (p *parser) runProps() (runProps, error) {
 			rp.vertAlign = wval(t)
 		case "highlight":
 			rp.highlight = wval(t)
+		case "color":
+			rp.color = colorValue(wval(t))
+		case "shd":
+			fill, _ := wattr(t, "fill")
+			rp.shading = colorValue(fill)
 		case "rStyle":
 			rp.style = wval(t)
 		case "rPrChange":

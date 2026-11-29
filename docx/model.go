@@ -215,7 +215,7 @@ type Inline interface {
 }
 
 // Format is the formatting of text that the model keeps, after the styles of the document have been applied.
-// Fonts, sizes, colours and spacing are not kept.
+// Fonts, sizes and spacing are not kept.
 type Format struct {
 	Bold, Italic, Underline, Strike bool
 	Superscript, Subscript          bool
@@ -224,6 +224,10 @@ type Format struct {
 	Hidden bool
 	// Highlight is the name of the highlight colour ("yellow"), empty for none.
 	Highlight string
+	// Color is the colour of the text and Shading the colour of the background set as character shading, both as
+	// six hexadecimal digits in upper case ("FF0000"); empty for the automatic colour. A colour taken from the
+	// theme is given by the value the file stores next to the theme reference.
+	Color, Shading string
 	// Style is the identifier of the character style of the run, empty for none.
 	Style string
 }

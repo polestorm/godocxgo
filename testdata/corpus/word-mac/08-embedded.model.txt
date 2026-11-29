@@ -3,7 +3,7 @@ metadata {Title: Subject: Creator: Keywords: Description: Category: ContentStatu
 p style=Tytu name="Title" @2:2574
   text "Obiekty osadzone"
 p style=Nagwek1 name="heading 1" heading=1 @2:2770
-  text "Wykres"
+  text "Wykres" [color=0F4761]
 p style=Normalny name="Normal" @2:2959
 p style=Normalny name="Normal" @2:3740
   text "Koniec dokumentu."

@@ -13,8 +13,10 @@ and content controls with their tags, kinds and values (checkboxes, lists, dates
 everything else with its place in the file. Footnotes, endnotes and reviewers' comments are read too. Sections with
 their page headers and footers are in the model as well, and so are images (their data is read from the file on
 request), text boxes, form fields of the older kind and the characters of equations. Every element of the
-WordprocessingML schema that can occur in content is now either read or reported. The Markdown writer is next
-([plan](docs/roadmap.md)). The first release reads DOCX; writing (filling in and changing existing documents, then creating new ones) is
+WordprocessingML schema that can occur in content is now either read or reported. The Markdown writer is being
+built in parts ([plan](docs/roadmap.md)): `mdwriter.Write` gives paragraphs and headings with bold, italic and
+struck-through text, links and line breaks, escaped so that a CommonMark reader gives the same text back; lists,
+tables, images and notes are next and are reported as not written until then. The first release reads DOCX; writing (filling in and changing existing documents, then creating new ones) is
 planned after it. Requires Go 1.26 or newer.
 
 Planned API:
@@ -26,9 +28,7 @@ import (
 )
 
 doc, losses, err := docx.Read(f, size, docx.Options{})       // document model; limits against zip bombs
-md, assets, more := mdwriter.Write(doc, mdwriter.Options{   // canonical Markdown, images as assets
-	ImageTarget: func(r *docx.Resource) string { return "asset:" + r.Part },
-})
+md, more := mdwriter.Write(doc, mdwriter.Options{})          // canonical Markdown and what it could not express
 for _, l := range append(losses, more...) {
 	fmt.Println(l.Code, l.Part, l.Path, l.Detail) // e.g. unsupported-element /word/document.xml /w:document[1]/w:body[1]/w:tbl[3] w:tbl
 }

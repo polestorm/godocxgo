@@ -5,12 +5,12 @@ package docx
 // z tabeli musi mieć werdykt "handled" z tym samym wymaganiem.
 
 // runPresentation to właściwości przebiegu, których model nie przenosi i których pominięcie nie jest stratą
-// (PAR-020): kroje, rozmiary, kolory, odstępy, język, układ pism. Element spoza tej listy i spoza właściwości
+// (PAR-020): kroje, rozmiary, odstępy, język, układ pism. Element spoza tej listy i spoza właściwości
 // przenoszonych jest zgłaszany.
 var runPresentation = map[string]bool{
-	"bCs": true, "bdr": true, "color": true, "cs": true, "eastAsianLayout": true, "effect": true, "em": true,
+	"bCs": true, "bdr": true, "cs": true, "eastAsianLayout": true, "effect": true, "em": true,
 	"emboss": true, "fitText": true, "iCs": true, "imprint": true, "kern": true, "lang": true, "noProof": true,
-	"oMath": true, "outline": true, "position": true, "rFonts": true, "rtl": true, "shadow": true, "shd": true, "snapToGrid": true,
+	"oMath": true, "outline": true, "position": true, "rFonts": true, "rtl": true, "shadow": true, "snapToGrid": true,
 	"spacing": true, "specVanish": true, "sz": true, "szCs": true, "w": true, "webHidden": true,
 }
 
@@ -28,6 +28,7 @@ var paraPresentation = map[string]bool{
 // handledElements to elementy, które czytnik obsługuje, z wymaganiem, które to opisuje.
 var handledElements = map[string]string{
 	"document": "PAR-001", "body": "PAR-001", "p": "PAR-001", "pPr": "PAR-002", "r": "PAR-003", "rPr": "PAR-004",
+	"color": "PAR-004", "shd": "PAR-004",
 	"t": "PAR-003", "tab": "PAR-008",
 	"pStyle": "PAR-005", "outlineLvl": "PAR-006", "jc": "PAR-002", "pageBreakBefore": "PAR-002",
 	"b": "PAR-004", "i": "PAR-004", "strike": "PAR-004", "dstrike": "PAR-004", "caps": "PAR-004", "smallCaps": "PAR-004",
