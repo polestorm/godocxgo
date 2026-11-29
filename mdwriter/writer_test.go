@@ -103,7 +103,7 @@ func TestDocument(t *testing.T) {
 		{"pusty", nil, "", ""},
 		{"puste akapity", []docx.Block{para(), para(txt("  ")), para(br())}, "", ""},
 		{"dwa akapity", []docx.Block{para(txt("raz")), para(), para(txt("dwa"))}, "raz\n\ndwa\n", ""},
-		{"kontrolka bloku", one(&docx.ControlBlock{Blocks: []docx.Block{para(txt("w kontrolce"))}}), "w kontrolce\n", ""},
+		{"kontrolka bloku", one(&docx.ControlBlock{Blocks: []docx.Block{para(txt("w kontrolce"))}}), "w kontrolce\n", "content-control-flattened"},
 	})
 	if md, losses := Write(nil, Options{}); len(md) != 0 || len(losses) != 0 {
 		t.Errorf("Write(nil) = %q, %v", md, losses)
@@ -173,7 +173,7 @@ func TestEmphasis(t *testing.T) {
 		{"przez pole i zmianę", one(para(txt("a ", "b"), &docx.Field{Instruction: "REF x", Result: []docx.Inline{txt("b", "b")}},
 			&docx.Change{Revision: docx.Revision{Kind: docx.Inserted}, Inlines: []docx.Inline{txt(" c", "b")}},
 			&docx.Change{Revision: docx.Revision{Kind: docx.Deleted}, Inlines: []docx.Inline{txt(" d", "b")}})),
-			"**a b c**\n", "field-result-used REF"},
+			"**a b c**\n", "field-result-used REF; tracked-change-resolved"},
 	})
 }
 
@@ -439,8 +439,8 @@ func TestTables(t *testing.T) {
 			tc(dec("e", 1, 1), dot("f", 2), li("g", 3, 0, "lowerLetter", 2, "b)", 0)), tc(numbered(heading(2, txt("h")), "decimal", "1.2"))}})),
 			"| a b | c d | 1. e • f b) g | 1.2 h |\n| --- | --- | --- | --- |\n", "table-block-content heading, line break, list, paragraphs"},
 		{"tabela w komórce", one(tbl(&docx.Row{Cells: []*docx.Cell{tc(para(txt("a")), tbl(cells("b", "c"), cells("d", "e"))), tc(&docx.ControlBlock{Blocks: []docx.Block{para(txt("f"))}})}})),
-			"| a b c d e | f |\n| --- | --- |\n", "table-block-content paragraphs; table-nested"},
-		{"wiersz usunięty zmianą śledzoną", one(tbl(cells("A", "B"), deleted, cells("1", "2"))), "| A | B |\n| --- | --- |\n| 1 | 2 |\n", ""},
+			"| a b c d e | f |\n| --- | --- |\n", "content-control-flattened; table-block-content paragraphs; table-nested"},
+		{"wiersz usunięty zmianą śledzoną", one(tbl(cells("A", "B"), deleted, cells("1", "2"))), "| A | B |\n| --- | --- |\n| 1 | 2 |\n", "tracked-change-resolved"},
 		{"straty akapitów komórek", one(tbl(&docx.Row{Cells: []*docx.Cell{tc(para(txt("a", "u"), &docx.Tab{}, txt("b")))}})), "| a b |\n| --- |\n", "tab-replaced; formatting-dropped underline"},
 		{"lista przed i po tabeli", []docx.Block{dec("a", 1, 1), tbl(cells("A")), dec("b", 1, 2)}, "1. a\n\n| A |\n| --- |\n\n2. b\n", ""},
 	})
@@ -452,15 +452,123 @@ func TestTables(t *testing.T) {
 	})
 }
 
-// TestNotWrittenYet: to, czego pisarz jeszcze nie zapisuje, jest zgłaszane kodem tymczasowym.
-// REQ: MD-011
-func TestNotWrittenYet(t *testing.T) {
+// TestImages: obraz jako ![tekst alternatywny](adres "tytuł") z adresem z nazwy części albo z funkcji odbiorcy;
+// obraz bez adresu daje tekst alternatywny i zgłoszenie.
+// REQ: MD-015
+func TestImages(t *testing.T) {
+	png := &docx.Resource{Part: "/word/media/image1.png", ContentType: "image/png"}
+	emf := &docx.Resource{Part: "/customXml/a b.emf", ContentType: "image/x-emf"}
 	run(t, Options{}, []sample{
-		{"obiekty w tekście", one(para(txt("a"), &docx.NoteRef{Kind: docx.Footnote}, &docx.Image{}, &docx.TextBox{}, &docx.Math{Text: "x"},
-			&docx.CommentMark{Kind: docx.CommentStart}, &docx.CommentMark{Kind: docx.CommentReference}, &docx.Bookmark{Name: "z"},
-			&docx.ControlInline{Inlines: []docx.Inline{txt(" b")}}, &docx.Ruby{Base: []docx.Inline{txt(" c")}, Text: []docx.Inline{txt("d")}})),
-			"a b c\n", "not-written footnote; not-written image; not-written text box; not-written equation; not-written comment"},
+		{"w tekście", one(para(txt("a "), &docx.Image{Resource: png, Name: "Obraz 1", Description: "Schemat [1]\nobiegu", Title: "Tytuł \"x\""}, txt(" b"))),
+			"a ![Schemat \\[1\\] obiegu](media/image1.png \"Tytuł \\\"x\\\"\") b\n", ""},
+		{"bez opisu", one(para(&docx.Image{Resource: png, Name: "Obraz 1"})), "![](media/image1.png)\n", ""},
+		{"tytuł jako opis", one(para(&docx.Image{Resource: png, Title: "T"})), "![T](media/image1.png)\n", ""},
+		{"zakotwiczony w nieobsługiwanym formacie", one(para(&docx.Image{Resource: emf, Floating: true})),
+			"![](<customXml/a b.emf>)\n", "image-position-dropped; image-format-unsupported image/x-emf"},
+		{"połączony i bez danych", one(para(&docx.Image{URL: "https://example.org/a.png", Description: "opis"}, txt(" "), &docx.Image{Description: "*drugi*"}, &docx.Image{})),
+			"opis \\*drugi\\*\n", "image-omitted linked; image-omitted no data; image-omitted no data"},
+		{"w odnośniku, pozycji listy i komórce", []docx.Block{para(&docx.Link{URL: "https://example.org/", Inlines: []docx.Inline{&docx.Image{Resource: png, Description: "a"}}}),
+			&docx.Paragraph{Inlines: []docx.Inline{&docx.Image{Resource: png}}, Numbering: &docx.Numbering{List: 1, Format: "decimal", Number: 1, Label: "1."}},
+			tbl(&docx.Row{Cells: []*docx.Cell{tc(para(&docx.Image{Resource: &docx.Resource{Part: "/word/media/a|b.png"}, Description: "c|d"}))}})},
+			"[![a](media/image1.png)](https://example.org/)\n\n1. ![](media/image1.png)\n\n| ![c\\|d](media/a\\|b.png) |\n| --- |\n", ""},
 	})
+	address := func(img *docx.Image) string {
+		switch img.Description {
+		case "brak":
+			return ""
+		case "schemat":
+			return "data:image/png;base64,AAAA"
+		}
+		return "https://cdn.example.org/" + strings.TrimPrefix(img.Resource.Part, "/word/media/")
+	}
+	run(t, Options{ImageURL: address}, []sample{
+		{"adres z funkcji", one(para(&docx.Image{Resource: png, Description: "a"}, &docx.Image{Resource: png, Description: "brak"}, &docx.Image{Resource: png, Description: "schemat"})),
+			"![a](https://cdn.example.org/image1.png)brakschemat\n", "image-omitted no address; link-scheme-blocked data:image/png;base64,AAAA"},
+	})
+}
+
+// TestNotes: odesłanie do przypisu to [^etykieta], a definicje stoją na końcu dokumentu w kolejności pierwszego
+// odesłania, z treścią blokową wciętą o cztery odstępy.
+// REQ: MD-016
+func TestNotes(t *testing.T) {
+	ref := func(kind docx.NoteKind, number int, blocks ...docx.Block) *docx.NoteRef {
+		return &docx.NoteRef{Kind: kind, Number: number, Note: &docx.Note{Kind: kind, Blocks: blocks}}
+	}
+	first := ref(docx.Footnote, 1, para(txt("pierwszy ", "b"), txt("przypis")), para(txt("drugi akapit")), dot("x", 1), dot("y", 1), tbl(cells("A", "B")))
+	again := &docx.NoteRef{Kind: docx.Footnote, Number: 3, Note: first.Note}
+	custom := ref(docx.Footnote, 0, para(txt("* własny")))
+	custom.CustomMark = true
+	inner := ref(docx.Footnote, 9, para(txt("w przypisie")))
+	run(t, Options{}, []sample{
+		{"przypisy", []docx.Block{para(txt("a"), first, txt(" b"), ref(docx.Endnote, 1, para(txt("końcowy"), inner)), again), heading(1, txt("c"), ref(docx.Footnote, 2, para(txt("# drugi")))),
+			tbl(&docx.Row{Cells: []*docx.Cell{tc(para(txt("d"), custom, txt("*")))}})},
+			"a[^1] b[^e1][^1]\n\n# c[^2]\n\n| d[^c1]\\* |\n| --- |\n\n" +
+				"[^1]: **pierwszy** przypis\n\n    drugi akapit\n\n    - x\n    - y\n\n    | A | B |\n    | --- | --- |\n\n" +
+				"[^e1]: końcowy\n\n[^2]: \\# drugi\n\n[^c1]: \\* własny\n", ""},
+		{"wykrzyknik przed odesłaniem i odnośnikiem", one(para(txt("a!"), ref(docx.Footnote, 1, para(txt("b"))), txt(" c!", "b"), &docx.Link{URL: "https://example.org/", Inlines: []docx.Inline{txt("d")}})),
+			"a\\![^1] **c!**[d](https://example.org/)\n\n[^1]: b\n", ""},
+		{"bez przypisu i bez treści", one(para(txt("a"), &docx.NoteRef{Kind: docx.Footnote, Number: 1}, ref(docx.Footnote, 2, para()), ref(docx.Footnote, 3, para(txt("b"))))),
+			"a[^3]\n\n[^3]: b\n", ""},
+		{"powtórzony numer", one(para(ref(docx.Footnote, 1, para(txt("a"))), ref(docx.Footnote, 1, para(txt("b"))))), "[^1][^1a]\n\n[^1]: a\n\n[^1a]: b\n", ""},
+		{"straty treści przypisu", one(para(txt("a"), ref(docx.Footnote, 1, para(txt("b", "u"))), txt("c", "sup"))),
+			"a[^1]c\n\n[^1]: b\n", "formatting-dropped underline; formatting-dropped superscript"},
+	})
+	run(t, Options{OmitComplexTables: true}, []sample{
+		{"przypis w pominiętej tabeli", []docx.Block{tbl(&docx.Row{Cells: []*docx.Cell{tc(para(txt("a"), ref(docx.Footnote, 1, para(txt("x")))), para(txt("b")))}}), para(txt("c"), ref(docx.Footnote, 2, para(txt("y"))))},
+			"c[^2]\n\n[^2]: y\n", "table-omitted block content"},
+	})
+}
+
+// TestObjects: kontrolki treści i pola formularzy jako to, co w nich widać; pole tekstowe jako bloki po akapicie
+// kotwicy; wzór jako jego znaki; zapis wymowy pominięty.
+// REQ: MD-017
+func TestObjects(t *testing.T) {
+	control := &docx.ContentControl{Kind: docx.ControlKind("text")}
+	row := cells("a", "b")
+	row.Controls = []*docx.ContentControl{control}
+	row2 := cells("c", "d")
+	row2.Controls = []*docx.ContentControl{control}
+	form := func(f *docx.FormField, result ...docx.Inline) *docx.Field {
+		return &docx.Field{Instruction: "FORM", Result: result, Form: f}
+	}
+	box := &docx.TextBox{Blocks: []docx.Block{para(txt("w polu")), dot("x", 1)}}
+	run(t, Options{}, []sample{
+		{"kontrolki", []docx.Block{&docx.ControlBlock{ContentControl: docx.ContentControl{Kind: "rich-text"}, Blocks: []docx.Block{para(txt("a "), &docx.ControlInline{ContentControl: docx.ContentControl{Kind: "checkbox"}, Inlines: []docx.Inline{txt("☒")}})}},
+			tbl(row, row2)}, "a ☒\n\n| a | b |\n| --- | --- |\n| c | d |\n", "content-control-flattened rich-text; content-control-flattened checkbox; content-control-flattened text"},
+		{"pola formularza", one(para(form(&docx.FormField{Kind: docx.FormText}, txt("Jan")), txt(" "), form(&docx.FormField{Kind: docx.FormCheckbox, Checked: true}), form(&docx.FormField{Kind: docx.FormCheckbox}), txt(" "),
+			form(&docx.FormField{Kind: docx.FormDropDown, Items: []string{"tak", "nie"}, Selected: 1}), txt(" "), form(&docx.FormField{Kind: docx.FormDropDown, Items: []string{"tak"}, Selected: 5}))),
+			"Jan ☒☐ nie\n", "content-control-flattened form text; content-control-flattened form checkbox; content-control-flattened form checkbox; content-control-flattened form drop-down; content-control-flattened form drop-down"},
+		{"pole tekstowe", []docx.Block{para(txt("przed "), box, txt("po")), para(&docx.TextBox{Blocks: []docx.Block{para(txt("samo"))}}), tbl(&docx.Row{Cells: []*docx.Cell{tc(para(txt("k"), &docx.TextBox{Blocks: []docx.Block{para(txt("w komórce"))}}))}})},
+			"przed po\n\nw polu\n\n- x\n\nsamo\n\n| k w komórce |\n| --- |\n", "text-box-flattened; text-box-flattened; text-box-flattened; table-block-content paragraphs"},
+		{"wzór i wymowa", one(para(txt("E "), &docx.Math{Text: "x_1=a*b"}, txt(" "), &docx.Ruby{Base: []docx.Inline{txt("東京")}, Text: []docx.Inline{txt("とうきょう")}}, &docx.Bookmark{Name: "z"})),
+			"E x\\_1=a\\*b 東京\n", "ruby-text-dropped"},
+	})
+}
+
+// TestReviewAndPageContent: zmiany śledzone zapisane po przyjęciu, komentarze pominięte, nagłówki i stopki stron
+// pominięte z jedną uwagą.
+// REQ: MD-018
+func TestReviewAndPageContent(t *testing.T) {
+	change := func(kind docx.RevisionKind, text string) *docx.Change {
+		return &docx.Change{Revision: docx.Revision{Kind: kind}, Inlines: []docx.Inline{txt(text)}}
+	}
+	marked := func(kind docx.RevisionKind, p *docx.Paragraph) *docx.Paragraph {
+		p.Mark = &docx.Revision{Kind: kind}
+		return p
+	}
+	run(t, Options{}, []sample{
+		{"w tekście", one(para(txt("a "), change(docx.Inserted, "nowe"), change(docx.Deleted, "stare"), change(docx.MovedFrom, "stąd"), change(docx.MovedTo, " tu"))), "a nowe tu\n", "tracked-change-resolved"},
+		{"znak akapitu", []docx.Block{marked(docx.Deleted, para(txt("pierwszy "))), marked(docx.Deleted, heading(1, txt("drugi "))), heading(2, txt("trzeci")),
+			marked(docx.Inserted, para(txt("czwarty"))), marked(docx.Deleted, para(txt("ostatni"))), tbl(cells("A"))},
+			"## pierwszy drugi trzeci\n\nczwarty\n\nostatni\n\n| A |\n| --- |\n", "tracked-change-resolved; tracked-change-resolved; tracked-change-resolved"},
+		{"komentarz", one(para(&docx.CommentMark{Kind: docx.CommentStart}, txt("a"), &docx.CommentMark{Kind: docx.CommentEnd}, &docx.CommentMark{Kind: docx.CommentReference})), "a\n", "comment-dropped"},
+	})
+	doc := &docx.Document{Body: one(para(txt("a"))), Sections: []*docx.Section{{Headers: []*docx.HeaderFooter{{Kind: "default"}}},
+		{Footers: []*docx.HeaderFooter{{Kind: "default", Blocks: one(para(txt("Strona")))}, {Kind: "first", Blocks: one(para(txt("x")))}}}}}
+	md, losses := Write(doc, Options{})
+	if string(md) != "a\n" || len(losses) != 1 || losses[0].Code != LossHeaderFooterOmitted || losses[0].Line != 0 {
+		t.Errorf("nagłówki i stopki: %q %+v", md, losses)
+	}
 }
 
 // TestLossCodesInCatalogue: każdy kod straty, który zgłasza pisarz, jest w katalogu docs/losses.md.

@@ -91,3 +91,9 @@
     Możliwości: (a) jak dziś; (b) widoczny znak rozdziału zamiast odstępu; (c) podział wiersza w komórce jako
     rozszerzenie `gomdgo` (bez surowego HTML), wtedy zapis bez straty. Rekomendacja: (a) teraz, (c) rozważyć
     razem z `gomdgo`, jeśli odbiorca zgłosi tabele, w których granice akapitów mają znaczenie.
+17. **Nazwy plików obrazów.** Plan etapu 6 mówił o zasobach nazwanych skrótem SHA-256 treści. Część 6d zapisuje
+    adres z nazwy części pakietu (`media/image1.png`) i nie czyta danych obrazów, bo `Write` nie zwraca błędu,
+    a czytanie zasobu może się nie udać (MD-015); odbiorca podaje własne adresy przez `Options.ImageURL`. Nazwy
+    z pakietu powtarzają się między dokumentami, więc odbiorca, który trzyma obrazy wielu dokumentów w jednym
+    katalogu, musi nadać własne. Rekomendacja: funkcja pomocnicza albo narzędzie wiersza poleceń w etapie 7, które
+    zapisuje zasoby pod nazwą ze skrótu i podaje te nazwy pisarzowi; biblioteka zostaje bez czytania danych w `Write`.

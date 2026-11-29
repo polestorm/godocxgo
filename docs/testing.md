@@ -35,6 +35,7 @@
 | 2026-11-28 | etap 6a | jak wyżej (`w:color` i `w:shd` przebiegu w modelu) | wzorce modelu z kolorem; wzorce Markdown w części 6e | — | pisarz: akapity, nagłówki, wyróżnienia, odnośniki; zgodność z `gomdgo` niżej (K6) |
 | 2026-11-29 | etap 6b | jak wyżej (`w:ind` czytane dla etykiety numeracji) | wzorce modelu z wcięciem etykiety; wzorce Markdown w części 6e | — | pisarz: listy z zagnieżdżeniem; zgodność z `gomdgo` niżej (K6) |
 | 2026-11-29 | etap 6c | jak wyżej | jak wyżej | — | pisarz: tabele GFM; zgodność z `gomdgo` niżej (K6) |
+| 2026-11-29 | etap 6d | jak wyżej | jak wyżej | — | pisarz: obrazy, przypisy, zmiany śledzone, komentarze, kontrolki, pola tekstowe, wzory; kod `not-written` usunięty; zgodność z `gomdgo` niżej (K6) |
 
 ## Archiwum: czy `gozipgo` czyta korpus (K8 `gozipgo`)
 
@@ -96,6 +97,10 @@ Testy tego samego modułu (`go -C tools/check test .`) mierzą pisarza niezależ
   komórek z tych samych kawałków z wyróżnieniami, podziałami wiersza i odnośnikami, których adres ma znak `|`.
   `gomdgo` musi odczytać jedną tabelę o tych samych wierszach i kolumnach, z tym samym tekstem każdej komórki
   i z tymi samymi adresami;
+- `TestObjectRoundtrip` (od części 6d) składa losowe dokumenty ze stałym ziarnem z obrazami (tekst alternatywny ze
+  znaków składni, nazwy części z odstępem, nawiasami i znakiem `|`) i przypisami o treści z akapitów i list.
+  `gomdgo` z włączonymi przypisami musi odczytać te same obrazy, tyle odesłań, ile zapisano, i definicje z tym
+  samym tekstem; wynik nie może mieć znalezisk kontroli;
 - `TestWrittenCorpus` czyta każdy dokument z `testdata/` (korpus własny i pobrane zestawy publiczne), zapisuje go
   przez `mdwriter` i sprawdza wynik tak jak plik `.md`.
 
@@ -104,6 +109,7 @@ Testy tego samego modułu (`go -C tools/check test .`) mierzą pisarza niezależ
 | 2026-11-28 | etap 6a | 762 590 akapitów, 0 różnic | 3002 z 3036 plików `.docx` i `.docm` | 0 | `tab-replaced` 38 409, `field-result-used` 26 548, `not-written` 16 864, `formatting-dropped` 3475 (z tego `underline` 953, `superscript` 998, `highlight` 642, `shading` 393, `color` 340, `subscript` 221, `small-caps` 129, `italic` 8), `break-dropped` 557, `symbol-font` 295, `hidden-text-dropped` 88, `link-scheme-blocked` 73, `link-anchor-dropped` 43, `heading-level-limited` 24 |
 | 2026-11-29 | etap 6b | 762 590 akapitów, 0 różnic; `TestListRoundtrip`: 20 000 dokumentów, 105 057 pozycji list, 0 różnic | 3002 z 3036 | 0 | jak wyżej oraz `list-nesting-inferred` 117 (`list-format-simplified`: 0 domyślnie, 271 z opcją `SimplifyListLabels`) |
 | 2026-11-29 | etap 6c | jak wyżej; `TestTableRoundtrip`: 20 000 tabel, 125 540 komórek, 0 różnic | 3002 z 3036 | 0 | `tab-replaced` 38 409, `field-result-used` 26 548, `not-written` 7343, `formatting-dropped` 3475, `table-block-content` 2640, `break-dropped` 555, `table-merged-cells` 331, `symbol-font` 295, `table-nested` 180, `list-nesting-inferred` 114, `hidden-text-dropped` 88, `link-scheme-blocked` 73, `link-anchor-dropped` 43, `heading-level-limited` 17 |
+| 2026-11-29 | etap 6d | jak wyżej; `TestObjectRoundtrip`: 20 000 dokumentów, 50 091 obrazów i przypisów, 0 różnic | 3002 z 3036 | 0 | `tab-replaced` 38 686, `field-result-used` 26 422, `formatting-dropped` 3753, `table-block-content` 2672, `content-control-flattened` 1699, `comment-dropped` 1233, `image-format-unsupported` 910, `tracked-change-resolved` 865, `text-box-flattened` 737, `header-footer-omitted` 685, `break-dropped` 556, `table-merged-cells` 333, `symbol-font` 302, `image-position-dropped` 261, `table-nested` 181, `list-nesting-inferred` 114, `hidden-text-dropped` 88, `link-scheme-blocked` 73, `link-anchor-dropped` 44, `ruby-text-dropped` 19, `heading-level-limited` 17, `image-omitted` 8 |
 
 ## Pakiet: czy warstwa OPC i `Read` czytają korpus (etap 1)
 

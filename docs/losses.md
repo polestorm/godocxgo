@@ -49,14 +49,8 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 | `link-scheme-blocked` | strata | odnośnik ze schematem spoza listy dozwolonych; zostaje sam tekst; szczegół: adres |
 | `link-anchor-dropped` | uproszczenie | odnośnik do zakładki w dokumencie zapisany jako sam tekst, bo Markdown nie ma kotwic; odnośniki w wyniku pola (spis treści, odsyłacz) nie dają wpisu; szczegół: nazwa zakładki |
 | `property-change-dropped` | uwaga | zmiana śledzona formatowania albo układu: zapis właściwości sprzed zmiany nie jest przenoszony, obowiązują właściwości bieżące; szczegół: nazwa elementu (`w:rPrChange`, `w:pPrChange`, `w:tblPrChange` i pokrewne) |
-| `tracked-change-resolved` | uwaga | zmiany śledzone: wstawienia przyjęte, usunięcia pominięte |
-| `comment-dropped` | strata | komentarz recenzenta nie trafił do Markdown (jest w modelu) |
-
-## Pisarz w budowie
-
-| Kod | Waga | Kiedy |
-|---|---|---|
-| `not-written` | strata | element modelu, którego pisarz Markdown jeszcze nie zapisuje (etap 6 w toku: tabele, obrazy, przypisy, komentarze, pola tekstowe, wzory); szczegół: rodzaj. Kod tymczasowy: znika przed zamknięciem etapu 6 |
+| `tracked-change-resolved` | uwaga | akapit ze zmianami śledzonymi zapisany tak, jak brzmi po przyjęciu wszystkich zmian (wstawienia zostają, usunięcia znikają, akapit z usuniętym znakiem końca łączy się z następnym); raz na akapit i raz na tabelę z wierszem objętym zmianą |
+| `comment-dropped` | strata | komentarz recenzenta nie trafił do Markdown (jest w modelu); raz na komentarz, w miejscu jego zakotwiczenia |
 
 ## Listy
 
@@ -80,12 +74,13 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 
 | Kod | Waga | Kiedy |
 |---|---|---|
-| `image-position-dropped` | uproszczenie | obraz zakotwiczony (oblewany tekstem) zapisany w miejscu kotwicy |
-| `image-format-unsupported` | strata | obraz w formacie, którego przeglądarka nie pokaże (EMF, WMF); zasób jest wydawany bez zmiany |
+| `image-position-dropped` | uproszczenie | obraz zakotwiczony (oblewany tekstem) zapisany w miejscu kotwicy w tekście (MD-015) |
+| `image-omitted` | strata | obraz pominięty: tylko połączony z pliku (`linked`; adres nie jest pobierany ani zapisywany jako obraz), bez danych (`no data`) albo bez adresu z `Options.ImageURL` (`no address`); w jego miejscu jest tekst alternatywny |
+| `image-format-unsupported` | strata | obraz w formacie, którego przeglądarka nie pokaże (EMF, WMF, TIFF); jest zapisany z adresem, zasób jest wydawany bez zmiany; szczegół: typ zawartości |
 | `image-missing` | strata | obraz nie wskazuje danych albo wskazuje część, której nie ma w pakiecie; obraz zostaje w modelu bez zasobu; szczegół: nazwa części (pusty, gdy obraz nie wskazuje żadnej) |
 | `drawing-dropped` | strata | rysunek, który nie jest obrazem ani polem tekstowym: kształt bez tekstu, diagram SmartArt, wykres, pismo odręczne, napis WordArt; szczegół: rodzaj (`shape`, `chart`, `diagram`, `ink`) albo nazwa elementu (`v:rect`) |
-| `text-box-flattened` | uproszczenie | pole tekstowe zapisane jako zwykłe akapity w miejscu kotwicy |
+| `text-box-flattened` | uproszczenie | treść pola tekstowego zapisana jako zwykłe bloki po akapicie, w którym pole jest zakotwiczone (MD-017) |
 | `math-dropped` | strata | wzór (Office Math): budowa wzoru nie jest przenoszona, w modelu zostają same znaki (`Math.Text`); szczegół: nazwa elementu |
-| `content-control-flattened` | uproszczenie | kontrolka treści zapisana jako jej zawartość (kontrolka jest w modelu) |
-| `header-footer-omitted` | uwaga | nagłówki i stopki stron nie trafiają do Markdown (są w modelu) |
-| `footnote-inlined` | uproszczenie | przypis zapisany w sposób wybrany opcją, inaczej niż w dokumencie |
+| `content-control-flattened` | uproszczenie | kontrolka treści albo pole formularza starszego typu zapisane jako to, co w nich widać (kontrolka jest w modelu); raz na kontrolkę; szczegół: rodzaj (`text`, `checkbox`, `form checkbox`) |
+| `ruby-text-dropped` | strata | zapis wymowy nad tekstem (`w:ruby`) pominięty, tekst podstawowy zapisany; raz na akapit |
+| `header-footer-omitted` | uwaga | dokument ma nagłówki albo stopki stron z treścią; nie trafiają do Markdown (są w modelu); raz na dokument, bez miejsca |

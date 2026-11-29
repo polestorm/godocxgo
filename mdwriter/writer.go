@@ -22,6 +22,11 @@ type Options struct {
 	// line of text, and reports it as LossTableOmitted, for a caller that takes such tables from the model. By
 	// default the table is written in the grid of a Markdown table and what the grid cannot hold is reported.
 	OmitComplexTables bool
+	// ImageURL gives the address written for a picture stored in the file. Nil means the name of its package
+	// part without the leading "/word/" ("media/image1.png"), so that a caller who saves each of
+	// Document.Resources under that name next to the Markdown file gets working pictures. A function that returns
+	// an empty string leaves the picture out. The address is checked against Schemes like that of a link.
+	ImageURL func(*docx.Image) string
 	// Schemes lists the schemes a link may have, in lower case and without the colon. Nil means http, https,
 	// mailto and tel. A link with another scheme is written as its text alone and reported; an address without
 	// a scheme (a relative one) is always written.
@@ -81,9 +86,34 @@ const (
 	// out (Options.OmitComplexTables); it is in the model. Detail lists the reasons: "block content", "merged
 	// cells", "nested table".
 	LossTableOmitted = "table-omitted"
-	// LossNotWritten: a part of the model that Write does not write yet; Detail is its kind. The code is
-	// temporary and goes away when the writer is complete.
-	LossNotWritten = "not-written"
+	// LossImagePositionDropped: a picture positioned on the page was written at the place of its anchor in the
+	// text.
+	LossImagePositionDropped = "image-position-dropped"
+	// LossImageFormatUnsupported: the picture is in a format browsers do not show (EMF, WMF); it is written
+	// with its address all the same. Detail is the media type.
+	LossImageFormatUnsupported = "image-format-unsupported"
+	// LossImageOmitted: a picture was left out: it is only linked from the file ("linked", never fetched and
+	// never written as an address a reader would fetch), has no data ("no data") or Options.ImageURL gave no
+	// address for it ("no address"). Its alternative text is written in its place.
+	LossImageOmitted = "image-omitted"
+	// LossTextBoxFlattened: the content of a text box was written as ordinary blocks after the paragraph the
+	// box is anchored in.
+	LossTextBoxFlattened = "text-box-flattened"
+	// LossContentControlFlattened: a content control or a form field was written as its content; what kind of
+	// control it is stays in the model. Reported once per control; Detail is the kind ("text", "checkbox",
+	// "form checkbox").
+	LossContentControlFlattened = "content-control-flattened"
+	// LossTrackedChangeResolved: the paragraph had tracked changes; it was written as it reads when all changes
+	// are accepted. Reported once per paragraph and once per table with a deleted row.
+	LossTrackedChangeResolved = "tracked-change-resolved"
+	// LossCommentDropped: a reviewer's comment was left out; it is in the model. Reported once per comment.
+	LossCommentDropped = "comment-dropped"
+	// LossRubyTextDropped: the pronunciation guide written above a text was left out; the text is written.
+	// Reported once per paragraph.
+	LossRubyTextDropped = "ruby-text-dropped"
+	// LossHeaderFooterOmitted: the document has page headers or footers; they are not written (they are in the
+	// model). Reported once per document, without a place.
+	LossHeaderFooterOmitted = "header-footer-omitted"
 )
 
 // lossCodes lists every code the package reports; a test compares it with the catalogue.
@@ -91,8 +121,9 @@ var lossCodes = []string{
 	LossFormattingDropped, LossHeadingNumberDropped, LossHeadingLevelLimited, LossFieldResultUsed, LossTabReplaced,
 	LossBreakDropped, LossHiddenTextDropped, LossSymbolFont, LossLinkSchemeBlocked, LossLinkAnchorDropped,
 	LossListFormatSimplified, LossListNestingInferred, LossTableMergedCells, LossTableBlockContent, LossTableNested,
-	LossTableOmitted,
-	LossNotWritten,
+	LossTableOmitted, LossImagePositionDropped, LossImageFormatUnsupported, LossImageOmitted, LossTextBoxFlattened,
+	LossContentControlFlattened, LossTrackedChangeResolved, LossCommentDropped, LossRubyTextDropped,
+	LossHeaderFooterOmitted,
 }
 
 var defaultSchemes = []string{"http", "https", "mailto", "tel"}
@@ -101,7 +132,8 @@ var defaultSchemes = []string{"http", "https", "mailto", "tel"}
 // the part and the line and column of the paragraph or table it is about; its Path is empty. The losses of
 // reading the file are those returned by docx.Read; Write does not repeat them.
 func Write(doc *docx.Document, opts Options) ([]byte, []docx.Loss) {
-	w := &writer{opts: opts, schemes: map[string]bool{}}
+	w := &writer{shared: &shared{opts: opts, schemes: map[string]bool{}, simplified: map[[2]int]bool{},
+		labels: map[*docx.Note]string{}, controls: map[*docx.ContentControl]bool{}}}
 	schemes := opts.Schemes
 	if schemes == nil {
 		schemes = defaultSchemes
@@ -110,7 +142,11 @@ func Write(doc *docx.Document, opts Options) ([]byte, []docx.Loss) {
 		w.schemes[strings.ToLower(s)] = true
 	}
 	if doc != nil {
+		w.headersAndFooters(doc)
 		w.blocks(doc.Body)
+		for _, def := range w.notes {
+			w.block(def)
+		}
 	}
 	if w.out.Len() > 0 {
 		w.out.WriteByte('\n')
@@ -118,16 +154,27 @@ func Write(doc *docx.Document, opts Options) ([]byte, []docx.Loss) {
 	return w.out.Bytes(), w.losses
 }
 
+// shared to stan jednego zapisu wspólny dla treści dokumentu i treści zapisywanych osobno (przypis, pole tekstowe
+// w komórce).
+type shared struct {
+	opts       Options
+	schemes    map[string]bool
+	losses     []docx.Loss
+	simplified map[[2]int]bool               // numeracja i poziom, dla których zgłoszono już uproszczenie etykiety
+	labels     map[*docx.Note]string         // etykiety przypisów, do których treść już odsyła; pusta dla przypisu bez treści
+	notes      []string                      // definicje przypisów w kolejności pierwszego odesłania
+	controls   map[*docx.ContentControl]bool // kontrolki już zgłoszone
+}
+
 type writer struct {
-	opts    Options
-	schemes map[string]bool
-	out     bytes.Buffer
-	losses  []docx.Loss
-	at      docx.Position // miejsce bieżącego bloku, dla strat
+	*shared
+	out bytes.Buffer
+	at  docx.Position // miejsce bieżącego bloku, dla strat
 
 	lists      []listLevel     // otwarte listy, od zewnętrznej; pusty poza listą
 	afterLabel bool            // ostatnio zapisano akapit z etykietą w tekście
-	simplified map[[2]int]bool // numeracja i poziom, dla których zgłoszono już uproszczenie etykiety
+	boxes      []*docx.TextBox // pola tekstowe akapitu, który jest właśnie zapisywany
+	inNote     bool            // zapisywana jest treść przypisu
 }
 
 func (w *writer) loss(code, detail string) {
@@ -147,13 +194,30 @@ func (w *writer) block(text string) {
 }
 
 func (w *writer) blocks(blocks []docx.Block) {
-	for _, b := range blocks {
+	var carry []docx.Inline // treść akapitu, którego znak końca usunięto zmianą śledzoną
+	var carried *docx.Revision
+	for i, b := range blocks {
 		switch b := b.(type) {
 		case *docx.Paragraph:
+			m := b.Mark
+			if carried != nil {
+				joined := *b
+				joined.Inlines = append(carry[:len(carry):len(carry)], b.Inlines...)
+				joined.Mark = carried // zmiana jest zgłaszana przy akapicie, który powstał z połączenia
+				b, carry, carried = &joined, nil, nil
+			}
+			if m != nil && (m.Kind == docx.Deleted || m.Kind == docx.MovedFrom) && i+1 < len(blocks) {
+				if _, ok := blocks[i+1].(*docx.Paragraph); ok {
+					// Po przyjęciu zmian akapit łączy się z następnym i przyjmuje jego właściwości (MD-018).
+					carry, carried = b.Inlines, m
+					continue
+				}
+			}
 			w.paragraph(b)
 		case *docx.Table:
 			w.table(b)
 		case *docx.ControlBlock:
+			w.control(&b.ContentControl)
 			w.blocks(b.Blocks)
 		}
 	}
@@ -171,6 +235,14 @@ type paraState struct {
 
 func (w *writer) paragraph(p *docx.Paragraph) {
 	line, kind := w.line(p, nil)
+	boxes := w.boxes
+	w.boxes = nil
+	defer func() {
+		// Pole tekstowe to akapity w miejscu kotwicy: zaraz po akapicie, w którym jest zakotwiczone (MD-017).
+		for _, box := range boxes {
+			w.blocks(box.Blocks)
+		}
+	}()
 	if line == "" {
 		return
 	}
@@ -197,6 +269,9 @@ func (w *writer) line(p *docx.Paragraph, cell map[string]bool) (line string, kin
 	w.at = p.Source
 	st := &paraState{heading: p.HeadingLevel > 0 && cell == nil, cell: cell, formatting: map[string]bool{}, once: map[string]bool{},
 		colors: map[string]bool{}, shadings: map[string]bool{}}
+	if p.Mark != nil {
+		w.once(st, LossTrackedChangeResolved, "")
+	}
 	var items []item
 	if !st.heading && cell == nil {
 		kind = itemKind(p.Numbering, w.opts.SimplifyListLabels)

@@ -45,7 +45,7 @@ const (
 // check zwraca znaleziska dla jednego dokumentu Markdown, w kolejności dokumentu.
 func check(src []byte) []finding {
 	var out []finding
-	conv := markdown.New(markdown.Config{})
+	conv := markdown.New(markdown.Config{Enable: markdown.Footnotes}) // przypisy: zapis mdwriter (MD-016)
 	doc := conv.Parse(src)
 	doc.Walk(func(n markdown.Node, entering bool) bool {
 		if !entering {

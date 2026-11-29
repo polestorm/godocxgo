@@ -137,35 +137,66 @@ func (w *writer) flatten(items []item, inlines []docx.Inline, st *paraState, ctx
 		case *docx.Link:
 			items = w.link(items, in, st, ctx)
 		case *docx.Field:
+			inner := ctx
+			inner.field = true
+			if f := in.Form; f != nil {
+				// Pole formularza starszego typu: to, co widać w dokumencie (MD-017).
+				w.loss(LossContentControlFlattened, "form "+string(f.Kind))
+				before := len(items)
+				items = w.flatten(items, in.Result, st, inner)
+				switch {
+				case f.Kind == docx.FormCheckbox && f.Checked:
+					items = append(items, item{kind: char, r: '☒'})
+				case f.Kind == docx.FormCheckbox:
+					items = append(items, item{kind: char, r: '☐'})
+				case f.Kind == docx.FormDropDown && len(items) == before && f.Selected >= 0 && f.Selected < len(f.Items):
+					for _, r := range f.Items[f.Selected] {
+						items = append(items, item{kind: char, r: r})
+					}
+				}
+				continue
+			}
 			if !ctx.field && !in.Continued {
 				kind, _, _ := strings.Cut(in.Instruction, " ")
 				w.loss(LossFieldResultUsed, strings.ToUpper(kind))
 			}
-			inner := ctx
-			inner.field = true
 			items = w.flatten(items, in.Result, st, inner)
 		case *docx.Change:
+			w.once(st, LossTrackedChangeResolved, "")
 			if in.Kind == docx.Inserted || in.Kind == docx.MovedTo {
 				items = w.flatten(items, in.Inlines, st, ctx)
 			}
 		case *docx.ControlInline:
+			w.control(&in.ContentControl)
 			items = w.flatten(items, in.Inlines, st, ctx)
 		case *docx.Ruby:
+			if len(in.Text) > 0 {
+				w.once(st, LossRubyTextDropped, "")
+			}
 			items = w.flatten(items, in.Base, st, ctx)
 		case *docx.Bookmark:
 			// Markdown nie ma kotwic; odnośnik do zakładki zgłasza link().
 		case *docx.CommentMark:
 			if in.Kind == docx.CommentReference {
-				w.loss(LossNotWritten, "comment")
+				w.loss(LossCommentDropped, "")
 			}
 		case *docx.NoteRef:
-			w.loss(LossNotWritten, string(in.Kind))
+			if label := w.note(in); label != "" {
+				items = append(items, item{kind: atom, text: "[^" + label + "]"})
+			}
 		case *docx.Image:
-			w.loss(LossNotWritten, "image")
+			items = w.image(items, in, ctx)
 		case *docx.TextBox:
-			w.loss(LossNotWritten, "text box")
+			w.loss(LossTextBoxFlattened, "")
+			w.boxes = append(w.boxes, in)
 		case *docx.Math:
-			w.loss(LossNotWritten, "equation")
+			// Budowa wzoru nie jest w modelu (czytnik zgłasza math-dropped); zostają jego znaki.
+			for _, r := range in.Text {
+				if r < ' ' || r == 0x7f {
+					r = ' '
+				}
+				items = append(items, item{kind: char, r: r})
+			}
 		}
 	}
 	return items
@@ -435,6 +466,11 @@ func emit(items []item, lineStart, heading bool) string {
 			}
 			esc.write(&b, it.r, next)
 		case atom:
+			// Wykrzyknik tuż przed "[" zrobiłby z odnośnika albo odesłania do przypisu obraz (6.4).
+			if out := b.String(); strings.HasPrefix(it.text, "[") && strings.HasSuffix(out, "!") && !strings.HasSuffix(out, `\!`) {
+				b.Reset()
+				b.WriteString(out[:len(out)-1] + `\!`)
+			}
 			b.WriteString(it.text)
 			esc.other()
 		case brk:

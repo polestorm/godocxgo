@@ -7,5 +7,7 @@
 //
 // The package is being built in stages. Today Write gives paragraphs and headings with bold, italic and
 // struck-through text, links, line breaks, the stored results of fields and bulleted and numbered lists with
-// their nesting, and tables; images, notes and equations are reported as not written yet.
+// their nesting, tables, images (with the address the caller chooses) and footnotes in the [^n] syntax, which
+// the reader of the result must have turned on. Tracked changes are written as accepted; comments and page
+// headers and footers are left out and reported.
 package mdwriter

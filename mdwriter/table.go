@@ -11,14 +11,19 @@ import (
 // każdy wiersz ma tyle komórek, ile kolumn ma siatka tabeli. Komórka scalona ma treść w pierwszej komórce,
 // a pozostałe, które zajmuje, są puste. To, czego siatka nie odda, jest zgłaszane raz na tabelę.
 func (w *writer) table(t *docx.Table) {
-	mark := len(w.losses)
+	mark, notes := len(w.losses), len(w.notes)
 	content := map[string]bool{} // czego nie oddały komórki: "paragraphs", "list", "heading", "line break"
-	merged, nested := false, false
+	merged, nested, revised := false, false, false
+	var controls []*docx.ContentControl
 	var rows [][]string
 	for _, r := range t.Rows {
-		if r.Revision != nil && (r.Revision.Kind == docx.Deleted || r.Revision.Kind == docx.MovedFrom) {
-			continue // wiersz usunięty zmianą śledzoną: zapis po przyjęciu zmian
+		if r.Revision != nil {
+			revised = true
+			if r.Revision.Kind == docx.Deleted || r.Revision.Kind == docx.MovedFrom {
+				continue // wiersz usunięty zmianą śledzoną: zapis po przyjęciu zmian
+			}
 		}
+		controls = append(controls, r.Controls...)
 		row := make([]string, 0, t.Columns)
 		for i := 0; i < r.GridBefore; i++ {
 			row = append(row, "")
@@ -30,6 +35,7 @@ func (w *writer) table(t *docx.Table) {
 			if c.ColSpan > 1 || c.RowSpan > 1 || c.MergedAbove {
 				merged = true
 			}
+			controls = append(controls, c.Controls...)
 			row = append(row, w.cell(c.Blocks, content, &nested))
 			for i := 1; i < c.ColSpan; i++ {
 				row = append(row, "")
@@ -57,8 +63,16 @@ func (w *writer) table(t *docx.Table) {
 	}
 	if w.opts.OmitComplexTables && len(reasons) > 0 {
 		w.losses = w.losses[:mark] // straty treści, której nie zapisano, nie dotyczą wyniku
+		w.forget(notes)
 		w.loss(LossTableOmitted, strings.Join(reasons, ", "))
 		return
+	}
+	if revised {
+		w.loss(LossTrackedChangeResolved, "")
+	}
+	for _, c := range controls {
+		w.control(c)
+		w.at = t.Source
 	}
 	if merged {
 		w.loss(LossTableMergedCells, "")
@@ -104,8 +118,14 @@ func (w *writer) cell(blocks []docx.Block, content map[string]bool, nested *bool
 		for _, b := range blocks {
 			switch b := b.(type) {
 			case *docx.Paragraph:
-				if line, _ := w.line(b, content); line != "" {
+				line, _ := w.line(b, content)
+				boxes := w.boxes
+				w.boxes = nil
+				if line != "" {
 					parts = append(parts, escapePipes(line))
+				}
+				for _, box := range boxes {
+					walk(box.Blocks)
 				}
 			case *docx.Table:
 				*nested = true
@@ -115,6 +135,7 @@ func (w *writer) cell(blocks []docx.Block, content map[string]bool, nested *bool
 					}
 				}
 			case *docx.ControlBlock:
+				w.control(&b.ContentControl)
 				walk(b.Blocks)
 			}
 		}
