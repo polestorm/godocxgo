@@ -584,6 +584,39 @@ func TestObjects(t *testing.T) {
 	})
 }
 
+// TestMath: wzór z budową jest zapisany w LaTeX-u: w wierszu między dolarami, wystawiony między podwójnymi,
+// a wzór wystawiony będący całym akapitem jako blok kodu math. Dolar w tekście ma ukośnik.
+// REQ: MD-021 MD-005
+func TestMath(t *testing.T) {
+	text := func(s string) docx.MathNode { return docx.MathNode{Kind: docx.MathText, Text: s} }
+	frac := docx.MathNode{Kind: docx.MathFraction, Args: [][]docx.MathNode{{text("a")}, {text("b")}}}
+	inline := &docx.Math{Text: "ab", Nodes: []docx.MathNode{frac}}
+	display := &docx.Math{Text: "ab", Display: true, Nodes: []docx.MathNode{frac}}
+	lines := &docx.Math{Text: "x=1y=2", Display: true, Nodes: []docx.MathNode{{Kind: docx.MathArray,
+		Rows: [][][]docx.MathNode{{{text("x&=1")}}, {{text("y&=2")}}}}}}
+	norm := &docx.Math{Text: "a<b", Nodes: []docx.MathNode{{Kind: docx.MathDelimiters, Begin: "|", End: "|", Args: [][]docx.MathNode{{text("a<b$")}}}}}
+	partial := &docx.Math{Text: "a", Nodes: []docx.MathNode{{Kind: docx.MathBorderBox, Options: []string{"hideTop"}, Args: [][]docx.MathNode{{text("a")}}}}}
+	run(t, Options{}, []sample{
+		{"w wierszu", one(para(txt("Iloraz "), inline, txt(" i koniec."))), "Iloraz $\\frac{a}{b}$ i koniec.\n", ""},
+		{"cyfra za wzorem", one(para(inline, txt("5 i "), inline, txt("a"))), "$\\frac{a}{b}$&#53; i $\\frac{a}{b}$a\n", ""},
+		{"wyróżnienie obok", one(para(txt("x", "b"), inline, txt("y", "b"))), "**x**$\\frac{a}{b}$**y**\n", ""},
+		{"wystawiony sam w akapicie", one(para(display, &docx.Bookmark{Name: "z"})), "```math\n\\frac{a}{b}\n```\n", ""},
+		{"wystawiony z wierszami", []docx.Block{para(txt("przed")), para(lines), para(txt("po"))},
+			"przed\n\n```math\n\\begin{aligned} x&=1 \\\\\ny&=2 \\end{aligned}\n```\n\npo\n", ""},
+		{"wystawiony w tekście", one(para(txt("Stąd "), display, txt("."))), "Stąd $$\\frac{a}{b}$$.\n", ""},
+		{"wystawiony w nagłówku i w liście", []docx.Block{heading(1, display), dec("a", 1, 1), dec("", 1, 2)}, "# $$\\frac{a}{b}$$\n\n1. a\n", ""},
+		{"w pozycji listy", one(numbered(para(display), "decimal", "1.")), "1. $$\\frac{a}{b}$$\n", ""},
+		{"w komórce tabeli", one(tbl(&docx.Row{Cells: []*docx.Cell{tc(para(norm)), tc(para(display))}})),
+			"| $\\left\\vert a< b\\$\\right\\vert$ | $$\\frac{a}{b}$$ |\n| --- | --- |\n", ""},
+		{"wzory obok siebie", one(para(inline, inline, display, inline, display, display, txt("."))),
+			"$\\frac{a}{b} \\frac{a}{b}$ $$\\frac{a}{b}$$ $\\frac{a}{b}$ $$\\frac{a}{b}$$ $$\\frac{a}{b}$$.\n", ""},
+		{"uproszczenie", one(para(partial)), "$\\boxed{a}$\n", "math-simplified borderBox hideTop"},
+		{"bez budowy", one(para(txt("E "), &docx.Math{Text: "x_1=a*b"})), "E x\\_1=a\\*b\n", ""},
+		{"pusty", one(para(txt("a"), &docx.Math{Nodes: []docx.MathNode{}}, txt("b"))), "ab\n", ""},
+		{"dolar w tekście", one(para(txt("od $5 do 10$ zł"))), "od \\$5 do 10\\$ zł\n", ""},
+	})
+}
+
 // TestDropCap: inicjał jest początkiem następnego akapitu.
 // REQ: MD-019
 func TestDropCap(t *testing.T) {

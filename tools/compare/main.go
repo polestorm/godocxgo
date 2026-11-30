@@ -105,6 +105,8 @@ type row struct {
 	theirs             []block
 	matched, plain     result
 	oursErr, theirsErr error
+	// Wzory: ile zapisał każdy program i ile ma identyczny zapis LaTeX (bez białych znaków).
+	oursFormulas, theirsFormulas, sameFormulas int
 }
 
 func measure(template, path string) row {
@@ -117,8 +119,12 @@ func measure(template, path string) row {
 	if err != nil {
 		return row{skipped: "pandoc", theirsErr: err}
 	}
+	md, theirsTeX := formulas(md)
+	ours, oursTeX := formulas(ours)
+	plain, _ = formulas(plain)
 	theirs := blocks(md)
-	return row{theirs: theirs, matched: compare(blocks(ours), theirs), plain: compare(blocks(plain), theirs)}
+	return row{theirs: theirs, matched: compare(blocks(ours), theirs), plain: compare(blocks(plain), theirs),
+		oursFormulas: len(oursTeX), theirsFormulas: len(theirsTeX), sameFormulas: sameFormulas(oursTeX, theirsTeX)}
 }
 
 func main() {
@@ -192,6 +198,7 @@ func main() {
 	var total, totalPlain result
 	why := map[string]int{}
 	compared, byUs, byPandoc := 0, 0, 0
+	oursFormulas, theirsFormulas, same := 0, 0, 0
 	for i, p := range docs {
 		r := rows[i]
 		switch r.skipped {
@@ -205,6 +212,7 @@ func main() {
 			continue
 		}
 		compared++
+		oursFormulas, theirsFormulas, same = oursFormulas+r.oursFormulas, theirsFormulas+r.theirsFormulas, same+r.sameFormulas
 		total.add(r.matched)
 		causes(r.matched.differences, why)
 		totalPlain.add(r.plain)
@@ -223,6 +231,8 @@ func main() {
 	fmt.Fprintf(&b, "# razem, opcje domyślne: ten sam tekst %d z %d (%.4f); ta sama struktura %d z %d (%.4f)\n",
 		totalPlain.sameText, totalPlain.textOf, totalPlain.textShare(),
 		totalPlain.sameStructure+totalPlain.sameTables, totalPlain.structureOf, totalPlain.structureShare())
+	fmt.Fprintf(&b, "# wzory (w tekście bloku każdy wzór to znak %s; opcje zgodne z pandoc): godocxgo %d, pandoc %d, z identycznym zapisem LaTeX bez białych znaków %d\n",
+		formulaMark, oursFormulas, theirsFormulas, same)
 	b.WriteString("# różnice tekstu według przyczyn (opcje zgodne z pandoc; podział przybliżony):")
 	for _, c := range causeOrder {
 		fmt.Fprintf(&b, " %s %d;", c, why[c])

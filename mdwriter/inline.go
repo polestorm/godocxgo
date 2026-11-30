@@ -197,16 +197,47 @@ func (w *writer) flatten(items []item, inlines []docx.Inline, st *paraState, ctx
 			w.loss(LossTextBoxFlattened, "")
 			w.boxes = append(w.boxes, in)
 		case *docx.Math:
-			// Budowa wzoru nie jest w modelu (czytnik zgłasza math-dropped); zostają jego znaki.
-			for _, r := range in.Text {
-				if r < ' ' || r == 0x7f {
-					r = ' '
+			if in.Nodes == nil {
+				// Budowy wzoru nie ma w modelu (czytnik zgłosił math-dropped); zostają jego znaki.
+				for _, r := range in.Text {
+					if r < ' ' || r == 0x7f {
+						r = ' '
+					}
+					items = append(items, item{kind: char, r: r})
 				}
-				items = append(items, item{kind: char, r: r})
+				continue
+			}
+			tex, notes := in.LaTeX()
+			for _, note := range notes {
+				w.loss(LossMathSimplified, note)
+			}
+			// Dwa wzory tuż obok siebie zlałyby dolary w jedną serię ("$a$$b$" to dla czytnika wzór wystawiony):
+			// wzory w wierszu łączymy w jeden, a przy wzorze wystawionym wstawiamy odstęp (MD-021).
+			last := len(items) - 1
+			after := last >= 0 && items[last].kind == atom && strings.HasPrefix(items[last].text, "$")
+			switch {
+			case tex == "":
+			case after && !in.Display && formula(items[last].text):
+				items[last].text = items[last].text[:len(items[last].text)-1] + " " + tex + "$"
+			case in.Display:
+				if after {
+					items = append(items, item{kind: char, r: ' '})
+				}
+				items = append(items, item{kind: atom, text: "$$" + tex + "$$"})
+			default:
+				if after {
+					items = append(items, item{kind: char, r: ' '})
+				}
+				items = append(items, item{kind: atom, text: "$" + tex + "$"})
 			}
 		}
 	}
 	return items
+}
+
+// formula: gotowy fragment jest wzorem w wierszu ($…$), nie wzorem wystawionym.
+func formula(text string) bool {
+	return len(text) > 2 && text[0] == '$' && text[1] != '$' && text[len(text)-1] == '$'
 }
 
 // link dopisuje odnośnik jako jedną pozycję albo, gdy Markdown go nie odda, sam jego tekst.
@@ -424,6 +455,7 @@ func emit(items []item, lineStart, heading bool) string {
 	}
 	var stack []open
 	esc := escaper{lineStart: lineStart, heading: heading, digits: -1}
+	afterMath := false
 	closeTo := func(n int) {
 		for len(stack) > n {
 			b.WriteString(stack[len(stack)-1].delim)
@@ -471,6 +503,12 @@ func emit(items []item, lineStart, heading bool) string {
 			if i+1 < len(items) && items[i+1].kind == char {
 				next = items[i+1].r
 			}
+			if afterMath {
+				afterMath = false
+				b.WriteString("&#" + strconv.Itoa(int(it.r)) + ";")
+				esc.other()
+				break
+			}
 			esc.write(&b, it.r, next)
 		case atom:
 			// Wykrzyknik tuż przed "[" zrobiłby z odnośnika albo odesłania do przypisu obraz (6.4).
@@ -480,6 +518,11 @@ func emit(items []item, lineStart, heading bool) string {
 			}
 			b.WriteString(it.text)
 			esc.other()
+			// Cyfra tuż za wzorem w wierszu odebrałaby dolarowi rolę zamknięcia (MD-021): zapisujemy ją
+			// odwołaniem znakowym.
+			if formula(it.text) && i+1 < len(items) && items[i+1].kind == char && items[i+1].r >= '0' && items[i+1].r <= '9' {
+				afterMath = true
+			}
 		case brk:
 			b.WriteString("\\\n")
 			// Wiersz po podziale zaczyna się jak akapit, także w tekście odnośnika: budowa bloków ma pierwszeństwo.

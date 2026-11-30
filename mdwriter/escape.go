@@ -2,7 +2,7 @@ package mdwriter
 
 import "strings"
 
-// escaper poprzedza ukośnikiem znaki, które Markdown czytałby jako składnię. Zawsze: \ ` * _ [ ] < ~ | oraz &,
+// escaper poprzedza ukośnikiem znaki, które Markdown czytałby jako składnię. Zawsze: \ ` * _ [ ] < ~ | $ (dolar otwierałby wzór) oraz &,
 // gdy zaczyna odwołanie znakowe. Na początku wiersza akapitu także znaki otwierające blok: # > - + = oraz kropkę
 // albo nawias po liczbie (lista numerowana). W nagłówku każdy #, bo końcowe # zamykają nagłówek.
 type escaper struct {
@@ -23,7 +23,7 @@ func (e *escaper) write(b *strings.Builder, r, next rune) {
 	}
 	escape := false
 	switch r {
-	case '\\', '`', '*', '_', '[', ']', '<', '~', '|':
+	case '\\', '`', '*', '_', '[', ']', '<', '~', '|', '$':
 		escape = true
 	case '&':
 		escape = entityStart(next)

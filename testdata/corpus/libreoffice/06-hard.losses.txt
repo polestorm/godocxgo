@@ -1,5 +1,4 @@
 drawing-dropped	/word/document.xml	/w:document[1]/w:body[1]/w:p[1]/w:r[1]/w:drawing[1]/wp:inline[1]/a:graphic[1]/a:graphicData[1]/dgm:relIds[1]	2:1388	diagram
-math-dropped	/word/document.xml	/w:document[1]/w:body[1]/w:p[6]/m:oMathPara[1]	2:7879	m:oMathPara
 drawing-dropped	/word/document.xml	/w:document[1]/w:body[1]/w:p[27]/w:r[1]/mc:AlternateContent[1]/mc:Choice[1]/w:drawing[1]/wp:inline[1]/a:graphic[1]/a:graphicData[1]/wps:wsp[1]	2:20084	shape
 drawing-dropped	/word/header2.xml	/w:hdr[1]/w:p[1]/w:r[1]/w:pict[1]/v:shape[1]	2:1777	v:shape
 drawing-dropped	/word/header3.xml	/w:hdr[1]/w:p[1]/w:r[1]/w:pict[1]/v:shape[1]	2:1003	v:shape

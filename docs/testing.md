@@ -39,6 +39,7 @@
 | 2026-11-29 | etap 6e | jak wyżej (`w:framePr` z inicjałem w modelu) | 23 dokumenty: model, raport strat czytania, Markdown i raport strat zapisu zgodne ze wzorcami | zestawy publiczne: tekst 0,9867, struktura 0,9925; korpus własny: 0,9599 i 0,9307 (pandoc 3.14, metoda niżej) | wzorce Markdown (K2), porównanie z pandoc (K3: próg struktury spełniony, tekstu jeszcze nie), stałość HTML (K8) |
 | 2026-11-29 | część 6f | jak wyżej (`w:rFonts` czytane dla krojów symbolicznych, PAR-023) | 23 dokumenty zgodne ze wzorcami (punktory i znak Wingdings jako znaki Unicode) | zestawy publiczne: tekst 0,9884, struktura 0,9925; korpus własny: 0,9599 i 0,9307 | znaki krojów Symbol, Wingdings, Wingdings 2 i 3, Webdings jako znaki Unicode (pytanie 19) |
 | 2026-11-29 | część 6g | jak wyżej | 23 dokumenty zgodne ze wzorcami (wzorce modelu z wcięciem akapitu `left=`; Markdown bez zmian) | zestawy publiczne: tekst 0,9884, struktura 0,9927; korpus własny: 0,9599 i 0,9307 | akapit bez numeru jako dalszy ciąg pozycji listy (pytanie 14, PAR-024, MD-020) |
+| 2026-11-30 | część 6h | jak wyżej (trzy wiersze Office Math w inwentarzu z werdyktem „obsłużone”; 106 elementów schematu Office Math z rolą: `TestMathElements`) | 23 dokumenty zgodne ze wzorcami (wzorce modelu i Markdown ze wzorami w LaTeX-u, bez `math-dropped`) | zestawy publiczne: tekst 0,9907, struktura 0,9927; korpus własny: 0,9599 i 0,9307 | wzory: drzewo Office Math w modelu i zapis LaTeX (pytanie 12, OBJ-018, OBJ-022, OBJ-023, MD-021); próg K3 dla tekstu spełniony |
 
 ## Archiwum: czy `gozipgo` czyta korpus (K8 `gozipgo`)
 
@@ -77,6 +78,15 @@ wchodzą do tekstu, a odnośnik wewnętrzny, który został w tekście jako znak
 tekst. Tabele, które pandoc zapisuje jako HTML, mają kształt liczony z `<tr>` i `<td>`/`<th>`; pusty pierwszy
 wiersz tabeli (nagłówek tabeli bez nagłówka w zapisie pandoc) nie liczy się jako wiersz.
 
+Wzory (od części 6h): przed rozkładem na bloki każdy wzór w obu wynikach jest zastępowany znakiem `⟦wzór⟧`
+(`tools/compare/formulas.go`), więc tekst bloku jest ten sam, gdy oba programy mają wzór w tym samym miejscu;
+zapisu LaTeX nie porównujemy w tekście bloku znak po znaku, bo ten sam wzór ma wiele poprawnych zapisów. Wzór to
+`$…$`, `$$…$$`, ``$`…`$`` i blok kodu `math`, z regułami dolara z dokumentacji pandoc i GitHuba (tymi samymi co
+w `gomdgo`, ADR 0019); pandoc 3.14 w formacie `gfm` pisze wzór w wierszu jako ``$`…`$``, wystawiony jako blok
+`math`, a wzór w tabeli zapisanej jako HTML jako MathML (takiego wzoru narzędzie nie liczy). Osobny wiersz
+podsumowania podaje liczbę wzorów po obu stronach i liczbę wzorów o identycznym zapisie LaTeX po usunięciu białych
+znaków. Po wydaniu `gomdgo` v0.2.0 rozpoznanie wzorów przejmie jego parser (`Config.Math`).
+
 - **udział tekstu**: bloki tekstu dopasowane najdłuższym wspólnym podciągiem (kolejność dokumentu, tekst identyczny),
   podzielone przez większą z dwóch liczb bloków dokumentu; w sumie zestawu licznik i mianownik to sumy z dokumentów;
   próg K3: 0,99. Dokument, dla którego tablica dopasowania przekracza 64 mln pól, jest dzielony w blokach o tekście
@@ -98,6 +108,8 @@ Przebieg na zestawach publicznych trwa ok. 40 s (Mac, Apple Silicon, sześć dok
 | 2026-11-29 | część 6f | zestawy publiczne | 2979 z 3013 (34 odrzuca `godocxgo`) | 184 914 z 187 082 (0,9884) | 192 640 z 194 099 (0,9925) |
 | 2026-11-29 | część 6g | korpus własny | 23 z 23 | 407 z 424 (0,9599) | 403 z 433 (0,9307) |
 | 2026-11-29 | część 6g | zestawy publiczne | 2979 z 3013 (34 odrzuca `godocxgo`) | 184 914 z 187 082 (0,9884) | 192 680 z 194 099 (0,9927) |
+| 2026-11-30 | część 6h | korpus własny | 23 z 23 | 407 z 424 (0,9599) | 403 z 433 (0,9307) |
+| 2026-11-30 | część 6h | zestawy publiczne; wzór w tekście bloku to jeden znak (metoda niżej); wzory: `godocxgo` 992, pandoc 526 (pozostałe pisze jako MathML w tabelach HTML), 301 z identycznym zapisem LaTeX | 2979 z 3013 (34 odrzuca `godocxgo`) | 185 335 z 187 082 (0,9907) | 193 098 z 194 520 (0,9927) |
 
 ## Wzorce Markdown korpusu (K2) i powtarzalność (K8)
 
@@ -145,6 +157,7 @@ Testy tego samego modułu (`go -C tools/check test .`) mierzą pisarza niezależ
 | 2026-11-29 | etap 6d | jak wyżej; `TestObjectRoundtrip`: 20 000 dokumentów, 50 091 obrazów i przypisów, 0 różnic | 3002 z 3036 | 0 | `tab-replaced` 38 686, `field-result-used` 26 422, `formatting-dropped` 3753, `table-block-content` 2672, `content-control-flattened` 1699, `comment-dropped` 1233, `image-format-unsupported` 910, `tracked-change-resolved` 865, `text-box-flattened` 737, `header-footer-omitted` 685, `break-dropped` 556, `table-merged-cells` 333, `symbol-font` 302, `image-position-dropped` 261, `table-nested` 181, `list-nesting-inferred` 114, `hidden-text-dropped` 88, `link-scheme-blocked` 73, `link-anchor-dropped` 44, `ruby-text-dropped` 19, `heading-level-limited` 17, `image-omitted` 8 |
 | 2026-11-29 | część 6f | jak wyżej | 3002 z 3036 | 0 | jak wyżej poza `symbol-font`: 54 zamiast 302, choć kod obejmuje teraz także znaki prywatne w tekście (zostają kroje spoza PAR-023 i znaki prywatne bez kroju symbolicznego) |
 | 2026-11-29 | część 6g | jak wyżej; `TestListContinuationRoundtrip`: 20 000 dokumentów, 36 405 akapitów w pozycjach list, 0 różnic | 3002 z 3036 | 0 | jak wyżej; nowe `list-continuation-inferred` 417, `list-nesting-inferred` 122 zamiast 114 (lista zostaje otwarta po akapicie w pozycji) |
+| 2026-11-30 | część 6h | jak wyżej; wzory przez `gomathgo` w trybie ścisłym (commit `35ed19a`): korpus własny 5 z 5, zestawy publiczne 1008 z 1008 wzorów z budową (z 1015; 7 bez budowy ma `math-dropped`), 20 000 wzorów losowych i każdy znak z zakresów testu bez odrzuceń (`TestMathCorpus`, `TestMathRandom`, `TestMathCharacters`) | 3002 z 3036 | 0 | jak wyżej; nowe `math-simplified` 12; dolar w tekście z ukośnikiem. Wynik czyta `gomdgo` v0.1.1, dla którego wzór jest zwykłym tekstem: odczyt wzorów przez `Config.Math` czeka na `gomdgo` v0.2.0 |
 
 ## Pakiet: czy warstwa OPC i `Read` czytają korpus (etap 1)
 

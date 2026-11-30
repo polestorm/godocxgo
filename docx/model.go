@@ -387,12 +387,13 @@ type TextBox struct {
 	Blocks   []Block
 }
 
-// Math stands for an equation. Its structure (fractions, roots, indices) is not carried over and is reported as
-// a loss; Text holds the characters of the equation in the order of the file.
+// Math is an equation. Nodes holds its structure; Text holds its characters in the order of the file. When the
+// equation contains an element the reader does not know, Nodes is nil and the equation is reported as a loss.
 type Math struct {
 	Text string
 	// Display: the equation is set on a line of its own.
 	Display bool
+	Nodes   []MathNode
 }
 
 func (*Image) inline()   {}

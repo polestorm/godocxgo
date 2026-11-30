@@ -37,7 +37,7 @@ p style=Normal name="Normal" align=left @2:7526
 p style=Heading1 name="heading 1" heading=1 align=left @2:7676
   text "Równanie" [color=0F4761]
 p style=Heading1 name="heading 1" heading=1 align=left @2:7790
-  math "x=-b±b2-4ac2a" display
+  math "x=-b±b2-4ac2a" latex "x\\text{=}\\frac{\\text{-}b\\pm\\sqrt{b^{2}\\text{-}4ac}}{2a}" display
   textbox name="Pole tekstowe 1" floating
     p style=FrameContents name="Frame Contents" align=left @2:10862
       text "Tekst w polu tekstowym, poza głównym tokiem dokumentu."

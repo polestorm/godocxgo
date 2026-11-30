@@ -53,24 +53,26 @@
     które model pomija jako wygląd (PAR-021). Pisarz Markdown nie odróżni wtedy listy podrzędnej od nowej listy.
     Rekomendacja: w etapie 6 dodać do `Numbering` wcięcie etykiety (z poziomu definicji, stylu i akapitu) i wyznaczać
     zagnieżdżenie w Markdown z poziomu, a gdy poziomy są równe, z wcięcia; sprawdzić na porównaniu z pandoc (K3).
-12. **Wzory: Office Math → zapis wzorów w Markdown.** Część 5e zgłasza wzór jako `math-dropped` i zostawia w modelu
-    same znaki (`Math.Text`), a w tekście akapitu znak U+FFFC (decyzja właściciela z 2026-11-28). Kierunek wskazany
-    przez właściciela: wzór ma docelowo przejść do Markdown, więc potrzebne są dwie rzeczy naraz: (a) `gomdgo`
-    rozumie zapis wzorów (dziś celowo go nie ma: wiersz „Math” w jego README) i `gopdfgo` umie je złożyć,
-    (b) `godocxgo` dostaje osobną funkcję albo pakiet, który zamienia drzewo Office Math (ułamki, indeksy,
-    pierwiastki, macierze, ograniczniki, n-arne) na ten zapis; czego nie umie zamienić wiernie, zgłasza jak dziś.
-    Do rozstrzygnięcia: jaki zapis (podzbiór LaTeX w `$…$` i `$$…$$`, jak pandoc i GitHub, czy coś własnego),
-    czy model niesie drzewo wzoru (`Math` z węzłami), czy tylko gotowy zapis, oraz kto składa wzór do PDF.
-    Rekomendacja: podzbiór LaTeX, bo jest zapisem zastanym (porównanie z pandoc w K3 staje się możliwe także dla
-    wzorów); model niesie drzewo, a zamiana na LaTeX jest w pisarzu Markdown, żeby pisarz HTML (pytanie 10) mógł
-    z tego samego drzewa wydać MathML; kolejność: najpierw decyzja i składnia w `gomdgo`, potem konwersja tutaj,
-    jako osobny etap po etapie 6 z własnymi wymaganiami i pomiarem pokrycia na 1020 wzorach korpusu. Ryzyko:
-    konwersja nie będzie pełna; miarą jest odsetek wzorów korpusu zamienionych bez zgłoszenia.
-    Stan 2026-11-29: zapis wzorów (podzbiór LaTeX → MathML Core) powstaje w osobnym module rodziny `../gomathgo`
-    (jeszcze niewydany), więc część (a) ma wykonawcę, a wybór zapisu jest przesądzony: podzbiór LaTeX, który
-    `gomathgo` przyjmuje (lista poleceń w jego `requirements/commands.md`). Po stronie `godocxgo` zostaje część
-    (b): drzewo Office Math w modelu i zamiana na ten zapis, z pomiarem, ile z 1020 wzorów zestawów publicznych
-    `gomathgo` przyjmuje bez błędu (zależność od `gomathgo` tylko w module narzędzi, jak od `gomdgo`).
+12. ~~**Wzory: Office Math → zapis wzorów w Markdown.**~~ Rozstrzygnięte 2026-11-30 (decyzje właściciela), zrobione
+    w części 6h. Zapis: podzbiór LaTeX-a z zamkniętej listy `../gomathgo` (LaTeX → MathML Core). Składnia w Markdown
+    należy do `gomdgo` (jego ADR 0019, `Config.Math`): `$…$` w wierszu, `$$…$$` i blok kodu `math` dla wzoru
+    wystawionego, z regułami dolara jak w pandoc i na GitHubie; u odbiorców wzory są domyślnie włączone. Dlatego
+    pisarz zapisuje wzory domyślnie (MD-021), a każdy dolar w zwykłym tekście poprzedza ukośnikiem (MD-005). Zapisu
+    bez ukośnika przy dolarze (``$`…`$``, czytany przez GitHub i GitLab) na razie nie używamy, bo `gomdgo` go nie
+    czyta, a `\$` jest zwykłą ucieczką CommonMark. Pomiar z 2026-11-30 pokazał jednak, że pandoc 3.14 w formacie
+    `gfm` pisze wzór w wierszu właśnie jako ``$`…`$``, a wystawiony zawsze jako blok kodu `math` (także w pozycji
+    listy i w środku akapitu). Właściciel potwierdził 2026-11-30, już z tym pomiarem: zostajemy przy `$…$`, bo
+    czyta go `gomdgo` i niemal każde narzędzie ze wzorami, a ``$`…`$`` czytają głównie GitHub, GitLab i pandoc
+    w formacie `gfm`; wzór wystawiony w środku akapitu zostaje w akapicie jako `$$…$$`. Zapis z grawisem może
+    wrócić jako opcja pisarza, gdy `gomdgo` zacznie go czytać (zmiana w jednym miejscu pisarza). Model niesie drzewo wzoru (`Math.Nodes`, OBJ-022), zamiana
+    na LaTeX to `Math.LaTeX` w pakiecie `docx` (OBJ-023), żeby korzystał z niej także odbiorca modelu; pisarz HTML
+    (pytanie 10) może z tego samego drzewa wydać MathML. Wzór z elementem, którego czytnik nie zna, zostaje znakami
+    ze stratą `math-dropped`; zapis przybliżony zgłasza `math-simplified`. Zależność od `gomathgo` jest tylko
+    w `tools/check` (przypięta do commita do czasu pierwszego wydania): każdy wzór korpusu i zestawów publicznych
+    oraz 20 000 wzorów losowych przechodzi przez `gomathgo` w trybie ścisłym. Zostaje do zrobienia po wydaniu
+    `gomdgo` v0.2.0: `tools/check` czyta wynik z `Config.Math` (dziś czyta go `gomdgo` v0.1.1, dla którego wzór
+    jest zwykłym tekstem), a `tools/compare` bierze wzory z drzewa `gomdgo` zamiast z własnego rozpoznania
+    dolarów. Kto składa wzór do PDF, rozstrzyga `gopdfgo` i `gomathgo` (etap SVG), nie ten projekt.
 13. ~~**Etykiety list, których Markdown nie pokaże.**~~ Rozstrzygnięte 2026-11-29 (decyzja właściciela): tak jak
     przy numerach nagłówków (pytanie 4) wierność treści jest ważniejsza niż zwięzły zapis w składni Markdown.
     Zasada dla całego pisarza: składnię Markdown stosujemy tam, gdzie oddaje dokument bez zmiany treści; to, do

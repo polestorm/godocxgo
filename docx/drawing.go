@@ -26,8 +26,9 @@ const (
 	// LossDrawingDropped: a drawing that is neither a picture nor a text box (a shape, a chart, a diagram, ink) is
 	// not carried over. Detail is the kind of drawing or the name of its element.
 	LossDrawingDropped = "drawing-dropped"
-	// LossMathDropped: the structure of an equation is not carried over; inside a paragraph the model keeps its
-	// characters as Math. Detail is the name of the element.
+	// LossMathDropped: an equation holds an element the reader does not know, so its structure is not carried
+	// over; inside a paragraph the model keeps its characters as Math. Detail is the name of the equation
+	// element and of the unknown element.
 	LossMathDropped = "math-dropped"
 )
 
@@ -351,27 +352,4 @@ func (p *parser) vmlShape(t xmlreader.Token, object bool) error {
 		p.loss(LossDrawingDropped, line, column, name)
 	}
 	return err
-}
-
-// math czyta wzór (m:oMath, m:oMathPara): budowa wzoru nie jest przenoszona i jest zgłaszana; zwraca same znaki
-// wzoru w kolejności zapisu.
-func (p *parser) math(t xmlreader.Token) (*Math, error) {
-	p.loss(LossMathDropped, t.Line, t.Column, qname(t.Name))
-	m := &Math{Display: t.Name.Local == "oMathPara"}
-	var b strings.Builder
-	var walk func(t xmlreader.Token) error
-	walk = func(t xmlreader.Token) error {
-		if isMath(t.Name) && t.Name.Local == "t" {
-			s, err := p.text()
-			b.WriteString(s)
-			return err
-		}
-		return p.each(walk)
-	}
-	quiet := p.quiet
-	p.quiet = true
-	err := p.each(walk)
-	p.quiet = quiet
-	m.Text = b.String()
-	return m, err
 }

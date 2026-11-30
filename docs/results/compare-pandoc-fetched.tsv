@@ -155,7 +155,7 @@ apache-tika/testMailMerge.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 apache-tika/testSubdocument.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 apache-tika/testWORD.docx	3	11	0	1	14	14	14	1	0	1.0000	0.9333	1.0000	0.9333
 apache-tika/testWORD_1img.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
-apache-tika/testWORD_2006ml.docx	4	41	2	4	49	46	45	3	1	0.9388	0.9200	0.9388	0.9200
+apache-tika/testWORD_2006ml.docx	4	41	2	4	49	47	46	3	1	0.9592	0.9216	0.9592	0.9216
 apache-tika/testWORD_3imgs.docx	0	4	0	0	4	4	4	0	0	1.0000	1.0000	1.0000	1.0000
 apache-tika/testWORD_EMFAndAttachments.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 apache-tika/testWORD_boldHyperlink.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
@@ -180,7 +180,7 @@ apache-tika/testWORD_multi_authors.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1
 apache-tika/testWORD_no_format.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 apache-tika/testWORD_null_style.docx	0	6	0	0	6	6	6	0	0	1.0000	1.0000	1.0000	1.0000
 apache-tika/testWORD_numbered_list.docx	0	10	41	1	51	51	43	1	1	1.0000	0.8462	0.4118	0.8182
-apache-tika/testWORD_omml.docx	0	4	0	0	5	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+apache-tika/testWORD_omml.docx	0	4	0	0	5	4	4	0	0	0.8000	1.0000	0.8000	1.0000
 apache-tika/testWORD_override_list_numbering.docx	0	5	44	0	49	47	44	0	0	0.9592	0.9362	0.1224	0.8333
 apache-tika/testWORD_phonetic.docx	0	0	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
 apache-tika/testWORD_protected_passtika.docx	nie porównano: godocxgo nie przyjmuje dokumentu
@@ -199,8 +199,8 @@ apache-tika/test_recursive_embedded.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	
 apache-tika/test_recursive_embedded_npe.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 ecma-376-1/Office Open XML Part 1 - Fundamentals.docx	153	1920	337	93	2410	2408	2404	93	88	0.9992	0.9964	0.9365	0.9962
 ecma-376-1/Office Open XML Part 2 - Open Packaging Conventions.docx	144	871	155	63	1170	1169	1157	63	48	0.9991	0.9781	0.8641	0.9851
-ecma-376-1/Office Open XML Part 3 - Primer.docx	722	3914	1172	53	5842	5801	5794	53	48	0.9930	0.9980	0.8697	0.9977
-ecma-376-1/Office Open XML Part 4 - Markup Language Reference.docx	3750	48061	1570	6800	53435	53168	53137	6806	6685	0.9950	0.9975	0.9247	0.9973
+ecma-376-1/Office Open XML Part 3 - Primer.docx	722	3914	1172	53	5842	5808	5801	53	48	0.9942	0.9980	0.8709	0.9977
+ecma-376-1/Office Open XML Part 4 - Markup Language Reference.docx	3750	48064	1567	6800	53435	53278	53247	6806	6682	0.9971	0.9974	0.9267	0.9973
 ecma-376-1/Office Open XML Part 5 - Markup Compatibility and Extensibility.docx	34	525	35	3	594	594	592	3	3	1.0000	0.9966	0.9444	0.9965
 fedramp/sap-template.docx	38	112	55	40	206	197	197	40	39	0.9563	0.9958	0.7864	0.9950
 fedramp/ssp-appendix-a-high.docx	428	1729	31	824	2188	2186	2182	824	823	0.9991	0.9983	0.9959	0.9997
@@ -215,8 +215,8 @@ libreoffice/ooxmlexport/128197_compat14.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0
 libreoffice/ooxmlexport/128197_compat15.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/1_page.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/2-id.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
-libreoffice/ooxmlexport/2120112713.docx	0	0	1	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/2120112713_OpenBrace.docx	0	0	1	0	0	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+libreoffice/ooxmlexport/2120112713.docx	0	0	1	0	1	1	1	0	0	1.0000	1.0000	0.0000	1.0000
+libreoffice/ooxmlexport/2120112713_OpenBrace.docx	0	0	1	0	1	1	1	0	0	1.0000	1.0000	0.0000	1.0000
 libreoffice/ooxmlexport/2129393649.docx	10	12	10	0	32	32	32	0	0	1.0000	1.0000	0.6875	1.0000
 libreoffice/ooxmlexport/2_table_doc.docx	0	0	0	2	0	0	0	2	2	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/2col-header.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
@@ -235,8 +235,8 @@ libreoffice/ooxmlexport/Encrypted_LO_Standard_abc.docx	nie porównano: godocxgo 
 libreoffice/ooxmlexport/Encrypted_MSO2007_abc.docx	nie porównano: godocxgo nie przyjmuje dokumentu
 libreoffice/ooxmlexport/Encrypted_MSO2010_abc.docx	nie porównano: godocxgo nie przyjmuje dokumentu
 libreoffice/ooxmlexport/Encrypted_MSO2013_abc.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-libreoffice/ooxmlexport/EquationAsScientificNumbering.docx	0	1	0	0	2	1	1	0	0	0.5000	1.0000	0.5000	1.0000
-libreoffice/ooxmlexport/EquationWithAboveAndBelowCaption.docx	0	2	0	0	4	2	2	0	0	0.5000	1.0000	0.5000	1.0000
+libreoffice/ooxmlexport/EquationAsScientificNumbering.docx	0	1	0	0	2	2	2	0	0	1.0000	1.0000	1.0000	1.0000
+libreoffice/ooxmlexport/EquationWithAboveAndBelowCaption.docx	0	2	0	0	4	4	4	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/FDO73034.docx	0	2	0	0	2	2	2	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/FDO73546.docx	0	27	0	0	27	27	27	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/FDO74105.docx	0	0	6	0	6	6	6	0	0	1.0000	1.0000	1.0000	1.0000
@@ -620,30 +620,30 @@ libreoffice/ooxmlexport/lost-footer-style.docx	0	0	1	0	1	1	1	0	0	1.0000	1.0000	1
 libreoffice/ooxmlexport/lvlPicBulletId.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/mailmerge.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/margins_from_style.docx	0	4	0	0	4	3	3	0	0	0.7500	1.0000	0.7500	1.0000
-libreoffice/ooxmlexport/math-accents.docx	0	1	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-bold-italic.docx	0	2	0	0	6	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-color-constructs.docx	0	14	0	0	14	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-color-ctrlpr.docx	0	4	0	0	4	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-color.docx	0	7	0	0	7	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-construct-sizes.docx	0	11	0	0	11	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+libreoffice/ooxmlexport/math-accents.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
+libreoffice/ooxmlexport/math-bold-italic.docx	0	2	0	0	6	6	6	0	0	1.0000	1.0000	1.0000	1.0000
+libreoffice/ooxmlexport/math-color-constructs.docx	0	14	0	0	14	14	14	0	0	1.0000	1.0000	1.0000	1.0000
+libreoffice/ooxmlexport/math-color-ctrlpr.docx	0	4	0	0	4	4	4	0	0	1.0000	1.0000	1.0000	1.0000
+libreoffice/ooxmlexport/math-color.docx	0	7	0	0	7	7	7	0	0	1.0000	1.0000	1.0000	1.0000
+libreoffice/ooxmlexport/math-construct-sizes.docx	0	11	0	0	11	11	11	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/math-d.docx	0	1	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-escape.docx	0	0	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-escaping.docx	0	1	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-font-size-mixed.docx	0	2	0	0	2	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-font-size.docx	0	3	0	0	3	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-lim.docx	0	1	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-literal.docx	0	1	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-matrix.docx	0	1	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-mso2k7.docx	0	0	0	0	9	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+libreoffice/ooxmlexport/math-escape.docx	0	0	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
+libreoffice/ooxmlexport/math-escaping.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
+libreoffice/ooxmlexport/math-font-size-mixed.docx	0	2	0	0	2	2	2	0	0	1.0000	1.0000	1.0000	1.0000
+libreoffice/ooxmlexport/math-font-size.docx	0	3	0	0	3	3	3	0	0	1.0000	1.0000	1.0000	1.0000
+libreoffice/ooxmlexport/math-lim.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
+libreoffice/ooxmlexport/math-literal.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
+libreoffice/ooxmlexport/math-matrix.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
+libreoffice/ooxmlexport/math-mso2k7.docx	0	0	0	0	9	9	9	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/math-nary.docx	0	1	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-operator-without-operand.docx	0	7	0	0	7	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-overbrace_underbrace.docx	0	2	0	0	2	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-overstrike.docx	0	1	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-placeholders.docx	0	1	0	0	0	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+libreoffice/ooxmlexport/math-operator-without-operand.docx	0	7	0	0	7	7	7	0	0	1.0000	1.0000	1.0000	1.0000
+libreoffice/ooxmlexport/math-overbrace_underbrace.docx	0	2	0	0	2	2	2	0	0	1.0000	1.0000	1.0000	1.0000
+libreoffice/ooxmlexport/math-overstrike.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
+libreoffice/ooxmlexport/math-placeholders.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/math-rad.docx	0	1	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-run-styles.docx	0	4	0	0	4	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+libreoffice/ooxmlexport/math-run-styles.docx	0	4	0	0	4	4	4	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/math-subscripts.docx	0	1	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlexport/math-vertical_stacks.docx	0	4	0	0	4	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+libreoffice/ooxmlexport/math-vertical_stacks.docx	0	4	0	0	4	4	4	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/mathtype.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/mce-nested.docx	0	1	0	0	5	1	1	0	0	0.2000	1.0000	0.2000	1.0000
 libreoffice/ooxmlexport/mce-wpg.docx	0	0	0	0	2	0	0	0	0	0.0000	1.0000	0.0000	1.0000
@@ -768,7 +768,7 @@ libreoffice/ooxmlexport/smartart.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0
 libreoffice/ooxmlexport/special_styles.docx	7	74	10	0	91	88	81	0	0	0.9670	0.9205	0.9670	0.9205
 libreoffice/ooxmlexport/starbats-bullet.docx	0	0	2	0	2	2	2	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/strict-smartart.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
-libreoffice/ooxmlexport/strict.docx	0	4	0	0	5	4	4	0	0	0.8000	1.0000	0.8000	1.0000
+libreoffice/ooxmlexport/strict.docx	0	4	0	0	5	5	5	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/style-inheritance.docx	1	54	0	0	43	1	0	0	0	0.0182	0.0000	0.0182	0.0000
 libreoffice/ooxmlexport/style-pane-format-filter.docx	0	7	0	0	7	7	7	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/symbol_chicago_list.docx	0	0	20	0	20	20	20	0	0	1.0000	1.0000	1.0000	1.0000
@@ -797,7 +797,7 @@ libreoffice/ooxmlexport/table-style-jc.docx	0	0	0	2	0	0	0	2	2	1.0000	1.0000	1.00
 libreoffice/ooxmlexport/table-style-parprop.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/table-style-rPr-sz.docx	0	1	0	1	1	1	1	1	1	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/table-theme-preservation.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
-libreoffice/ooxmlexport/tableCurrupt.docx	0	13	17	0	30	21	21	0	0	0.7000	1.0000	0.2667	1.0000
+libreoffice/ooxmlexport/tableCurrupt.docx	0	13	17	0	30	30	30	0	0	1.0000	1.0000	0.5333	1.0000
 libreoffice/ooxmlexport/tablePreferredWidth.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/table_atleast.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/table_lineRule.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
@@ -892,7 +892,7 @@ libreoffice/ooxmlexport/tdf114308.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.
 libreoffice/ooxmlexport/tdf114703.docx	0	2	1	0	3	3	3	0	0	1.0000	1.0000	0.6667	1.0000
 libreoffice/ooxmlexport/tdf114734_commentFormating.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf114882.docx	0	0	0	1	0	0	0	1	0	1.0000	0.0000	1.0000	0.0000
-libreoffice/ooxmlexport/tdf115030.docx	0	1	0	0	2	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+libreoffice/ooxmlexport/tdf115030.docx	0	1	0	0	2	2	2	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf115094v3.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf115212.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf115557.docx	0	2	0	0	2	2	2	0	0	1.0000	1.0000	1.0000	1.0000
@@ -1046,7 +1046,7 @@ libreoffice/ooxmlexport/tdf130120.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.
 libreoffice/ooxmlexport/tdf130494.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf130690.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf130814.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
-libreoffice/ooxmlexport/tdf130907.docx	0	1	0	0	5	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+libreoffice/ooxmlexport/tdf130907.docx	0	1	0	0	5	5	5	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf131098_imageFill.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf131203.docx	0	16	0	2	16	16	16	2	2	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf131258.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
@@ -1063,7 +1063,7 @@ libreoffice/ooxmlexport/tdf131801.docx	0	0	8	0	8	8	8	0	0	1.0000	1.0000	1.0000	1.
 libreoffice/ooxmlexport/tdf131922_LanguageInGroupShape.docx	0	3	0	0	5	3	3	0	0	0.6000	1.0000	0.6000	1.0000
 libreoffice/ooxmlexport/tdf132185.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf132271.docx	0	1	0	1	1	1	1	1	1	1.0000	1.0000	1.0000	1.0000
-libreoffice/ooxmlexport/tdf132305.docx	0	1	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+libreoffice/ooxmlexport/tdf132305.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf132475_printField.docx	0	2	0	0	6	2	2	0	0	0.3333	1.0000	0.3333	1.0000
 libreoffice/ooxmlexport/tdf132483.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf132491_UnderlineColorGroupedShapes.docx	0	0	0	0	3	0	0	0	0	0.0000	1.0000	0.0000	1.0000
@@ -1077,7 +1077,7 @@ libreoffice/ooxmlexport/tdf132898_extraBorder.docx	0	0	0	1	0	0	0	1	0	1.0000	0.00
 libreoffice/ooxmlexport/tdf132898_missingBorder.docx	0	0	0	1	0	0	0	1	0	1.0000	0.0000	1.0000	0.0000
 libreoffice/ooxmlexport/tdf132976_testRelativeAnchorWidthFromLeftMargin.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf133000_numStyleFormatting.docx	0	3	16	1	19	19	19	1	1	1.0000	1.0000	0.5263	1.0000
-libreoffice/ooxmlexport/tdf133030.docx	0	4	0	0	7	3	3	0	0	0.4286	1.0000	0.4286	1.0000
+libreoffice/ooxmlexport/tdf133030.docx	0	4	0	0	7	7	7	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf133035.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf133045_TestShapeAlignmentRelativeFromTopMargin.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf133052.docx	0	3	16	1	19	19	19	1	1	1.0000	1.0000	0.5263	1.0000
@@ -1279,7 +1279,7 @@ libreoffice/ooxmlexport/tdf157572_defaultVAnchor.docx	0	1	0	0	1	1	1	0	0	1.0000	1
 libreoffice/ooxmlexport/tdf157572_insidiousCombination.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf157572_noVAlignAsText.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf157598.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
-libreoffice/ooxmlexport/tdf158023_export.docx	0	0	0	0	0	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+libreoffice/ooxmlexport/tdf158023_export.docx	0	0	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf158349_SDTstreamStateStack.docx	0	12	0	6	16	12	12	6	5	0.7500	0.9444	0.7500	0.9444
 libreoffice/ooxmlexport/tdf158436.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf158451.docx	0	1	0	0	2	1	1	0	0	0.5000	1.0000	0.5000	1.0000
@@ -1313,7 +1313,7 @@ libreoffice/ooxmlexport/tdf160518_useWord2013TrackBottomHyphenation.docx	1	1	0	0
 libreoffice/ooxmlexport/tdf160814_commentOrder.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf160827.docx	0	0	0	1	0	0	0	1	0	1.0000	0.0000	1.0000	0.0000
 libreoffice/ooxmlexport/tdf161631.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
-libreoffice/ooxmlexport/tdf162070_export.docx	0	0	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+libreoffice/ooxmlexport/tdf162070_export.docx	0	0	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf162527_hidden_image.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf162541_notLayoutInCell_paraLeft.docx	0	0	0	1	0	0	0	1	0	1.0000	0.0000	1.0000	0.0000
 libreoffice/ooxmlexport/tdf162551_notLayoutInCell_charLeft_fromTop.docx	0	0	0	1	0	0	0	1	0	1.0000	0.0000	1.0000	0.0000
@@ -1387,7 +1387,7 @@ libreoffice/ooxmlexport/tdf171025_pageAfter.docx	nie porównano: godocxgo nie pr
 libreoffice/ooxmlexport/tdf171038_pageAfter.docx	nie porównano: godocxgo nie przyjmuje dokumentu
 libreoffice/ooxmlexport/tdf171299_tableInField.docx	0	1	0	1	1	1	1	1	1	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf171383_refFieldInCell.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
-libreoffice/ooxmlexport/tdf171433_equation.docx	0	0	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+libreoffice/ooxmlexport/tdf171433_equation.docx	0	0	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf171849.docx	0	1	19	0	20	20	17	0	0	1.0000	0.8500	0.9000	0.8333
 libreoffice/ooxmlexport/tdf171849_numberingPriority.docx	0	0	5	0	5	5	5	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf172878_dropDownDataBinding.docx	0	3	0	0	3	3	3	0	0	1.0000	1.0000	1.0000	1.0000
@@ -1613,7 +1613,7 @@ libreoffice/ooxmlimport/groupshape-sdt.docx	0	0	0	0	1	0	0	0	0	0.0000	1.0000	0.00
 libreoffice/ooxmlimport/image-hyperlink.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlimport/image-lazy-read.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlimport/ink.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
-libreoffice/ooxmlimport/inline-formula-text-mode.docx	0	31	0	0	31	30	30	0	0	0.9677	1.0000	0.9677	1.0000
+libreoffice/ooxmlimport/inline-formula-text-mode.docx	0	31	0	0	31	31	31	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlimport/line-rotation.docx	0	0	0	1	0	0	0	1	0	1.0000	0.0000	1.0000	0.0000
 libreoffice/ooxmlimport/line-wps-only.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlimport/linked-picture.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
@@ -1721,13 +1721,13 @@ libreoffice/ooxmlimport/tdf154319-ToC_with_s_and_d.docx	5	4	0	0	9	9	8	0	0	1.0000
 libreoffice/ooxmlimport/tdf154370.docx	0	5	0	0	5	3	3	0	0	0.6000	1.0000	0.6000	1.0000
 libreoffice/ooxmlimport/tdf154695-ToC_no_numbers.docx	2	1	0	0	3	3	2	0	0	1.0000	0.6667	1.0000	0.6667
 libreoffice/ooxmlimport/tdf156078_rightTabOutsideParaRightIndent.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
-libreoffice/ooxmlimport/tdf158023_import.docx	0	0	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+libreoffice/ooxmlimport/tdf158023_import.docx	0	0	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlimport/tdf159897_broken_link.docx	0	9	0	0	9	6	6	0	0	0.6667	1.0000	0.6667	1.0000
 libreoffice/ooxmlimport/tdf165348_broken_package.docx	nie porównano: godocxgo nie przyjmuje dokumentu
 libreoffice/ooxmlimport/tdf168567.docx	1	0	0	1	1	1	1	1	1	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlimport/tdf169173.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
-libreoffice/ooxmlimport/tdf169843.docx	0	1	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-libreoffice/ooxmlimport/tdf170171.docx	0	1	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+libreoffice/ooxmlimport/tdf169843.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
+libreoffice/ooxmlimport/tdf170171.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlimport/tdf170236.docx	0	1	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
 libreoffice/ooxmlimport/tdf171762.docx	0	1	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
 libreoffice/ooxmlimport/tdf43017.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
@@ -1986,7 +1986,7 @@ open-xml-powertools/HC027-Tabs-04.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.
 open-xml-powertools/HC028-No-Break-Hyphen.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/HC029-Table-Merged-Cells.docx	0	0	0	2	0	0	0	2	2	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/HC030-Content-Controls.docx	0	4	0	0	4	4	4	0	0	1.0000	1.0000	1.0000	1.0000
-open-xml-powertools/HC031-Complicated-Document.docx	11	54	31	3	97	85	79	3	2	0.8763	0.9205	0.7010	0.9014
+open-xml-powertools/HC031-Complicated-Document.docx	11	54	31	3	97	86	80	3	2	0.8866	0.9213	0.7113	0.9028
 open-xml-powertools/HC032-Named-Color.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/HC033-Run-With-Border.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/HC034-Run-With-Position.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
@@ -2111,11 +2111,11 @@ open-xml-powertools/RP/RP011-Multiple-Deleted-Rows.docx	0	0	0	1	0	0	0	1	0	1.0000
 open-xml-powertools/RP/RP012-Multiple-Inserted-Rows-Accepted.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/RP/RP012-Multiple-Inserted-Rows-Rejected.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/RP/RP012-Multiple-Inserted-Rows.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
-open-xml-powertools/RP/RP013-Deleted-Math-Control-Char-Accepted.docx	0	0	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-open-xml-powertools/RP/RP013-Deleted-Math-Control-Char-Rejected.docx	0	0	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+open-xml-powertools/RP/RP013-Deleted-Math-Control-Char-Accepted.docx	0	0	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
+open-xml-powertools/RP/RP013-Deleted-Math-Control-Char-Rejected.docx	0	0	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/RP/RP013-Deleted-Math-Control-Char.docx	0	0	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-open-xml-powertools/RP/RP014-Inserted-Math-Control-Char-Accepted.docx	0	0	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-open-xml-powertools/RP/RP014-Inserted-Math-Control-Char-Rejected.docx	0	0	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+open-xml-powertools/RP/RP014-Inserted-Math-Control-Char-Accepted.docx	0	0	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
+open-xml-powertools/RP/RP014-Inserted-Math-Control-Char-Rejected.docx	0	0	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/RP/RP014-Inserted-Math-Control-Char.docx	0	0	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
 open-xml-powertools/RP/RP015-MoveFrom-MoveTo-Accepted.docx	0	4	0	0	4	4	4	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/RP/RP015-MoveFrom-MoveTo-Rejected.docx	0	4	0	0	4	4	4	0	0	1.0000	1.0000	1.0000	1.0000
@@ -2260,7 +2260,7 @@ open-xml-powertools/WC/WC010-Para-Before-Table-Unmodified.docx	0	1	0	0	1	1	1	0	0
 open-xml-powertools/WC/WC011-After.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/WC/WC011-Before.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/WC/WC012-Math-After.docx	0	2	0	0	3	2	2	0	0	0.6667	1.0000	0.6667	1.0000
-open-xml-powertools/WC/WC012-Math-Before.docx	0	2	0	0	3	2	2	0	0	0.6667	1.0000	0.6667	1.0000
+open-xml-powertools/WC/WC012-Math-Before.docx	0	2	0	0	3	3	3	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/WC/WC013-Image-After.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/WC/WC013-Image-After2.docx	0	2	0	0	2	2	2	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/WC/WC013-Image-Before.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
@@ -2286,12 +2286,12 @@ open-xml-powertools/WC/WC019-Hyperlink-Before.docx	0	3	0	0	3	3	3	0	0	1.0000	1.00
 open-xml-powertools/WC/WC020-FootNote-After-1.docx	0	3	0	0	3	3	3	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/WC/WC020-FootNote-After-2.docx	0	2	0	0	2	2	2	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/WC/WC020-FootNote-Before.docx	0	3	0	0	3	3	3	0	0	1.0000	1.0000	1.0000	1.0000
-open-xml-powertools/WC/WC021-Math-After-1.docx	0	8	0	0	10	8	8	0	0	0.8000	1.0000	0.8000	1.0000
-open-xml-powertools/WC/WC021-Math-After-2.docx	0	5	0	0	6	5	5	0	0	0.8333	1.0000	0.8333	1.0000
-open-xml-powertools/WC/WC021-Math-Before-1.docx	0	6	0	0	8	6	6	0	0	0.7500	1.0000	0.7500	1.0000
-open-xml-powertools/WC/WC021-Math-Before-2.docx	0	3	0	0	4	3	3	0	0	0.7500	1.0000	0.7500	1.0000
-open-xml-powertools/WC/WC022-Image-Math-Para-After.docx	0	15	0	0	17	15	15	0	0	0.8824	1.0000	0.8824	1.0000
-open-xml-powertools/WC/WC022-Image-Math-Para-Before.docx	0	11	0	0	13	11	11	0	0	0.8462	1.0000	0.8462	1.0000
+open-xml-powertools/WC/WC021-Math-After-1.docx	0	8	0	0	10	10	10	0	0	1.0000	1.0000	1.0000	1.0000
+open-xml-powertools/WC/WC021-Math-After-2.docx	0	5	0	0	6	6	6	0	0	1.0000	1.0000	1.0000	1.0000
+open-xml-powertools/WC/WC021-Math-Before-1.docx	0	6	0	0	8	8	8	0	0	1.0000	1.0000	1.0000	1.0000
+open-xml-powertools/WC/WC021-Math-Before-2.docx	0	3	0	0	4	4	4	0	0	1.0000	1.0000	1.0000	1.0000
+open-xml-powertools/WC/WC022-Image-Math-Para-After.docx	0	15	0	0	17	17	17	0	0	1.0000	1.0000	1.0000	1.0000
+open-xml-powertools/WC/WC022-Image-Math-Para-Before.docx	0	11	0	0	13	13	13	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/WC/WC023-Table-4-Row-Image-After-Delete-1-Row.docx	0	2	0	1	2	2	2	1	1	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/WC/WC023-Table-4-Row-Image-Before.docx	0	2	0	1	2	2	2	1	1	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/WC/WC024-Table-After.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
@@ -2305,10 +2305,10 @@ open-xml-powertools/WC/WC027-Twenty-Paras-After-1.docx	0	20	0	0	20	20	20	0	0	1.0
 open-xml-powertools/WC/WC027-Twenty-Paras-After-2.docx	0	20	0	0	20	20	20	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/WC/WC027-Twenty-Paras-After-3.docx	0	21	0	0	21	21	21	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/WC/WC027-Twenty-Paras-Before.docx	0	20	0	0	20	20	20	0	0	1.0000	1.0000	1.0000	1.0000
-open-xml-powertools/WC/WC030-Image-Math-After.docx	0	0	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+open-xml-powertools/WC/WC030-Image-Math-After.docx	0	0	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/WC/WC030-Image-Math-Before.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
-open-xml-powertools/WC/WC031-Two-Maths-After.docx	0	2	0	0	4	2	2	0	0	0.5000	1.0000	0.5000	1.0000
-open-xml-powertools/WC/WC031-Two-Maths-Before.docx	0	2	0	0	4	2	2	0	0	0.5000	1.0000	0.5000	1.0000
+open-xml-powertools/WC/WC031-Two-Maths-After.docx	0	2	0	0	4	4	4	0	0	1.0000	1.0000	1.0000	1.0000
+open-xml-powertools/WC/WC031-Two-Maths-Before.docx	0	2	0	0	4	4	4	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/WC/WC032-Para-with-Para-Props-After.docx	0	3	0	0	3	3	3	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/WC/WC032-Para-with-Para-Props.docx	0	2	0	0	2	2	2	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-powertools/WC/WC033-Merged-Cells-After1.docx	0	2	0	1	2	2	2	1	1	1.0000	1.0000	1.0000	1.0000
@@ -2400,7 +2400,7 @@ open-xml-sdk/TestDataStorage/O14ISOStrict/Word/AbbreviatedCaseNumber-Abbreviated
 open-xml-sdk/TestDataStorage/O14ISOStrict/Word/BookAuthor-Book Author.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/O14ISOStrict/Word/City-City.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/O14ISOStrict/Word/CommentRangeStart.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
-open-xml-sdk/TestDataStorage/O14ISOStrict/Word/argSz-Argument Size (Sub-Superscript Function Superscript)-val--2.docx	0	0	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+open-xml-sdk/TestDataStorage/O14ISOStrict/Word/argSz-Argument Size (Sub-Superscript Function Superscript)-val--2.docx	0	0	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/O14ISOStrict/Word/bdr-Text Border-themeColor-text1.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/O14ISOStrict/Word/bottom-Bottom Border-themeColor-dark1.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/O14ISOStrict/Word/bottom-Bottom Border-val-holly.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
@@ -2434,7 +2434,7 @@ open-xml-sdk/TestDataStorage/O14ISOStrict/Word/pgNumType-Page Numbering Settings
 open-xml-sdk/TestDataStorage/O14ISOStrict/Word/proofErr-Proofing Error Anchor - gramStart and gramEnd.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/O14ISOStrict/Word/rFonts-Run Fonts-hAnsiTheme-majorHAnsi.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/O14ISOStrict/Word/rPr-bdr-Text Border-val=dotDash color=auto.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
-open-xml-sdk/TestDataStorage/O14ISOStrict/Word/rSp-Row Spacing (Equation-Array Function)-val-1080.docx	0	0	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+open-xml-sdk/TestDataStorage/O14ISOStrict/Word/rSp-Row Spacing (Equation-Array Function)-val-1080.docx	0	0	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/O14ISOStrict/Word/right-Right Border-val-cakeSlice.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/O14ISOStrict/Word/right-Right Border-val-peopleHats.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/O14ISOStrict/Word/right-Right Paragraph Border-val-threeDEmboss.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
@@ -2618,7 +2618,7 @@ open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/cover page/coverpage2.
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/cover page/coverpage3.docx	0	4	0	1	4	4	4	1	1	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/cover page/covwepage4.docx	0	3	0	0	11	3	3	0	0	0.2727	1.0000	0.2727	1.0000
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/equation/equation-1.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
-open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/equation/equation.docx	0	8	0	0	8	0	0	0	0	0.0000	1.0000	0.0000	1.0000
+open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/equation/equation.docx	0	8	0	0	8	7	7	0	0	0.7778	1.0000	0.7778	1.0000
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/field/Field-Create date.docx	0	2	0	0	2	2	2	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/field/Field-more field.docx	0	6	0	0	6	6	6	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/field/Field-more field2.docx	0	6	0	0	6	6	6	0	0	1.0000	1.0000	1.0000	1.0000
@@ -2781,10 +2781,10 @@ open-xml-sdk/TestFiles/5Errors.docx	0	2	0	0	2	2	2	0	0	1.0000	1.0000	1.0000	1.000
 open-xml-sdk/TestFiles/AnnotationRef.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestFiles/BadDocProps.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestFiles/Comments.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
-open-xml-sdk/TestFiles/Complex01.docx	11	61	30	3	103	102	101	3	2	0.9903	0.9810	0.8252	0.9773
+open-xml-sdk/TestFiles/Complex01.docx	11	61	30	3	103	103	102	3	2	1.0000	0.9811	0.8350	0.9775
 open-xml-sdk/TestFiles/Data-Bound-Content-Controls.docx	0	1	0	1	1	1	1	1	1	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestFiles/DocProps.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
-open-xml-sdk/TestFiles/Document.docx	11	61	30	3	103	102	91	3	2	0.9903	0.8857	0.8252	0.9773
+open-xml-sdk/TestFiles/Document.docx	11	61	30	3	103	103	92	3	2	1.0000	0.8868	0.8350	0.9775
 open-xml-sdk/TestFiles/EmptyRelationshipElement.docx	0	2	0	0	2	2	2	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestFiles/HelloO14.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestFiles/HelloWorld.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
@@ -2806,7 +2806,7 @@ open-xml-sdk/TestFiles/Of16-08.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.000
 open-xml-sdk/TestFiles/Of16-09-UnknownElement.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestFiles/Of16-10-SymEx.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestFiles/Plain.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
-open-xml-sdk/TestFiles/Strict01.docx	11	58	30	3	100	99	98	3	2	0.9900	0.9804	0.8200	0.9765
+open-xml-sdk/TestFiles/Strict01.docx	11	58	30	3	100	100	99	3	2	1.0000	0.9806	0.8300	0.9767
 open-xml-sdk/TestFiles/UnknownElement.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestFiles/complex0.docx	14	61	0	3	73	69	69	3	2	0.9200	0.9861	0.9200	0.9861
 open-xml-sdk/TestFiles/complex2010.docx	14	61	0	3	73	69	69	3	2	0.9200	0.9861	0.9200	0.9861
@@ -2894,7 +2894,7 @@ sejm/154/154-ustawa i uzasadnienie.docx	0	29	4	0	33	30	28	0	0	0.9091	0.9333	0.90
 sejm/1560/1560-ustawa.docx	0	68	0	0	68	68	68	0	0	1.0000	1.0000	1.0000	1.0000
 sejm/1582/1582-uchwała.docx	0	13	0	1	13	13	13	1	1	1.0000	1.0000	1.0000	1.0000
 sejm/1606/1606-uzasadnienie.docx	0	289	121	0	410	407	405	0	0	0.9927	0.9951	0.9683	0.9874
-sejm/1624/1624-ustawa.docx	0	129	0	0	130	123	123	0	0	0.9462	1.0000	0.9462	1.0000
+sejm/1624/1624-ustawa.docx	0	129	0	0	130	129	129	0	0	0.9923	1.0000	0.9923	1.0000
 sejm/1634/1634-ustawa.docx	0	25	0	0	25	25	25	0	0	1.0000	1.0000	1.0000	1.0000
 sejm/1654/1654-ustawa i uzasadnienie.docx	0	73	12	12	85	81	79	12	12	0.9529	0.9785	0.9529	0.9785
 sejm/1679/1679-uzasadnienie.docx	0	27	6	0	33	33	33	0	0	1.0000	1.0000	0.9394	1.0000
@@ -2999,7 +2999,7 @@ sejm/687/687-ustawa.docx	0	277	0	0	277	276	276	0	0	0.9964	1.0000	0.9964	1.0000
 sejm/714/714-uchwała.docx	0	11	0	1	11	10	10	1	1	0.9091	1.0000	0.9091	1.0000
 sejm/72/72-uzasadnienie.docx	1	106	54	0	161	161	152	0	0	1.0000	0.9441	0.9441	0.9605
 sejm/741/741-ustawa.docx	0	74	0	1	74	73	73	1	1	0.9865	1.0000	0.9865	1.0000
-sejm/750/750-ustawa.docx	0	354	0	0	354	329	329	0	0	0.9294	1.0000	0.9294	1.0000
+sejm/750/750-ustawa.docx	0	354	0	0	354	331	331	0	0	0.9350	1.0000	0.9350	1.0000
 sejm/759/759-uzasadnienie.docx	0	113	111	0	224	221	141	0	0	0.9866	0.6380	0.9286	0.6490
 sejm/770/V5_2284-2.NK.docx	0	278	0	0	278	277	277	0	0	0.9964	1.0000	0.9964	1.0000
 sejm/803/803-uzasadnienie.docx	0	67	0	0	67	67	67	0	0	1.0000	1.0000	1.0000	1.0000
@@ -3011,9 +3011,10 @@ sejm/902/V8_2562-0.PK.docx	0	724	1	0	725	704	704	0	0	0.9710	1.0000	0.9710	1.0000
 sejm/925/925-ustawa i uzasadnienie.docx	0	21	0	0	21	21	21	0	0	1.0000	1.0000	1.0000	1.0000
 sejm/948/948-ustawa.docx	0	4165	0	0	4165	4130	4130	0	0	0.9916	1.0000	0.9916	1.0000
 sejm/958/V5_2570-0.PK.docx	0	112	0	0	112	109	109	0	0	0.9732	1.0000	0.9732	1.0000
-sejm/979/V15_910-10.NK.docx	0	1185	0	34	1189	1040	1040	34	33	0.8747	0.9991	0.8747	0.9991
+sejm/979/V15_910-10.NK.docx	0	1185	0	34	1189	1183	1183	34	33	0.9950	0.9992	0.9950	0.9992
 sejm/994/994-ustawa.docx	0	6	0	0	6	6	6	0	0	1.0000	1.0000	1.0000	1.0000
 # razem: 3013 dokumentów, porównanych 2979, nieprzyjętych przez godocxgo 34, przez pandoc 0
-# razem, opcje zgodne z pandoc: bloki tekstu godocxgo 186964, pandoc 186441, ten sam tekst 184914 z 187082 (0.9884); ta sama struktura 192680 z 194099 (0.9927); tabele godocxgo 9172, pandoc 9172, zgodne 8854
-# razem, opcje domyślne: ten sam tekst 109062 z 187114 (0.5829); ta sama struktura 117025 z 118247 (0.9897)
-# różnice tekstu według przyczyn (opcje zgodne z pandoc; podział przybliżony): znak z czcionki symbolowej 1; wielkość liter (wersaliki z atrybutu) 301; wzór (pandoc pisze LaTeX) 457; pandoc: nagłówek głębszy niż 6 zostaje tekstem ze znakami # 140; pandoc: znaczniki wyróżnienia zostają tekstem 320; inne znaki niż litery i cyfry (odstępy, interpunkcja, pola wyboru) 72; blok tylko w godocxgo 1055; blok tylko w pandoc 237;
+# razem, opcje zgodne z pandoc: bloki tekstu godocxgo 186967, pandoc 186441, ten sam tekst 185335 z 187082 (0.9907); ta sama struktura 193098 z 194520 (0.9927); tabele godocxgo 9172, pandoc 9172, zgodne 8851
+# razem, opcje domyślne: ten sam tekst 109480 z 187114 (0.5851); ta sama struktura 117440 z 118665 (0.9897)
+# wzory (w tekście bloku każdy wzór to znak ⟦wzór⟧; opcje zgodne z pandoc): godocxgo 992, pandoc 526, z identycznym zapisem LaTeX bez białych znaków 301
+# różnice tekstu według przyczyn (opcje zgodne z pandoc; podział przybliżony): znak z czcionki symbolowej 1; wielkość liter (wersaliki z atrybutu) 301; wzór albo zapis LaTeX tylko po jednej stronie 44; pandoc: nagłówek głębszy niż 6 zostaje tekstem ze znakami # 140; pandoc: znaczniki wyróżnienia zostają tekstem 320; inne znaki niż litery i cyfry (odstępy, interpunkcja, pola wyboru) 68; blok tylko w godocxgo 800; blok tylko w pandoc 233;

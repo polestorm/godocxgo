@@ -7,7 +7,13 @@ import (
 // block czyta jeden element treści blokowej (w:body, komórka tabeli) i oddaje powstały blok przez add.
 func (p *parser) block(t xmlreader.Token, add func(Block)) error {
 	if isMath(t.Name) && (t.Name.Local == "oMath" || t.Name.Local == "oMathPara") {
-		_, err := p.math(t) // wzór między blokami: nie ma akapitu, do którego trafiłyby jego znaki
+		// Wzór między blokami dostaje własny akapit w stylu domyślnym.
+		m, err := p.math(t)
+		if err == nil {
+			para := &Paragraph{Inlines: []Inline{m}}
+			p.styles.paragraph(para, newParaProps())
+			add(para)
+		}
 		return err
 	}
 	if !isW(t.Name) {

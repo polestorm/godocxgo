@@ -21,6 +21,11 @@
   mają jako znaki (U+239B do U+23AE, U+23AF, U+23D0), wskazane po nazwach znaków; wynik porównaliśmy z tabelą
   Apple „Mac OS Symbol” z tego samego katalogu `MAPPINGS`, której nie kopiujemy. Tabel zamiany z innych
   programów nie używamy;
+- tabela poleceń LaTeX dla znaków wzoru (`docx/mathsymbols.go`, OBJ-023) jest wypisana z zamkniętej listy poleceń
+  modułu rodziny `gomathgo` (`requirements/commands.md`, bez skrótów Wikipedii); nazwy poleceń pochodzą
+  z dokumentacji LaTeX-a i amsmath, a znaki z tablic Unicode. Budowę wzoru czytamy z ECMA-376 część 1,
+  rozdział 22.1 (Office Math), a zapis składamy sami: kodu programów zamieniających Office Math na LaTeX
+  nie czytaliśmy; pandoc służy tylko jako czarna skrzynka w porównaniu;
 
 ISO/IEC 29500 jest równoważna ECMA-376; korzystamy z wersji ECMA (bezpłatnej). Tekstów norm płatnych nie wczytujemy do
 kontekstu ani do repozytorium.

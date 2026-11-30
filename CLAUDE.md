@@ -63,7 +63,7 @@ kolumnę „Stan” w `docs/roadmap.md`.
   i 5d (sekcje, nagłówki i stopki jako bloki: `docx/section.go`) i 5e (obrazy z zasobami czytanymi na żądanie,
   pola tekstowe, VML, wzory: `docx/drawing.go`, ADR 0005) i 5f (inwentarz K1 bez elementów bez werdyktu, pola formularzy
   starszego typu i zapis wymowy: `docx/form.go`, lista znanych typów części: `docx/parts.go`) zrobione, więc etap 5
-  jest zamknięty; etap 6 (`mdwriter`, wymagania `MD`) idzie w częściach 6a–6e: 6a zrobione (akapity, nagłówki,
+  jest zamknięty; etap 6 (`mdwriter`, wymagania `MD`) idzie w częściach 6a–6h: 6a zrobione (akapity, nagłówki,
   wyróżnienia, escapowanie, odnośniki, pola; zgodność z niezależnym czytnikiem mierzy `tools/check`:
   `TestRoundtrip`, `TestListRoundtrip`, `TestTableRoundtrip`, `TestObjectRoundtrip` i `TestWrittenCorpus`) i 6b
   (listy: `mdwriter/list.go`, zagnieżdżenie z poziomu, a przy równych poziomach z wcięcia etykiety
@@ -80,9 +80,12 @@ kolumnę „Stan” w `docs/roadmap.md`.
   dla struktury spełniony) i 6f (znaki krojów symbolicznych jako znaki Unicode: `docx/symbols.go`, tabele
   `docx/symboltable.go` zapisuje `go test ./docx -run TestSymbolTables -update-symbols` z danych
   w `docx/testdata/symbols`; próg K3 dla tekstu 98,84% z 99%) i 6g (akapit bez numeru jako dalszy ciąg pozycji
-  listy: `Paragraph.Indent`, `mdwriter/list.go`, MD-020), więc etap 6 jest zamknięty; **następny krok: wzory
-  (pytanie 12; zapis LaTeX składa `../gomathgo`, tu potrzebna zamiana Office Math na ten zapis),
-  potem etap 7** (pakiet dowodów);
+  listy: `Paragraph.Indent`, `mdwriter/list.go`, MD-020) i 6h (wzory, pytanie 12: drzewo Office Math w modelu
+  `docx/math.go`, zapis LaTeX `Math.LaTeX` w `docx/mathlatex.go` z tabelą poleceń `docx/mathsymbols.go`, w Markdown
+  `$…$`, `$$…$$` i blok `math` (MD-021); zapis sprawdza `tools/check` przez `../gomathgo` w trybie ścisłym,
+  przypięty do commita do pierwszego wydania; oba progi K3 spełnione), więc etap 6 jest zamknięty;
+  **następny krok: etap 7** (pakiet dowodów); po wydaniu `gomdgo` v0.2.0 (`Config.Math`, jego ADR 0019)
+  przepiąć `tools/check` i `tools/compare` na odczyt wzorów przez `gomdgo`;
 - korpus własny buduje generator `tools/corpus` (Word przez automatyzację, treść wymyślona, kontrola danych
   osobowych `check-privacy.sh` przed każdym commitem korpusu); zestawy publiczne pobiera `tools/fetch` według
   `testdata/sources.json` do `testdata/fetched/` (poza repozytorium); pandoc i LibreOffice są zainstalowane lokalnie;

@@ -1,9 +1,9 @@
 # element	typy w schemacie	w elementach	werdykt	uwagi
 any urn:schemas-microsoft-com:office:office		w:background w:object w:pict	handled OBJ-015	
 any urn:schemas-microsoft-com:vml		w:background w:object w:pict	handled OBJ-015	
-m:EG_OMathMathElements		w:del w:ins w:moveFrom w:moveTo	loss math-dropped	
-m:oMath		w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	loss math-dropped	
-m:oMathPara		w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	loss math-dropped	
+m:EG_OMathMathElements		w:del w:ins w:moveFrom w:moveTo	handled OBJ-022	
+m:oMath		w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	handled OBJ-018	
+m:oMathPara		w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	handled OBJ-018	
 w:adjustRightInd	CT_OnOff	w:pPr	handled PAR-021	
 w:alias	CT_String	w:sdtPr	handled OBJ-006	
 w:altChunk	CT_AltChunk	w:body w:comment w:endnote w:footnote w:ftr w:hdr w:tc w:txbxContent	loss unsupported-element	

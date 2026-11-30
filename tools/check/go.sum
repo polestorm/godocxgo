@@ -1,3 +1,5 @@
+github.com/polestorm/gomathgo v0.0.0-20261130095537-35ed19a80c99 h1:N3rdI162GSbfv15Nyw8ggTTCmjfqrbpnRUwdt/Ciu50=
+github.com/polestorm/gomathgo v0.0.0-20261130095537-35ed19a80c99/go.mod h1:Q90Sj/ZCeASst7ABlEdat3Akl3pcEzYsuAXdXGRYnjM=
 github.com/polestorm/gomdgo v0.1.1 h1:+00m3s88m3pTqQJNOoNFyBKT7Ry7K6oIA2uXRTW5jmE=
 github.com/polestorm/gomdgo v0.1.1/go.mod h1:Qy+mfOUUk8FYN/Er2u7TtOm9w/ErCeKeuMqdkQxcngg=
 github.com/polestorm/goxmlgo v0.4.0 h1:/x+lhzZrwq9653VqENKqHsGnsSJgM3m37LBv7gvqvGw=

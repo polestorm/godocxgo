@@ -37,7 +37,7 @@ p style=Normalny name="Normal" @2:7967
 p style=Nagwek1 name="heading 1" heading=1 @2:8154
   text "Równanie" [color=0F4761]
 p style=Nagwek1 name="heading 1" heading=1 @2:8345
-  math "x=-b±b2-4ac2a"
+  math "x=-b±b2-4ac2a" latex "x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}"
   textbox name="Pole tekstowe 1" floating
     p style=Normalny name="Normal" @2:10715
       text "Tekst w polu tekstowym, poza głównym tokiem dokumentu."

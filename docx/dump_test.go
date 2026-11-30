@@ -307,6 +307,12 @@ func dumpInlines(b *strings.Builder, inlines []Inline, indent string) {
 			dumpBlocks(b, in.Blocks, indent+"  ")
 		case *Math:
 			fmt.Fprintf(b, "math %q", in.Text)
+			if tex, notes := in.LaTeX(); in.Nodes != nil {
+				fmt.Fprintf(b, " latex %q", tex)
+				for _, n := range notes {
+					fmt.Fprintf(b, " note %q", n)
+				}
+			}
 			if in.Display {
 				b.WriteString(" display")
 			}

@@ -12,10 +12,12 @@ and tables inside cells, and tracked changes (both versions; the text of a parag
 and content controls with their tags, kinds and values (checkboxes, lists, dates, repeating rows); it reports
 everything else with its place in the file. Footnotes, endnotes and reviewers' comments are read too. Sections with
 their page headers and footers are in the model as well, and so are images (their data is read from the file on
-request), text boxes, form fields of the older kind and the characters of equations. Every element of the
+request), text boxes, form fields of the older kind and equations (their structure as a tree, and as LaTeX through
+`Math.LaTeX`). Every element of the
 WordprocessingML schema that can occur in content is now either read or reported. The Markdown writer
 (`mdwriter.Write`, [plan](docs/roadmap.md)) gives paragraphs and headings with bold, italic and
-struck-through text, links, line breaks, nested lists, tables, images and footnotes, escaped so that a CommonMark
+struck-through text, links, line breaks, nested lists, tables, images, footnotes and equations (LaTeX in `$…$`,
+`$$…$$` and `math` blocks), escaped so that a CommonMark
 reader gives the same text back; whatever Markdown cannot hold (comments, page headers, merged cells) is reported. The output is compared with
 pandoc on public document sets; the method is in [docs/testing.md](docs/testing.md), the differences in
 [docs/differences.md](docs/differences.md) (both in Polish). The first release reads DOCX; writing (filling in and changing existing documents, then creating new ones) is

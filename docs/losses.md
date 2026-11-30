@@ -61,6 +61,7 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 | `list-format-simplified` | uproszczenie | etykieta pozycji listy, której Markdown nie pokaże (litery, cyfry rzymskie, numer wielopoziomowy „2.1”, tekst przy numerze), zapisana na życzenie (`Options.SimplifyListLabels`) jako pozycja listy numerowanej z samym numerem; domyślnie etykieta zostaje tekstem i wpisu nie ma; raz na numerację i poziom; szczegół: etykieta pierwszej takiej pozycji (MD-012) |
 | `list-nesting-inferred` | uwaga | lista zapisana jako podrzędna wobec poprzedniej pozycji, bo jest głębiej wcięta, choć plik daje obu ten sam poziom (style „List Number 2”, „List Bullet 3”); raz na listę podrzędną; szczegół: oba wcięcia etykiet w dwudziestych częściach punktu (MD-013) |
 | `list-continuation-inferred` | uwaga | akapit bez numeru zapisany jako dalszy ciąg pozycji listy, bo jest wcięty jak jej tekst, a lista idzie po nim dalej; plik nie mówi, do czego akapit należy; szczegół: wcięcie akapitu i wcięcie tekstu pozycji w dwudziestych częściach punktu (MD-020) |
+| `math-simplified` | strata | część wzoru nie ma odpowiednika w zapisie LaTeX i jest zapisana w najbliższej postaci (ramka niepełna albo ze skreśleniem jako pełna ramka); szczegół: nazwa części i jej właściwości |
 
 ## Tabele
 
@@ -81,7 +82,7 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 | `image-missing` | strata | obraz nie wskazuje danych albo wskazuje część, której nie ma w pakiecie; obraz zostaje w modelu bez zasobu; szczegół: nazwa części (pusty, gdy obraz nie wskazuje żadnej) |
 | `drawing-dropped` | strata | rysunek, który nie jest obrazem ani polem tekstowym: kształt bez tekstu, diagram SmartArt, wykres, pismo odręczne, napis WordArt; szczegół: rodzaj (`shape`, `chart`, `diagram`, `ink`) albo nazwa elementu (`v:rect`) |
 | `text-box-flattened` | uproszczenie | treść pola tekstowego zapisana jako zwykłe bloki po akapicie, w którym pole jest zakotwiczone (MD-017) |
-| `math-dropped` | strata | wzór (Office Math): budowa wzoru nie jest przenoszona, w modelu zostają same znaki (`Math.Text`); szczegół: nazwa elementu |
+| `math-dropped` | strata | wzór (Office Math) zawiera element, którego czytnik nie zna: budowa wzoru nie jest przenoszona, w modelu zostają same znaki (`Math.Text`); szczegół: nazwa elementu wzoru i elementu nieznanego |
 | `content-control-flattened` | uproszczenie | kontrolka treści albo pole formularza starszego typu zapisane jako to, co w nich widać (kontrolka jest w modelu); raz na kontrolkę; szczegół: rodzaj (`text`, `checkbox`, `form checkbox`) |
 | `ruby-text-dropped` | strata | zapis wymowy nad tekstem (`w:ruby`) pominięty, tekst podstawowy zapisany; raz na akapit |
 | `header-footer-omitted` | uwaga | dokument ma nagłówki albo stopki stron z treścią; nie trafiają do Markdown (są w modelu); raz na dokument, bez miejsca |

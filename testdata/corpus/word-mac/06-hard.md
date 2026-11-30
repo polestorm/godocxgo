@@ -12,7 +12,7 @@ Akapit, do którego zakotwiczono pole tekstowe.
 
 # Równanie
 
-# x=-b±b2-4ac2a
+# $x=\frac{-b\pm\sqrt{b^{2}-4ac}}{2a}$
 
 Tekst w polu tekstowym, poza głównym tokiem dokumentu.
 

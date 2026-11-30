@@ -77,6 +77,9 @@ const (
 	// because it is indented like the text of the item and the list goes on after it; the file does not say that
 	// it belongs to the item. Detail is the indentation of the paragraph and of the text of the item.
 	LossListContinuationInferred = "list-continuation-inferred"
+	// LossMathSimplified: a part of an equation has no counterpart in the LaTeX notation and was written in the
+	// nearest form. Detail names the part.
+	LossMathSimplified = "math-simplified"
 	// LossTableMergedCells: a table with merged cells was written in the grid of a Markdown table: the content
 	// of a merged cell is in its first cell and the other cells it covers are empty. Reported once per table.
 	LossTableMergedCells = "table-merged-cells"
@@ -125,7 +128,7 @@ const (
 var lossCodes = []string{
 	LossFormattingDropped, LossHeadingNumberDropped, LossHeadingLevelLimited, LossFieldResultUsed, LossTabReplaced,
 	LossBreakDropped, LossHiddenTextDropped, LossSymbolFont, LossLinkSchemeBlocked, LossLinkAnchorDropped,
-	LossListFormatSimplified, LossListNestingInferred, LossListContinuationInferred, LossTableMergedCells, LossTableBlockContent, LossTableNested,
+	LossListFormatSimplified, LossListNestingInferred, LossListContinuationInferred, LossMathSimplified, LossTableMergedCells, LossTableBlockContent, LossTableNested,
 	LossTableOmitted, LossImagePositionDropped, LossImageFormatUnsupported, LossImageOmitted, LossTextBoxFlattened,
 	LossContentControlFlattened, LossTrackedChangeResolved, LossCommentDropped, LossRubyTextDropped,
 	LossHeaderFooterOmitted,
@@ -273,6 +276,13 @@ func (w *writer) paragraph(p *docx.Paragraph, within int) {
 		w.continued(p, within, line)
 		return
 	}
+	if m := displayMath(p); m != nil && p.HeadingLevel == 0 {
+		// Wzór wystawiony, który jest całym akapitem: blok kodu math, każdy wiersz wzoru w osobnym wierszu (MD-021).
+		if tex, _ := m.LaTeX(); line == "$$"+tex+"$$" {
+			w.block("```math\n" + strings.ReplaceAll(tex, ` \\ `, " \\\\\n") + "\n```")
+			return
+		}
+	}
 	if p.HeadingLevel > 0 {
 		level := p.HeadingLevel
 		if level > 6 {
@@ -282,6 +292,24 @@ func (w *writer) paragraph(p *docx.Paragraph, within int) {
 		line = strings.Repeat("#", level) + " " + line
 	}
 	w.block(line)
+}
+
+// displayMath zwraca wzór wystawiony, gdy jest jedyną treścią akapitu.
+func displayMath(p *docx.Paragraph) *docx.Math {
+	var found *docx.Math
+	for _, in := range p.Inlines {
+		switch in := in.(type) {
+		case *docx.Math:
+			if found != nil || !in.Display || in.Nodes == nil {
+				return nil
+			}
+			found = in
+		case *docx.Bookmark:
+		default:
+			return nil
+		}
+	}
+	return found
 }
 
 // line zapisuje treść akapitu jako jeden blok tekstu i zgłasza jego straty. kind mówi, czym akapit jest wśród list

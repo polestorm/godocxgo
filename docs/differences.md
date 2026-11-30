@@ -2,7 +2,7 @@
 
 ## Treść: względem pandoc
 
-Stan z 2026-11-29 (część 6e), pandoc 3.14. Metoda i polecenia: `testing.md`, „Porównanie z pandoc (K3): metoda”;
+Stan z 2026-11-30 (część 6h), pandoc 3.14. Metoda i polecenia: `testing.md`, „Porównanie z pandoc (K3): metoda”;
 surowe wyniki: `results/compare-pandoc.tsv` (korpus własny, 23 dokumenty) i `results/compare-pandoc-fetched.tsv`
 (zestawy publiczne z `testdata/sources.json`, 3013 dokumentów, z których 2979 czytają oba programy). Różnice
 jednego dokumentu pokazuje `go -C tools/compare run . -root ../.. -diff <dokument>` (dla zestawów publicznych
@@ -12,33 +12,40 @@ z `-set fetched`), wszystkie naraz `-diff all`.
 |---|---|---|---|---|
 | korpus własny, opcje zgodne z pandoc | 424 | 407 (95,99%) | 403 z 433 (93,07%) | 17 z 26 |
 | korpus własny, opcje domyślne | 424 | 374 (88,21%) | 370 z 400 (92,50%) | 17 z 26 |
-| zestawy publiczne, opcje zgodne z pandoc | 187 082 | 184 914 (98,84%) | 192 680 z 194 099 (99,27%) | 8854 z 9172 |
-| zestawy publiczne, opcje domyślne | 187 114 | 109 062 (58,29%) | 117 025 z 118 247 (98,97%) | 8854 z 9172 |
+| zestawy publiczne, opcje zgodne z pandoc | 187 082 | 185 335 (99,07%) | 193 098 z 194 520 (99,27%) | 8851 z 9172 |
+| zestawy publiczne, opcje domyślne | 187 114 | 109 480 (58,51%) | 117 440 z 118 665 (98,97%) | 8851 z 9172 |
 
-Próg K3 dla struktury (95%) jest spełniony na zestawach publicznych; próg dla tekstu (99%) nie jest: brakuje 0,16
-punktu, czyli ok. 300 bloków. Jedyna duża przyczyna, w której rację ma pandoc, to wzory (457 bloków, pytanie
-otwarte 12). Znaki z czcionek symbolowych (343 bloki w pomiarze z części 6e) są od części 6f zapisywane znakami
-Unicode (PAR-023); przed tą zmianą zgodność tekstu wynosiła 98,67%. Korpus własny jest mały i złożony z przypadków trudnych, więc kilka
-różnic zamierzonych daje tam kilka procent.
+Oba progi K3 są spełnione na zestawach publicznych: struktura (95%) od części 6e, tekst (99%) od części 6h, w której
+wzory dostały budowę i zapis LaTeX (pytanie 12). Wcześniejsze wyniki tekstu: 98,67% (część 6e), 98,84% po zapisaniu
+znaków z czcionek symbolowych znakami Unicode (część 6f, PAR-023). Korpus własny jest mały i złożony z przypadków
+trudnych, więc kilka różnic zamierzonych daje tam kilka procent.
+
+Wzór liczy się w tekście bloku jako jeden znak (metoda w `testing.md`): zapisu LaTeX nie porównujemy znak po znaku.
+Na zestawach publicznych `godocxgo` zapisuje 992 wzory, pandoc 526 w zapisie z dolarem albo w bloku `math`
+(pozostałe stoją w tabelach, które pandoc zapisuje jako HTML, a wzór w nich jako MathML); 301 wzorów ma po obu
+stronach identyczny zapis LaTeX po usunięciu białych znaków. W pozostałych, które
+obejrzeliśmy, różni się zapis, nie treść: na przykład `godocxgo` oznacza tekst prosty (`\mathrm{Brightness=G}`),
+a pandoc pisze go bez oznaczenia (`Brightness = G`). Różnic zapisu nie klasyfikujemy dalej; poprawność naszego
+zapisu sprawdza `gomathgo` (`tools/check`), nie porównanie z pandoc.
 
 Opcje domyślne zostawiają numery nagłówków i etykiety list bez odpowiednika w Markdown jako tekst (pytania 4 i 13);
 pandoc je pomija, więc porównanie tekstu ma sens tylko przy `DropHeadingNumbers` i `SimplifyListLabels`. Niski
 wynik opcji domyślnych na zestawach publicznych to głównie 20 dokumentów próbnych numeracji po 3500 pozycji.
 
-### Różnice tekstu (zestawy publiczne, 2168 bloków bez pary)
+### Różnice tekstu (zestawy publiczne, 1747 bloków bez pary)
 
 Liczby z ostatniego wiersza `results/compare-pandoc-fetched.tsv`; podział jest przybliżony (po samych tekstach).
 
 | Przyczyna | Bloki | `godocxgo` | pandoc | Kto ma rację |
 |---|---|---|---|---|
 | znak z czcionki symbolowej bez znanego odpowiednika (krój spoza PAR-023) | 1 | znak zastępczy U+FFFD albo znak z obszaru prywatnego i strata `symbol-font` | znak z obszaru prywatnego | nikt: znaku nie da się odczytać bez kroju; u nas jest zgłoszony |
-| wzór | 457 | znaki wzoru bez budowy i `math-dropped` przy czytaniu | LaTeX w `$…$` | pandoc; pytanie otwarte 12 |
+| wzór tylko po jednej stronie albo w innym bloku | 44 | wzór wystawiony w akapicie z tekstem zostaje w akapicie jako `$$…$$` (MD-021); wzór w akapicie o stylu nagłówka jest nagłówkiem | pandoc zawsze pisze wzór wystawiony jako blok `math`, także w środku akapitu i w pozycji listy (akapit dzieli się wtedy na części), a wzór w nagłówku bywa pominięty | `godocxgo`: w Wordzie to jeden akapit |
 | wersaliki z atrybutu `w:caps` | 301 | tekst wielkimi literami, tak jak pokazuje go Word (PAR-004) | tekst tak, jak zapisano w pliku | `godocxgo`: nagłówek „DZIAŁ II” w ustawie czyta się wersalikami |
 | nagłówek poziomu 7 do 9 | 140 | nagłówek poziomu 6 i `heading-level-limited` | wiersz z siedmioma i więcej znakami `#`, który CommonMark czyta jako zwykły tekst | `godocxgo` |
 | wyróżnienie, którego ogranicznik stoi przy odstępie | 320 | ogranicznik przeniesiony do litery (MD-006) | `*basis *< 0`: gwiazdki zostają w tekście | `godocxgo` |
-| inne znaki niż litery: odstęp na końcu `w:t` bez `xml:space="preserve"`, połączenie akapitów po usuniętym znaku akapitu, pole wyboru, inny znak Unicode dla tego samego symbolu | 72 | odstęp pominięty (17.3.3.31), akapity połączone bez odstępu (tak robi Word), znak ☒ albo ☐ pola formularza; symbol według tabel Unicode (PAR-023): znak ✓ z Wingdings to U+2713, © z kroju Symbol to U+00A9 | odstęp zostaje albo jest dodany, pole wyboru pominięte; dla kilkunastu symboli inny znak (✔ U+2714, □ zamiast 🞏) albo znak z obszaru prywatnego (U+F6D9 dla ©) | `godocxgo`; w symbolach trzymamy się opublikowanego odwzorowania Unicode |
-| blok tylko w `godocxgo` | 1055 | tekst pól tekstowych i kształtów, tekst zastępczy kontrolek treści, akapity o stylu „Title” poza pierwszym, akapity ze wzorem | pominięte (pola tekstowe, tekst zastępczy) albo zapisane inaczej (wzory) | `godocxgo`, poza wzorami |
-| blok tylko w pandoc | 237 | tekst ukryty pominięty z `hidden-text-dropped`; wiersz tabeli usunięty zmianą śledzoną pominięty | tekst ukryty zapisany; pozostałości znaczników (`**`, `###########`) jako osobne akapity | `godocxgo` |
+| inne znaki niż litery: odstęp na końcu `w:t` bez `xml:space="preserve"`, połączenie akapitów po usuniętym znaku akapitu, pole wyboru, inny znak Unicode dla tego samego symbolu | 68 | odstęp pominięty (17.3.3.31), akapity połączone bez odstępu (tak robi Word), znak ☒ albo ☐ pola formularza; symbol według tabel Unicode (PAR-023): znak ✓ z Wingdings to U+2713, © z kroju Symbol to U+00A9 | odstęp zostaje albo jest dodany, pole wyboru pominięte; dla kilkunastu symboli inny znak (✔ U+2714, □ zamiast 🞏) albo znak z obszaru prywatnego (U+F6D9 dla ©) | `godocxgo`; w symbolach trzymamy się opublikowanego odwzorowania Unicode |
+| blok tylko w `godocxgo` | 800 | tekst pól tekstowych i kształtów, tekst zastępczy kontrolek treści, akapity o stylu „Title” poza pierwszym, akapity ze wzorem | pominięte (pola tekstowe, tekst zastępczy) albo zapisane inaczej (wzory) | `godocxgo`, poza wzorami |
+| blok tylko w pandoc | 233 | tekst ukryty pominięty z `hidden-text-dropped`; wiersz tabeli usunięty zmianą śledzoną pominięty | tekst ukryty zapisany; pozostałości znaczników (`**`, `###########`) jako osobne akapity | `godocxgo` |
 
 W korpusie własnym (17 bloków): znak Wingdings w `05-polish-names` (✓ U+2713 u nas, ✔ U+2714 w pandoc), pole wyboru starszego typu w `03-form`, tekst
 ukryty i wersaliki w `06-hard`, wzór w `06-hard`.
@@ -59,7 +66,7 @@ Liczone z wyniku `-set fetched -diff all` (wpisy `structure`).
 W korpusie własnym (21 bloków w trzech wydaniach `01-procedure`): listy ze stylów „List Number 2” i „List Bullet 2”,
 które pandoc zapisuje płasko.
 
-### Tabele (zestawy publiczne: 318 z 9172 o innym kształcie)
+### Tabele (zestawy publiczne: 321 z 9172 o innym kształcie)
 
 | Przypadek | `godocxgo` | pandoc | Uzasadnienie |
 |---|---|---|---|
@@ -232,7 +239,9 @@ Stan z 2026-11-28 (część 5e).
 | znak wodny i napis WordArt (`v:textpath`) | `drawing-dropped` | napis jest atrybutem kształtu, nie treścią dokumentu |
 | pole tekstowe w numeracji | akapity pola liczą się w numeracji w chwili, gdy czytnik dociera do kotwicy | rzadkie; nie porównane z Wordem (dokumenty próbne numeracji nie mają pól tekstowych) |
 | tekst w kształcie zapisany jako DrawingML (`a:txBody` w kanwie zablokowanej) | `drawing-dropped shape` | to nie jest treść WordprocessingML, tylko tekst rysunku; strata jest zgłoszona z miejscem |
-| wzór | znaki wzoru w `Math.Text` (ułamek `a/b` daje „ab”), w tekście akapitu znak U+FFFC i strata `math-dropped`; pandoc zapisuje wzór w LaTeX | przekład Office Math na zapis wzorów w Markdown to pytanie otwarte 12; do tego czasu odbiorca dostaje zgłoszenie z miejscem |
+| wzór | budowa wzoru w modelu (`Math.Nodes`) i zapis LaTeX (`Math.LaTeX`); w tekście akapitu znak U+FFFC. Wzór z elementem, którego czytnik nie zna (odesłanie do przypisu albo komentarza w przebiegu wzoru), zostaje znakami ze stratą `math-dropped`: 7 z 1015 wzorów zestawów publicznych | odesłania we wzorze nie ma dokąd przenieść bez zmiany wzoru; odbiorca dostaje zgłoszenie z miejscem |
+| wygląd wzoru | pomijane bez zgłoszenia: odstępy, łamanie i wyrównanie wzoru, rozmiar argumentu, właściwości znaków sterujących (`m:ctrlPr`), kolor i krój przebiegu wzoru | to wygląd; zapis LaTeX oddaje budowę i znaki |
+| ramka wzoru narysowana tylko z niektórych stron albo ze skreśleniem innym niż ukośne | pełna ramka `\boxed` i `math-simplified` (12 na zestawach publicznych) | podzbiór LaTeX-a przyjmowany przez `gomathgo` nie ma ramki częściowej |
 | podgląd obiektu osadzonego | obraz podglądu w modelu (`Image.Object`), obiekt zgłoszony na poziomie pakietu | obiekt OLE nie jest treścią do przeniesienia; podgląd jest tym, co widzi czytelnik |
 | wybór gałęzi w `mc:AlternateContent` | gałąź z kształtem Worda 2010 jest czytana wprost, bez uwagi; wewnątrz rysunku gałąź zastępcza brana bez uwagi | po obu stronach jest ta sama treść; uwaga przy każdym polu tekstowym była szumem (764 → 13 w korpusie) |
 

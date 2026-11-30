@@ -34,7 +34,7 @@ func fuzzDocument(body, numbering string) []byte {
 
 // canonical sprawdza postać wyniku bez czytnika Markdown: bloki dzieli jeden pusty wiersz, wynik kończy się
 // jednym końcem wiersza, nie ma znaków sterujących ani wiersza zaczynającego się od tabulatora, a każdy znak
-// "<" ma ukośnik albo otwiera adres odnośnika, więc w wyniku nie ma surowego HTML.
+// "<" ma ukośnik, otwiera adres odnośnika albo (we wzorze) stoi przed odstępem, więc w wyniku nie ma surowego HTML.
 func canonical(md []byte) string {
 	s := string(md)
 	switch {
@@ -54,7 +54,9 @@ func canonical(md []byte) string {
 			for j := i - 1; j >= 0 && s[j] == '\\'; j-- {
 				slashes++
 			}
-			if slashes%2 == 0 && !strings.HasSuffix(s[:i], "](") {
+			// We wzorze "<" nie ma ukośnika, ale stoi przed odstępem albo końcem wzoru, więc nie zaczyna znacznika.
+			tag := i+1 < len(s) && s[i+1] != ' ' && s[i+1] != '$' && s[i+1] != '\n'
+			if slashes%2 == 0 && tag && !strings.HasSuffix(s[:i], "](") {
 				return "znak < bez ukośnika"
 			}
 		}
@@ -88,6 +90,12 @@ func FuzzWrite(f *testing.F) {
 		`<w:fldSimple w:instr=" PAGE ">`+r("<w:vanish/>", "1")+r("<w:vertAlign w:val=\"superscript\"/>", "2")+`</w:fldSimple></w:p>`, numbering)
 	f.Add(`<w:tbl><w:tblGrid><w:gridCol/></w:tblGrid><w:tr><w:tc>`+li("1", "0", r("", "a"))+`</w:tc><w:tc><w:p/></w:tc></w:tr></w:tbl>`+
 		`<w:sdt><w:sdtContent>`+li("1", "0", r("<w:smallCaps/>", "b"))+`</w:sdtContent></w:sdt>`, numbering)
+	const nsM = ` xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"`
+	mrun := func(text string) string { return `<m:r><m:t xml:space="preserve">` + text + `</m:t></m:r>` }
+	f.Add(`<w:p>`+r("", "$5 i ")+`<m:oMath`+nsM+`>`+mrun("a&lt;b|c$ ")+`<m:f><m:num>`+mrun("x")+`</m:num><m:den>`+mrun("y_1")+`</m:den></m:f>`+
+		`<m:d><m:dPr><m:begChr m:val="|"/><m:endChr m:val="⟧"/></m:dPr><m:e><m:r><m:rPr><m:nor/></m:rPr><m:t>&lt;b> `+"``` "+`\</m:t></m:r></m:e></m:d></m:oMath>`+
+		r("", "7")+`</w:p><m:oMathPara`+nsM+`><m:oMath><m:eqArr><m:e>`+mrun("- a&amp;=1")+`</m:e><m:e>`+mrun("# b")+`</m:e></m:eqArr></m:oMath></m:oMathPara>`+
+		li("1", "0", `<m:oMathPara`+nsM+`><m:oMath><m:nary><m:naryPr><m:chr m:val="∑"/></m:naryPr><m:sub>`+mrun("i")+`</m:sub><m:sup/><m:e>`+mrun("i")+`</m:e></m:nary></m:oMath></m:oMathPara>`), numbering)
 	known := map[string]bool{}
 	for _, code := range lossCodes {
 		known[code] = true

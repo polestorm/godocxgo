@@ -11,7 +11,7 @@ import (
 const (
 	causeSymbol     = "znak z czcionki symbolowej"
 	causeCase       = "wielkość liter (wersaliki z atrybutu)"
-	causeMath       = "wzór (pandoc pisze LaTeX)"
+	causeMath       = "wzór albo zapis LaTeX tylko po jednej stronie"
 	causeHeading    = "pandoc: nagłówek głębszy niż 6 zostaje tekstem ze znakami #"
 	causeEmphasis   = "pandoc: znaczniki wyróżnienia zostają tekstem"
 	causeOther      = "inne znaki niż litery i cyfry (odstępy, interpunkcja, pola wyboru)"
@@ -22,7 +22,7 @@ const (
 var causeOrder = []string{causeSymbol, causeCase, causeMath, causeHeading, causeEmphasis, causeOther, causeOnlyOurs, causeOnlyPandoc}
 
 var (
-	texMarkup   = regexp.MustCompile(`\\[a-zA-Z]+|\^\{|_\{|\$`)
+	texMarkup   = regexp.MustCompile(`\\[a-zA-Z]+|\^\{|_\{|\$|` + formulaMark)
 	deepHeading = regexp.MustCompile(`^#{7,}( |$)`)
 )
 
