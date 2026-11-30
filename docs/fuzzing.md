@@ -58,3 +58,5 @@ Ta tabela musi być ostatnia w pliku: `tools/fuzz` dopisuje wiersze na jego koń
 | 2026-11-29 14:12 | `68d504b` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzRead` (./docx) | 5m2s | 2452996 | ok |
 | 2026-11-29 14:17 | `68d504b` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzZipPackage` (./internal/opc) | 5m2s | 937792 | ok |
 | 2026-11-29 14:22 | `68d504b` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzWrite` (./mdwriter) | 5m2s | 321400 | ok |
+| 2026-11-30 10:41 | `6df59a1` | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzRead` (./docx) | 9m3s | 7340876 | ok |
+| 2026-11-30 10:50 | `6df59a1` | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzWrite` (./mdwriter) | 9m2s | 1609740 | ok |
