@@ -2,12 +2,82 @@
 
 ## Treść: względem pandoc
 
-Każda różnica tekstu albo struktury między `godocxgo` a pandoc na korpusie ma wpis: dokument, blok, oba wyniki, co mówi
-ECMA-376 albo co widać w Wordzie, kto ma rację.
+Stan z 2026-11-29 (część 6e), pandoc 3.14. Metoda i polecenia: `testing.md`, „Porównanie z pandoc (K3): metoda”;
+surowe wyniki: `results/compare-pandoc.tsv` (korpus własny, 23 dokumenty) i `results/compare-pandoc-fetched.tsv`
+(zestawy publiczne z `testdata/sources.json`, 3013 dokumentów, z których 2979 czytają oba programy). Różnice
+jednego dokumentu pokazuje `go -C tools/compare run . -root ../.. -diff <dokument>` (dla zestawów publicznych
+z `-set fetched`), wszystkie naraz `-diff all`.
 
-| Dokument / blok | `godocxgo` | pandoc | Uzasadnienie |
+| Zestaw | Bloki tekstu | Ten sam tekst | Ta sama struktura | Tabele zgodne |
+|---|---|---|---|---|
+| korpus własny, opcje zgodne z pandoc | 424 | 407 (95,99%) | 403 z 433 (93,07%) | 17 z 26 |
+| korpus własny, opcje domyślne | 424 | 374 (88,21%) | 370 z 400 (92,50%) | 17 z 26 |
+| zestawy publiczne, opcje zgodne z pandoc | 187 082 | 184 914 (98,84%) | 192 680 z 194 099 (99,27%) | 8854 z 9172 |
+| zestawy publiczne, opcje domyślne | 187 114 | 109 062 (58,29%) | 117 025 z 118 247 (98,97%) | 8854 z 9172 |
+
+Próg K3 dla struktury (95%) jest spełniony na zestawach publicznych; próg dla tekstu (99%) nie jest: brakuje 0,16
+punktu, czyli ok. 300 bloków. Jedyna duża przyczyna, w której rację ma pandoc, to wzory (457 bloków, pytanie
+otwarte 12). Znaki z czcionek symbolowych (343 bloki w pomiarze z części 6e) są od części 6f zapisywane znakami
+Unicode (PAR-023); przed tą zmianą zgodność tekstu wynosiła 98,67%. Korpus własny jest mały i złożony z przypadków trudnych, więc kilka
+różnic zamierzonych daje tam kilka procent.
+
+Opcje domyślne zostawiają numery nagłówków i etykiety list bez odpowiednika w Markdown jako tekst (pytania 4 i 13);
+pandoc je pomija, więc porównanie tekstu ma sens tylko przy `DropHeadingNumbers` i `SimplifyListLabels`. Niski
+wynik opcji domyślnych na zestawach publicznych to głównie 20 dokumentów próbnych numeracji po 3500 pozycji.
+
+### Różnice tekstu (zestawy publiczne, 2168 bloków bez pary)
+
+Liczby z ostatniego wiersza `results/compare-pandoc-fetched.tsv`; podział jest przybliżony (po samych tekstach).
+
+| Przyczyna | Bloki | `godocxgo` | pandoc | Kto ma rację |
+|---|---|---|---|---|
+| znak z czcionki symbolowej bez znanego odpowiednika (krój spoza PAR-023) | 1 | znak zastępczy U+FFFD albo znak z obszaru prywatnego i strata `symbol-font` | znak z obszaru prywatnego | nikt: znaku nie da się odczytać bez kroju; u nas jest zgłoszony |
+| wzór | 457 | znaki wzoru bez budowy i `math-dropped` przy czytaniu | LaTeX w `$…$` | pandoc; pytanie otwarte 12 |
+| wersaliki z atrybutu `w:caps` | 301 | tekst wielkimi literami, tak jak pokazuje go Word (PAR-004) | tekst tak, jak zapisano w pliku | `godocxgo`: nagłówek „DZIAŁ II” w ustawie czyta się wersalikami |
+| nagłówek poziomu 7 do 9 | 140 | nagłówek poziomu 6 i `heading-level-limited` | wiersz z siedmioma i więcej znakami `#`, który CommonMark czyta jako zwykły tekst | `godocxgo` |
+| wyróżnienie, którego ogranicznik stoi przy odstępie | 320 | ogranicznik przeniesiony do litery (MD-006) | `*basis *< 0`: gwiazdki zostają w tekście | `godocxgo` |
+| inne znaki niż litery: odstęp na końcu `w:t` bez `xml:space="preserve"`, połączenie akapitów po usuniętym znaku akapitu, pole wyboru, inny znak Unicode dla tego samego symbolu | 72 | odstęp pominięty (17.3.3.31), akapity połączone bez odstępu (tak robi Word), znak ☒ albo ☐ pola formularza; symbol według tabel Unicode (PAR-023): znak ✓ z Wingdings to U+2713, © z kroju Symbol to U+00A9 | odstęp zostaje albo jest dodany, pole wyboru pominięte; dla kilkunastu symboli inny znak (✔ U+2714, □ zamiast 🞏) albo znak z obszaru prywatnego (U+F6D9 dla ©) | `godocxgo`; w symbolach trzymamy się opublikowanego odwzorowania Unicode |
+| blok tylko w `godocxgo` | 1055 | tekst pól tekstowych i kształtów, tekst zastępczy kontrolek treści, akapity o stylu „Title” poza pierwszym, akapity ze wzorem | pominięte (pola tekstowe, tekst zastępczy) albo zapisane inaczej (wzory) | `godocxgo`, poza wzorami |
+| blok tylko w pandoc | 237 | tekst ukryty pominięty z `hidden-text-dropped`; wiersz tabeli usunięty zmianą śledzoną pominięty | tekst ukryty zapisany; pozostałości znaczników (`**`, `###########`) jako osobne akapity | `godocxgo` |
+
+W korpusie własnym (17 bloków): znak Wingdings w `05-polish-names` (✓ U+2713 u nas, ✔ U+2714 w pandoc), pole wyboru starszego typu w `03-form`, tekst
+ukryty i wersaliki w `06-hard`, wzór w `06-hard`.
+
+### Różnice struktury (zestawy publiczne, 1088 bloków o tym samym tekście)
+
+Liczone z wyniku `-set fetched -diff all` (wpisy `structure`).
+
+| Przypadek | Bloki | `godocxgo` | pandoc | Uzasadnienie |
+|---|---|---|---|---|
+| akapit bez numeru w pozycji listy u nas, poza listą w pandoc | 189 | akapit wcięty co najmniej jak tekst pozycji (z tolerancją 5 pt) albo głębiej, po którym lista idzie dalej, jest dalszym ciągiem pozycji (MD-020, uwaga `list-continuation-inferred`) | w zmierzonych dokumentach pandoc wciąga akapit tylko przy wcięciu identycznym z pozycją (obserwacja wyniku) | `godocxgo`: akapity z myślnikiem wcięte głębiej niż punkt i akapity przesunięte o 1 do 3 pt wyglądają w Wordzie jak część punktu |
+| akapit bez numeru poza listą u nas, w pozycji listy w pandoc | 76 | akapit po ostatniej pozycji listy zostaje zwykłym akapitem, bo lista po nim nie idzie dalej (MD-020) | akapit o tym samym wcięciu co pozycja jest jej częścią także po ostatniej pozycji | nierozstrzygalne z pliku: w dokumentach, których cały tekst jest wcięty, pandoc wciąga do ostatniego punktu dalszą treść rozdziału; zostajemy przy ostrożnej regule |
+| inna głębokość albo rodzaj pozycji listy | 381 | zagnieżdżenie z poziomu numeracji, a przy osobnych numeracjach z wcięcia etykiety (LST-010, MD-013) | listy o osobnych numeracjach zapisane płasko, jedna pod drugą | `godocxgo`: tak wygląda dokument w Wordzie (style „List Number 2”, pytanie 11) |
+| nagłówek u nas, akapit w pandoc | 285 | nagłówek z poziomu konspektu `w:outlineLvl` stylu albo akapitu (PAR-006) | nagłówek tylko dla stylów o nazwie „heading N” | `godocxgo`: Word pokazuje te akapity w konspekcie |
+| nagłówek u nas, pozycja listy w pandoc | 128 | nagłówek numerowany jest nagłówkiem (MD-002) | pozycja listy numerowanej | `godocxgo` |
+| akapit u nas, nagłówek w pandoc | 27 | tytuł spisu treści („Contents”, „Spis treści”): styl „TOC Heading” ma `w:outlineLvl` równe 9, czyli tekst podstawowy | nagłówek poziomu 1 | `godocxgo`: Word nie pokazuje tytułu spisu treści w konspekcie ani w samym spisie |
+
+W korpusie własnym (21 bloków w trzech wydaniach `01-procedure`): listy ze stylów „List Number 2” i „List Bullet 2”,
+które pandoc zapisuje płasko.
+
+### Tabele (zestawy publiczne: 318 z 9172 o innym kształcie)
+
+| Przypadek | `godocxgo` | pandoc | Uzasadnienie |
 |---|---|---|---|
-| — | — | — | jeszcze bez kodu |
+| tabela bez wiersza nagłówka | pierwszy wiersz jest nagłówkiem (MD-014) | pusty wiersz nagłówka nad tabelą | pytanie otwarte 15; porównanie nie liczy pustego wiersza nagłówka, więc ta różnica nie obniża wyniku |
+| komórki scalone | siatka z pustymi komórkami w miejscu scalenia i `table-merged-cells` | tabela HTML ze `colspan`; porównanie liczy w niej komórki, nie kolumny siatki | różnica zapisu, nie treści |
+| wiersz usunięty zmianą śledzoną | pominięty (MD-018) | pusty wiersz | `godocxgo`: tak wygląda tabela po przyjęciu zmian |
+| tabela w komórce tabeli | treść w komórce i `table-nested` | osobna tabela HTML | różnica zapisu |
+
+### Pozostałe różnice zapisu, które porównanie wyrównuje
+
+| Przypadek | `godocxgo` | pandoc |
+|---|---|---|
+| akapity o stylach „Title”, „Subtitle”, „Author”, „Date”, „Abstract” | zwykłe akapity w miejscu wystąpienia | metadane dokumentu, których zapis `gfm` bez szablonu nie pokazuje; porównanie dopisuje je szablonem `tools/compare/metadata.gfm` |
+| wiersz spisu treści | tekst z zapisanego wyniku pola | odnośnik w odnośniku, który CommonMark czyta jako tekst z nawiasami; porównanie zdejmuje nawiasy |
+| obraz | `![tekst alternatywny](adres)` | znacznik `<img>` z wymiarami; tekst alternatywny nie wchodzi do porównania |
+| przypis końcowy | etykieta `[^e1]`, osobna numeracja | wspólna numeracja z przypisami dolnymi |
+| podkreślenie, indeks górny i dolny, kapitaliki, tło | pominięte z `formatting-dropped` | surowy HTML (`<u>`, `<sup>`, `<span>`), którego wynik `godocxgo` nie może zawierać (K6) |
+| inicjał akapitu | jeden akapit razem z następnym (MD-019) | tak samo |
 
 ## Archiwum ZIP: względem Worda i `archive/zip`
 

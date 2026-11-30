@@ -4,6 +4,7 @@ import (
 	"flag"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -69,6 +70,24 @@ func itoa(n int) string {
 	return string(b)
 }
 
+// sameLabel porównuje etykietę modelu z etykietą z Worda. Word podaje punktor z kroju symbolicznego jako kod
+// z obszaru prywatnego, bez nazwy kroju, a model jako znak Unicode (PAR-023), więc taki znak zgadza się, gdy jest
+// odpowiednikiem tego kodu w którymś ze znanych krojów.
+func sameLabel(got, word string) bool {
+	g, w := []rune(got), []rune(word)
+	return slices.EqualFunc(g, w, func(a, b rune) bool {
+		if a == b {
+			return true
+		}
+		for _, table := range symbolTables {
+			if to := symbolRune(table, b); b >= 0xF020 && to != 0 && to == a {
+				return true
+			}
+		}
+		return false
+	})
+}
+
 // TestCorpusLabelsAgainstWord porównuje etykiety numeracji dokumentów korpusu z tymi, które pokazuje Word: pliki
 // *.labels.txt obok dokumentów zapisuje tools/corpus/labels-mac.sh (wiersz „etykieta<TAB>tekst” na akapit Worda).
 // Porównywany jest ciąg niepustych etykiet w kolejności dokumentu; akapity bez numeru Word i model dzielą inaczej
@@ -106,7 +125,7 @@ func TestCorpusLabelsAgainstWord(t *testing.T) {
 			}
 		}
 		total += len(want)
-		if strings.Join(got, "\n") != strings.Join(want, "\n") {
+		if !slices.EqualFunc(got, want, sameLabel) {
 			t.Errorf("%s: etykiety inne niż w Wordzie:\n   jest %q\n   Word %q", p, got, want)
 		}
 	}

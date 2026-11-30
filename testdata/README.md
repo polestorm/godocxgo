@@ -89,6 +89,10 @@ Obok każdego dokumentu korpusu własnego leżą `*.model.txt` (zrzut modelu dok
 `*.losses.txt` (raport strat: kod, część, ścieżka, wiersz i kolumna, szczegół). Zapisuje je i sprawdza `TestCorpus`
 (`go test ./docx -run TestCorpus -update`); zmianę wzorca przeglądamy jak zmianę kodu.
 
+Od części 6e leżą tam też `*.md` (Markdown zapisany przez `mdwriter` z opcjami domyślnymi) i `*.write-losses.txt`
+(raport strat zapisu w tym samym układzie). Zapisuje je i sprawdza `TestWriteCorpus`
+(`go test ./mdwriter -run TestWriteCorpus -update`).
+
 Obok dokumentów `.docx` korpusu własnego leżą też `*.labels.txt`: etykiety numeracji, które dla dokumentu pokazuje
 Word dla macOS (wiersz „etykieta, tabulator, tekst” na akapit; wersja Worda w `labels.log` katalogu). Zapisuje je
 `tools/corpus/labels-mac.sh`, porównuje `TestCorpusLabelsAgainstWord`. Po zmianie dokumentu korpusu trzeba je zapisać

@@ -18,7 +18,7 @@ p style=Normalny name="Normal" @2:4219
 p style=Normalny name="Normal" @2:5750
   text "Inne pisma: Ελληνικά, Кирилиця, 日本語, עברית, emoji 🙂 i znak spoza BMP 𝔘."
 p style=Normalny name="Normal" @2:6607
-  sym font="Wingdings" char=F0FC
+  sym font="Wingdings" char=F0FC unicode=2713
   text " znak z czcionki Wingdings."
 p style=Normalny name="Normal" @2:6848
   bookmark "Zakładka_żółć_ąę"

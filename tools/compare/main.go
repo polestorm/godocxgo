@@ -1,20 +1,22 @@
 // Command compare porównuje Markdown zapisany przez godocxgo z tym, co z tego samego dokumentu robi pandoc
 // (kryterium K3, ADR 0001). pandoc jest programem zewnętrznym, uruchamianym jako czarna skrzynka
-// (`pandoc -f docx -t gfm --wrap=none`); jego kodu nie czytamy (docs/provenance.md).
+// (`pandoc -f docx -t gfm --wrap=none --template metadata.gfm`); jego kodu nie czytamy (docs/provenance.md).
 //
-// Dla każdego dokumentu z testdata/corpus narzędzie uruchamia pandoc i rozkłada jego wynik na bloki (gomdgo).
-// Gdy obok dokumentu leży wzorzec godocxgo (ta sama nazwa z rozszerzeniem .md, zapisywany przez TestCorpus),
-// porównuje oba ciągi bloków: tekst akapitów po normalizacji i strukturę (poziomy nagłówków, zagnieżdżenie list,
-// kształt tabel). Bez wzorca wiersz podaje same liczby pandoc. Metoda: docs/testing.md, „Porównanie z pandoc”.
+// Narzędzie czyta każdy dokument zestawu przez godocxgo i zapisuje go dwa razy: z opcjami, które dają ten sam
+// zapis numeracji co pandoc (DropHeadingNumbers i SimplifyListLabels), i z opcjami domyślnymi. Oba wyniki oraz
+// wynik pandoc rozkłada na bloki (gomdgo) i porównuje: tekst akapitów po normalizacji i strukturę (poziomy
+// nagłówków, zagnieżdżenie list, kształt tabel). Metoda: docs/testing.md, „Porównanie z pandoc”.
 //
 // Użycie (z katalogu głównego repozytorium):
 //
-//	go -C tools/compare run . -root ../..                                   # tabela na wyjście
+//	go -C tools/compare run . -root ../..                                   # korpus własny, tabela na wyjście
 //	go -C tools/compare run . -root ../.. -out ../../docs/results/compare-pandoc.tsv
+//	go -C tools/compare run . -root ../.. -set fetched -out ../../docs/results/compare-pandoc-fetched.tsv
 //	go -C tools/compare run . -root ../.. -diff word-win/01-procedure.docx  # różnice jednego dokumentu
 package main
 
 import (
+	"context"
 	"flag"
 	"fmt"
 	"io/fs"
@@ -23,7 +25,15 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"sync"
+	"time"
+
+	"github.com/polestorm/godocxgo/docx"
+	"github.com/polestorm/godocxgo/mdwriter"
 )
+
+// pandocTimeout to czas, po którym dokument liczy się jako nieprzeczytany przez pandoc.
+const pandocTimeout = 2 * time.Minute
 
 // pandocVersion zwraca pierwszy wiersz `pandoc --version`, np. "pandoc 3.14".
 func pandocVersion() (string, error) {
@@ -35,15 +45,39 @@ func pandocVersion() (string, error) {
 	return strings.TrimSpace(line), nil
 }
 
-// runPandoc zwraca Markdown, który pandoc zapisuje dla dokumentu; obrazów nie wypakowuje.
-func runPandoc(docx string) ([]byte, error) {
-	cmd := exec.Command("pandoc", "-f", "docx", "-t", "gfm", "--wrap=none", docx)
-	cmd.Stderr = nil
-	out, err := cmd.Output()
+// runPandoc zwraca Markdown, który pandoc zapisuje dla dokumentu; obrazów nie wypakowuje. Szablon dopisuje przed
+// treścią to, co pandoc przenosi z treści do metadanych (akapity o stylach Title, Subtitle, Author, Date,
+// Abstract), bo bez niego te akapity znikają z wyniku.
+func runPandoc(template, docx string) ([]byte, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), pandocTimeout)
+	defer cancel()
+	out, err := exec.CommandContext(ctx, "pandoc", "-f", "docx", "-t", "gfm", "--wrap=none", "--template", template, docx).Output()
 	if err != nil {
 		return nil, fmt.Errorf("pandoc %s: %w", docx, err)
 	}
 	return out, nil
+}
+
+// pandocOptions to opcje pisarza, przy których numery nagłówków i etykiety list są zapisane tak jak w pandoc.
+var pandocOptions = mdwriter.Options{DropHeadingNumbers: true, SimplifyListLabels: true}
+
+// write czyta dokument przez godocxgo i zapisuje go z podanymi opcjami.
+func write(path string, opts mdwriter.Options) ([]byte, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	info, err := f.Stat()
+	if err != nil {
+		return nil, err
+	}
+	doc, _, err := docx.Read(f, info.Size(), docx.Options{})
+	if err != nil {
+		return nil, err
+	}
+	md, _ := mdwriter.Write(doc, opts)
+	return md, nil
 }
 
 func isWordFile(name string) bool {
@@ -64,10 +98,35 @@ func count(bs []block, pred func(block) bool) int {
 	return n
 }
 
+// row to wynik jednego dokumentu: porównanie z opcjami zgodnymi z pandoc i z opcjami domyślnymi albo powód,
+// dla którego dokumentu nie porównano.
+type row struct {
+	skipped            string // "godocxgo" albo "pandoc": kto nie przeczytał dokumentu
+	theirs             []block
+	matched, plain     result
+	oursErr, theirsErr error
+}
+
+func measure(template, path string) row {
+	ours, err := write(path, pandocOptions)
+	if err != nil {
+		return row{skipped: "godocxgo", oursErr: err}
+	}
+	plain, _ := write(path, mdwriter.Options{})
+	md, err := runPandoc(template, path)
+	if err != nil {
+		return row{skipped: "pandoc", theirsErr: err}
+	}
+	theirs := blocks(md)
+	return row{theirs: theirs, matched: compare(blocks(ours), theirs), plain: compare(blocks(plain), theirs)}
+}
+
 func main() {
 	root := flag.String("root", ".", "katalog główny repozytorium")
+	set := flag.String("set", "corpus", "zestaw dokumentów: katalog w testdata (corpus albo fetched)")
 	out := flag.String("out", "", "plik TSV z wynikiem (domyślnie wyjście standardowe)")
-	diff := flag.String("diff", "", "pokaż różnice dla jednego dokumentu (ścieżka względem testdata/corpus)")
+	diff := flag.String("diff", "", "pokaż różnice dla jednego dokumentu (ścieżka względem zestawu) albo dla wszystkich (all)")
+	jobs := flag.Int("jobs", 4, "ile dokumentów naraz")
 	flag.Parse()
 
 	version, err := pandocVersion()
@@ -75,7 +134,8 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(2)
 	}
-	corpus := filepath.Join(*root, "testdata", "corpus")
+	template, _ := filepath.Abs(filepath.Join(*root, "tools", "compare", "metadata.gfm"))
+	corpus := filepath.Join(*root, "testdata", *set)
 	var docs []string
 	filepath.WalkDir(corpus, func(p string, d fs.DirEntry, err error) error {
 		if err == nil && !d.IsDir() && isWordFile(p) {
@@ -84,56 +144,90 @@ func main() {
 		return nil
 	})
 	sort.Strings(docs)
-
-	var b strings.Builder
-	fmt.Fprintf(&b, "# %s; pandoc -f docx -t gfm --wrap=none; bloki przez gomdgo\n", version)
-	b.WriteString("# dokument\tpandoc: nagłówki\takapity\tpozycje list\ttabele\tgodocxgo: bloki tekstu\tten sam tekst\tta sama struktura\ttabele zgodne\tudział tekstu\tudział struktury\n")
-	var total result
-	compared := 0
-	for _, p := range docs {
+	name := func(p string) string {
 		rel, _ := filepath.Rel(corpus, p)
-		rel = filepath.ToSlash(rel)
-		md, err := runPandoc(p)
-		if err != nil {
-			fmt.Fprintln(os.Stderr, err)
-			os.Exit(2)
-		}
-		theirs := blocks(md)
-		fmt.Fprintf(&b, "%s\t%d\t%d\t%d\t%d", rel,
-			count(theirs, func(x block) bool { return x.kind == "heading" }),
-			count(theirs, func(x block) bool { return x.kind == "paragraph" && x.depth == 0 }),
-			count(theirs, func(x block) bool { return x.kind == "paragraph" && x.depth > 0 }),
-			count(theirs, func(x block) bool { return x.kind == "table" }))
-		golden, err := os.ReadFile(strings.TrimSuffix(p, filepath.Ext(p)) + ".md")
-		if err != nil {
-			b.WriteString("\t—\t—\t—\t—\t—\t—\n")
-			continue
-		}
-		r := compare(blocks(golden), theirs)
-		compared++
-		total.oursText += r.oursText
-		total.theirsText += r.theirsText
-		total.sameText += r.sameText
-		total.sameStructure += r.sameStructure
-		total.oursTables += r.oursTables
-		total.theirsTables += r.theirsTables
-		total.sameTables += r.sameTables
-		fmt.Fprintf(&b, "\t%d\t%d\t%d\t%d\t%.4f\t%.4f\n", r.oursText, r.sameText, r.sameStructure, r.sameTables, r.textShare(), r.structureShare())
-		if *diff == rel {
-			for _, d := range r.differences {
+		return filepath.ToSlash(rel)
+	}
+
+	if *diff != "" {
+		for _, p := range docs {
+			if name(p) != *diff && *diff != "all" {
+				continue
+			}
+			r := measure(template, p)
+			if *diff == "all" {
+				fmt.Println("== " + name(p))
+			}
+			if r.skipped != "" {
+				fmt.Println("nie porównano:", r.skipped, r.oursErr, r.theirsErr)
+			}
+			for _, d := range r.matched.differences {
 				fmt.Printf("%s\n  godocxgo: %s\n  pandoc:   %s\n", d.kind, d.ours, d.theirs)
 			}
 		}
-	}
-	if compared > 0 {
-		fmt.Fprintf(&b, "# razem (%d dokumentów ze wzorcem)\t\t\t\t\t%d\t%d\t%d\t%d\t%.4f\t%.4f\n", compared,
-			total.oursText, total.sameText, total.sameStructure, total.sameTables, total.textShare(), total.structureShare())
-	} else {
-		fmt.Fprintf(&b, "# razem: dokumentów %d, żaden nie ma jeszcze wzorca godocxgo (.md)\n", len(docs))
-	}
-	if *diff != "" {
 		return
 	}
+
+	rows := make([]row, len(docs))
+	var wg sync.WaitGroup
+	next := make(chan int)
+	for w := 0; w < max(*jobs, 1); w++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for i := range next {
+				rows[i] = measure(template, docs[i])
+			}
+		}()
+	}
+	for i := range docs {
+		next <- i
+	}
+	close(next)
+	wg.Wait()
+
+	var b strings.Builder
+	fmt.Fprintf(&b, "# %s; pandoc -f docx -t gfm --wrap=none --template tools/compare/metadata.gfm; zestaw testdata/%s; bloki przez gomdgo\n", version, *set)
+	b.WriteString("# dokument\tpandoc: nagłówki\takapity\tpozycje list\ttabele\tgodocxgo: bloki tekstu\tten sam tekst\tta sama struktura\ttabele\ttabele zgodne\tudział tekstu\tudział struktury\topcje domyślne: udział tekstu\tudział struktury\n")
+	var total, totalPlain result
+	why := map[string]int{}
+	compared, byUs, byPandoc := 0, 0, 0
+	for i, p := range docs {
+		r := rows[i]
+		switch r.skipped {
+		case "godocxgo":
+			byUs++
+			fmt.Fprintf(&b, "%s\tnie porównano: godocxgo nie przyjmuje dokumentu\n", name(p))
+			continue
+		case "pandoc":
+			byPandoc++
+			fmt.Fprintf(&b, "%s\tnie porównano: pandoc nie przyjmuje dokumentu\n", name(p))
+			continue
+		}
+		compared++
+		total.add(r.matched)
+		causes(r.matched.differences, why)
+		totalPlain.add(r.plain)
+		m := r.matched
+		fmt.Fprintf(&b, "%s\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%.4f\t%.4f\t%.4f\t%.4f\n", name(p),
+			count(r.theirs, func(x block) bool { return x.kind == "heading" }),
+			count(r.theirs, func(x block) bool { return x.kind == "paragraph" && x.depth == 0 }),
+			count(r.theirs, func(x block) bool { return x.kind == "paragraph" && x.depth > 0 }),
+			m.theirsTables, m.oursText, m.sameText, m.sameStructure, m.oursTables, m.sameTables,
+			m.textShare(), m.structureShare(), r.plain.textShare(), r.plain.structureShare())
+	}
+	fmt.Fprintf(&b, "# razem: %d dokumentów, porównanych %d, nieprzyjętych przez godocxgo %d, przez pandoc %d\n", len(docs), compared, byUs, byPandoc)
+	fmt.Fprintf(&b, "# razem, opcje zgodne z pandoc: bloki tekstu godocxgo %d, pandoc %d, ten sam tekst %d z %d (%.4f); ta sama struktura %d z %d (%.4f); tabele godocxgo %d, pandoc %d, zgodne %d\n",
+		total.oursText, total.theirsText, total.sameText, total.textOf, total.textShare(),
+		total.sameStructure+total.sameTables, total.structureOf, total.structureShare(), total.oursTables, total.theirsTables, total.sameTables)
+	fmt.Fprintf(&b, "# razem, opcje domyślne: ten sam tekst %d z %d (%.4f); ta sama struktura %d z %d (%.4f)\n",
+		totalPlain.sameText, totalPlain.textOf, totalPlain.textShare(),
+		totalPlain.sameStructure+totalPlain.sameTables, totalPlain.structureOf, totalPlain.structureShare())
+	b.WriteString("# różnice tekstu według przyczyn (opcje zgodne z pandoc; podział przybliżony):")
+	for _, c := range causeOrder {
+		fmt.Fprintf(&b, " %s %d;", c, why[c])
+	}
+	b.WriteString("\n")
 	if *out == "" {
 		fmt.Print(b.String())
 		return

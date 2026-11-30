@@ -93,7 +93,7 @@ p style=Normalny name="Normal" @2:25298
   text " i "
   text "wersaliki z atrybutu" [caps]
   text "."
-p style=Normalny name="Normal" @2:25814
+p style=Normalny name="Normal" drop-cap @2:25814
   text "A"
 p style=Normalny name="Normal" @2:26325
   text "kapit z inicjałem wpuszczonym na trzy wiersze, żeby sprawdzić ramkę tekstu w akapicie."

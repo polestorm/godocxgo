@@ -1,0 +1,18 @@
+formatting-dropped	/word/document.xml		2:1296	color
+content-control-flattened	/word/document.xml		2:8320	checkbox
+content-control-flattened	/word/document.xml		2:9152	checkbox
+content-control-flattened	/word/document.xml		2:11685	checkbox
+content-control-flattened	/word/document.xml		2:12522	checkbox
+content-control-flattened	/word/document.xml		2:15055	checkbox
+content-control-flattened	/word/document.xml		2:15881	checkbox
+table-merged-cells	/word/document.xml		2:1642	
+content-control-flattened	/word/document.xml		2:21223	drop-down
+content-control-flattened	/word/document.xml		2:21889	combo-box
+formatting-dropped	/word/document.xml		2:21889	color
+content-control-flattened	/word/document.xml		2:22524	date
+content-control-flattened	/word/document.xml		2:23081	text
+content-control-flattened	/word/document.xml		2:23519	text
+formatting-dropped	/word/document.xml		2:23519	color
+content-control-flattened	/word/document.xml		2:24193	text
+content-control-flattened	/word/document.xml		2:24589	form text
+content-control-flattened	/word/document.xml		2:24589	form checkbox

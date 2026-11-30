@@ -36,6 +36,9 @@
 | 2026-11-29 | etap 6b | jak wyżej (`w:ind` czytane dla etykiety numeracji) | wzorce modelu z wcięciem etykiety; wzorce Markdown w części 6e | — | pisarz: listy z zagnieżdżeniem; zgodność z `gomdgo` niżej (K6) |
 | 2026-11-29 | etap 6c | jak wyżej | jak wyżej | — | pisarz: tabele GFM; zgodność z `gomdgo` niżej (K6) |
 | 2026-11-29 | etap 6d | jak wyżej | jak wyżej | — | pisarz: obrazy, przypisy, zmiany śledzone, komentarze, kontrolki, pola tekstowe, wzory; kod `not-written` usunięty; zgodność z `gomdgo` niżej (K6) |
+| 2026-11-29 | etap 6e | jak wyżej (`w:framePr` z inicjałem w modelu) | 23 dokumenty: model, raport strat czytania, Markdown i raport strat zapisu zgodne ze wzorcami | zestawy publiczne: tekst 0,9867, struktura 0,9925; korpus własny: 0,9599 i 0,9307 (pandoc 3.14, metoda niżej) | wzorce Markdown (K2), porównanie z pandoc (K3: próg struktury spełniony, tekstu jeszcze nie), stałość HTML (K8) |
+| 2026-11-29 | część 6f | jak wyżej (`w:rFonts` czytane dla krojów symbolicznych, PAR-023) | 23 dokumenty zgodne ze wzorcami (punktory i znak Wingdings jako znaki Unicode) | zestawy publiczne: tekst 0,9884, struktura 0,9925; korpus własny: 0,9599 i 0,9307 | znaki krojów Symbol, Wingdings, Wingdings 2 i 3, Webdings jako znaki Unicode (pytanie 19) |
+| 2026-11-29 | część 6g | jak wyżej | 23 dokumenty zgodne ze wzorcami (wzorce modelu z wcięciem akapitu `left=`; Markdown bez zmian) | zestawy publiczne: tekst 0,9884, struktura 0,9927; korpus własny: 0,9599 i 0,9307 | akapit bez numeru jako dalszy ciąg pozycji listy (pytanie 14, PAR-024, MD-020) |
 
 ## Archiwum: czy `gozipgo` czyta korpus (K8 `gozipgo`)
 
@@ -57,23 +60,53 @@ Według zestawów (pliki / ściśle / z opcjami / `archive/zip`): `corpus` 23/23
 
 ## Porównanie z pandoc (K3): metoda
 
-`go -C tools/compare run . -root ../.. -out ../../docs/results/compare-pandoc.tsv`. Kandydat odniesienia: pandoc 3.14
-(Homebrew), uruchamiany jako `pandoc -f docx -t gfm --wrap=none <plik>`; wersja jest w pierwszym wierszu wyniku. Obie
-strony (wzorzec `godocxgo` leżący obok dokumentu jako `.md` i wynik pandoc) parsuje `gomdgo` v0.1.1 z ustawieniami
-domyślnymi i rozkłada na bloki: nagłówek z poziomem, akapit z głębokością i rodzajem listy, blok kodu, tabela
-z kształtem. Tekst jest normalizowany (ciągi białych znaków i spacja niełamiąca to jedna spacja); znaczniki w wierszu
-i surowy HTML w wierszu nie wchodzą do tekstu. Tabele, które pandoc zapisuje jako HTML, mają kształt liczony
-z `<tr>` i `<td>`/`<th>`.
+`go -C tools/compare run . -root ../.. -out ../../docs/results/compare-pandoc.tsv` (korpus własny) i to samo
+z `-set fetched -out ../../docs/results/compare-pandoc-fetched.tsv` (zestawy publiczne pobrane przez
+`go -C tools/fetch run . -root ../..` według `testdata/sources.json`). Kandydat odniesienia: pandoc 3.14 (Homebrew),
+uruchamiany jako `pandoc -f docx -t gfm --wrap=none --template tools/compare/metadata.gfm <plik>`; wersja jest
+w pierwszym wierszu wyniku. Szablon dopisuje przed treścią to, co pandoc przenosi z treści do metadanych (akapity
+o stylach „Title”, „Subtitle”, „Author”, „Date”, „Abstract”). Dokument odrzucony przez `godocxgo` albo przez pandoc
+(limit dwóch minut) nie jest porównywany i ma własny wiersz.
+
+Narzędzie zapisuje każdy dokument przez `godocxgo` dwa razy: z opcjami `DropHeadingNumbers` i `SimplifyListLabels`,
+które dają zapis numeracji taki jak w pandoc, i z opcjami domyślnymi (dwie ostatnie kolumny). Wszystkie trzy wyniki
+parsuje `gomdgo` v0.1.1 z włączonymi przypisami i rozkłada na bloki: nagłówek z poziomem, akapit z głębokością
+i rodzajem listy, blok kodu, tabela z kształtem. Tekst jest normalizowany (ciągi białych znaków i spacja niełamiąca
+to jedna spacja); znaczniki w wierszu, surowy HTML w wierszu, tekst alternatywny obrazu i znacznik przypisu nie
+wchodzą do tekstu, a odnośnik wewnętrzny, który został w tekście jako znaki (`[tekst](#kotwica)`), zostawia sam
+tekst. Tabele, które pandoc zapisuje jako HTML, mają kształt liczony z `<tr>` i `<td>`/`<th>`; pusty pierwszy
+wiersz tabeli (nagłówek tabeli bez nagłówka w zapisie pandoc) nie liczy się jako wiersz.
 
 - **udział tekstu**: bloki tekstu dopasowane najdłuższym wspólnym podciągiem (kolejność dokumentu, tekst identyczny),
-  podzielone przez większą z dwóch liczb bloków; próg K3: 0,99;
+  podzielone przez większą z dwóch liczb bloków dokumentu; w sumie zestawu licznik i mianownik to sumy z dokumentów;
+  próg K3: 0,99. Dokument, dla którego tablica dopasowania przekracza 64 mln pól, jest dzielony w blokach o tekście
+  jedynym po obu stronach, co może zaniżyć wynik, nigdy zawyżyć;
 - **udział struktury**: wśród bloków dopasowanych tekstem te o tym samym rodzaju, poziomie nagłówka, głębokości
-  i rodzaju listy, plus tabele o tym samym kształcie w tej samej kolejności, podzielone przez liczbę dopasowanych
-  bloków i większą z liczb tabel; próg K3: 0,95;
-- różnice jednego dokumentu: `-diff word-win/01-procedure.docx`; każda trafia do `differences.md`.
+  i rodzaju listy, plus tabele o tym samym kształcie (najdłuższy wspólny podciąg kształtów), podzielone przez liczbę
+  dopasowanych bloków i większą z liczb tabel; próg K3: 0,95;
+- ostatni wiersz wyniku dzieli różnice tekstu według przyczyn rozpoznawalnych po samych tekstach (przybliżenie);
+- różnice jednego dokumentu: `-diff word-win/01-procedure.docx`, wszystkich: `-diff all`; opis w `differences.md`.
 
-Wynik jest deterministyczny dla danej wersji pandoc; po zmianie wersji pandoc albo `gomdgo` pomiar powtarzamy. Dopóki
-dokument nie ma wzorca, wiersz podaje same liczby pandoc (stan z etapu 0: 23 dokumenty, żaden ze wzorcem).
+Wynik jest deterministyczny dla danej wersji pandoc; po zmianie wersji pandoc albo `gomdgo` pomiar powtarzamy.
+Przebieg na zestawach publicznych trwa ok. 40 s (Mac, Apple Silicon, sześć dokumentów naraz).
+
+| Data | Commit | Zestaw | Dokumenty porównane | Tekst | Struktura |
+|---|---|---|---|---|---|
+| 2026-11-29 | część 6e | korpus własny | 23 z 23 | 407 z 424 (0,9599) | 403 z 433 (0,9307) |
+| 2026-11-29 | część 6e | zestawy publiczne | 2979 z 3013 (34 odrzuca `godocxgo`) | 184 592 z 187 083 (0,9867) | 192 319 z 193 777 (0,9925) |
+| 2026-11-29 | część 6f | korpus własny | 23 z 23 | 407 z 424 (0,9599) | 403 z 433 (0,9307) |
+| 2026-11-29 | część 6f | zestawy publiczne | 2979 z 3013 (34 odrzuca `godocxgo`) | 184 914 z 187 082 (0,9884) | 192 640 z 194 099 (0,9925) |
+| 2026-11-29 | część 6g | korpus własny | 23 z 23 | 407 z 424 (0,9599) | 403 z 433 (0,9307) |
+| 2026-11-29 | część 6g | zestawy publiczne | 2979 z 3013 (34 odrzuca `godocxgo`) | 184 914 z 187 082 (0,9884) | 192 680 z 194 099 (0,9927) |
+
+## Wzorce Markdown korpusu (K2) i powtarzalność (K8)
+
+`go test ./mdwriter -run TestWriteCorpus` zapisuje każdy dokument korpusu własnego z opcjami domyślnymi i porównuje
+wynik ze wzorcem `<dokument>.md`, a raport strat zapisu ze wzorcem `<dokument>.write-losses.txt` (ten sam układ
+wiersza co `*.losses.txt` czytnika); `-update` zapisuje wzorce od nowa, a zmianę przegląda się w różnicy commita.
+Ten sam test zapisuje dokument dwa razy i wymaga tych samych bajtów. Stałość Markdown → `gomdgo` → HTML sprawdza
+`tools/check` (niżej): dwa renderowania tego samego wyniku muszą dać te same bajty, na wzorcach korpusu własnego
+(23 pliki, bez znalezisk) i na każdym dokumencie zestawów publicznych (`TestWrittenCorpus`).
 
 ## Zgodność wyjścia (K6): metoda
 
@@ -110,6 +143,8 @@ Testy tego samego modułu (`go -C tools/check test .`) mierzą pisarza niezależ
 | 2026-11-29 | etap 6b | 762 590 akapitów, 0 różnic; `TestListRoundtrip`: 20 000 dokumentów, 105 057 pozycji list, 0 różnic | 3002 z 3036 | 0 | jak wyżej oraz `list-nesting-inferred` 117 (`list-format-simplified`: 0 domyślnie, 271 z opcją `SimplifyListLabels`) |
 | 2026-11-29 | etap 6c | jak wyżej; `TestTableRoundtrip`: 20 000 tabel, 125 540 komórek, 0 różnic | 3002 z 3036 | 0 | `tab-replaced` 38 409, `field-result-used` 26 548, `not-written` 7343, `formatting-dropped` 3475, `table-block-content` 2640, `break-dropped` 555, `table-merged-cells` 331, `symbol-font` 295, `table-nested` 180, `list-nesting-inferred` 114, `hidden-text-dropped` 88, `link-scheme-blocked` 73, `link-anchor-dropped` 43, `heading-level-limited` 17 |
 | 2026-11-29 | etap 6d | jak wyżej; `TestObjectRoundtrip`: 20 000 dokumentów, 50 091 obrazów i przypisów, 0 różnic | 3002 z 3036 | 0 | `tab-replaced` 38 686, `field-result-used` 26 422, `formatting-dropped` 3753, `table-block-content` 2672, `content-control-flattened` 1699, `comment-dropped` 1233, `image-format-unsupported` 910, `tracked-change-resolved` 865, `text-box-flattened` 737, `header-footer-omitted` 685, `break-dropped` 556, `table-merged-cells` 333, `symbol-font` 302, `image-position-dropped` 261, `table-nested` 181, `list-nesting-inferred` 114, `hidden-text-dropped` 88, `link-scheme-blocked` 73, `link-anchor-dropped` 44, `ruby-text-dropped` 19, `heading-level-limited` 17, `image-omitted` 8 |
+| 2026-11-29 | część 6f | jak wyżej | 3002 z 3036 | 0 | jak wyżej poza `symbol-font`: 54 zamiast 302, choć kod obejmuje teraz także znaki prywatne w tekście (zostają kroje spoza PAR-023 i znaki prywatne bez kroju symbolicznego) |
+| 2026-11-29 | część 6g | jak wyżej; `TestListContinuationRoundtrip`: 20 000 dokumentów, 36 405 akapitów w pozycjach list, 0 różnic | 3002 z 3036 | 0 | jak wyżej; nowe `list-continuation-inferred` 417, `list-nesting-inferred` 122 zamiast 114 (lista zostaje otwarta po akapicie w pozycji) |
 
 ## Pakiet: czy warstwa OPC i `Read` czytają korpus (etap 1)
 

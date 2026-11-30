@@ -1,6 +1,7 @@
 package docx
 
 import (
+	"strconv"
 	"strings"
 	"testing"
 
@@ -79,7 +80,7 @@ func TestParagraphText(t *testing.T) {
 	}
 	doc, _, _ := read(buildDoc(`<w:p><w:r><w:t>a</w:t><w:tab/><w:t>b</w:t><w:br/><w:t>c</w:t><w:br w:type="page"/></w:r>`+
 		run(`<w:vanish/>`, "ukryte")+`<w:r><w:sym w:font="Wingdings" w:char="F0FC"/></w:r></w:p>`, "", ""))
-	if got := doc.Body[0].(*Paragraph).Text(); got != "a\tb\nc\uFFFD" {
+	if got := doc.Body[0].(*Paragraph).Text(); got != "a\tb\nc✓" {
 		t.Errorf("Text() = %q", got)
 	}
 }
@@ -125,7 +126,7 @@ func TestStyles(t *testing.T) {
 			`<w:p><w:pPr><w:pStyle w:val="Petla"/><w:pageBreakBefore/></w:pPr></w:p>`, styles, "")
 	check(t, "bloki", got, `p style=Normalny name="Normal" align=both
   text "zwykły"
-p style=Pochodny name="Derived" align=center
+p style=Pochodny name="Derived" align=center left=720
   text "po stylu" [b]
   text "znosi" [u style=Mocny]
   text "wprost" [b u style=Mocny]
@@ -168,9 +169,11 @@ p style=Nagwek1 name="heading 1"
 func TestSpecialCharacters(t *testing.T) {
 	got, losses := body(t, `<w:p><w:r><w:t>a</w:t><w:tab/><w:ptab w:relativeTo="margin" w:alignment="right" w:leader="none"/><w:br/><w:cr/>`+
 		`<w:br w:type="page"/><w:br w:type="column"/><w:br w:type="textWrapping" w:clear="all"/><w:t>b</w:t><w:noBreakHyphen/><w:t>c</w:t><w:softHyphen/><w:t>d</w:t></w:r>`+
-		`<w:r><w:rPr><w:b/></w:rPr><w:sym w:font="Wingdings" w:char="F0FC"/><w:sym w:font="Symbol" w:char="zz"/></w:r></w:p>`, "", "")
+		`<w:r><w:rPr><w:b/></w:rPr><w:sym w:font="Wingdings" w:char="F0FC"/><w:sym w:font="Symbol" w:char="zz"/>`+
+		`<w:sym w:font="Symbol" w:char="00B3"/><w:sym w:font="Symbol" w:char="F060"/><w:sym w:font="Other" w:char="F041"/></w:r></w:p>`, "", "")
 	check(t, "bloki", got, "p\n  text \"a\"\n  tab\n  tab\n  break line\n  break line\n  break page\n  break column\n  break line\n"+
-		"  text \"b\u2011c\\u00add\"\n  sym font=\"Wingdings\" char=F0FC [b]")
+		"  text \"b\u2011c\\u00add\"\n  sym font=\"Wingdings\" char=F0FC unicode=2713 [b]\n  sym font=\"Symbol\" char=00B3 unicode=2265 [b]\n"+
+		"  sym font=\"Symbol\" char=F060 [b]\n  sym font=\"Other\" char=F041 [b]")
 	check(t, "straty", lossCodesOf(losses), "unsupported-element w:sym")
 }
 
@@ -253,8 +256,55 @@ func TestParagraphProperties(t *testing.T) {
 	got, losses := body(t, `<w:p><w:pPr><w:keepNext/><w:spacing w:after="120"/><w:ind w:left="720"/><w:tabs><w:tab w:val="left" w:pos="100"/></w:tabs>`+
 		`<w:pBdr><w:top w:val="single"/></w:pBdr><w:jc w:val="start"/><w:rPr><w:b/><w:ins w:id="1" w:author="Autor Testowy"/></w:rPr>`+
 		`<w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr><w:pPrChange w:id="3"/></w:pPr><w:r><w:t>x</w:t></w:r></w:p>`, "", "")
-	check(t, "bloki", got, "p align=left mark-inserted author=\"Autor Testowy\" date=\n  text \"x\"")
+	check(t, "bloki", got, "p align=left left=720 mark-inserted author=\"Autor Testowy\" date=\n  text \"x\"")
 	check(t, "straty", lossCodesOf(losses), "property-change-dropped w:pPrChange; numbering-undefined numId 2")
+}
+
+// TestSymbolFontText: tekst w kroju symbolicznym jest zapisany znakami Unicode: kody z obszaru prywatnego i znaki
+// wpisane wprost; krój bierze się z przebiegu, ze stylu znaku, ze stylu akapitu i z ustawień domyślnych, krój
+// z motywu zasłania nazwę, a znak bez odpowiednika i tekst w zwykłym kroju zostają bez zmian.
+// REQ: PAR-023
+func TestSymbolFontText(t *testing.T) {
+	fonts := func(name string) string { return `<w:rFonts w:ascii="` + name + `" w:hAnsi="` + name + `"/>` }
+	styles := `<w:style w:type="character" w:styleId="Sym"><w:rPr>` + fonts("Symbol") + `</w:rPr></w:style>` +
+		`<w:style w:type="paragraph" w:styleId="Wing"><w:rPr>` + fonts("Wingdings") + `</w:rPr></w:style>`
+	got, losses := body(t, `<w:p>`+run(fonts("Symbol"), "\uf0b3 a\uf02d2 \uf060")+run(fonts("Arial"), "\uf0b3a")+
+		run(`<w:rStyle w:val="Sym"/>`, "m")+run(`<w:rFonts w:asciiTheme="minorHAnsi" w:ascii="Symbol" w:hAnsi="Symbol"/>`, "a\uf0b3")+
+		run(`<w:rFonts w:hAnsi="Symbol"/>`, "a\u00b3\uf0b3")+`</w:p>`+
+		`<w:p><w:pPr><w:pStyle w:val="Wing"/></w:pPr>`+run("", "\uf0fc")+run(fonts("Times New Roman"), "\uf0fc")+`</w:p>`, styles, "")
+	check(t, "bloki", got, "p\n  text \"≥ α−2 \\uf060\\uf0b3a\"\n  text \"μ\" [style=Sym]\n  text \"a≥a≥≥\"\n"+
+		"p style=Wing name=\"\"\n  text \"✓\\uf0fc\"")
+	check(t, "straty", lossCodesOf(losses), "")
+}
+
+// TestParagraphIndent: wcięcie tekstu akapitu z akapitu, ze stylu i z ustawień domyślnych; wysunięcie pierwszego
+// wiersza go nie zmienia.
+// REQ: PAR-024
+func TestParagraphIndent(t *testing.T) {
+	styles := `<w:docDefaults><w:pPrDefault><w:pPr><w:ind w:left="50"/></w:pPr></w:pPrDefault></w:docDefaults>` +
+		`<w:style w:type="paragraph" w:styleId="Base"><w:pPr><w:ind w:start="900" w:hanging="200"/></w:pPr></w:style>` +
+		`<w:style w:type="paragraph" w:styleId="Child"><w:basedOn w:val="Base"/><w:pPr><w:ind w:firstLine="100"/></w:pPr></w:style>`
+	p := func(props string) string { return `<w:p><w:pPr>` + props + `</w:pPr><w:r><w:t>x</w:t></w:r></w:p>` }
+	doc, _, err := read(buildDoc(p("")+p(`<w:pStyle w:val="Child"/>`)+p(`<w:pStyle w:val="Child"/><w:ind w:left="-300" w:hanging="360"/>`)+
+		p(`<w:ind w:hanging="360"/>`), styles, ""))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for _, para := range Paragraphs(doc.Body) {
+		got = append(got, strconv.Itoa(para.Indent))
+	}
+	check(t, "wcięcia", strings.Join(got, " "), "50 900 -300 50")
+}
+
+// TestDropCap: akapit w ramce z inicjałem jest oznaczony, zwykła ramka nie.
+// REQ: PAR-022
+func TestDropCap(t *testing.T) {
+	got, losses := body(t, `<w:p><w:pPr><w:framePr w:dropCap="drop" w:lines="3" w:wrap="around"/></w:pPr><w:r><w:t>A</w:t></w:r></w:p>`+
+		`<w:p><w:pPr><w:framePr w:dropCap="margin"/></w:pPr><w:r><w:t>B</w:t></w:r></w:p>`+
+		`<w:p><w:pPr><w:framePr w:dropCap="none" w:w="2000"/></w:pPr><w:r><w:t>kapit</w:t></w:r></w:p>`, "", "")
+	check(t, "bloki", got, "p drop-cap\n  text \"A\"\np drop-cap\n  text \"B\"\np\n  text \"kapit\"")
+	check(t, "straty", lossCodesOf(losses), "")
 }
 
 // TestMarkupCompatibility: przestrzeń nazw oznaczona jako Ignorable jest pomijana bez zgłoszenia; z AlternateContent

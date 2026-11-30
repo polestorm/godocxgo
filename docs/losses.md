@@ -45,7 +45,7 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 | `tab-replaced` | uproszczenie | tabulator zastąpiony odstępem; raz na akapit |
 | `break-dropped` | uproszczenie | podział strony albo kolumny zapisany jako podział wiersza (na końcu akapitu pominięty), podział wiersza w nagłówku zapisany jako odstęp; raz na akapit i rodzaj; szczegół: `page`, `column`, `line in heading` |
 | `hidden-text-dropped` | strata | tekst oznaczony jako ukryty nie trafił do Markdown (jest w modelu); raz na akapit |
-| `symbol-font` | strata | znak z kroju symbolicznego (`w:sym`, obszar prywatny) bez odpowiednika w Unicode, zapisany jako U+FFFD; szczegół: krój i kod znaku |
+| `symbol-font` | strata | znak z kroju symbolicznego bez znanego odpowiednika w Unicode (krój spoza PAR-023 albo znak bez odpowiednika): `w:sym` zapisany jako U+FFFD, szczegół: krój i kod znaku; znak z obszaru prywatnego w tekście zapisany bez zmiany, szczegół: kod znaku, raz na akapit i znak |
 | `link-scheme-blocked` | strata | odnośnik ze schematem spoza listy dozwolonych; zostaje sam tekst; szczegół: adres |
 | `link-anchor-dropped` | uproszczenie | odnośnik do zakładki w dokumencie zapisany jako sam tekst, bo Markdown nie ma kotwic; odnośniki w wyniku pola (spis treści, odsyłacz) nie dają wpisu; szczegół: nazwa zakładki |
 | `property-change-dropped` | uwaga | zmiana śledzona formatowania albo układu: zapis właściwości sprzed zmiany nie jest przenoszony, obowiązują właściwości bieżące; szczegół: nazwa elementu (`w:rPrChange`, `w:pPrChange`, `w:tblPrChange` i pokrewne) |
@@ -60,6 +60,7 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 | `number-format-approximated` | uproszczenie | format numeru, którego czytnik nie wytwarza (słownie, liczebniki porządkowe, pisma inne niż łacińskie); etykieta zapisana cyframi arabskimi; raz na poziom definicji; szczegół: nazwa formatu |
 | `list-format-simplified` | uproszczenie | etykieta pozycji listy, której Markdown nie pokaże (litery, cyfry rzymskie, numer wielopoziomowy „2.1”, tekst przy numerze), zapisana na życzenie (`Options.SimplifyListLabels`) jako pozycja listy numerowanej z samym numerem; domyślnie etykieta zostaje tekstem i wpisu nie ma; raz na numerację i poziom; szczegół: etykieta pierwszej takiej pozycji (MD-012) |
 | `list-nesting-inferred` | uwaga | lista zapisana jako podrzędna wobec poprzedniej pozycji, bo jest głębiej wcięta, choć plik daje obu ten sam poziom (style „List Number 2”, „List Bullet 3”); raz na listę podrzędną; szczegół: oba wcięcia etykiet w dwudziestych częściach punktu (MD-013) |
+| `list-continuation-inferred` | uwaga | akapit bez numeru zapisany jako dalszy ciąg pozycji listy, bo jest wcięty jak jej tekst, a lista idzie po nim dalej; plik nie mówi, do czego akapit należy; szczegół: wcięcie akapitu i wcięcie tekstu pozycji w dwudziestych częściach punktu (MD-020) |
 
 ## Tabele
 

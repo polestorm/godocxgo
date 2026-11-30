@@ -17,6 +17,7 @@ type runProps struct {
 	underline, vertAlign, highlight                        string // "" = nieustawione
 	color, shading                                         string // jak wyżej; "auto" = ustawione na automatyczne
 	style                                                  string
+	fonts                                                  runFonts
 }
 
 // paraProps to właściwości akapitu, które model przenosi, w postaci zapisanej w jednym w:pPr.
@@ -27,6 +28,7 @@ type paraProps struct {
 	ind             indent
 	alignment       string
 	pageBreakBefore tri
+	dropCap         bool      // w:framePr z inicjałem (w:dropCap "drop" albo "margin")
 	mark            *Revision // zmiana śledzona znaku akapitu
 	section         *Section  // akapit kończy sekcję
 }
@@ -109,8 +111,19 @@ func (s *styleSheet) chainRun(id string) runProps {
 				*pair[0] = *pair[1]
 			}
 		}
+		out.fonts.fill(r.fonts)
 	}
 	return out
+}
+
+// fonts wylicza kroje przebiegu w tej samej kolejności co format: formatowanie bezpośrednie, styl znaku, styl
+// akapitu, ustawienia domyślne.
+func (s *styleSheet) fonts(paraStyle string, direct runProps) runFonts {
+	f := direct.fonts
+	f.fill(s.chainRun(direct.style).fonts)
+	f.fill(s.chainRun(paraStyle).fonts)
+	f.fill(s.docRun.fonts)
+	return f
 }
 
 // toggle łączy właściwość przełączaną (ECMA-376 część 1, 17.7.3): formatowanie bezpośrednie rozstrzyga; bez niego
@@ -183,7 +196,9 @@ func (s *styleSheet) paragraph(p *Paragraph, direct paraProps) (string, []*style
 		p.StyleName = chain[0].name
 	}
 	outline, alignment, pageBreak := direct.outline, direct.alignment, direct.pageBreakBefore
+	p.DropCap = direct.dropCap
 	for _, st := range chain {
+		p.DropCap = p.DropCap || st.para.dropCap
 		if outline < 0 {
 			outline = st.para.outline
 		}

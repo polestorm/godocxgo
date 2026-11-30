@@ -1,0 +1,1 @@
+link-anchor-dropped	/word/document.xml		2:7207	Zakładka_żółć_ąę

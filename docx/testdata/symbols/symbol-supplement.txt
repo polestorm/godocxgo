@@ -1,0 +1,40 @@
+# Symbol font to Unicode: entries that replace those of adobe-symbol.txt.
+#
+# adobe-symbol.txt (Unicode 2.0) gives corporate use code points for the pieces of tall brackets and for the
+# variants of the copyright, registered and trade mark signs. Unicode 3.2 and 4.0 added characters for the
+# pieces (U+239B to U+23AE, U+23AF, U+23D0); the lines below name them. The serif and sans serif variants of the
+# three signs are the plain signs. The radical extender (60) has no character and stays without an entry.
+# Where adobe-symbol.txt gives two code points for one code, the first is used; the line for 6D chooses the
+# Greek letter the same way as for 44 and 57.
+#
+# Format as in adobe-symbol.txt: Unicode value, Symbol code, name.
+#
+03BC	6D	# GREEK SMALL LETTER MU
+23D0	BD	# VERTICAL LINE EXTENSION
+23AF	BE	# HORIZONTAL LINE EXTENSION
+00AE	D2	# REGISTERED SIGN
+00A9	D3	# COPYRIGHT SIGN
+2122	D4	# TRADE MARK SIGN
+00AE	E2	# REGISTERED SIGN
+00A9	E3	# COPYRIGHT SIGN
+2122	E4	# TRADE MARK SIGN
+239B	E6	# LEFT PARENTHESIS UPPER HOOK
+239C	E7	# LEFT PARENTHESIS EXTENSION
+239D	E8	# LEFT PARENTHESIS LOWER HOOK
+23A1	E9	# LEFT SQUARE BRACKET UPPER CORNER
+23A2	EA	# LEFT SQUARE BRACKET EXTENSION
+23A3	EB	# LEFT SQUARE BRACKET LOWER CORNER
+23A7	EC	# LEFT CURLY BRACKET UPPER HOOK
+23A8	ED	# LEFT CURLY BRACKET MIDDLE PIECE
+23A9	EE	# LEFT CURLY BRACKET LOWER HOOK
+23AA	EF	# CURLY BRACKET EXTENSION
+23AE	F4	# INTEGRAL EXTENSION
+239E	F6	# RIGHT PARENTHESIS UPPER HOOK
+239F	F7	# RIGHT PARENTHESIS EXTENSION
+23A0	F8	# RIGHT PARENTHESIS LOWER HOOK
+23A4	F9	# RIGHT SQUARE BRACKET UPPER CORNER
+23A5	FA	# RIGHT SQUARE BRACKET EXTENSION
+23A6	FB	# RIGHT SQUARE BRACKET LOWER CORNER
+23AB	FC	# RIGHT CURLY BRACKET UPPER HOOK
+23AC	FD	# RIGHT CURLY BRACKET MIDDLE PIECE
+23AD	FE	# RIGHT CURLY BRACKET LOWER HOOK

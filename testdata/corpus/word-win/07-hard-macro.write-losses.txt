@@ -1,0 +1,12 @@
+header-footer-omitted			0:0	
+table-block-content	/word/document.xml		2:3682	paragraphs
+table-nested	/word/document.xml		2:3682	
+text-box-flattened	/word/document.xml		2:8793	
+text-box-flattened	/word/document.xml		2:16088	
+field-result-used	/word/document.xml		2:21828	CREATEDATE
+field-result-used	/word/document.xml		2:22304	NUMPAGES
+field-result-used	/word/document.xml		2:22594	REF
+field-result-used	/word/document.xml		2:23099	SYMBOL
+break-dropped	/word/document.xml		2:24732	column
+hidden-text-dropped	/word/document.xml		2:25746	
+formatting-dropped	/word/document.xml		2:25746	small-caps

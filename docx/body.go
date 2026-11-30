@@ -471,6 +471,8 @@ func (p *parser) runProps() (runProps, error) {
 			rp.shading = colorValue(fill)
 		case "rStyle":
 			rp.style = wval(t)
+		case "rFonts":
+			rp.fonts = fontsOf(t)
 		case "rPrChange":
 			return p.propertyChange(t)
 		default:
@@ -481,6 +483,20 @@ func (p *parser) runProps() (runProps, error) {
 		return p.skip()
 	})
 	return rp, err
+}
+
+// fontsOf czyta w:rFonts: krój znaków ASCII i krój pozostałych znaków; krój z motywu ma pierwszeństwo przed nazwą.
+func fontsOf(t xmlreader.Token) runFonts {
+	var f runFonts
+	f.ascii, _ = wattr(t, "ascii")
+	f.hAnsi, _ = wattr(t, "hAnsi")
+	if _, ok := wattr(t, "asciiTheme"); ok {
+		f.ascii = "+"
+	}
+	if _, ok := wattr(t, "hAnsiTheme"); ok {
+		f.hAnsi = "+"
+	}
+	return f
 }
 
 // indentOf czyta w:ind: wcięcie od strony początku tekstu (w:start, starsza nazwa w:left) i pierwszego wiersza
@@ -532,6 +548,9 @@ func (p *parser) paraProps() (paraProps, error) {
 			pp.pageBreakBefore = onOff(t)
 		case "ind":
 			pp.ind = indentOf(t)
+		case "framePr":
+			v, _ := wattr(t, "dropCap")
+			pp.dropCap = v == "drop" || v == "margin"
 		case "numPr":
 			return p.each(func(t xmlreader.Token) error {
 				if !isW(t.Name) {
@@ -829,6 +848,9 @@ func (p *parser) run() error {
 				s = strings.Trim(s, " \t\r\n")
 			}
 			if s != "" {
+				if strings.ContainsFunc(s, func(r rune) bool { return r > 0x20 && r != 0xA0 }) {
+					s = p.styles.fonts(p.paraStyle, props).symbols(s)
+				}
 				p.add(&Text{Text: s, Format: get()})
 			}
 			return nil
@@ -856,7 +878,7 @@ func (p *parser) run() error {
 			if err != nil || n == 0 || n > 0x10ffff {
 				return p.unsupported(t)
 			}
-			p.add(&Symbol{Font: font, Char: rune(n), Format: get()})
+			p.add(&Symbol{Font: font, Char: rune(n), Unicode: symbolRune(symbolTable(font), rune(n)), Format: get()})
 		case "footnoteReference":
 			p.noteRef(t, Footnote)
 		case "endnoteReference":

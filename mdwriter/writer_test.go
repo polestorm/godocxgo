@@ -1,6 +1,8 @@
 package mdwriter
 
 import (
+	"flag"
+	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -288,11 +290,14 @@ func TestFields(t *testing.T) {
 	})
 }
 
-// TestSymbols: znak z kroju symbolicznego to U+FFFD ze zgłoszeniem kroju i kodu.
+// TestSymbols: znak z kroju symbolicznego jest zapisany swoim znakiem Unicode; bez odpowiednika to U+FFFD ze
+// zgłoszeniem kroju i kodu, a znak prywatny w tekście zostaje ze zgłoszeniem, raz na akapit i znak.
 // REQ: MD-010
 func TestSymbols(t *testing.T) {
 	run(t, Options{}, []sample{
-		{"symbol", one(para(txt("a "), &docx.Symbol{Font: "Wingdings", Char: 0xf0fc})), "a \uFFFD\n", "symbol-font Wingdings U+F0FC"},
+		{"symbol", one(para(txt("a "), &docx.Symbol{Font: "Wingdings", Char: 0xf0fc, Unicode: '✓'}, txt(" −2 ≥ α"))), "a ✓ −2 ≥ α\n", ""},
+		{"unknown", one(para(txt("a "), &docx.Symbol{Font: "Other", Char: 0xf0fc})), "a \uFFFD\n", "symbol-font Other U+F0FC"},
+		{"private", one(para(txt("a \uf060 \uf060"), txt("\ue123"))), "a \uf060 \uf060\ue123\n", "symbol-font U+F060; symbol-font U+E123"},
 	})
 }
 
@@ -356,6 +361,40 @@ func TestListLabelsSimplified(t *testing.T) {
 		{"etykieta z tekstem", []docx.Block{li("a", 1, 0, "decimal", 1, "§ 1", 0), li("b", 1, 1, "decimal", 1, "1.1.", 0)},
 			"1. a\n   1. b\n", "list-format-simplified § 1; list-format-simplified 1.1."},
 		{"bez numeru", []docx.Block{li("a", 1, 0, "none", 1, "Uwaga:", 0), li("b", 1, 0, "decimal", -1, "-1.", 0)}, "Uwaga: a\n\n\\-1. b\n", ""},
+	})
+}
+
+// TestListContinuation: akapit bez numeru jest dalszym ciągiem pozycji listy, gdy pasuje do niej wcięciem,
+// a lista idzie po nim dalej; inaczej kończy listę jak dotąd.
+// REQ: MD-020
+func TestListContinuation(t *testing.T) {
+	at := func(left int, p *docx.Paragraph) *docx.Paragraph {
+		p.Indent = left
+		return p
+	}
+	n := func(text string, number int) *docx.Paragraph { // etykieta 360, tekst 720
+		return at(720, li(text, 1, 0, "decimal", number, strconv.Itoa(number)+".", 360))
+	}
+	b := func(text string) *docx.Paragraph { return at(1080, li(text, 2, 1, "bullet", 1, "-", 720)) }
+	x := func(left int, text string) *docx.Paragraph { return at(left, para(txt(text))) }
+	const loss = "list-continuation-inferred "
+	run(t, Options{}, []sample{
+		{"dalszy ciąg pozycji", []docx.Block{n("a", 1), x(720, "x"), n("b", 2)}, "1. a\n\n   x\n\n2. b\n", loss + "720 >= 720"},
+		{"kilka akapitów i podział wiersza", []docx.Block{n("a", 1), x(720, "x"), para(), at(900, para(txt("y"), br(), txt("z"))), n("b", 2), n("c", 3)},
+			"1. a\n\n   x\n\n   y\\\n   z\n\n2. b\n3. c\n", loss + "720 >= 720; " + loss + "900 >= 720"},
+		{"bez wcięcia", []docx.Block{n("a", 1), x(0, "x"), n("b", 2)}, "1. a\n\nx\n\n2. b\n", ""},
+		{"wcięcie jak etykieta", []docx.Block{n("a", 1), x(360, "x"), n("b", 2)}, "1. a\n\nx\n\n2. b\n", ""},
+		{"mała różnica wcięć", []docx.Block{n("a", 1), x(621, "x"), n("b", 2), x(620, "y"), n("c", 3)},
+			"1. a\n\n   x\n\n2. b\n\ny\n\n3. c\n", loss + "621 >= 720"},
+		{"po ostatniej pozycji", []docx.Block{n("a", 1), n("b", 2), x(720, "x"), x(0, "y")}, "1. a\n2. b\n\nx\n\ny\n", ""},
+		{"lista nie idzie dalej", []docx.Block{n("a", 1), x(720, "x"), x(0, "y"), n("b", 2)}, "1. a\n\nx\n\ny\n\n2. b\n", ""},
+		{"nagłówek albo tabela po drodze", []docx.Block{n("a", 1), x(720, "x"), heading(2, txt("h")), n("b", 2), x(720, "y"), tbl(cells("t")), n("c", 3)},
+			"1. a\n\nx\n\n## h\n\n2. b\n\ny\n\n| t |\n| --- |\n\n3. c\n", ""},
+		{"w pozycji zagnieżdżonej i nadrzędnej", []docx.Block{n("a", 1), b("p"), x(1080, "x"), b("q"), x(720, "y"), n("b", 2)},
+			"1. a\n   - p\n\n     x\n\n   - q\n\n   y\n\n2. b\n", loss + "1080 >= 1080; " + loss + "720 >= 720"},
+		{"inna lista po drodze", []docx.Block{n("a", 1), x(720, "x"), b("p"), n("b", 2)}, "1. a\n\n   x\n\n   - p\n2. b\n", loss + "720 >= 720"},
+		{"pod akapitem z etykietą w tekście", []docx.Block{at(720, li("a", 1, 0, "lowerLetter", 1, "a)", 360)), x(720, "x"), at(720, li("b", 1, 0, "lowerLetter", 2, "b)", 360))},
+			"a) a\n\nx\n\nb) b\n", ""},
 	})
 }
 
@@ -545,6 +584,22 @@ func TestObjects(t *testing.T) {
 	})
 }
 
+// TestDropCap: inicjał jest początkiem następnego akapitu.
+// REQ: MD-019
+func TestDropCap(t *testing.T) {
+	cap := func(s string) *docx.Paragraph {
+		p := para(txt(s))
+		p.DropCap = true
+		return p
+	}
+	run(t, Options{}, []sample{
+		{"akapit", []docx.Block{cap("A"), para(txt("kapit z inicjałem.")), para(txt("Następny."))}, "Akapit z inicjałem.\n\nNastępny.\n", ""},
+		{"nagłówek", []docx.Block{cap("T"), heading(2, txt("ytuł"))}, "## Tytuł\n", ""},
+		{"bez następnego", []docx.Block{cap("A"), tbl(cells("x"))}, "A\n\n| x |\n| --- |\n", ""},
+		{"w komórce", one(tbl(&docx.Row{Cells: []*docx.Cell{{ColSpan: 1, Blocks: []docx.Block{cap("A"), para(txt("kapit"))}}}})), "| Akapit |\n| --- |\n", ""},
+	})
+}
+
 // TestReviewAndPageContent: zmiany śledzone zapisane po przyjęciu, komentarze pominięte, nagłówki i stopki stron
 // pominięte z jedną uwagą.
 // REQ: MD-018
@@ -589,9 +644,12 @@ func TestLossCodesInCatalogue(t *testing.T) {
 	}
 }
 
-// TestWriteCorpus zapisuje każdy dokument korpusu własnego: bez paniki, dwa razy te same bajty, bez znaków
-// sterujących poza końcem wiersza.
-// REQ: MD-001
+var update = flag.Bool("update", false, "zapisz wzorce korpusu (*.md, *.write-losses.txt) od nowa")
+
+// TestWriteCorpus zapisuje każdy dokument korpusu własnego i porównuje Markdown oraz raport strat zapisu ze wzorcami
+// leżącymi obok dokumentu (kryterium K2); wzorce zmienia się przez -update i przegląd różnicy. Dwa przebiegi dają
+// te same bajty, a wynik ma postać kanoniczną bloków.
+// REQ: MD-001 MD-008
 func TestWriteCorpus(t *testing.T) {
 	files, _ := filepath.Glob(filepath.Join("..", "testdata", "corpus", "*", "*.doc[xm]"))
 	if len(files) == 0 {
@@ -609,7 +667,7 @@ func TestWriteCorpus(t *testing.T) {
 			f.Close()
 			continue
 		}
-		first, _ := Write(doc, Options{})
+		first, losses := Write(doc, Options{})
 		second, _ := Write(doc, Options{})
 		f.Close()
 		if string(first) != string(second) {
@@ -617,6 +675,27 @@ func TestWriteCorpus(t *testing.T) {
 		}
 		if len(first) == 0 || strings.Contains(string(first), "\n\n\n") || !strings.HasSuffix(string(first), "\n") || strings.HasSuffix(string(first), "\n\n") {
 			t.Errorf("%s: wynik nie ma postaci kanonicznej bloków", p)
+		}
+		var report strings.Builder
+		for _, l := range losses {
+			fmt.Fprintf(&report, "%s\t%s\t%s\t%d:%d\t%s\n", l.Code, l.Part, l.Path, l.Line, l.Column, l.Detail)
+		}
+		base := strings.TrimSuffix(p, filepath.Ext(p))
+		for _, g := range []struct{ suffix, got string }{{".md", string(first)}, {".write-losses.txt", report.String()}} {
+			if *update {
+				if err := os.WriteFile(base+g.suffix, []byte(g.got), 0o644); err != nil {
+					t.Fatal(err)
+				}
+				continue
+			}
+			want, err := os.ReadFile(base + g.suffix)
+			if err != nil {
+				t.Errorf("%s: brak wzorca (go test ./mdwriter -run TestWriteCorpus -update)", base+g.suffix)
+				continue
+			}
+			if string(want) != g.got {
+				t.Errorf("%s: wynik różni się od wzorca", base+g.suffix)
+			}
 		}
 	}
 }

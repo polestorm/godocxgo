@@ -169,6 +169,7 @@ func readNumbering(pkg *opc.Package, name string, num *numbering) error {
 // numLevel czyta w:lvl.
 func (p *parser) numLevel() (*numLevel, error) {
 	lvl := &numLevel{format: "decimal", restart: -1}
+	var fonts runFonts
 	err := p.each(func(t xmlreader.Token) error {
 		if isW(t.Name) {
 			switch t.Name.Local {
@@ -194,10 +195,18 @@ func (p *parser) numLevel() (*numLevel, error) {
 				pp, err := p.paraProps()
 				lvl.ind = pp.ind
 				return err
+			case "rPr": // z właściwości znaków etykiety liczy się tylko krój: symboliczny zmienia znaki punktora
+				return p.each(func(t xmlreader.Token) error {
+					if isW(t.Name) && t.Name.Local == "rFonts" {
+						fonts = fontsOf(t)
+					}
+					return p.skip()
+				})
 			}
 		}
 		return p.skip()
 	})
+	lvl.text = fonts.symbols(lvl.text)
 	return lvl, err
 }
 
@@ -359,6 +368,13 @@ func (n *numbering) numberParagraph(para *Paragraph, direct paraProps, chain []*
 			id, fromStyle, owner = st.para.numID, true, i
 		}
 	}
+	// Wcięcie tekstu akapitu bez numeracji (PAR-024): akapit, łańcuch stylu, ustawienia domyślne.
+	plain := direct.ind
+	for _, st := range chain {
+		plain.fill(st.para.ind)
+	}
+	plain.fill(sheet.docPara.ind)
+	para.Indent = plain.left
 	if id <= 0 {
 		return "", ""
 	}
@@ -400,6 +416,7 @@ func (n *numbering) numberParagraph(para *Paragraph, direct paraProps, chain []*
 	}
 	ind.fill(sheet.docPara.ind)
 	num.Indent = ind.left + ind.first
+	para.Indent = ind.left
 	para.Numbering = num
 	if format != "" {
 		return LossNumberFormatApproximated, format

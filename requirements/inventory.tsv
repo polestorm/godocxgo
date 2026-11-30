@@ -114,7 +114,7 @@ w:footnoteReference	CT_FtnEdnRef	w:r	handled OBJ-008
 w:footnotes	CT_Footnotes		handled OBJ-008	
 w:formProt	CT_OnOff	w:sectPr	handled OBJ-011	
 w:format	CT_String	w:textInput	handled OBJ-019	
-w:framePr	CT_FramePr	w:pPr	handled PAR-021	
+w:framePr	CT_FramePr	w:pPr	handled PAR-022	
 w:ftr	CT_HdrFtr		handled OBJ-010	
 w:gridAfter	CT_DecimalNumber	w:trPr	handled TBL-004	
 w:gridBefore	CT_DecimalNumber	w:trPr	handled TBL-004	
@@ -211,7 +211,7 @@ w:printerSettings	CT_Rel	w:sectPr	handled OBJ-011
 w:proofErr	CT_ProofErr	w:bdo w:body w:comment w:customXml w:del w:dir w:endnote w:fldSimple w:footnote w:ftr w:hdr w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag w:tbl w:tc w:tr w:txbxContent	handled PAR-010	
 w:ptab	CT_PTab	w:r	handled PAR-008	
 w:r	CT_R	w:bdo w:customXml w:del w:dir w:fldSimple w:hyperlink w:ins w:moveFrom w:moveTo w:p w:rt w:rubyBase w:sdtContent w:smartTag	handled PAR-003	
-w:rFonts	CT_Fonts	w:rPr	handled PAR-020	
+w:rFonts	CT_Fonts	w:rPr	handled PAR-023	
 w:rPr	CT_ParaRPr CT_ParaRPrOriginal CT_RPr CT_RPrOriginal	w:pPr w:r w:rPrChange w:sdtEndPr w:sdtPr	handled PAR-004	
 w:rPrChange	CT_ParaRPrChange CT_RPrChange	w:rPr	loss property-change-dropped	
 w:rStyle	CT_String	w:rPr	handled PAR-004	

@@ -109,6 +109,9 @@ func (w *writer) flatten(items []item, inlines []docx.Inline, st *paraState, ctx
 				case '\n', '\r', '\v', '\f':
 					r = ' '
 				}
+				if unicode.Is(unicode.Co, r) { // znak prywatny zostaje, ale bez swojego kroju nic nie znaczy
+					w.once(st, LossSymbolFont, "U+"+strings.ToUpper(strconv.FormatInt(int64(r), 16)))
+				}
 				items = append(items, item{kind: char, r: r, marks: marks})
 			}
 		case *docx.Tab:
@@ -132,8 +135,12 @@ func (w *writer) flatten(items []item, inlines []docx.Inline, st *paraState, ctx
 				items = append(items, item{kind: brk})
 			}
 		case *docx.Symbol:
-			w.loss(LossSymbolFont, in.Font+" U+"+strings.ToUpper(strconv.FormatInt(int64(in.Char), 16)))
-			items = append(items, item{kind: char, r: '�'})
+			r := in.Unicode
+			if r == 0 {
+				w.loss(LossSymbolFont, in.Font+" U+"+strings.ToUpper(strconv.FormatInt(int64(in.Char), 16)))
+				r = '�'
+			}
+			items = append(items, item{kind: char, r: r})
 		case *docx.Link:
 			items = w.link(items, in, st, ctx)
 		case *docx.Field:

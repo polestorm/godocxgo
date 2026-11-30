@@ -12,6 +12,16 @@
 - format ZIP i XML czytają moduły rodziny `gozipgo` i `goxmlgo` (ADR 0002, 0003), pisane według własnych zasad
   rodowodu ze specyfikacji (APPNOTE.TXT, RFC 1951, rekomendacje W3C); tutaj tych specyfikacji nie stosujemy wprost.
 
+- tabele znaków krojów symbolicznych (PAR-023) z danych opublikowanych przez Unicode, skopiowanych do
+  `docx/testdata/symbols` razem z notą źródła: `adobe-symbol.txt` to tabela „Adobe Symbol Encoding to Unicode”
+  (`https://www.unicode.org/Public/MAPPINGS/VENDORS/ADOBE/symbol.txt`, bez zmian, z notą o prawie do kopiowania);
+  `wingdings.txt` to rozdział 7 dokumentu UTC L2/12-368 (WG2 N4384, „Status of encoding of Wingdings and Webdings
+  Symbols”, 2012), po jednym wpisie w wierszu; `symbol-supplement.txt` to nasze uzupełnienie: części wysokich
+  nawiasów i przedłużenia strzałek, które tabela Adobe z 2011 r. kieruje do obszaru prywatnego, a Unicode 3.2 i 4.0
+  mają jako znaki (U+239B do U+23AE, U+23AF, U+23D0), wskazane po nazwach znaków; wynik porównaliśmy z tabelą
+  Apple „Mac OS Symbol” z tego samego katalogu `MAPPINGS`, której nie kopiujemy. Tabel zamiany z innych
+  programów nie używamy;
+
 ISO/IEC 29500 jest równoważna ECMA-376; korzystamy z wersji ECMA (bezpłatnej). Tekstów norm płatnych nie wczytujemy do
 kontekstu ani do repozytorium.
 

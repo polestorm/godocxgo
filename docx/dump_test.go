@@ -77,6 +77,12 @@ func dumpBlocks(b *strings.Builder, blocks []Block, indent string) {
 			if block.PageBreakBefore {
 				b.WriteString(" page-break-before")
 			}
+			if block.DropCap {
+				b.WriteString(" drop-cap")
+			}
+			if block.Indent != 0 {
+				fmt.Fprintf(b, " left=%d", block.Indent)
+			}
 			if block.EndsSection != nil {
 				for i, sec := range sections {
 					if sec == block.EndsSection {
@@ -246,7 +252,11 @@ func dumpInlines(b *strings.Builder, inlines []Inline, indent string) {
 		case *Break:
 			fmt.Fprintf(b, "break %s\n", in.Kind)
 		case *Symbol:
-			fmt.Fprintf(b, "sym font=%q char=%04X%s\n", in.Font, in.Char, formatFlags(in.Format))
+			unicode := ""
+			if in.Unicode != 0 {
+				unicode = fmt.Sprintf(" unicode=%04X", in.Unicode)
+			}
+			fmt.Fprintf(b, "sym font=%q char=%04X%s%s\n", in.Font, in.Char, unicode, formatFlags(in.Format))
 		case *Bookmark:
 			fmt.Fprintf(b, "bookmark %q\n", in.Name)
 		case *Link:

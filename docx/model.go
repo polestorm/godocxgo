@@ -32,6 +32,14 @@ type Paragraph struct {
 	Alignment string
 	// PageBreakBefore: the paragraph starts a new page.
 	PageBreakBefore bool
+	// DropCap: the paragraph holds the initial letter of the next paragraph, set large in a frame beside its
+	// first lines. The two paragraphs read as one.
+	DropCap bool
+	// Indent is the distance of the text of the paragraph from the start margin in twentieths of a point, without
+	// the indentation of its first line, as the paragraph, its list level and its style set it. It can be
+	// negative. Together with Numbering.Indent it tells a paragraph that continues a list item from one that
+	// follows the list.
+	Indent int
 	// Numbering is set when the paragraph is an item of a numbered or bulleted list or a numbered heading; nil
 	// otherwise.
 	Numbering *Numbering
@@ -169,7 +177,7 @@ type Numbering struct {
 
 // Text returns the visible text of the paragraph without its automatic number, independent of formatting and of
 // how the file splits it into runs: a tab is "\t", a line break "\n", hidden text is left out, a field gives its
-// result, a link its text, ruby its base text, and a symbol from a symbol font U+FFFD. Tracked changes are read as accepted: inserted
+// result, a link its text, ruby its base text, and a symbol from a symbol font its Unicode character, or U+FFFD when it has none. Tracked changes are read as accepted: inserted
 // text is included and deleted text left out. An equation gives U+FFFC, the object replacement character:
 // the text shows that something stood there without passing off the characters of the equation as prose.
 // Images and the content of text boxes are not part of the text.
@@ -193,7 +201,11 @@ func writeText(b *strings.Builder, inlines []Inline) {
 				b.WriteByte('\n')
 			}
 		case *Symbol:
-			b.WriteRune('�')
+			if in.Unicode != 0 {
+				b.WriteRune(in.Unicode)
+			} else {
+				b.WriteRune('�')
+			}
 		case *Link:
 			writeText(b, in.Inlines)
 		case *Field:
@@ -262,9 +274,12 @@ type Break struct {
 // Symbol is a character from a symbol font (w:sym), as the file gives it: the name of the font and the character
 // code, usually in the private use area (U+F000 to U+F0FF).
 type Symbol struct {
-	Font   string
-	Char   rune
-	Format Format
+	Font string
+	Char rune
+	// Unicode is the Unicode character that the font shows for Char, known for the fonts Symbol, Wingdings,
+	// Wingdings 2, Wingdings 3 and Webdings; zero when the font is another one or the character has no equivalent.
+	Unicode rune
+	Format  Format
 }
 
 // Link is a hyperlink.

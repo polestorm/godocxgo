@@ -13,20 +13,20 @@ p style=Normal name="Normal" align=left @2:2364
   text "OSTRZEŻENIE: nie dotykaj elektrody palcami."
 p style=Heading1 name="heading 1" heading=1 align=left @2:2511
   text "Przygotowanie" [color=0F4761]
-p style=ListNumber name="List Number" align=left list=1 level=0 format=decimal number=1 label="1." indent=0 @2:2630
+p style=ListNumber name="List Number" align=left left=360 list=1 level=0 format=decimal number=1 label="1." indent=0 @2:2630
   text "Włącz konduktometr i odczekaj 15 minut."
-p style=ListNumber name="List Number" align=left list=1 level=0 format=decimal number=2 label="2." indent=0 @2:2835
+p style=ListNumber name="List Number" align=left left=360 list=1 level=0 format=decimal number=2 label="2." indent=0 @2:2835
   image part=/word/media/image1.png type=image/png name="Obraz 1" descr="Konduktometr na stole laboratoryjnym"
 p style=Caption name="caption" align=left @2:4125
   text "Rysunek " [i color=0E2841]
   field "SEQ Rysunek \\* ARABIC"
     text "1" [i color=0E2841]
   text " Stanowisko pomiarowe" [i color=0E2841]
-p style=ListNumber name="List Number" align=left list=1 level=0 format=decimal number=3 label="3." indent=0 @2:4665
+p style=ListNumber name="List Number" align=left left=360 list=1 level=0 format=decimal number=3 label="3." indent=0 @2:4665
   text "Przepłucz elektrodę wodą oczyszczoną."
-p style=ListNumber name="List Number" align=left list=1 level=0 format=decimal number=4 label="4." indent=0 @2:4868
+p style=ListNumber name="List Number" align=left left=360 list=1 level=0 format=decimal number=4 label="4." indent=0 @2:4868
   image part=/word/media/image2.jpeg type=image/jpeg name="Obraz 2"
-p style=ListNumber name="List Number" align=left list=1 level=0 format=decimal number=5 label="5." indent=0 @2:6068
+p style=ListNumber name="List Number" align=left left=360 list=1 level=0 format=decimal number=5 label="5." indent=0 @2:6068
   text "Zanurz elektrodę w próbce na głębokość 3 cm."
 p style=Normal name="Normal" align=left @2:6278
   text "Pierwszy wiersz akapitu"

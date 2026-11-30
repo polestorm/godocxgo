@@ -1,0 +1,12 @@
+comment-dropped	/word/document.xml		2:2574	
+comment-dropped	/word/document.xml		2:2574	
+tracked-change-resolved	/word/document.xml		2:3172	
+tracked-change-resolved	/word/document.xml		2:3733	
+comment-dropped	/word/document.xml		2:3733	
+tracked-change-resolved	/word/document.xml		2:5184	
+tracked-change-resolved	/word/document.xml		2:10276	
+tracked-change-resolved	/word/document.xml		2:14596	
+tracked-change-resolved	/word/document.xml		2:15236	
+tracked-change-resolved	/word/document.xml		2:15872	
+tracked-change-resolved	/word/document.xml		2:5851	
+tracked-change-resolved	/word/document.xml		2:16777	

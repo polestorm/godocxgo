@@ -26,7 +26,7 @@ p style=Spistreci1 name="toc 1" @2:4726
     tab
     field "PAGEREF _Toc246669481 \\h"
       text "3"
-p style=Spistreci2 name="toc 2" @2:5757
+p style=Spistreci2 name="toc 2" left=240 @2:5757
   field "TOC \\o \"1-3\"" continued continues
     text "2.1"
     tab
@@ -34,7 +34,7 @@ p style=Spistreci2 name="toc 2" @2:5757
     tab
     field "PAGEREF _Toc246669482 \\h"
       text "3"
-p style=Spistreci2 name="toc 2" @2:6801
+p style=Spistreci2 name="toc 2" left=240 @2:6801
   field "TOC \\o \"1-3\"" continued continues
     text "2.2"
     tab
@@ -50,7 +50,7 @@ p style=Spistreci1 name="toc 1" @2:7830
     tab
     field "PAGEREF _Toc246669484 \\h"
       text "3"
-p style=Spistreci2 name="toc 2" @2:8869
+p style=Spistreci2 name="toc 2" left=240 @2:8869
   field "TOC \\o \"1-3\"" continued continues
     text "3.1"
     tab
@@ -58,7 +58,7 @@ p style=Spistreci2 name="toc 2" @2:8869
     tab
     field "PAGEREF _Toc246669485 \\h"
       text "3"
-p style=Spistreci3 name="toc 3" @2:9904
+p style=Spistreci3 name="toc 3" left=480 @2:9904
   field "TOC \\o \"1-3\"" continued continues
     text "3.1.1"
     tab
@@ -66,7 +66,7 @@ p style=Spistreci3 name="toc 3" @2:9904
     tab
     field "PAGEREF _Toc246669486 \\h"
       text "3"
-p style=Spistreci3 name="toc 3" @2:10948
+p style=Spistreci3 name="toc 3" left=480 @2:10948
   field "TOC \\o \"1-3\"" continued continues
     text "3.1.2"
     tab
@@ -74,7 +74,7 @@ p style=Spistreci3 name="toc 3" @2:10948
     tab
     field "PAGEREF _Toc246669487 \\h"
       text "3"
-p style=Spistreci2 name="toc 2" @2:11986
+p style=Spistreci2 name="toc 2" left=240 @2:11986
   field "TOC \\o \"1-3\"" continued continues
     text "3.2"
     tab
@@ -102,7 +102,7 @@ p style=Normalny name="Normal" @2:15197
   field "TOC \\o \"1-3\"" continued
 p style=Normalny name="Normal" @2:15359
   break page
-p style=Nagwek1 name="heading 1" heading=1 list=1 level=0 format=decimal number=1 label="1" indent=0 @2:15491
+p style=Nagwek1 name="heading 1" heading=1 left=432 list=1 level=0 format=decimal number=1 label="1" indent=0 @2:15491
   bookmark "_Ref246669468"
   bookmark "_Toc246669480"
   text "Cel i zakres" [color=0F4761]
@@ -114,62 +114,62 @@ p style=Normalny name="Normal" @2:16110
   text " oraz podwykonawców wymienionych w rejestrze"
   endnote-ref id=1 number=1
   text "."
-p style=Nagwek1 name="heading 1" heading=1 list=1 level=0 format=decimal number=2 label="2" indent=0 @2:16603
+p style=Nagwek1 name="heading 1" heading=1 left=432 list=1 level=0 format=decimal number=2 label="2" indent=0 @2:16603
   bookmark "_Toc246669481"
   text "Definicje" [color=0F4761]
-p style=Nagwek2 name="heading 2" heading=2 list=1 level=1 format=decimal number=1 label="2.1" indent=0 @2:16870
+p style=Nagwek2 name="heading 2" heading=2 left=576 list=1 level=1 format=decimal number=1 label="2.1" indent=0 @2:16870
   bookmark "_Toc246669482"
   text "Dokument nadzorowany" [color=0F4761]
 p style=Normalny name="Normal" @2:17148
   text "Dokument, którego każda kopia jest ewidencjonowana i wymieniana przy zmianie wydania."
-p style=Nagwek2 name="heading 2" heading=2 list=1 level=1 format=decimal number=2 label="2.2" indent=0 @2:17374
+p style=Nagwek2 name="heading 2" heading=2 left=576 list=1 level=1 format=decimal number=2 label="2.2" indent=0 @2:17374
   bookmark "_Toc246669483"
   text "Zapis" [color=0F4761]
 p style=Normalny name="Normal" @2:17637
   text "Dokument, w którym przedstawiono uzyskane wyniki lub dowody przeprowadzonych działań."
-p style=Nagwek1 name="heading 1" heading=1 list=1 level=0 format=decimal number=3 label="3" indent=0 @2:17863
+p style=Nagwek1 name="heading 1" heading=1 left=432 list=1 level=0 format=decimal number=3 label="3" indent=0 @2:17863
   bookmark "_Toc246669484"
   text "Tryb postępowania" [color=0F4761]
-p style=Nagwek2 name="heading 2" heading=2 list=1 level=1 format=decimal number=1 label="3.1" indent=0 @2:18138
+p style=Nagwek2 name="heading 2" heading=2 left=576 list=1 level=1 format=decimal number=1 label="3.1" indent=0 @2:18138
   bookmark "_Toc246669485"
   text "Opracowanie" [color=0F4761]
-p style=Nagwek3 name="heading 3" heading=3 list=1 level=2 format=decimal number=1 label="3.1.1" indent=0 @2:18407
+p style=Nagwek3 name="heading 3" heading=3 left=720 list=1 level=2 format=decimal number=1 label="3.1.1" indent=0 @2:18407
   bookmark "_Toc246669486"
   text "Projekt dokumentu" [color=0F4761]
 p style=Normalny name="Normal" @2:18682
   text "Autor przygotowuje projekt według wzoru. Kolejne kroki:"
-p style=Listanumerowana name="List Number" list=2 level=0 format=decimal number=1 label="1." indent=0 @2:18878
+p style=Listanumerowana name="List Number" left=360 list=2 level=0 format=decimal number=1 label="1." indent=0 @2:18878
   text "pobranie aktualnego wzoru,"
-p style=Listanumerowana name="List Number" list=2 level=0 format=decimal number=2 label="2." indent=0 @2:19095
+p style=Listanumerowana name="List Number" left=360 list=2 level=0 format=decimal number=2 label="2." indent=0 @2:19095
   text "opracowanie treści:"
-p style=Listanumerowana2 name="List Number 2" list=3 level=0 format=decimal number=1 label="1." indent=283 @2:19305
+p style=Listanumerowana2 name="List Number 2" left=643 list=3 level=0 format=decimal number=1 label="1." indent=283 @2:19305
   text "część opisowa,"
-p style=Listanumerowana2 name="List Number 2" list=3 level=0 format=decimal number=2 label="2." indent=283 @2:19511
+p style=Listanumerowana2 name="List Number 2" left=643 list=3 level=0 format=decimal number=2 label="2." indent=283 @2:19511
   text "załączniki:"
-p style=Listanumerowana3 name="List Number 3" list=4 level=0 format=decimal number=1 label="1." indent=566 @2:19714
+p style=Listanumerowana3 name="List Number 3" left=926 list=4 level=0 format=decimal number=1 label="1." indent=566 @2:19714
   text "formularze,"
-p style=Listanumerowana3 name="List Number 3" list=4 level=0 format=decimal number=2 label="2." indent=566 @2:19917
+p style=Listanumerowana3 name="List Number 3" left=926 list=4 level=0 format=decimal number=2 label="2." indent=566 @2:19917
   text "schematy,"
-p style=Listanumerowana name="List Number" list=2 level=0 format=decimal number=3 label="3." indent=0 @2:20118
+p style=Listanumerowana name="List Number" left=360 list=2 level=0 format=decimal number=3 label="3." indent=0 @2:20118
   text "przekazanie do sprawdzenia."
-p style=Nagwek3 name="heading 3" heading=3 list=1 level=2 format=decimal number=2 label="3.1.2" indent=0 @2:20336
+p style=Nagwek3 name="heading 3" heading=3 left=720 list=1 level=2 format=decimal number=2 label="3.1.2" indent=0 @2:20336
   bookmark "_Toc246669487"
   text "Sprawdzenie" [color=0F4761]
 p style=Normalny name="Normal" @2:20605
   text "Sprawdzający ocenia:"
-p style=Listapunktowana name="List Bullet" list=5 level=0 format=bullet number=1 label="\uf0b7" indent=0 @2:20766
+p style=Listapunktowana name="List Bullet" left=360 list=5 level=0 format=bullet number=1 label="•" indent=0 @2:20766
   text "zgodność z wymaganiami,"
-p style=Listapunktowana name="List Bullet" list=5 level=0 format=bullet number=2 label="\uf0b7" indent=0 @2:20980
+p style=Listapunktowana name="List Bullet" left=360 list=5 level=0 format=bullet number=2 label="•" indent=0 @2:20980
   text "kompletność:"
-p style=Listapunktowana2 name="List Bullet 2" list=6 level=0 format=bullet number=1 label="\uf0b7" indent=283 @2:21209
+p style=Listapunktowana2 name="List Bullet 2" left=643 list=6 level=0 format=bullet number=1 label="•" indent=283 @2:21209
   text "odwołania do innych dokumentów,"
-p style=Listapunktowana2 name="List Bullet 2" list=6 level=0 format=bullet number=2 label="\uf0b7" indent=283 @2:21432
+p style=Listapunktowana2 name="List Bullet 2" left=643 list=6 level=0 format=bullet number=2 label="•" indent=283 @2:21432
   text "numerację załączników,"
-p style=Listapunktowana3 name="List Bullet 3" list=7 level=0 format=bullet number=1 label="\uf0b7" indent=566 @2:21646
+p style=Listapunktowana3 name="List Bullet 3" left=926 list=7 level=0 format=bullet number=1 label="•" indent=566 @2:21646
   text "pozycje dodatkowe,"
-p style=Listapunktowana name="List Bullet" list=5 level=0 format=bullet number=3 label="\uf0b7" indent=0 @2:21856
+p style=Listapunktowana name="List Bullet" left=360 list=5 level=0 format=bullet number=3 label="•" indent=0 @2:21856
   text "czytelność."
-p style=Nagwek2 name="heading 2" heading=2 list=1 level=1 format=decimal number=2 label="3.2" indent=0 @2:22058
+p style=Nagwek2 name="heading 2" heading=2 left=576 list=1 level=1 format=decimal number=2 label="3.2" indent=0 @2:22058
   bookmark "_Toc246669488"
   text "Zatwierdzenie" [color=0F4761]
 p style=Normalny name="Normal" @2:22329
@@ -183,7 +183,7 @@ p style=Normalny name="Normal" @2:22329
   link url="https://example.com/wzory?typ=procedura&wersja=3" tooltip="Wzory dokumentów"
     text "example.com/wzory" [u color=467886 style=Hipercze]
   text "."
-p style=Nagwek1 name="heading 1" heading=1 list=1 level=0 format=decimal number=4 label="4" indent=0 @2:23372
+p style=Nagwek1 name="heading 1" heading=1 left=432 list=1 level=0 format=decimal number=4 label="4" indent=0 @2:23372
   bookmark "_Toc246669489"
   text "Odpowiedzialność" [color=0F4761]
 table cols=4 @2:23648
@@ -275,7 +275,7 @@ p style=Normalny name="Normal" @2:30258
   text ", P-07/F-01, "
   text "kolor czerwony" [color=FF0000]
   text "."
-p style=Nagwek1 name="heading 1" heading=1 list=1 level=0 format=decimal number=5 label="5" indent=0 @2:31522
+p style=Nagwek1 name="heading 1" heading=1 left=432 list=1 level=0 format=decimal number=5 label="5" indent=0 @2:31522
   bookmark "_Toc246669490"
   text "Historia zmian" [highlight=yellow color=0F4761]
 table cols=4 @2:31884

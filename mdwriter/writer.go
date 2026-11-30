@@ -54,8 +54,9 @@ const (
 	LossBreakDropped = "break-dropped"
 	// LossHiddenTextDropped: text marked as hidden was left out. Reported once per paragraph.
 	LossHiddenTextDropped = "hidden-text-dropped"
-	// LossSymbolFont: a character of a symbol font has no Unicode equivalent and was written as U+FFFD; Detail
-	// is the font and the character code.
+	// LossSymbolFont: a character of a symbol font has no known Unicode equivalent. A symbol (docx.Symbol without
+	// Unicode) was written as U+FFFD; Detail is the font and the character code. A private use character in text
+	// was written as it is; Detail is the character code, reported once per paragraph and character.
 	LossSymbolFont = "symbol-font"
 	// LossLinkSchemeBlocked: a link with a scheme outside Options.Schemes was written as its text alone; Detail
 	// is the address.
@@ -72,6 +73,10 @@ const (
 	// further, although the file gives both the same level. Reported once per nested list; Detail is the two
 	// indentations in twentieths of a point.
 	LossListNestingInferred = "list-nesting-inferred"
+	// LossListContinuationInferred: a paragraph without a number was written as part of the list item before it
+	// because it is indented like the text of the item and the list goes on after it; the file does not say that
+	// it belongs to the item. Detail is the indentation of the paragraph and of the text of the item.
+	LossListContinuationInferred = "list-continuation-inferred"
 	// LossTableMergedCells: a table with merged cells was written in the grid of a Markdown table: the content
 	// of a merged cell is in its first cell and the other cells it covers are empty. Reported once per table.
 	LossTableMergedCells = "table-merged-cells"
@@ -120,7 +125,7 @@ const (
 var lossCodes = []string{
 	LossFormattingDropped, LossHeadingNumberDropped, LossHeadingLevelLimited, LossFieldResultUsed, LossTabReplaced,
 	LossBreakDropped, LossHiddenTextDropped, LossSymbolFont, LossLinkSchemeBlocked, LossLinkAnchorDropped,
-	LossListFormatSimplified, LossListNestingInferred, LossTableMergedCells, LossTableBlockContent, LossTableNested,
+	LossListFormatSimplified, LossListNestingInferred, LossListContinuationInferred, LossTableMergedCells, LossTableBlockContent, LossTableNested,
 	LossTableOmitted, LossImagePositionDropped, LossImageFormatUnsupported, LossImageOmitted, LossTextBoxFlattened,
 	LossContentControlFlattened, LossTrackedChangeResolved, LossCommentDropped, LossRubyTextDropped,
 	LossHeaderFooterOmitted,
@@ -194,26 +199,39 @@ func (w *writer) block(text string) {
 }
 
 func (w *writer) blocks(blocks []docx.Block) {
-	var carry []docx.Inline // treść akapitu, którego znak końca usunięto zmianą śledzoną
+	var carry []docx.Inline // treść akapitu, który łączy się z następnym: usunięty znak końca albo inicjał
 	var carried *docx.Revision
+	joining := false
 	for i, b := range blocks {
 		switch b := b.(type) {
 		case *docx.Paragraph:
 			m := b.Mark
-			if carried != nil {
+			if joining {
 				joined := *b
 				joined.Inlines = append(carry[:len(carry):len(carry)], b.Inlines...)
-				joined.Mark = carried // zmiana jest zgłaszana przy akapicie, który powstał z połączenia
-				b, carry, carried = &joined, nil, nil
+				if carried != nil {
+					joined.Mark = carried // zmiana jest zgłaszana przy akapicie, który powstał z połączenia
+				}
+				b, carry, carried, joining = &joined, nil, nil, false
+			}
+			if b.DropCap && i+1 < len(blocks) {
+				if _, ok := blocks[i+1].(*docx.Paragraph); ok {
+					// Inicjał to początek następnego akapitu (MD-019); zmiana jego znaku końca idzie dalej.
+					carry, joining = b.Inlines, true
+					if m != nil {
+						carried = m
+					}
+					continue
+				}
 			}
 			if m != nil && (m.Kind == docx.Deleted || m.Kind == docx.MovedFrom) && i+1 < len(blocks) {
 				if _, ok := blocks[i+1].(*docx.Paragraph); ok {
 					// Po przyjęciu zmian akapit łączy się z następnym i przyjmuje jego właściwości (MD-018).
-					carry, carried = b.Inlines, m
+					carry, carried, joining = b.Inlines, m, true
 					continue
 				}
 			}
-			w.paragraph(b)
+			w.paragraph(b, w.continuation(blocks, i))
 		case *docx.Table:
 			w.table(b)
 		case *docx.ControlBlock:
@@ -233,7 +251,8 @@ type paraState struct {
 	shadings   map[string]bool
 }
 
-func (w *writer) paragraph(p *docx.Paragraph) {
+// paragraph zapisuje akapit; within to głębokość pozycji listy, której jest dalszym ciągiem, albo -1.
+func (w *writer) paragraph(p *docx.Paragraph, within int) {
 	line, kind := w.line(p, nil)
 	boxes := w.boxes
 	w.boxes = nil
@@ -247,7 +266,11 @@ func (w *writer) paragraph(p *docx.Paragraph) {
 		return
 	}
 	if kind != noItem {
-		w.item(p.Numbering, kind, line)
+		w.item(p, kind, line)
+		return
+	}
+	if within >= 0 && within < len(w.lists) {
+		w.continued(p, within, line)
 		return
 	}
 	if p.HeadingLevel > 0 {

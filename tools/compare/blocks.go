@@ -44,8 +44,14 @@ func (b block) structure() string {
 // normalize sprowadza tekst do postaci porównywanej: każdy ciąg białych znaków (także spacja niełamiąca) to jedna
 // spacja, bez spacji na końcach.
 func normalize(s string) string {
+	s = failedLink.ReplaceAllString(s, "$1")
 	return strings.Join(strings.FieldsFunc(s, func(r rune) bool { return unicode.IsSpace(r) || r == ' ' }), " ")
 }
+
+// failedLink to odnośnik wewnętrzny, który został w tekście jako znaki: pandoc zapisuje wiersz spisu treści jako
+// odnośnik w odnośniku ("[Wstęp [3](#wstep)](#wstep)"), a CommonMark nie zagnieżdża odnośników, więc zewnętrzny
+// zostaje tekstem.
+var failedLink = regexp.MustCompile(`\[([^\[\]]*)\]\(#[^()\s]*\)`)
 
 var (
 	htmlRow  = regexp.MustCompile(`(?i)<tr[\s>]`)
@@ -71,9 +77,10 @@ func blocks(src []byte) []block {
 	var out []block
 	var lists []bool // stos list: czy numerowana
 	var text *strings.Builder
-	inTable, inRow, cells := 0, false, 0
+	inTable, inRow, cells, inImage, rowIndex := 0, false, 0, 0, 0
+	rowText := false
 	var table block
-	markdown.New(markdown.Config{}).Parse(src).Walk(func(n markdown.Node, entering bool) bool {
+	markdown.New(markdown.Config{Enable: markdown.Footnotes}).Parse(src).Walk(func(n markdown.Node, entering bool) bool {
 		switch n.Kind() {
 		case markdown.KindList:
 			if entering {
@@ -84,20 +91,23 @@ func blocks(src []byte) []block {
 		case markdown.KindTable:
 			if entering {
 				inTable++
-				table = block{kind: "table"}
+				table, rowIndex = block{kind: "table"}, 0
 			} else {
 				inTable--
 				out = append(out, table)
 			}
 		case markdown.KindTableRow:
 			if entering {
-				inRow, cells = true, 0
+				inRow, cells, rowText = true, 0, false
 			} else {
 				inRow = false
-				table.rows++
 				if cells > table.cols {
 					table.cols = cells
 				}
+				if rowIndex++; rowIndex == 1 && !rowText {
+					return true // pusty wiersz nagłówka: tak pandoc zapisuje tabelę bez nagłówka
+				}
+				table.rows++
 			}
 		case markdown.KindTableCell:
 			if entering && inRow {
@@ -135,8 +145,17 @@ func blocks(src []byte) []block {
 			} else if !strings.HasPrefix(strings.TrimSpace(html), "<!--") {
 				out = append(out, block{kind: "html"})
 			}
+		case markdown.KindImage:
+			if entering {
+				inImage++
+			} else {
+				inImage--
+			}
 		case markdown.KindText, markdown.KindCode:
-			if entering && text != nil {
+			if entering && inRow && strings.TrimSpace(n.Text()) != "" {
+				rowText = true
+			}
+			if entering && text != nil && inImage == 0 {
 				text.WriteString(n.Text())
 			}
 		case markdown.KindSoftBreak, markdown.KindHardBreak:

@@ -2,7 +2,9 @@ package main
 
 import (
 	"os/exec"
+	"path/filepath"
 	"reflect"
+	"strconv"
 	"testing"
 )
 
@@ -48,7 +50,7 @@ func TestCompare(t *testing.T) {
 	for _, d := range r.differences {
 		kinds = append(kinds, d.kind)
 	}
-	if want := []string{"only-pandoc", "structure", "table"}; !reflect.DeepEqual(kinds, want) {
+	if want := []string{"only-pandoc", "structure", "table", "table"}; !reflect.DeepEqual(kinds, want) {
 		t.Errorf("różnice %v, oczekiwane %v", kinds, want)
 	}
 	if same := compare(theirs, theirs); same.textShare() != 1 || same.structureShare() != 1 || len(same.differences) != 0 {
@@ -62,7 +64,8 @@ func TestPandocOnCorpus(t *testing.T) {
 	if _, err := exec.LookPath("pandoc"); err != nil {
 		t.Skip("pandoc nie jest zainstalowany")
 	}
-	md, err := runPandoc("../../testdata/corpus/word-win/01-procedure.docx")
+	template, _ := filepath.Abs("metadata.gfm")
+	md, err := runPandoc(template, "../../testdata/corpus/word-win/01-procedure.docx")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -73,10 +76,70 @@ func TestPandocOnCorpus(t *testing.T) {
 			found = true
 		}
 	}
+	if len(bs) == 0 || bs[0].text != "Nadzór nad dokumentami i zapisami" {
+		t.Error("brak tytułu dokumentu z metadanych pandoc na początku")
+	}
 	if !found {
 		t.Error("brak nagłówka pierwszego poziomu „Cel i zakres”")
 	}
 	if count(bs, func(b block) bool { return b.kind == "table" }) == 0 {
 		t.Error("brak tabeli")
+	}
+}
+
+// TestBlocksForComparison sprawdza rzeczy, które porównanie wyrównuje między zapisami: pusty wiersz nagłówka
+// tabeli nie liczy się jako wiersz, tekst zastępczy obrazu nie jest tekstem akapitu, odnośnik wewnętrzny
+// zapisany w odnośniku zostawia sam tekst, a przypis jest blokiem z własnym tekstem bez znacznika w akapicie.
+func TestBlocksForComparison(t *testing.T) {
+	src := "|   |   |\n|---|---|\n| a | b |\n\nPrzed ![opis](x.png) po[^1].\n\n[Wstęp [3](#wstep)](#wstep)\n\n[^1]: Treść przypisu.\n"
+	want := []block{
+		{kind: "table", rows: 1, cols: 2},
+		{kind: "paragraph", text: "Przed po."},
+		{kind: "paragraph", text: "Wstęp 3"},
+		{kind: "paragraph", text: "Treść przypisu."},
+	}
+	if got := blocks([]byte(src)); !reflect.DeepEqual(got, want) {
+		t.Errorf("bloki:\n jest:        %+v\n oczekiwane:  %+v", got, want)
+	}
+}
+
+// TestAlignLarge sprawdza dopasowanie dużych dokumentów przez kotwice: te same bloki z jednym wstawionym po
+// stronie pandoc dają wszystkie pary.
+func TestAlignLarge(t *testing.T) {
+	var a, b []block
+	for i := 0; i < 9000; i++ {
+		x := block{kind: "paragraph", text: "akapit " + strconv.Itoa(i)}
+		a = append(a, x)
+		if i == 5000 {
+			b = append(b, block{kind: "paragraph", text: "wstawiony"})
+		}
+		b = append(b, x)
+	}
+	a[0].text, b[len(b)-1].text = "inny początek", "inny koniec" // bez wspólnego początku i końca
+	if len(a)*len(b) <= maxCells {
+		t.Fatal("przypadek nie przekracza progu")
+	}
+	if r := compare(a, b); r.sameText != 8998 || len(r.differences) != 5 {
+		t.Errorf("par %d, różnic %d", r.sameText, len(r.differences))
+	}
+}
+
+// TestCauses sprawdza podział różnic tekstu według przyczyn na przykładach każdej z nich.
+func TestCauses(t *testing.T) {
+	ds := []difference{
+		{"only-ours", "\uf0a7 punkt", ""}, {"only-pandoc", "", "▪ punkt"},
+		{"only-ours", "DZIAŁ II", ""}, {"only-pandoc", "", "Dział II"},
+		{"structure", "", ""},
+		{"only-ours", "a2+b2", ""}, {"only-pandoc", "", "$a^{2} + b^{2}$"},
+		{"only-ours", "Tytuł", ""}, {"only-pandoc", "", "####### Tytuł"},
+		{"only-ours", "x < 0", ""}, {"only-pandoc", "", "*x *< 0"},
+		{"only-ours", "a.b", ""}, {"only-pandoc", "", "a. b"},
+		{"only-ours", "pole tekstowe", ""}, {"only-pandoc", "", "tekst ukryty"}, {"only-pandoc", "", "\\frac{1}{2}"},
+	}
+	got := map[string]int{}
+	causes(ds, got)
+	want := map[string]int{causeSymbol: 1, causeCase: 1, causeMath: 2, causeHeading: 1, causeEmphasis: 1, causeOther: 1, causeOnlyOurs: 1, causeOnlyPandoc: 1}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("przyczyny %v, oczekiwane %v", got, want)
 	}
 }

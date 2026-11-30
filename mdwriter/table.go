@@ -115,19 +115,26 @@ func (w *writer) cell(blocks []docx.Block, content map[string]bool, nested *bool
 	var parts []string
 	var walk func(blocks []docx.Block)
 	walk = func(blocks []docx.Block) {
+		glue := false // poprzedni akapit to inicjał: ten akapit jest jego dalszym ciągiem (MD-019)
 		for _, b := range blocks {
 			switch b := b.(type) {
 			case *docx.Paragraph:
 				line, _ := w.line(b, content)
 				boxes := w.boxes
 				w.boxes = nil
-				if line != "" {
+				switch {
+				case line == "":
+				case glue:
+					parts[len(parts)-1] += escapePipes(line)
+				default:
 					parts = append(parts, escapePipes(line))
 				}
+				glue = b.DropCap && line != ""
 				for _, box := range boxes {
 					walk(box.Blocks)
 				}
 			case *docx.Table:
+				glue = false
 				*nested = true
 				for _, r := range b.Rows {
 					for _, c := range r.Cells {

@@ -1,0 +1,2 @@
+field-result-used	/word/document.xml		2:4125	SEQ
+tab-replaced	/word/document.xml		2:6278	

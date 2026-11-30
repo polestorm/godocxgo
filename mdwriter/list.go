@@ -10,6 +10,7 @@ import (
 // listLevel to otwarta lista na jednej głębokości: skąd pochodzi jej ostatnia pozycja i jak została zapisana.
 type listLevel struct {
 	list, level, indent int  // numeracja, poziom i wcięcie etykiety ostatniej pozycji
+	text                int  // wcięcie tekstu ostatniej pozycji
 	kind                int  // bullet, ordered albo labelled
 	delim               byte // '.' albo ')' po numerze
 	next                int  // numer, którym lista byłaby kontynuowana
@@ -22,6 +23,8 @@ const (
 	// minIndentStep to różnica wcięć etykiet (w dwudziestych częściach punktu), od której lista o tym samym
 	// poziomie liczy się jako podrzędna albo nadrzędna (MD-013); mniejsze różnice to ten sam poziom.
 	minIndentStep = 100
+	// maxLookahead to liczba bloków, w których szukamy dalszego ciągu listy za akapitem bez numeru (MD-020).
+	maxLookahead = 64
 )
 
 // Rodzaje akapitu z numeracją w zapisie.
@@ -97,7 +100,8 @@ func (w *writer) depth(n *docx.Numbering) (depth int, inferred bool) {
 // poprzedniej na tej samej głębokości, dostaje inny znak po numerze, bo inaczej czytnik połączyłby obie (5.3).
 // Akapit z etykietą w tekście (labelled) zajmuje głębokość tak jak pozycja, ale jest zapisany jako akapit
 // w treści pozycji nadrzędnej, oddzielony pustymi wierszami; listy pod nim nie są wcięte głębiej niż on sam.
-func (w *writer) item(n *docx.Numbering, kind int, line string) {
+func (w *writer) item(p *docx.Paragraph, kind int, line string) {
+	n := p.Numbering
 	depth, inferred := w.depth(n)
 	if inferred {
 		w.loss(LossListNestingInferred, strconv.Itoa(w.lists[depth-1].indent)+" < "+strconv.Itoa(n.Indent))
@@ -107,7 +111,7 @@ func (w *writer) item(n *docx.Numbering, kind int, line string) {
 		l := w.lists[depth]
 		old = &l
 	}
-	cur := listLevel{list: n.List, level: n.Level, indent: n.Indent, kind: kind}
+	cur := listLevel{list: n.List, level: n.Level, indent: n.Indent, text: p.Indent, kind: kind}
 	if old != nil && old.list != n.List && old.level == n.Level && n.Indent > old.indent-minIndentStep && n.Indent < old.indent+minIndentStep {
 		cur.indent = old.indent // miarą zostaje wcięcie pierwszej listy, żeby małe różnice się nie sumowały
 	}
@@ -167,4 +171,69 @@ func (w *writer) item(n *docx.Numbering, kind int, line string) {
 		w.out.WriteByte(' ')
 	}
 	w.out.WriteString(strings.ReplaceAll(line, "\n", "\n"+strings.Repeat(" ", prefix+cur.width)))
+}
+
+// isItem mówi, czy akapit zajmuje miejsce wśród list: jest pozycją listy albo akapitem z etykietą w tekście.
+func (w *writer) isItem(p *docx.Paragraph) bool {
+	return p.HeadingLevel == 0 && itemKind(p.Numbering, w.opts.SimplifyListLabels) != noItem
+}
+
+// within zwraca głębokość najgłębszej otwartej pozycji, do której akapit bez numeru pasuje wcięciem: jego tekst
+// zaczyna się nie bliżej marginesu niż tekst pozycji i wyraźnie dalej niż jej etykieta; -1, gdy takiej nie ma.
+func (w *writer) within(p *docx.Paragraph) int {
+	for d := len(w.lists) - 1; d >= 0; d-- {
+		if l := w.lists[d]; p.Indent > l.text-minIndentStep && p.Indent >= l.indent+minIndentStep {
+			return d
+		}
+	}
+	return -1
+}
+
+// continuation rozstrzyga, czy akapit bez numeru blocks[i] jest dalszym ciągiem otwartej pozycji listy (MD-020),
+// i zwraca jej głębokość albo -1. Jest nim, gdy pasuje do pozycji wcięciem, a po nim ta sama lista albo lista
+// nadrzędna idzie dalej; do tego miejsca mogą stać tylko akapity, które też pasują wcięciem, i pozycje innych list.
+func (w *writer) continuation(blocks []docx.Block, i int) int {
+	p := blocks[i].(*docx.Paragraph)
+	if len(w.lists) == 0 || p.HeadingLevel > 0 || w.isItem(p) {
+		return -1
+	}
+	d := w.within(p)
+	if d < 0 {
+		return -1
+	}
+	rest := blocks[i+1:]
+	if len(rest) > maxLookahead {
+		rest = rest[:maxLookahead]
+	}
+	for _, b := range rest {
+		next, ok := b.(*docx.Paragraph)
+		switch {
+		case !ok || next.HeadingLevel > 0:
+			return -1
+		case w.isItem(next):
+			for _, l := range w.lists[:d+1] {
+				if l.list == next.Numbering.List {
+					return d
+				}
+			}
+		case len(next.Inlines) > 0 && w.within(next) < 0:
+			return -1
+		}
+	}
+	return -1
+}
+
+// continued dopisuje akapit jako dalszy ciąg pozycji na głębokości depth: po pustym wierszu, wcięty do jej treści
+// (5.2); listy głębsze są zamknięte, a następna pozycja zacznie się po pustym wierszu.
+func (w *writer) continued(p *docx.Paragraph, depth int, line string) {
+	prefix := 0
+	for _, l := range w.lists[:depth+1] {
+		prefix += l.width
+	}
+	if prefix > 0 { // pod samymi akapitami z etykietą w tekście zapis jest taki sam jak poza listą
+		w.loss(LossListContinuationInferred, strconv.Itoa(p.Indent)+" >= "+strconv.Itoa(w.lists[depth].text))
+	}
+	w.lists, w.afterLabel = w.lists[:depth+1], true
+	pad := strings.Repeat(" ", prefix)
+	w.out.WriteString("\n\n" + pad + strings.ReplaceAll(line, "\n", "\n"+pad))
 }

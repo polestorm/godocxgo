@@ -1,0 +1,41 @@
+header-footer-omitted			0:0	
+break-dropped	/word/document.xml		2:3216	page
+field-result-used	/word/document.xml		2:3526	TOC
+tab-replaced	/word/document.xml		2:3526	
+tab-replaced	/word/document.xml		2:4726	
+tab-replaced	/word/document.xml		2:5757	
+tab-replaced	/word/document.xml		2:6801	
+tab-replaced	/word/document.xml		2:7830	
+tab-replaced	/word/document.xml		2:8869	
+tab-replaced	/word/document.xml		2:9904	
+tab-replaced	/word/document.xml		2:10948	
+tab-replaced	/word/document.xml		2:11986	
+tab-replaced	/word/document.xml		2:13023	
+tab-replaced	/word/document.xml		2:14061	
+formatting-dropped	/word/document.xml		2:14061	highlight
+break-dropped	/word/document.xml		2:15359	page
+list-nesting-inferred	/word/document.xml		2:19305	0 < 283
+list-nesting-inferred	/word/document.xml		2:19714	283 < 566
+list-nesting-inferred	/word/document.xml		2:21209	0 < 283
+list-nesting-inferred	/word/document.xml		2:21646	283 < 566
+field-result-used	/word/document.xml		2:22329	REF
+field-result-used	/word/document.xml		2:22329	REF
+field-result-used	/word/document.xml		2:29629	SEQ
+formatting-dropped	/word/document.xml		2:30258	color, subscript, superscript, underline
+formatting-dropped	/word/document.xml		2:31522	highlight
+formatting-dropped	/word/document.xml		2:32866	highlight
+formatting-dropped	/word/document.xml		2:33179	highlight
+formatting-dropped	/word/document.xml		2:33489	highlight
+formatting-dropped	/word/document.xml		2:33806	highlight
+formatting-dropped	/word/document.xml		2:34219	highlight
+formatting-dropped	/word/document.xml		2:34526	highlight
+formatting-dropped	/word/document.xml		2:34842	highlight
+formatting-dropped	/word/document.xml		2:35164	highlight
+formatting-dropped	/word/document.xml		2:35580	highlight
+formatting-dropped	/word/document.xml		2:35887	highlight
+formatting-dropped	/word/document.xml		2:36203	highlight
+formatting-dropped	/word/document.xml		2:36547	highlight
+formatting-dropped	/word/document.xml		2:36963	highlight
+formatting-dropped	/word/document.xml		2:37270	highlight
+formatting-dropped	/word/document.xml		2:37586	highlight
+formatting-dropped	/word/document.xml		2:37914	highlight

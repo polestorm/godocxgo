@@ -13,10 +13,12 @@ and content controls with their tags, kinds and values (checkboxes, lists, dates
 everything else with its place in the file. Footnotes, endnotes and reviewers' comments are read too. Sections with
 their page headers and footers are in the model as well, and so are images (their data is read from the file on
 request), text boxes, form fields of the older kind and the characters of equations. Every element of the
-WordprocessingML schema that can occur in content is now either read or reported. The Markdown writer is being
-built in parts ([plan](docs/roadmap.md)): `mdwriter.Write` gives paragraphs and headings with bold, italic and
+WordprocessingML schema that can occur in content is now either read or reported. The Markdown writer
+(`mdwriter.Write`, [plan](docs/roadmap.md)) gives paragraphs and headings with bold, italic and
 struck-through text, links, line breaks, nested lists, tables, images and footnotes, escaped so that a CommonMark
-reader gives the same text back; whatever Markdown cannot hold (comments, page headers, merged cells) is reported. The first release reads DOCX; writing (filling in and changing existing documents, then creating new ones) is
+reader gives the same text back; whatever Markdown cannot hold (comments, page headers, merged cells) is reported. The output is compared with
+pandoc on public document sets; the method is in [docs/testing.md](docs/testing.md), the differences in
+[docs/differences.md](docs/differences.md) (both in Polish). The first release reads DOCX; writing (filling in and changing existing documents, then creating new ones) is
 planned after it. Requires Go 1.26 or newer.
 
 Planned API:

@@ -249,9 +249,29 @@ func TestNumberingLosses(t *testing.T) {
 	}
 }
 
+// TestBulletSymbols: punktor zapisany kodem kroju symbolicznego jest w etykiecie znakiem Unicode; bez kroju
+// symbolicznego zostaje, jak jest.
+// REQ: PAR-023 LST-005
+func TestBulletSymbols(t *testing.T) {
+	font := func(name string) string {
+		return `<w:rPr><w:rFonts w:ascii="` + name + `" w:hAnsi="` + name + `" w:hint="default"/><w:b/></w:rPr>`
+	}
+	bullet := func(ilvl, text, more string) string {
+		return `<w:lvl w:ilvl="` + ilvl + `"><w:numFmt w:val="bullet"/><w:lvlText w:val="` + text + `"/><w:lvlJc w:val="left"/>` + more + `</w:lvl>`
+	}
+	numberingXML := abstract("0", bullet("0", "\uf0b7", font("Symbol")), bullet("1", "\uf0a7", font("Wingdings")),
+		bullet("2", "\uf0b7", ""), bullet("3", "o", font("Courier New"))) + num("1", "0", "")
+	doc, losses, err := read(numberingProbe{numbering: numberingXML, body: items("1/0 1/1 1/2 1/3")}.document())
+	if err != nil {
+		t.Fatal(err)
+	}
+	check(t, "etykiety", labels(doc), "•|▪|\uf0b7|o")
+	check(t, "straty", lossCodesOf(losses), "")
+}
+
 // TestNumberingIndent sprawdza wcięcie etykiety: z poziomu numeracji, z akapitu (osobno wcięcie i pierwszy wiersz)
 // i ze stylu, który nadaje numerację.
-// REQ: LST-010
+// REQ: LST-010 PAR-024
 func TestNumberingIndent(t *testing.T) {
 	ind := func(attrs string) string { return `<w:pPr><w:ind ` + attrs + `/></w:pPr>` }
 	numberingXML := abstract("0",
@@ -271,10 +291,12 @@ func TestNumberingIndent(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var got []string
+	var got, text []string
 	for _, p := range Paragraphs(doc.Body) {
 		got = append(got, itoa(p.Numbering.Indent))
+		text = append(text, itoa(p.Indent))
 	}
+	check(t, "wcięcia tekstu", strings.Join(text, " "), "720 1440 50 1000 1000 900 900")
 	// poziom: 720-360; 1440+100; bez wcięcia poziomu zostaje domyślne dokumentu; akapit zmienia samo wcięcie,
 	// wysunięcie zostaje z poziomu; styl bez numeracji ustępuje poziomowi; styl z numeracją ma pierwszeństwo.
 	check(t, "wcięcia", strings.Join(got, " "), "360 1540 50 640 640 700 900")

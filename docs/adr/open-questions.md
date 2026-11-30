@@ -66,6 +66,11 @@
     z tego samego drzewa wydać MathML; kolejność: najpierw decyzja i składnia w `gomdgo`, potem konwersja tutaj,
     jako osobny etap po etapie 6 z własnymi wymaganiami i pomiarem pokrycia na 1020 wzorach korpusu. Ryzyko:
     konwersja nie będzie pełna; miarą jest odsetek wzorów korpusu zamienionych bez zgłoszenia.
+    Stan 2026-11-29: zapis wzorów (podzbiór LaTeX → MathML Core) powstaje w osobnym module rodziny `../gomathgo`
+    (jeszcze niewydany), więc część (a) ma wykonawcę, a wybór zapisu jest przesądzony: podzbiór LaTeX, który
+    `gomathgo` przyjmuje (lista poleceń w jego `requirements/commands.md`). Po stronie `godocxgo` zostaje część
+    (b): drzewo Office Math w modelu i zamiana na ten zapis, z pomiarem, ile z 1020 wzorów zestawów publicznych
+    `gomathgo` przyjmuje bez błędu (zależność od `gomathgo` tylko w module narzędzi, jak od `gomdgo`).
 13. ~~**Etykiety list, których Markdown nie pokaże.**~~ Rozstrzygnięte 2026-11-29 (decyzja właściciela): tak jak
     przy numerach nagłówków (pytanie 4) wierność treści jest ważniejsza niż zwięzły zapis w składni Markdown.
     Zasada dla całego pisarza: składnię Markdown stosujemy tam, gdzie oddaje dokument bez zmiany treści; to, do
@@ -74,23 +79,29 @@
     (MD-012): „3.”, „3)” i punktor to listy; „b)”, „IV.”, „2.1” to akapity z etykietą w tekście, z zachowaną
     głębokością; `Options.SimplifyListLabels` daje listę z samym numerem i `list-format-simplified` (w korpusie
     271 wpisów przy włączonej opcji).
-14. **Akapit bez numeru między pozycjami listy.** W Wordzie ciąg dalszy pozycji to zwykły akapit z wcięciem; model
-    wcięć takich akapitów nie niesie (PAR-021), więc pisarz traktuje go jako koniec listy, a następna pozycja
-    zaczyna nową listę od swojego numeru (numery się zgadzają, ale akapit nie jest częścią pozycji). Tak samo
-    tabela między pozycjami. Rekomendacja: zostawić; ocenić na porównaniu z pandoc w części 6e, czy warto nieść
-    wcięcie każdego akapitu i wciągać akapit do pozycji.
+14. ~~**Akapit bez numeru między pozycjami listy.**~~ Rozstrzygnięte 2026-11-29 (decyzja właściciela, według
+    rekomendacji; część 6g): akapit bez numeru jest zapisany w pozycji listy, gdy jest wcięty co najmniej jak jej
+    tekst, a ta sama lista idzie po nim dalej (MD-020); model niesie wcięcie każdego akapitu (`Paragraph.Indent`,
+    PAR-024), a zapis jest zgłaszany jako `list-continuation-inferred`, bo plik przynależności nie podaje. Akapit
+    po ostatniej pozycji zostaje poza listą. Pomiar: na zestawach publicznych 417 takich akapitów; z 332 różnic
+    względem pandoc zostało 76 (akapity po ostatniej pozycji), a doszło 189 w drugą stronę (pandoc wciąga tylko
+    przy identycznym wcięciu); `docs/differences.md`. Nierozstrzygnięte: tabela między pozycjami nadal kończy
+    listę, bo model nie niesie wcięcia tabeli; do podjęcia, gdy odbiorca tego potrzebuje.
 15. **Wiersz nagłówka tabeli.** Tabela GFM musi mieć wiersz nagłówka, a plik nie mówi wiarygodnie, czy pierwszy
     wiersz nim jest (`w:tblHeader` oznacza tylko powtarzanie na stronach, a wyróżnienie pierwszego wiersza w stylu
     tabeli jest włączone prawie zawsze). Część 6c zapisuje pierwszy wiersz jako nagłówek bez zgłoszenia (MD-014):
     treść zostaje, zmienia się wyróżnienie; w tabeli bez nagłówka (etykieta i wartość) pierwszy wiersz wyjdzie
-    wyróżniony. Możliwość druga: pusty wiersz nagłówka nad tabelą bez `w:tblHeader` (tak pisze pandoc), co daje
-    pusty wiersz w HTML. Rekomendacja: zostawić; ocenić na porównaniu z pandoc w części 6e.
+    wyróżniony. Możliwość druga: pusty wiersz nagłówka nad tabelą (tak pisze pandoc dla części tabel), co daje
+    pusty wiersz w HTML. Ocena z części 6e: porównanie z pandoc niczego tu nie rozstrzyga, bo w obu zapisach treść
+    komórek jest ta sama (porównanie nie liczy pustego wiersza nagłówka). Rekomendacja: zostawić pierwszy wiersz
+    jako nagłówek; wrócić, gdy odbiorca pokaże tabele, w których wyróżnienie pierwszego wiersza wprowadza w błąd.
 16. **Kilka akapitów w komórce tabeli.** Komórka GFM to jeden wiersz, a podział wiersza w komórce wymagałby
     surowego HTML (`<br>`), którego wynik nie może zawierać (K6). Część 6c łączy akapity komórki odstępem
     i zgłasza `table-block-content` raz na tabelę (w korpusie 2640 tabel); granice akapitów w komórce giną.
     Możliwości: (a) jak dziś; (b) widoczny znak rozdziału zamiast odstępu; (c) podział wiersza w komórce jako
-    rozszerzenie `gomdgo` (bez surowego HTML), wtedy zapis bez straty. Rekomendacja: (a) teraz, (c) rozważyć
-    razem z `gomdgo`, jeśli odbiorca zgłosi tabele, w których granice akapitów mają znaczenie.
+    rozszerzenie `gomdgo` (bez surowego HTML), wtedy zapis bez straty. Ocena z części 6e: pandoc zapisuje takie
+    tabele jako surowy HTML, czego nam nie wolno, więc nie daje wzoru do naśladowania. Rekomendacja: (a) teraz,
+    (c) rozważyć razem z `gomdgo`, jeśli odbiorca zgłosi tabele, w których granice akapitów mają znaczenie.
 17. ~~**Nazwy plików obrazów.**~~ Rozstrzygnięte 2026-11-29 (decyzja właściciela): obrazy są przechowywane razem
     z dokumentem (folder albo rekord wydania), nie we wspólnym katalogu, więc domyślny adres z nazwy części pakietu
     (`media/image1.png`, MD-015) zostaje, a `Write` nie czyta danych obrazów. Powody: wydanie dokumentu jest
@@ -109,3 +120,10 @@
     z tekstem zostaje nieskompresowany, żeby dało się go czytać bez rozpakowania. Rekomendacja: wrócić po 1.0
     z potrzebą konkretnego odbiorcy; do tego czasu wynik pisarza (tekst i adresy względne) pozostaje zgodny
     z każdą z tych dróg.
+19. ~~**Znaki z czcionek symbolowych.**~~ Rozstrzygnięte 2026-11-29 (decyzja właściciela, według rekomendacji):
+    znaki krojów Symbol, Wingdings, Wingdings 2 i 3 oraz Webdings są w modelu znakami Unicode (PAR-023, część 6f):
+    `w:sym` (`Symbol.Unicode`), tekst w kroju symbolicznym i punktory list. Tabele zamiany powstają z publicznych
+    danych Unicode (`docx/testdata/symbols`, `docs/provenance.md`); znak bez odpowiednika i krój spoza tabel są
+    zgłaszane jak dotąd (`symbol-font`). Pomiar: zgodność tekstu z pandoc na zestawach publicznych 98,67% → 98,84%,
+    przyczyna „znak z czcionki symbolowej” 343 → 1 blok; w kilkunastu blokach pandoc pisze inny znak Unicode dla tego
+    samego symbolu (`docs/differences.md`).

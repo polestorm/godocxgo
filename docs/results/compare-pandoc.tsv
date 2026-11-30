@@ -1,26 +1,29 @@
-# pandoc 3.14; pandoc -f docx -t gfm --wrap=none; bloki przez gomdgo
-# dokument	pandoc: nagłówki	akapity	pozycje list	tabele	godocxgo: bloki tekstu	ten sam tekst	ta sama struktura	tabele zgodne	udział tekstu	udział struktury
-libreoffice/01-procedure.docx	11	25	13	2	—	—	—	—	—	—
-libreoffice/02-work-instruction.docx	2	4	3	2	—	—	—	—	—	—
-libreoffice/03-form.docx	0	11	0	1	—	—	—	—	—	—
-libreoffice/04-tracked-changes.docx	0	4	4	1	—	—	—	—	—	—
-libreoffice/05-polish-names.docx	1	10	0	1	—	—	—	—	—	—
-libreoffice/06-hard.docx	8	16	0	1	—	—	—	—	—	—
-libreoffice/08-embedded.docx	1	1	0	0	—	—	—	—	—	—
-word-mac/01-procedure.docx	11	25	13	2	—	—	—	—	—	—
-word-mac/02-work-instruction.docx	2	4	3	2	—	—	—	—	—	—
-word-mac/03-form.docx	0	11	0	1	—	—	—	—	—	—
-word-mac/04-tracked-changes.docx	0	4	4	1	—	—	—	—	—	—
-word-mac/05-polish-names.docx	1	10	0	1	—	—	—	—	—	—
-word-mac/06-hard.docx	8	16	0	1	—	—	—	—	—	—
-word-mac/07-hard-macro.docm	8	16	0	1	—	—	—	—	—	—
-word-mac/08-embedded.docx	1	1	0	0	—	—	—	—	—	—
-word-win/01-procedure.docx	11	25	13	2	—	—	—	—	—	—
-word-win/02-work-instruction.docx	2	4	3	2	—	—	—	—	—	—
-word-win/03-form.docx	0	11	0	1	—	—	—	—	—	—
-word-win/04-tracked-changes.docx	0	4	4	1	—	—	—	—	—	—
-word-win/05-polish-names.docx	1	10	0	1	—	—	—	—	—	—
-word-win/06-hard.docx	8	16	0	1	—	—	—	—	—	—
-word-win/07-hard-macro.docm	8	16	0	1	—	—	—	—	—	—
-word-win/08-embedded.docx	1	1	0	0	—	—	—	—	—	—
-# razem: dokumentów 23, żaden nie ma jeszcze wzorca godocxgo (.md)
+# pandoc 3.14; pandoc -f docx -t gfm --wrap=none --template tools/compare/metadata.gfm; zestaw testdata/corpus; bloki przez gomdgo
+# dokument	pandoc: nagłówki	akapity	pozycje list	tabele	godocxgo: bloki tekstu	ten sam tekst	ta sama struktura	tabele	tabele zgodne	udział tekstu	udział struktury	opcje domyślne: udział tekstu	udział struktury
+libreoffice/01-procedure.docx	11	27	13	2	51	51	44	2	2	1.0000	0.8679	0.7843	0.8333
+libreoffice/02-work-instruction.docx	2	6	3	2	11	11	11	2	2	1.0000	1.0000	1.0000	1.0000
+libreoffice/03-form.docx	0	12	0	1	12	11	11	1	0	0.9167	0.9167	0.9167	0.9167
+libreoffice/04-tracked-changes.docx	0	5	4	1	9	9	9	1	0	1.0000	0.9000	1.0000	0.9000
+libreoffice/05-polish-names.docx	1	11	0	1	12	11	11	1	1	0.9167	1.0000	0.9167	1.0000
+libreoffice/06-hard.docx	8	17	0	1	26	23	23	1	0	0.8846	0.9583	0.8846	0.9583
+libreoffice/08-embedded.docx	1	2	0	0	3	3	3	0	0	1.0000	1.0000	1.0000	1.0000
+word-mac/01-procedure.docx	11	27	13	2	51	51	44	2	2	1.0000	0.8679	0.7843	0.8333
+word-mac/02-work-instruction.docx	2	6	3	2	11	11	11	2	2	1.0000	1.0000	1.0000	1.0000
+word-mac/03-form.docx	0	12	0	1	12	11	11	1	1	0.9167	1.0000	0.9167	1.0000
+word-mac/04-tracked-changes.docx	0	5	4	1	9	9	9	1	0	1.0000	0.9000	1.0000	0.9000
+word-mac/05-polish-names.docx	1	11	0	1	12	11	11	1	1	0.9167	1.0000	0.9167	1.0000
+word-mac/06-hard.docx	8	17	0	1	26	24	24	1	0	0.9231	0.9600	0.9231	0.9600
+word-mac/07-hard-macro.docm	8	17	0	1	26	24	24	1	0	0.9231	0.9600	0.9231	0.9600
+word-mac/08-embedded.docx	1	2	0	0	3	3	3	0	0	1.0000	1.0000	1.0000	1.0000
+word-win/01-procedure.docx	11	27	13	2	51	51	44	2	2	1.0000	0.8679	0.7843	0.8333
+word-win/02-work-instruction.docx	2	6	3	2	11	11	11	2	2	1.0000	1.0000	1.0000	1.0000
+word-win/03-form.docx	0	12	0	1	12	11	11	1	1	0.9167	1.0000	0.9167	1.0000
+word-win/04-tracked-changes.docx	0	5	4	1	9	9	9	1	0	1.0000	0.9000	1.0000	0.9000
+word-win/05-polish-names.docx	1	11	0	1	12	11	11	1	1	0.9167	1.0000	0.9167	1.0000
+word-win/06-hard.docx	8	17	0	1	26	24	24	1	0	0.9231	0.9600	0.9231	0.9600
+word-win/07-hard-macro.docm	8	17	0	1	26	24	24	1	0	0.9231	0.9600	0.9231	0.9600
+word-win/08-embedded.docx	1	2	0	0	3	3	3	0	0	1.0000	1.0000	1.0000	1.0000
+# razem: 23 dokumentów, porównanych 23, nieprzyjętych przez godocxgo 0, przez pandoc 0
+# razem, opcje zgodne z pandoc: bloki tekstu godocxgo 424, pandoc 419, ten sam tekst 407 z 424 (0.9599); ta sama struktura 403 z 433 (0.9307); tabele godocxgo 26, pandoc 26, zgodne 17
+# razem, opcje domyślne: ten sam tekst 374 z 424 (0.8821); ta sama struktura 370 z 400 (0.9250)
+# różnice tekstu według przyczyn (opcje zgodne z pandoc; podział przybliżony): znak z czcionki symbolowej 1; wielkość liter (wersaliki z atrybutu) 0; wzór (pandoc pisze LaTeX) 0; pandoc: nagłówek głębszy niż 6 zostaje tekstem ze znakami # 0; pandoc: znaczniki wyróżnienia zostają tekstem 0; inne znaki niż litery i cyfry (odstępy, interpunkcja, pola wyboru) 6; blok tylko w godocxgo 10; blok tylko w pandoc 5;
