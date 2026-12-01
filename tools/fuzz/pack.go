@@ -79,7 +79,7 @@ func pack(root, dir string, fuzzers []fuzzer, targets []string, withData bool) e
 			if err != nil {
 				return err
 			}
-			cmd := exec.Command("go", "test", "-c", "-o", out, p)
+			cmd := exec.Command("go", "test", "-c", "-fuzz=Fuzz", "-o", out, p) // -fuzz: instrumentacja pokrycia, bez niej fuzzer mutuje na ślepo
 			cmd.Dir = root
 			cmd.Env = append(os.Environ(), "GOOS="+goos, "GOARCH="+goarch, "CGO_ENABLED=0")
 			if b, err := cmd.CombinedOutput(); err != nil {

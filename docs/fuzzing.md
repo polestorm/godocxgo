@@ -6,24 +6,36 @@ tu jeden wiersz.
 
 ## Gdzie wolno uruchamiać
 
-1. **Synology „StormSyn”** (DS224+, x86_64, 4 rdzenie Celeron J4125): wybór domyślny. Na serwerze nie ma Go:
-   binarki testów buduje się na Macu (`GOOS=linux GOARCH=amd64 go test -c`), kopiuje z `testdata/fuzz` i danymi
-   startowymi do `~/fuzz/godocxgo/<commit>/` i zleca przez wspólną kolejkę `~/fuzz/queue.sh` (jedna kampania naraz
-   dla wszystkich projektów, `-test.parallel` najwyżej 4).
-2. **Mac tylko w nocy (00:00–07:00) i na zasilaniu sieciowym**, z `-fuzztime` dobranym tak, żeby skończyć przed 07:00.
-3. W pozostałych przypadkach kampania czeka w kolejce.
+Kolejność maszyn, wspólną kolejkę `~/fuzz/queue.sh` i limity workerów podają reguły wspólne rodziny (stacje do
+fuzzingu darwin/arm64, potem serwer linux/amd64, Mac właściciela tylko w nocy na zasilaniu sieciowym). Kampania
+trafia na tę stację, na której skończy się wcześniej.
 
 Lokalnie zawsze wolno: `go test` z wejściami regresji (bez `-fuzz`) oraz krótki przebieg sprawdzający poprawkę
 (≤ 2 min, `-parallel 2`, `-fuzzminimizetime 1s`).
 
+## Jak liczymy czas
+
+Czas liczymy zegarowo, osobno dla każdego fuzzera; czasy różnych fuzzerów się sumują, także gdy biegną obok siebie
+na osobnych rdzeniach. Czasu jednego fuzzera nie mnożymy przez liczbę jego workerów. Kampania kandydata to trzy
+fuzzery po 8 h 10 min jednocześnie, po dwa workery każdy.
+
 ## Narzędzie
+
+Na stacji z Go (kampania kandydata): kod commita i katalog `vendor` trafiają do `src/`, a `tools/fuzz/run.sh` buduje
+tam binarki z `-fuzz=Fuzz` (instrumentacja pokrycia) i uruchamia fuzzery. Stacja nie ma poświadczeń do repozytoriów.
+
+```sh
+mkdir -p job/src && git archive <commit> | tar xf - -C job/src && (cd job/src && go mod vendor) && cp tools/fuzz/run.sh job/
+tar czf - -C job . | ssh <stacja> 'mkdir -p ~/fuzz/godocxgo/<commit> && tar xzf - -C ~/fuzz/godocxgo/<commit>'
+ssh <stacja> 'nohup ~/fuzz/queue.sh ~/fuzz/godocxgo/<commit> >/dev/null 2>&1 &'
+go -C tools/fuzz run . -root ../.. -import journal.tsv -host "<host i sprzęt>"   # wiersze work/journal.tsv do tabeli „Przebiegi”
+```
+
+Pozostałe tryby narzędzia:
 
 ```sh
 go -C tools/fuzz run . -root ../.. -list                       # fuzzery znalezione w module
-go -C tools/fuzz run . -root ../.. -pack ../../out/fuzzpack    # binarki linux/amd64, run.sh, out/fuzzpack.tar.gz
-tar czf - -C out/fuzzpack . | ssh <serwer> 'mkdir -p ~/fuzz/godocxgo/<commit> && tar xzf - -C ~/fuzz/godocxgo/<commit>'
-ssh <serwer> 'nohup setsid ~/fuzz/queue.sh ~/fuzz/godocxgo/<commit> >/dev/null 2>&1 &'
-go -C tools/fuzz run . -root ../.. -import journal.tsv         # wiersze z serwera do tabeli „Przebiegi”
+go -C tools/fuzz run . -root ../.. -pack ../../out/fuzzpack    # paczka z binarkami dla serwera bez Go (linux/amd64)
 go -C tools/fuzz run . -root ../.. -only ZipPackage -duration 2m -parallel 2   # tylko krótkie sprawdzenie lokalne
 ```
 
