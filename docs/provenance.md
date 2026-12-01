@@ -1,43 +1,45 @@
-# Rodowód kodu
+# Provenance
 
-`godocxgo` powstaje od zera, ze specyfikacji. Ten plik mówi, z czego wolno korzystać, a z czego nie.
+`godocxgo` is written from scratch, from specifications. This file says what the code may be written from and what
+it may not.
 
-## Źródła, z których piszemy
+## Sources the code is written from
 
-- ECMA-376 Office Open XML File Formats, 5th edition: część 1 (WordprocessingML, DrawingML, schematy XSD), część 2
-  (Open Packaging Conventions), część 4 (Transitional); tekst normy ECMA jest dostępny bezpłatnie;
-- otwarte specyfikacje Microsoft: `[MS-DOCX]` (rozszerzenia Word), `[MS-OI29500]` (jak Office implementuje ISO/IEC
+- ECMA-376 Office Open XML File Formats, 5th edition: part 1 (WordprocessingML, DrawingML, the XSD schemas), part 2
+  (Open Packaging Conventions), part 4 (Transitional); the text of the ECMA standard is available free of charge;
+- the open specifications of Microsoft: `[MS-DOCX]` (Word extensions), `[MS-OI29500]` (how Office implements ISO/IEC
   29500), `[MS-OE376]`;
-- CommonMark 0.31.2 i GFM 0.29-gfm dla strony wyjściowej;
-- format ZIP i XML czytają moduły rodziny `gozipgo` i `goxmlgo` (ADR 0002, 0003), pisane według własnych zasad
-  rodowodu ze specyfikacji (APPNOTE.TXT, RFC 1951, rekomendacje W3C); tutaj tych specyfikacji nie stosujemy wprost.
+- CommonMark 0.31.2 and GFM 0.29-gfm for the output side;
+- ZIP and XML are read by the family modules `gozipgo` and `goxmlgo` (ADR 0002, 0003), written under their own
+  provenance rules from the specifications (APPNOTE.TXT, RFC 1951, the W3C recommendations); this module does not
+  apply those specifications directly;
+- the character tables of symbol fonts (PAR-023) come from data published by Unicode, copied into
+  `docx/testdata/symbols` with the note of their source: `adobe-symbol.txt` is the table "Adobe Symbol Encoding to
+  Unicode" (`https://www.unicode.org/Public/MAPPINGS/VENDORS/ADOBE/symbol.txt`, unchanged, with its copyright
+  notice); `wingdings.txt` is section 7 of the UTC document L2/12-368 (WG2 N4384, "Status of encoding of Wingdings
+  and Webdings Symbols", 2012), one entry per line; `symbol-supplement.txt` is our supplement: the pieces of tall
+  brackets and the arrow extenders, which the Adobe table of 2011 maps to the private use area and Unicode 3.2 and
+  4.0 have as characters (U+239B to U+23AE, U+23AF, U+23D0), named by their character names; we compared the result
+  with Apple's "Mac OS Symbol" table from the same `MAPPINGS` directory, which we do not copy. Conversion tables of
+  other programs are not used;
+- the table of LaTeX commands for the characters of equations (`docx/mathsymbols.go`, OBJ-023) is taken from the
+  closed list of commands of the family module `gomathgo` (its `requirements/commands.md`, without the Wikipedia
+  shortcuts); the command names come from the documentation of LaTeX and amsmath, the characters from the Unicode
+  tables. The structure of an equation is read from ECMA-376 part 1, section 22.1 (Office Math), and the LaTeX is
+  composed by us: we have not read the code of programs that convert Office Math to LaTeX; pandoc is used only as a
+  black box in the comparison.
 
-- tabele znaków krojów symbolicznych (PAR-023) z danych opublikowanych przez Unicode, skopiowanych do
-  `docx/testdata/symbols` razem z notą źródła: `adobe-symbol.txt` to tabela „Adobe Symbol Encoding to Unicode”
-  (`https://www.unicode.org/Public/MAPPINGS/VENDORS/ADOBE/symbol.txt`, bez zmian, z notą o prawie do kopiowania);
-  `wingdings.txt` to rozdział 7 dokumentu UTC L2/12-368 (WG2 N4384, „Status of encoding of Wingdings and Webdings
-  Symbols”, 2012), po jednym wpisie w wierszu; `symbol-supplement.txt` to nasze uzupełnienie: części wysokich
-  nawiasów i przedłużenia strzałek, które tabela Adobe z 2011 r. kieruje do obszaru prywatnego, a Unicode 3.2 i 4.0
-  mają jako znaki (U+239B do U+23AE, U+23AF, U+23D0), wskazane po nazwach znaków; wynik porównaliśmy z tabelą
-  Apple „Mac OS Symbol” z tego samego katalogu `MAPPINGS`, której nie kopiujemy. Tabel zamiany z innych
-  programów nie używamy;
-- tabela poleceń LaTeX dla znaków wzoru (`docx/mathsymbols.go`, OBJ-023) jest wypisana z zamkniętej listy poleceń
-  modułu rodziny `gomathgo` (`requirements/commands.md`, bez skrótów Wikipedii); nazwy poleceń pochodzą
-  z dokumentacji LaTeX-a i amsmath, a znaki z tablic Unicode. Budowę wzoru czytamy z ECMA-376 część 1,
-  rozdział 22.1 (Office Math), a zapis składamy sami: kodu programów zamieniających Office Math na LaTeX
-  nie czytaliśmy; pandoc służy tylko jako czarna skrzynka w porównaniu;
+ISO/IEC 29500 is equivalent to ECMA-376; we use the ECMA edition (free of charge). Texts of paid standards are not
+loaded into the context of an AI assistant nor into the repository.
 
-ISO/IEC 29500 jest równoważna ECMA-376; korzystamy z wersji ECMA (bezpłatnej). Tekstów norm płatnych nie wczytujemy do
-kontekstu ani do repozytorium.
+## What we do not do
 
-## Czego nie robimy
+We do not read, copy or port the code of DOCX converters or readers: pandoc, mammoth (JS, Python), docx4j, Apache
+POI, python-docx, docx2python, LibreOffice, OnlyOffice, unioffice (gooxml), nguyenthenguyen/docx, fumiama/go-docx,
+lukasjarosch/go-docx and their ports.
 
-Nie czytamy, nie kopiujemy i nie przenosimy kodu konwerterów ani czytników DOCX: pandoc, mammoth (JS, Python), docx4j,
-Apache POI, python-docx, docx2python, LibreOffice, OnlyOffice, unioffice (gooxml), nguyenthenguyen/docx,
-fumiama/go-docx, lukasjarosch/go-docx i ich portów.
+## What we may do
 
-## Co wolno
-
-- uruchamiać pandoc i LibreOffice (`soffice --convert-to`) jako czarną skrzynkę i porównywać wynik (`tools/compare`);
-- otwierać pliki korpusu w Wordzie i LibreOffice, żeby ustalić zamierzone znaczenie;
-- czytać publiczną dokumentację użytkową (opisy opcji pandoc, pomoc Worda).
+- run pandoc and LibreOffice (`soffice --convert-to`) as black boxes and compare their output (`tools/compare`);
+- open the documents of the corpus in Word and LibreOffice to learn the intended meaning;
+- read public user documentation (descriptions of pandoc options, Word help).

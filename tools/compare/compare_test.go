@@ -162,3 +162,14 @@ func TestFormulas(t *testing.T) {
 		t.Errorf("wspólne wzory: %d", n)
 	}
 }
+
+// TestRawHTML sprawdza liczenie surowego HTML: blok, tabela, element w wierszu; komentarz się nie liczy.
+func TestRawHTML(t *testing.T) {
+	got := rawHTML([]byte("<table><tr><td>a</td></tr></table>\n\ntekst <mark>b</mark>\n\n<div>c</div>\n\n<!-- d -->\n\nzwykły tekst\n"))
+	if want := (htmlCount{blocks: 2, inline: 2, tables: 1}); got != want {
+		t.Errorf("rawHTML = %+v, ma być %+v", got, want)
+	}
+	if rawHTML([]byte("# nagłówek\n\n- a\n- b\n")).any() {
+		t.Error("Markdown bez HTML ma surowy HTML")
+	}
+}

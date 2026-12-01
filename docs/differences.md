@@ -2,7 +2,7 @@
 
 ## Treść: względem pandoc
 
-Stan z 2026-11-30 (część 6h), pandoc 3.14. Metoda i polecenia: `testing.md`, „Porównanie z pandoc (K3): metoda”;
+Stan z 2026-12-01 (po części 7a, z poprawką pól ponad limit zagnieżdżenia i z `gozipgo` v0.2.0), pandoc 3.14; metoda po angielsku: `methodology.md`. Metoda i polecenia: `testing.md`, „Porównanie z pandoc (K3): metoda”;
 surowe wyniki: `results/compare-pandoc.tsv` (korpus własny, 23 dokumenty) i `results/compare-pandoc-fetched.tsv`
 (zestawy publiczne z `testdata/sources.json`, 3013 dokumentów, z których 2979 czytają oba programy). Różnice
 jednego dokumentu pokazuje `go -C tools/compare run . -root ../.. -diff <dokument>` (dla zestawów publicznych
@@ -12,8 +12,18 @@ z `-set fetched`), wszystkie naraz `-diff all`.
 |---|---|---|---|---|
 | korpus własny, opcje zgodne z pandoc | 424 | 407 (95,99%) | 403 z 433 (93,07%) | 17 z 26 |
 | korpus własny, opcje domyślne | 424 | 374 (88,21%) | 370 z 400 (92,50%) | 17 z 26 |
-| zestawy publiczne, opcje zgodne z pandoc | 187 082 | 185 335 (99,07%) | 193 098 z 194 520 (99,27%) | 8851 z 9172 |
-| zestawy publiczne, opcje domyślne | 187 114 | 109 480 (58,51%) | 117 440 z 118 665 (98,97%) | 8851 z 9172 |
+| zestawy publiczne, opcje zgodne z pandoc | 187 082 | 185 337 (99,07%) | 193 100 z 194 522 (99,27%) | 8851 z 9172 |
+| zestawy publiczne, opcje domyślne | 187 114 | 109 482 (58,51%) | 117 442 z 118 667 (98,97%) | 8851 z 9172 |
+
+O dwa bloki więcej niż w części 6h (185 335): w `apache-tika/testWORD_unclosedFields.docx` 70 pól otwartych jedno
+w drugim bez końca przekracza limit 64 zagnieżdżonych pól (SAFE-005). Pierwsza wersja limitu (część 7a) pomijała
+treść do końca dokumentu (jeden blok mniej); od 2026-12-01 pomijane są tylko znaczniki pól ponad limit, treść
+zostaje i dokument ma te same trzy akapity co w pandoc (wcześniej jeden). Dokumentów,
+których `godocxgo` nie przyjmuje, jest 34; pandoc daje wynik dla trzech z nich (`deep-table-cell.docx`:
+zagnieżdżenie ponad limit głębokości, `unicode-path.docx`: pole ścieżki Unicode podaje inną nazwę niż nagłówek,
+`tdf165348_broken_package.docx`: atrybut powtórzony w znaczniku, XML niepoprawny składniowo), pozostałych 31 nie czyta też pandoc (zaszyfrowane, ucięte,
+wyniki fuzzerów). Surowego HTML w wyniku `godocxgo` nie ma; pandoc pisze go w 679 z 2979 dokumentów (3936 bloków,
+w tym 2909 tabel, i 12 802 elementy w wierszu), na korpusie własnym w 17 z 23.
 
 Oba progi K3 są spełnione na zestawach publicznych: struktura (95%) od części 6e, tekst (99%) od części 6h, w której
 wzory dostały budowę i zapis LaTeX (pytanie 12). Wcześniejsze wyniki tekstu: 98,67% (część 6e), 98,84% po zapisaniu

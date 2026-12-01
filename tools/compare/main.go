@@ -102,29 +102,35 @@ func count(bs []block, pred func(block) bool) int {
 // dla którego dokumentu nie porównano.
 type row struct {
 	skipped            string // "godocxgo" albo "pandoc": kto nie przeczytał dokumentu
+	pandocReads        bool   // dla dokumentu, którego nie przyjmuje godocxgo: czy pandoc daje wynik
 	theirs             []block
 	matched, plain     result
 	oursErr, theirsErr error
 	// Wzory: ile zapisał każdy program i ile ma identyczny zapis LaTeX (bez białych znaków).
 	oursFormulas, theirsFormulas, sameFormulas int
+	// Surowy HTML: w zapisie godocxgo z opcjami domyślnymi i w zapisie pandoc.
+	oursHTML, theirsHTML htmlCount
 }
 
 func measure(template, path string) row {
 	ours, err := write(path, pandocOptions)
 	if err != nil {
-		return row{skipped: "godocxgo", oursErr: err}
+		_, perr := runPandoc(template, path)
+		return row{skipped: "godocxgo", oursErr: err, pandocReads: perr == nil}
 	}
 	plain, _ := write(path, mdwriter.Options{})
 	md, err := runPandoc(template, path)
 	if err != nil {
 		return row{skipped: "pandoc", theirsErr: err}
 	}
+	oursHTML, theirsHTML := rawHTML(plain), rawHTML(md)
 	md, theirsTeX := formulas(md)
 	ours, oursTeX := formulas(ours)
 	plain, _ = formulas(plain)
 	theirs := blocks(md)
 	return row{theirs: theirs, matched: compare(blocks(ours), theirs), plain: compare(blocks(plain), theirs),
-		oursFormulas: len(oursTeX), theirsFormulas: len(theirsTeX), sameFormulas: sameFormulas(oursTeX, theirsTeX)}
+		oursFormulas: len(oursTeX), theirsFormulas: len(theirsTeX), sameFormulas: sameFormulas(oursTeX, theirsTeX),
+		oursHTML: oursHTML, theirsHTML: theirsHTML}
 }
 
 func main() {
@@ -197,14 +203,21 @@ func main() {
 	b.WriteString("# dokument\tpandoc: nagłówki\takapity\tpozycje list\ttabele\tgodocxgo: bloki tekstu\tten sam tekst\tta sama struktura\ttabele\ttabele zgodne\tudział tekstu\tudział struktury\topcje domyślne: udział tekstu\tudział struktury\n")
 	var total, totalPlain result
 	why := map[string]int{}
-	compared, byUs, byPandoc := 0, 0, 0
+	compared, byUs, byPandoc, byUsPandocReads := 0, 0, 0, 0
 	oursFormulas, theirsFormulas, same := 0, 0, 0
+	var oursHTML, theirsHTML htmlCount
+	oursHTMLDocs, theirsHTMLDocs := 0, 0
 	for i, p := range docs {
 		r := rows[i]
 		switch r.skipped {
 		case "godocxgo":
 			byUs++
-			fmt.Fprintf(&b, "%s\tnie porównano: godocxgo nie przyjmuje dokumentu\n", name(p))
+			pandoc := "pandoc też nie"
+			if r.pandocReads {
+				byUsPandocReads++
+				pandoc = "pandoc daje wynik"
+			}
+			fmt.Fprintf(&b, "%s\tnie porównano: godocxgo nie przyjmuje dokumentu (%s)\n", name(p), pandoc)
 			continue
 		case "pandoc":
 			byPandoc++
@@ -214,6 +227,16 @@ func main() {
 		compared++
 		oursFormulas, theirsFormulas, same = oursFormulas+r.oursFormulas, theirsFormulas+r.theirsFormulas, same+r.sameFormulas
 		total.add(r.matched)
+		for _, x := range []struct {
+			h    htmlCount
+			sum  *htmlCount
+			docs *int
+		}{{r.oursHTML, &oursHTML, &oursHTMLDocs}, {r.theirsHTML, &theirsHTML, &theirsHTMLDocs}} {
+			x.sum.blocks, x.sum.inline, x.sum.tables = x.sum.blocks+x.h.blocks, x.sum.inline+x.h.inline, x.sum.tables+x.h.tables
+			if x.h.any() {
+				*x.docs++
+			}
+		}
 		causes(r.matched.differences, why)
 		totalPlain.add(r.plain)
 		m := r.matched
@@ -224,7 +247,7 @@ func main() {
 			m.theirsTables, m.oursText, m.sameText, m.sameStructure, m.oursTables, m.sameTables,
 			m.textShare(), m.structureShare(), r.plain.textShare(), r.plain.structureShare())
 	}
-	fmt.Fprintf(&b, "# razem: %d dokumentów, porównanych %d, nieprzyjętych przez godocxgo %d, przez pandoc %d\n", len(docs), compared, byUs, byPandoc)
+	fmt.Fprintf(&b, "# razem: %d dokumentów, porównanych %d, nieprzyjętych przez godocxgo %d (z nich pandoc daje wynik dla %d), przez pandoc %d\n", len(docs), compared, byUs, byUsPandocReads, byPandoc)
 	fmt.Fprintf(&b, "# razem, opcje zgodne z pandoc: bloki tekstu godocxgo %d, pandoc %d, ten sam tekst %d z %d (%.4f); ta sama struktura %d z %d (%.4f); tabele godocxgo %d, pandoc %d, zgodne %d\n",
 		total.oursText, total.theirsText, total.sameText, total.textOf, total.textShare(),
 		total.sameStructure+total.sameTables, total.structureOf, total.structureShare(), total.oursTables, total.theirsTables, total.sameTables)
@@ -233,6 +256,8 @@ func main() {
 		totalPlain.sameStructure+totalPlain.sameTables, totalPlain.structureOf, totalPlain.structureShare())
 	fmt.Fprintf(&b, "# wzory (w tekście bloku każdy wzór to znak %s; opcje zgodne z pandoc): godocxgo %d, pandoc %d, z identycznym zapisem LaTeX bez białych znaków %d\n",
 		formulaMark, oursFormulas, theirsFormulas, same)
+	fmt.Fprintf(&b, "# surowy HTML (komentarze się nie liczą; godocxgo z opcjami domyślnymi): godocxgo w %d dokumentach (bloki %d, w wierszu %d, tabele %d), pandoc w %d dokumentach (bloki %d, w wierszu %d, tabele %d)\n",
+		oursHTMLDocs, oursHTML.blocks, oursHTML.inline, oursHTML.tables, theirsHTMLDocs, theirsHTML.blocks, theirsHTML.inline, theirsHTML.tables)
 	b.WriteString("# różnice tekstu według przyczyn (opcje zgodne z pandoc; podział przybliżony):")
 	for _, c := range causeOrder {
 		fmt.Fprintf(&b, " %s %d;", c, why[c])

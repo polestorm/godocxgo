@@ -56,7 +56,7 @@ przechodzi przez `gomdgo` bez ostrzeżeń (`tools/check`, K6).
 |---|---|---|
 | 7a | odporność i wydajność: zestaw złośliwych archiwów (K5), koszt i rozmiar wyniku ograniczone miarą wejścia, dokument 200 stron z 50 obrazami (K7), dziesięć przebiegów z tymi samymi bajtami (K8) | zrobione 2026-11-30: `TestHostileArchives` (34 dokumenty, każdy poniżej 1 s i 64 MB), `TestHostileDocuments`, `TestLargeDocument` (76 ms, 15 MB), `TestDeterministic`; poprawione dwa przypadki kosztu kwadratowego i cztery przypadki wyniku albo modelu rosnącego ponad miarę wejścia; nowy limit `Options.MaxElements` (wymagania SAFE-003, SAFE-005, DET-001 do DET-003, TBL-007, LST-011, MD-022; `docs/testing.md`) |
 | 7b | pakiet dowodów (K9): `tools/evidence` zestawia wymagania, testy i wynik ostatniego przebiegu | zrobione 2026-11-30: `tools/evidence` (osobny moduł), opis w `docs/evidence.md`, wymaganie EVD-003; stan K1–K9 wyliczany z wyników przebiegu |
-| 7c | kampania fuzzingu 24 h na kandydacie (K5) na stacji do fuzzingu (M5 Pro albo M6) | zlecone 2026-12-01 na stacji M6 na commicie `a13bead` (trzy fuzzery po 8 h 10 min jednocześnie, `tools/fuzz/run.sh`); czeka w kolejce |
+| 7c | kampania fuzzingu 24 h na kandydacie (K5) na stacji do fuzzingu (M5 Pro albo M6) | zlecone 2026-12-01 na stacji M6 na commicie kandydata z `gozipgo` v0.2.0 i poprawką pól ponad limit (trzy fuzzery po 8 h 10 min jednocześnie, `tools/fuzz/run.sh`); zlecenie na `a13bead` wycofane, zanim ruszyło |
 | 7d | próba u pierwszego odbiorcy (K8), decyzje o pytaniach otwartych przed 1.0 | — |
 
 Po 1.0: zapis DOCX (edycja istniejącego dokumentu, potem nowy dokument z modelu), osobnymi decyzjami: ADR 0004.

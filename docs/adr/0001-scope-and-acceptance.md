@@ -48,17 +48,20 @@ Zapis DOCX jest poza zakresem MVP, nie projektu: [ADR 0004](0004-read-first-writ
 
 Wszystkie muszą być spełnione jednocześnie, zmierzone i zapisane z datą w `../testing.md`:
 
-| # | Kryterium | Miara |
-|---|---|---|
-| K1 | inwentarz | każdy element z przestrzeni WordprocessingML, który może być potomkiem `w:body`, `w:footnote`, `w:comment`, `w:hdr`, `w:ftr` według schematu ECMA-376, ma w `requirements/` przypisaną obsługę albo kod straty; test na dokumentach syntetycznych zawierających każdy z nich |
-| K2 | korpus | wszystkie dokumenty z `testdata/corpus/` dają wzorcowy Markdown i wzorcowy raport strat co do bajta |
-| K3 | podobieństwo do pandoc | tekst akapitów po normalizacji identyczny dla ≥ 99% akapitów korpusu; struktura (poziomy nagłówków, zagnieżdżenie list, liczba wierszy i kolumn tabel) identyczna dla ≥ 95% bloków; **każda** różnica opisana w `../differences.md` |
-| K4 | wymagania | każde wymaganie ma test; testy przechodzą |
-| K5 | odporność | `FuzzRead` bez paniki co najmniej 24 h łącznie na kandydacie do wydania; zestaw złośliwych archiwów (bomba ZIP, ścieżki `../`, zapętlone relacje, XML zagnieżdżony na 10⁶ poziomów) odrzucony w < 1 s i < 64 MB |
-| K6 | bezpieczeństwo | brak surowego HTML i niedozwolonych schematów; żadnego dostępu do sieci; Markdown z korpusu przechodzi `gomdgo` bez ostrzeżeń |
-| K7 | wydajność | dokument 200 stron z 50 obrazami w < 1 s i < 100 MB pamięci na typowym laptopie |
-| K8 | powtarzalność | 10 przebiegów → te same bajty; Markdown → `gomdgo` → HTML → bez zmian po drugim przejściu; zestaw próbny pierwszego odbiorcy bez zmian w kodzie |
-| K9 | dowód | pakiet dowodów do walidacji u odbiorcy: wymagania → testy → wynik ostatniego przebiegu |
+| # | Kryterium | Miara | ROADIE |
+|---|---|---|---|
+| K1 | inwentarz | każdy element z przestrzeni WordprocessingML, który może być potomkiem `w:body`, `w:footnote`, `w:comment`, `w:hdr`, `w:ftr` według schematu ECMA-376, ma w `requirements/` przypisaną obsługę albo kod straty; test na dokumentach syntetycznych zawierających każdy z nich | I |
+| K2 | korpus | wszystkie dokumenty z `testdata/corpus/` dają wzorcowy Markdown i wzorcowy raport strat co do bajta | R |
+| K3 | podobieństwo do pandoc | tekst akapitów po normalizacji identyczny dla ≥ 99% akapitów korpusu; struktura (poziomy nagłówków, zagnieżdżenie list, liczba wierszy i kolumn tabel) identyczna dla ≥ 95% bloków; **każda** różnica opisana w `../differences.md` | R |
+| K4 | wymagania | każde wymaganie ma test; testy przechodzą | R |
+| K5 | odporność | `FuzzRead` bez paniki co najmniej 24 h łącznie na kandydacie do wydania; zestaw złośliwych archiwów (bomba ZIP, ścieżki `../`, zapętlone relacje, XML zagnieżdżony na 10⁶ poziomów) odrzucony w < 1 s i < 64 MB | I |
+| K6 | bezpieczeństwo | brak surowego HTML i niedozwolonych schematów; żadnego dostępu do sieci; Markdown z korpusu przechodzi `gomdgo` bez ostrzeżeń | I |
+| K7 | wydajność | dokument 200 stron z 50 obrazami w < 1 s i < 100 MB pamięci na typowym laptopie | E |
+| K8 | powtarzalność | 10 przebiegów → te same bajty; Markdown → `gomdgo` → HTML → bez zmian po drugim przejściu; zestaw próbny pierwszego odbiorcy bez zmian w kodzie | D |
+| K9 | dowód | pakiet dowodów do walidacji u odbiorcy: wymagania → testy → wynik ostatniego przebiegu | R |
+
+Kolumna ROADIE (dopisana 2026-12-01) podaje literę zasady rodziny, której kryterium służy: R (powtarzalność), I
+(niezależność od źródeł niesprawdzonych), D (determinizm), E (wydajność).
 
 ## Konsekwencje
 

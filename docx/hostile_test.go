@@ -320,9 +320,28 @@ func TestGridLimits(t *testing.T) {
 	if len(losses) != 1 || losses[0].Code != LossUnsupportedElement || losses[0].Detail != "w:fldChar begin nested deeper than 64 fields" {
 		t.Errorf("pola: straty %+v", losses)
 	}
-	inlines := doc.Body[0].(*Paragraph).Inlines
-	if _, ok := inlines[0].(*Field); !ok || len(inlines) != 2 || inlines[1].(*Text).Text != "po" {
-		t.Errorf("pola: treść akapitu %d elementów, pierwszy %T", len(inlines), inlines[0])
+	// Znaczniki pól ponad limit są pomijane, treść zostaje: wyniki sześciu pól za głębokich i najgłębszego
+	// dozwolonego są tekstem pola na 64. poziomie.
+	if got := doc.Body[0].(*Paragraph).Text(); got != "xxxxxxxpo" {
+		t.Errorf("pola: tekst akapitu %q", got)
+	}
+	// Pola bez końca (jak w dokumencie testowym Apache Tika testWORD_unclosedFields.docx): tekst dalszych akapitów
+	// nie znika.
+	link := `<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText> HYPERLINK "http://example.com/" </w:instrText></w:r>` +
+		`<w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>odnośnik</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>`
+	doc, losses, err = read(docxtest.Document(`<w:p>` + strings.Repeat(`<w:r><w:fldChar w:fldCharType="begin"/></w:r>`, 70) +
+		`<w:r><w:t>śmieci</w:t></w:r></w:p><w:p>` + link + `</w:p><w:p><w:r><w:t>dalej</w:t></w:r></w:p>`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var texts []string
+	for _, b := range doc.Body {
+		if p, ok := b.(*Paragraph); ok {
+			texts = append(texts, p.Text())
+		}
+	}
+	if got := strings.Join(texts, "|"); got != "śmieci|odnośnik|dalej" || len(losses) != 1 {
+		t.Errorf("pola bez końca: akapity %q, straty %+v", got, losses)
 	}
 
 	numbering := `<w:numbering xmlns:w="` + docxtest.NamespaceW + `"><w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:start w:val="1"/>` +

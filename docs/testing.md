@@ -111,6 +111,7 @@ Przebieg na zestawach publicznych trwa ok. 40 s (Mac, Apple Silicon, sześć dok
 | 2026-11-29 | część 6g | zestawy publiczne | 2979 z 3013 (34 odrzuca `godocxgo`) | 184 914 z 187 082 (0,9884) | 192 680 z 194 099 (0,9927) |
 | 2026-11-30 | część 6h | korpus własny | 23 z 23 | 407 z 424 (0,9599) | 403 z 433 (0,9307) |
 | 2026-11-30 | część 6h | zestawy publiczne; wzór w tekście bloku to jeden znak (metoda niżej); wzory: `godocxgo` 992, pandoc 526 (pozostałe pisze jako MathML w tabelach HTML), 301 z identycznym zapisem LaTeX | 2979 z 3013 (34 odrzuca `godocxgo`) | 185 335 z 187 082 (0,9907) | 193 098 z 194 520 (0,9927) |
+| 2026-12-01 | część 7a z poprawką pól ponad limit i `gozipgo` v0.2.0 | zestawy publiczne; nowe wiersze wyniku: czy pandoc czyta dokumenty, których nie przyjmuje `godocxgo` (3 z 34), i surowy HTML (`godocxgo` 0 dokumentów, pandoc 679) | 2979 z 3013 (34 odrzuca `godocxgo`) | 185 337 z 187 082 (0,9907) | 193 100 z 194 522 (0,9927) |
 
 ## Odporność i wydajność (K5, K7, K8): etap 7
 
@@ -131,7 +132,10 @@ syntetycznym (200 stron, 50 obrazów po 64 KiB, plik 3,4 MB, Markdown 837 KB) i 
 | 2026-11-30 | część 7a | `BenchmarkCorpus` (20 przebiegów) | dokument z K7: 58 ms na przebieg, 60 MB/s, 83 MB alokacji łącznie w 302 tys. alokacji; korpus własny (23 dokumenty): 31 ms na przebieg |
 | 2026-11-30 | część 7a | `TestDeterministic` (K8: 10 przebiegów) | 23 dokumenty korpusu i dokument z K7: te same bajty Markdown, strat i obrazów |
 
-Co pomiar znalazł i co zostało poprawione (żadna poprawka nie zmieniła wzorców korpusu ani wyników porównania z pandoc):
+Co pomiar znalazł i co zostało poprawione (wzorce korpusu się nie zmieniły; pierwsza wersja limitu
+zagnieżdżonych pól odebrała jeden blok z 187 082 w dokumencie testowym Apache Tika, czego zapis z 2026-11-30 nie
+zauważył: wykrył to ponowny pomiar 2026-12-01, a poprawka z tego dnia zostawia treść pól ponad limit,
+`differences.md`):
 
 | Wejście | Przed | Po | Poprawka |
 |---|---|---|---|

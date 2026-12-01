@@ -28,17 +28,17 @@ Zacznij od `README.md`, potem `docs/roadmap.md`, `docs/adr/0001-scope-and-accept
 
 ## Kryteria gotowości (skrót ADR 0001)
 
-| # | Kryterium | Gdzie mierzone |
-|---|---|---|
-| K1 | inwentarz elementów: każdy element WordprocessingML, który może wystąpić w treści (`w:body`, przypisy, komentarze), jest obsłużony albo zgłaszany jako strata; nieznany element = strata, nigdy cisza | `TestElementInventory` |
-| K2 | korpus: wszystkie dokumenty z `testdata/corpus/` (Word 365, Word 2016, LibreOffice, Google Docs, WPS) dają wzorcowy Markdown i wzorcowy raport strat | `TestCorpus` |
-| K3 | porównanie z pandoc (`docx` → `gfm`, czarna skrzynka): tekst akapitów po normalizacji identyczny dla ≥ 99%; struktura (poziomy nagłówków, zagnieżdżenie list, kształt tabel) identyczna dla ≥ 95%; każda różnica w `docs/differences.md` | `tools/compare` (osobny moduł) |
-| K4 | każde wymaganie z `requirements/` ma test; testy przechodzą | `TestRequirementsCovered` |
-| K5 | fuzzing ≥ 24 h łącznie bez paniki (archiwum i XML); bomby ZIP i głębokie zagnieżdżenia odrzucone w ograniczonym czasie i pamięci | `FuzzRead`, `FuzzWrite`, `TestHostileArchives`, `TestHostileDocuments` |
-| K6 | wynik bezpieczny: bez surowego HTML, adresy tylko z listy schematów, relacje zewnętrzne nigdy nie pobierane (zgłaszane); Markdown przechodzi `gomdgo` bez ostrzeżeń | `TestLibraryImports`, `tools/check` (`TestWrittenCorpus`) |
-| K7 | dokument 200 stron z 50 obrazami w < 1 s i < 100 MB pamięci | `TestLargeDocument`, `BenchmarkCorpus` |
-| K8 | powtarzalność i idempotencja: ten sam plik → te same bajty; Markdown → `gomdgo` → HTML stabilny; pierwszy odbiorca przenosi swój zestaw próbny bez poprawek w kodzie | `TestDeterministic`, u odbiorcy |
-| K9 | pakiet dowodów: wymagania → testy → wynik ostatniego przebiegu | `tools/evidence` (`docs/evidence.md`) |
+| # | Kryterium | Gdzie mierzone | ROADIE |
+|---|---|---|---|
+| K1 | inwentarz elementów: każdy element WordprocessingML, który może wystąpić w treści (`w:body`, przypisy, komentarze), jest obsłużony albo zgłaszany jako strata; nieznany element = strata, nigdy cisza | `TestElementInventory` | I |
+| K2 | korpus: wszystkie dokumenty z `testdata/corpus/` (Word 365, Word 2016, LibreOffice, Google Docs, WPS) dają wzorcowy Markdown i wzorcowy raport strat | `TestCorpus` | R |
+| K3 | porównanie z pandoc (`docx` → `gfm`, czarna skrzynka): tekst akapitów po normalizacji identyczny dla ≥ 99%; struktura (poziomy nagłówków, zagnieżdżenie list, kształt tabel) identyczna dla ≥ 95%; każda różnica w `docs/differences.md` | `tools/compare` (osobny moduł) | R |
+| K4 | każde wymaganie z `requirements/` ma test; testy przechodzą | `TestRequirementsCovered` | R |
+| K5 | fuzzing ≥ 24 h łącznie bez paniki (archiwum i XML); bomby ZIP i głębokie zagnieżdżenia odrzucone w ograniczonym czasie i pamięci | `FuzzRead`, `FuzzWrite`, `TestHostileArchives`, `TestHostileDocuments` | I |
+| K6 | wynik bezpieczny: bez surowego HTML, adresy tylko z listy schematów, relacje zewnętrzne nigdy nie pobierane (zgłaszane); Markdown przechodzi `gomdgo` bez ostrzeżeń | `TestLibraryImports`, `tools/check` (`TestWrittenCorpus`) | I |
+| K7 | dokument 200 stron z 50 obrazami w < 1 s i < 100 MB pamięci | `TestLargeDocument`, `BenchmarkCorpus` | E |
+| K8 | powtarzalność i idempotencja: ten sam plik → te same bajty; Markdown → `gomdgo` → HTML stabilny; pierwszy odbiorca przenosi swój zestaw próbny bez poprawek w kodzie | `TestDeterministic`, u odbiorcy | D |
+| K9 | pakiet dowodów: wymagania → testy → wynik ostatniego przebiegu | `tools/evidence` (`docs/evidence.md`) | R |
 
 Po każdym etapie dopisz wiersz do tabeli pomiarów w `docs/testing.md` (data, commit, liczby K1–K3) i zaktualizuj
 kolumnę „Stan” w `docs/roadmap.md`.
@@ -103,26 +103,27 @@ kolumnę „Stan” w `docs/roadmap.md`.
   `internal/opc` bez założenia „tylko odczyt”, żadnego kodu pisarza na zapas;
 - wymagania piszemy razem z etapem, w plikach według prefiksów z `requirements/README.md`;
 - najpierw test (plik korpusu albo przypadek z wymagań), potem kod;
-- repozytorium `github.com/polestorm/godocxgo` (prywatne, do założenia); commit i push tylko na prośbę właściciela.
+- repozytorium `github.com/polestorm/godocxgo` (prywatne do upublicznienia); commit i push tylko na prośbę właściciela.
 
 Zasady:
+- **reguły wspólne rodziny go*go** są w globalnym `~/.claude/CLAUDE.md` (sekcja „Układ repozytoriów go*go” oraz
+  sekcje o atrybucji commitów, tagach, języku kodu, porównaniach i fuzzingu) i nie są tu powtarzane; ten plik podaje
+  tylko to, co własne dla projektu, oraz odstępstwa, które mają pierwszeństwo;
 - **czysty rodowód** (`docs/provenance.md`): piszemy z ECMA-376 i z otwartych specyfikacji Microsoft. Nie czytaj, nie
   kopiuj i nie przenoś kodu konwerterów i czytników DOCX (pandoc, mammoth, docx4j, Apache POI, python-docx, LibreOffice,
   unioffice, gooxml, nguyenthenguyen/docx, fumiama/go-docx i podobnych). Wolno uruchamiać je jako czarną skrzynkę;
-- **Go 1.26 albo nowsze** (decyzja właściciela z 2026-11-27; starszych wersji, w tym 1.22, nie wspieramy): `go 1.26`
-  we wszystkich `go.mod`, wolno używać biblioteki standardowej i języka z tej wersji;
+- **Go 1.26 albo nowsze** (decyzja właściciela z 2026-11-27): `go 1.26` we wszystkich `go.mod`;
 - **zero cgo, zależności tylko z rodziny**: jedyne wiersze `require` w `go.mod` w katalogu głównym to
   `github.com/polestorm/goxmlgo` (XML, ADR 0002) i `github.com/polestorm/gozipgo` (ZIP, ADR 0003), oba bez dalszych
   zależności. XML czytamy przez `xmlreader`, nie przez `encoding/xml`; archiwum przez `zipreader`, nie przez
-  `archive/zip`. Braki naprawiamy w tych modułach, nie obchodzimy lokalnie. Stan zależności (2026-11-27): `goxmlgo` v0.4.0; `gozipgo`
-  przypięty do commita `1469779` do czasu v0.2.0 (opcje `AllowVersionHostByte`, `AllowUnusedZip64`). Warstwa OPC to pakiet wewnętrzny `internal/opc`, bez zależności
-  od modelu Worda. Narzędzia porównawcze w osobnych modułach;
+  `archive/zip`. Braki naprawiamy w tych modułach, nie obchodzimy lokalnie. Stan zależności (2026-12-01): `goxmlgo` v0.4.0, `gozipgo` v0.2.0
+  (opcje `AllowVersionHostByte`, `AllowUnusedZip64`; dokumenty próbne numeracji zapisuje jego `zipwriter`, więc zmiana
+  bajtów pisarza wymaga `-update-probes` i sprawdzenia, że treść części się nie zmieniła). Warstwa OPC to pakiet wewnętrzny `internal/opc`, bez zależności
+  od modelu Worda;
 - **żadnych prawdziwych dokumentów klientów w korpusie**: procedury i formularze odbiorców są poufne. Korpus to dokumenty
   syntetyczne (`testdata/README.md`); pliki odbiorców wolno użyć lokalnie przez zmienną `GODOCXGO_PRIVATE_CORPUS`,
   a do dokumentów trafiają tylko liczby i kody strat, bez nazw plików i treści;
-- nazwy plików, pakietów i identyfikatorów po angielsku; komentarze i dokumentacja po polsku; `README.md` po angielsku;
-  komunikaty biblioteki po angielsku, ze stałym kodem do tłumaczenia przez wywołującego;
-- każdy obsługiwany element ma wymaganie w `requirements/` i test, który je wskazuje;
-- każda decyzja = plik w `docs/adr/`; pytania bez decyzji w `docs/adr/open-questions.md`;
-- liczby są datowane i podpisane sposobem pomiaru;
-- opisy commitów po angielsku; przed commitem muszą przechodzić `gofmt`, `go vet ./...` i `go test ./...`.
+- dokumenty projektowe (ADR, plan, pomiary, wymagania, różnice, pakiet dowodów) są po polsku; README odsyła do nich
+  z dopiskiem „in Polish”, jak w `gozipgo`; strony dla użytkownika (`docs/errors.md`, `docs/losses.md`,
+  `docs/methodology.md`, `docs/provenance.md`, `docs/CHANGELOG.md`) są po angielsku;
+- każdy obsługiwany element ma wymaganie w `requirements/` i test, który je wskazuje.

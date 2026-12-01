@@ -136,7 +136,7 @@ type parser struct {
 
 	stack  []*container
 	fields []*fieldState
-	// fieldOverflow: liczba otwartych pól ponad maxFieldNesting
+	// fieldOverflow: liczba otwartych pól ponad maxFieldNesting; ich znaczniki są pomijane, treść zostaje
 	fieldOverflow int
 	pending       []Inline // zakładki spoza akapitu, do dołączenia do następnego
 	paraStyle     string
@@ -624,9 +624,6 @@ func (p *parser) paraProps() (paraProps, error) {
 
 // add dokłada treść do bieżącego kontenera; tekst o tym samym formatowaniu co poprzedni skleja z nim.
 func (p *parser) add(in Inline) {
-	if p.fieldOverflow > 0 {
-		return // treść pola zagnieżdżonego głębiej niż limit jest pomijana (zgłoszona przy jego początku)
-	}
 	c := p.stack[len(p.stack)-1]
 	if t, ok := in.(*Text); ok && len(c.inlines) > 0 {
 		if last, ok := c.inlines[len(c.inlines)-1].(*Text); ok && last.Format == t.Format {
@@ -984,8 +981,10 @@ func (p *parser) fieldChar(t xmlreader.Token) error {
 	n := len(p.fields)
 	switch {
 	case kind == "begin" && n >= maxFieldNesting:
-		// Pole zagnieżdżone głębiej niż limit: jego znaczniki i treść są pomijane do pasującego końca. Bez limitu
-		// każdy znacznik kosztowałby przejście po wszystkich otwartych polach.
+		// Pole zagnieżdżone głębiej niż limit: jego znaczniki są pomijane do pasującego końca, a treść należy do
+		// pola na najgłębszym dozwolonym poziomie, tak jakby znaczników nie było; plik z polami bez końca nie traci
+		// przez to tekstu do końca dokumentu. Bez limitu każdy znacznik kosztowałby przejście po wszystkich
+		// otwartych polach.
 		if p.fieldOverflow == 0 {
 			p.loss(LossUnsupportedElement, line, column, "w:fldChar begin nested deeper than "+strconv.Itoa(maxFieldNesting)+" fields")
 		}

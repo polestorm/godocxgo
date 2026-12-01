@@ -23,8 +23,9 @@ word-win/05-polish-names.docx	1	11	0	1	12	11	11	1	1	0.9167	1.0000	0.9167	1.0000
 word-win/06-hard.docx	8	17	0	1	26	24	24	1	0	0.9231	0.9600	0.9231	0.9600
 word-win/07-hard-macro.docm	8	17	0	1	26	24	24	1	0	0.9231	0.9600	0.9231	0.9600
 word-win/08-embedded.docx	1	2	0	0	3	3	3	0	0	1.0000	1.0000	1.0000	1.0000
-# razem: 23 dokumentów, porównanych 23, nieprzyjętych przez godocxgo 0, przez pandoc 0
+# razem: 23 dokumentów, porównanych 23, nieprzyjętych przez godocxgo 0 (z nich pandoc daje wynik dla 0), przez pandoc 0
 # razem, opcje zgodne z pandoc: bloki tekstu godocxgo 424, pandoc 419, ten sam tekst 407 z 424 (0.9599); ta sama struktura 403 z 433 (0.9307); tabele godocxgo 26, pandoc 26, zgodne 17
 # razem, opcje domyślne: ten sam tekst 374 z 424 (0.8821); ta sama struktura 370 z 400 (0.9250)
 # wzory (w tekście bloku każdy wzór to znak ⟦wzór⟧; opcje zgodne z pandoc): godocxgo 5, pandoc 0, z identycznym zapisem LaTeX bez białych znaków 0
+# surowy HTML (komentarze się nie liczą; godocxgo z opcjami domyślnymi): godocxgo w 0 dokumentach (bloki 0, w wierszu 0, tabele 0), pandoc w 17 dokumentach (bloki 17, w wierszu 152, tabele 8)
 # różnice tekstu według przyczyn (opcje zgodne z pandoc; podział przybliżony): znak z czcionki symbolowej 1; wielkość liter (wersaliki z atrybutu) 0; wzór albo zapis LaTeX tylko po jednej stronie 0; pandoc: nagłówek głębszy niż 6 zostaje tekstem ze znakami # 0; pandoc: znaczniki wyróżnienia zostają tekstem 0; inne znaki niż litery i cyfry (odstępy, interpunkcja, pola wyboru) 6; blok tylko w godocxgo 10; blok tylko w pandoc 5;

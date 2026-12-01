@@ -8,7 +8,7 @@ require github.com/polestorm/godocxgo v0.0.0
 
 require (
 	github.com/polestorm/goxmlgo v0.4.0 // indirect
-	github.com/polestorm/gozipgo v0.1.1-0.20261127114746-1469779effaf // indirect
+	github.com/polestorm/gozipgo v0.2.0 // indirect
 )
 
 replace github.com/polestorm/godocxgo => ../..

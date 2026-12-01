@@ -38,7 +38,7 @@ apache-poi/DiffFirstPageHeadFoot.docx	1	4	0	0	5	5	5	0	0	1.0000	1.0000	1.0000	1.0
 apache-poi/EmbeddedDocument.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 apache-poi/EmptyDocumentWithHeaderFooter.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 apache-poi/EnforcedWith.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
-apache-poi/ExternalEntityInText.docx	nie porównano: godocxgo nie przyjmuje dokumentu
+apache-poi/ExternalEntityInText.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
 apache-poi/FancyFoot.docx	1	4	0	0	5	5	5	0	0	1.0000	1.0000	1.0000	1.0000
 apache-poi/FieldCodes.docx	0	2	0	0	2	2	2	0	0	1.0000	1.0000	1.0000	1.0000
 apache-poi/FldSimple.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
@@ -70,8 +70,8 @@ apache-poi/WordWithAttachments.docx	0	16	0	1	19	16	16	1	1	0.8421	1.0000	0.8421	1
 apache-poi/bib-chernigovka.netdo.ru_download_docs_17459.docx	0	4	0	1	4	4	4	1	1	1.0000	1.0000	1.0000	1.0000
 apache-poi/bookmarks.docx	0	0	0	0	2	0	0	0	0	0.0000	1.0000	0.0000	1.0000
 apache-poi/bug-paragraph-alignment.docx	0	1	0	0	2	1	1	0	0	0.5000	1.0000	0.5000	1.0000
-apache-poi/bug53475-password-is-pass.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-apache-poi/bug53475-password-is-solrcell.docx	nie porównano: godocxgo nie przyjmuje dokumentu
+apache-poi/bug53475-password-is-pass.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+apache-poi/bug53475-password-is-solrcell.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
 apache-poi/bug56075-changeTracking_off.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 apache-poi/bug56075-changeTracking_on.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 apache-poi/bug56076.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
@@ -84,22 +84,22 @@ apache-poi/bug69628.docx	0	4	10	1	14	14	14	1	1	1.0000	1.0000	1.0000	1.0000
 apache-poi/capitalized.docx	0	1	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
 apache-poi/chartex.docx	0	0	1	0	1	1	0	0	0	1.0000	0.0000	1.0000	0.0000
 apache-poi/checkboxes.docx	0	5	1	1	7	3	3	1	0	0.4286	0.7500	0.4286	0.7500
-apache-poi/clusterfuzz-testcase-minimized-POIFuzzer-6709287337197568.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-4791943399604224.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-4959857092198400.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-4961551840247808.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-5166796835258368.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-5313273089884160.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-5564805011079168.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-5569740188549120.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6061520554164224.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6120975439364096.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6442791109263360.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6733884933668864.docx	nie porównano: godocxgo nie przyjmuje dokumentu
+apache-poi/clusterfuzz-testcase-minimized-POIFuzzer-6709287337197568.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-4791943399604224.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-4959857092198400.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-4961551840247808.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-5166796835258368.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-5313273089884160.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-5564805011079168.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-5569740188549120.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6061520554164224.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6120975439364096.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6442791109263360.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+apache-poi/clusterfuzz-testcase-minimized-POIXWPFFuzzer-6733884933668864.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
 apache-poi/comment.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
-apache-poi/cpansearch.perl.org_src_tobyink_acme-rundoc-0.001_word-lib_hello_world.docm	nie porównano: godocxgo nie przyjmuje dokumentu
-apache-poi/crash-517626e815e0afa9decd0ebb6d1dee63fb9907dd.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-apache-poi/deep-table-cell.docx	nie porównano: godocxgo nie przyjmuje dokumentu
+apache-poi/cpansearch.perl.org_src_tobyink_acme-rundoc-0.001_word-lib_hello_world.docm	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+apache-poi/crash-517626e815e0afa9decd0ebb6d1dee63fb9907dd.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+apache-poi/deep-table-cell.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc daje wynik)
 apache-poi/delins.docx	0	5	16	0	21	21	20	0	0	1.0000	0.9524	1.0000	0.9524
 apache-poi/documentProperties.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 apache-poi/documentProtection_comments_no_password.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
@@ -131,15 +131,15 @@ apache-poi/table_footnotes.docx	0	1	0	1	1	1	1	1	1	1.0000	1.0000	1.0000	1.0000
 apache-poi/testComment.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 apache-poi/tika-3388.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 apache-poi/tika-3816.docx	0	1	0	1	1	1	1	1	1	1.0000	1.0000	1.0000	1.0000
-apache-poi/truncated62886.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-apache-poi/unicode-path.docx	nie porównano: godocxgo nie przyjmuje dokumentu
+apache-poi/truncated62886.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+apache-poi/unicode-path.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc daje wynik)
 apache-poi/zero-length.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 apache-tika/EmbeddedDocument.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 apache-tika/EmbeddedOutlook.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 apache-tika/EmbeddedPDF.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 apache-tika/NullHeader.docx	0	32	0	0	32	32	32	0	0	1.0000	1.0000	1.0000	1.0000
-apache-tika/casing/protected_normal_case.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-apache-tika/casing/protected_upper_case.docx	nie porównano: godocxgo nie przyjmuje dokumentu
+apache-tika/casing/protected_normal_case.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+apache-tika/casing/protected_upper_case.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
 apache-tika/footnotes.docx	0	2	0	0	2	2	2	0	0	1.0000	1.0000	1.0000	1.0000
 apache-tika/headerPic.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 apache-tika/testAltChunkHTML.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
@@ -183,7 +183,7 @@ apache-tika/testWORD_numbered_list.docx	0	10	41	1	51	51	43	1	1	1.0000	0.8462	0.4
 apache-tika/testWORD_omml.docx	0	4	0	0	5	4	4	0	0	0.8000	1.0000	0.8000	1.0000
 apache-tika/testWORD_override_list_numbering.docx	0	5	44	0	49	47	44	0	0	0.9592	0.9362	0.1224	0.8333
 apache-tika/testWORD_phonetic.docx	0	0	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
-apache-tika/testWORD_protected_passtika.docx	nie porównano: godocxgo nie przyjmuje dokumentu
+apache-tika/testWORD_protected_passtika.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
 apache-tika/testWORD_refFields.docx	0	7	0	0	7	7	7	0	0	1.0000	1.0000	1.0000	1.0000
 apache-tika/testWORD_sdtInTextBox.docx	0	3	0	0	3	3	3	0	0	1.0000	1.0000	1.0000	1.0000
 apache-tika/testWORD_signed.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
@@ -191,8 +191,8 @@ apache-tika/testWORD_tableInRunInsideParagraph.docx	0	0	0	2	1	0	0	2	2	0.0000	1.0
 apache-tika/testWORD_template.docx	0	13	3	0	22	12	12	0	0	0.5455	1.0000	0.5455	1.0000
 apache-tika/testWORD_text_box.docx	0	2	0	0	2	1	1	0	0	0.5000	1.0000	0.5000	1.0000
 apache-tika/testWORD_totalTimeOutOfRange.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
-apache-tika/testWORD_truncated.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-apache-tika/testWORD_unclosedFields.docx	0	3	0	0	1	1	1	0	0	0.3333	1.0000	0.3333	1.0000
+apache-tika/testWORD_truncated.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+apache-tika/testWORD_unclosedFields.docx	0	3	0	0	3	3	3	0	0	1.0000	1.0000	1.0000	1.0000
 apache-tika/testWORD_various.docx	0	24	6	1	30	28	28	1	1	0.9333	1.0000	0.9333	1.0000
 apache-tika/testWPSAttachment.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 apache-tika/test_recursive_embedded.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
@@ -231,10 +231,10 @@ libreoffice/ooxmlexport/CommentDone.docx	0	3	0	0	3	3	3	0	0	1.0000	1.0000	1.0000	
 libreoffice/ooxmlexport/CommentReply.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/Cool15788_symbolContentControl.docx	0	1	0	0	1	0	0	0	0	0.0000	1.0000	0.0000	1.0000
 libreoffice/ooxmlexport/EmbeddedExcelChart.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
-libreoffice/ooxmlexport/Encrypted_LO_Standard_abc.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-libreoffice/ooxmlexport/Encrypted_MSO2007_abc.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-libreoffice/ooxmlexport/Encrypted_MSO2010_abc.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-libreoffice/ooxmlexport/Encrypted_MSO2013_abc.docx	nie porównano: godocxgo nie przyjmuje dokumentu
+libreoffice/ooxmlexport/Encrypted_LO_Standard_abc.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+libreoffice/ooxmlexport/Encrypted_MSO2007_abc.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+libreoffice/ooxmlexport/Encrypted_MSO2010_abc.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+libreoffice/ooxmlexport/Encrypted_MSO2013_abc.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
 libreoffice/ooxmlexport/EquationAsScientificNumbering.docx	0	1	0	0	2	2	2	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/EquationWithAboveAndBelowCaption.docx	0	2	0	0	4	4	4	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/FDO73034.docx	0	2	0	0	2	2	2	0	0	1.0000	1.0000	1.0000	1.0000
@@ -1383,8 +1383,8 @@ libreoffice/ooxmlexport/tdf170602_exportContext.docx	56	85	0	0	141	139	139	0	0	0
 libreoffice/ooxmlexport/tdf170908_delText.docx	0	1	0	0	2	0	0	0	0	0.0000	1.0000	0.0000	1.0000
 libreoffice/ooxmlexport/tdf170952_delText.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf171002.docx	0	4	0	0	4	4	4	0	0	1.0000	1.0000	1.0000	1.0000
-libreoffice/ooxmlexport/tdf171025_pageAfter.docx	nie porównano: godocxgo nie przyjmuje dokumentu
-libreoffice/ooxmlexport/tdf171038_pageAfter.docx	nie porównano: godocxgo nie przyjmuje dokumentu
+libreoffice/ooxmlexport/tdf171025_pageAfter.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
+libreoffice/ooxmlexport/tdf171038_pageAfter.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
 libreoffice/ooxmlexport/tdf171299_tableInField.docx	0	1	0	1	1	1	1	1	1	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf171383_refFieldInCell.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlexport/tdf171433_equation.docx	0	0	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
@@ -1617,7 +1617,7 @@ libreoffice/ooxmlimport/inline-formula-text-mode.docx	0	31	0	0	31	31	31	0	0	1.00
 libreoffice/ooxmlimport/line-rotation.docx	0	0	0	1	0	0	0	1	0	1.0000	0.0000	1.0000	0.0000
 libreoffice/ooxmlimport/line-wps-only.docx	0	0	0	0	0	0	0	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlimport/linked-picture.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
-libreoffice/ooxmlimport/math-malformed_xml.docx	nie porównano: godocxgo nie przyjmuje dokumentu
+libreoffice/ooxmlimport/math-malformed_xml.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
 libreoffice/ooxmlimport/n751017.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlimport/n751077.docx	0	0	0	0	6	0	0	0	0	0.0000	1.0000	0.0000	1.0000
 libreoffice/ooxmlimport/n757890.docx	1	1	0	0	2	1	1	0	0	0.5000	1.0000	0.5000	1.0000
@@ -1723,7 +1723,7 @@ libreoffice/ooxmlimport/tdf154695-ToC_no_numbers.docx	2	1	0	0	3	3	2	0	0	1.0000	0
 libreoffice/ooxmlimport/tdf156078_rightTabOutsideParaRightIndent.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlimport/tdf158023_import.docx	0	0	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlimport/tdf159897_broken_link.docx	0	9	0	0	9	6	6	0	0	0.6667	1.0000	0.6667	1.0000
-libreoffice/ooxmlimport/tdf165348_broken_package.docx	nie porównano: godocxgo nie przyjmuje dokumentu
+libreoffice/ooxmlimport/tdf165348_broken_package.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc daje wynik)
 libreoffice/ooxmlimport/tdf168567.docx	1	0	0	1	1	1	1	1	1	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlimport/tdf169173.docx	0	0	0	1	0	0	0	1	1	1.0000	1.0000	1.0000	1.0000
 libreoffice/ooxmlimport/tdf169843.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
@@ -2714,7 +2714,7 @@ open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/picture/pic-3.docx	0	6
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/picture/pic-4.docx	0	4	0	0	4	4	4	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/picture/pic-5.docx	0	6	0	0	6	6	6	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/protected/ReadOnly.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
-open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/protected/document with password.docx	nie porównano: godocxgo nie przyjmuje dokumentu
+open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/protected/document with password.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/protected/partial protected.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/protected/write protected.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/revision/revision.docx	0	2	6	0	8	8	8	0	0	1.0000	1.0000	1.0000	1.0000
@@ -2761,7 +2761,7 @@ open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/textbox/textBox-2.docx
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/textbox/txtBox.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/track change/trackChange.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/unable to normalized/ReadOnly.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
-open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/unable to normalized/document with password.docx	nie porównano: godocxgo nie przyjmuje dokumentu
+open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/unable to normalized/document with password.docx	nie porównano: godocxgo nie przyjmuje dokumentu (pandoc też nie)
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/watermark/background - Copy (6).docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/watermark/background - Copy (7).docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
 open-xml-sdk/TestDataStorage/v2FxTestFiles/wordprocessing/watermark/background - Copy (8).docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0000	1.0000
@@ -3013,8 +3013,9 @@ sejm/948/948-ustawa.docx	0	4165	0	0	4165	4130	4130	0	0	0.9916	1.0000	0.9916	1.00
 sejm/958/V5_2570-0.PK.docx	0	112	0	0	112	109	109	0	0	0.9732	1.0000	0.9732	1.0000
 sejm/979/V15_910-10.NK.docx	0	1185	0	34	1189	1183	1183	34	33	0.9950	0.9992	0.9950	0.9992
 sejm/994/994-ustawa.docx	0	6	0	0	6	6	6	0	0	1.0000	1.0000	1.0000	1.0000
-# razem: 3013 dokumentów, porównanych 2979, nieprzyjętych przez godocxgo 34, przez pandoc 0
-# razem, opcje zgodne z pandoc: bloki tekstu godocxgo 186967, pandoc 186441, ten sam tekst 185335 z 187082 (0.9907); ta sama struktura 193098 z 194520 (0.9927); tabele godocxgo 9172, pandoc 9172, zgodne 8851
-# razem, opcje domyślne: ten sam tekst 109480 z 187114 (0.5851); ta sama struktura 117440 z 118665 (0.9897)
+# razem: 3013 dokumentów, porównanych 2979, nieprzyjętych przez godocxgo 34 (z nich pandoc daje wynik dla 3), przez pandoc 0
+# razem, opcje zgodne z pandoc: bloki tekstu godocxgo 186969, pandoc 186441, ten sam tekst 185337 z 187082 (0.9907); ta sama struktura 193100 z 194522 (0.9927); tabele godocxgo 9172, pandoc 9172, zgodne 8851
+# razem, opcje domyślne: ten sam tekst 109482 z 187114 (0.5851); ta sama struktura 117442 z 118667 (0.9897)
 # wzory (w tekście bloku każdy wzór to znak ⟦wzór⟧; opcje zgodne z pandoc): godocxgo 992, pandoc 526, z identycznym zapisem LaTeX bez białych znaków 301
-# różnice tekstu według przyczyn (opcje zgodne z pandoc; podział przybliżony): znak z czcionki symbolowej 1; wielkość liter (wersaliki z atrybutu) 301; wzór albo zapis LaTeX tylko po jednej stronie 44; pandoc: nagłówek głębszy niż 6 zostaje tekstem ze znakami # 140; pandoc: znaczniki wyróżnienia zostają tekstem 320; inne znaki niż litery i cyfry (odstępy, interpunkcja, pola wyboru) 68; blok tylko w godocxgo 800; blok tylko w pandoc 233;
+# surowy HTML (komentarze się nie liczą; godocxgo z opcjami domyślnymi): godocxgo w 0 dokumentach (bloki 0, w wierszu 0, tabele 0), pandoc w 679 dokumentach (bloki 3936, w wierszu 12802, tabele 2909)
+# różnice tekstu według przyczyn (opcje zgodne z pandoc; podział przybliżony): znak z czcionki symbolowej 1; wielkość liter (wersaliki z atrybutu) 301; wzór albo zapis LaTeX tylko po jednej stronie 44; pandoc: nagłówek głębszy niż 6 zostaje tekstem ze znakami # 140; pandoc: znaczniki wyróżnienia zostają tekstem 320; inne znaki niż litery i cyfry (odstępy, interpunkcja, pola wyboru) 68; blok tylko w godocxgo 800; blok tylko w pandoc 231;

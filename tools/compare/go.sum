@@ -2,5 +2,5 @@ github.com/polestorm/gomdgo v0.1.1 h1:+00m3s88m3pTqQJNOoNFyBKT7Ry7K6oIA2uXRTW5jm
 github.com/polestorm/gomdgo v0.1.1/go.mod h1:Qy+mfOUUk8FYN/Er2u7TtOm9w/ErCeKeuMqdkQxcngg=
 github.com/polestorm/goxmlgo v0.4.0 h1:/x+lhzZrwq9653VqENKqHsGnsSJgM3m37LBv7gvqvGw=
 github.com/polestorm/goxmlgo v0.4.0/go.mod h1:gDyBzV1CKcHbDCnf5/WFwZ9DxFHR8j75E9V9ZazXybY=
-github.com/polestorm/gozipgo v0.1.1-0.20261127114746-1469779effaf h1:KGqvkmtYdPSwJgPguvWsfsa0U6bPDlupYj7RkH4PyC0=
-github.com/polestorm/gozipgo v0.1.1-0.20261127114746-1469779effaf/go.mod h1:jonvTm3kOqZdvMBo+Y9b1gEoEOShEDAAFQDOE7QRUxI=
+github.com/polestorm/gozipgo v0.2.0 h1:88n3L8xIGSwXg6PVFHq4ZOkw/cj8z4t6RajFCYym3rE=
+github.com/polestorm/gozipgo v0.2.0/go.mod h1:jonvTm3kOqZdvMBo+Y9b1gEoEOShEDAAFQDOE7QRUxI=

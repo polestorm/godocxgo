@@ -1,16 +1,16 @@
 #!/bin/sh
-# Kampania fuzzingu godocxgo na stacji do fuzzingu (darwin/arm64; docs/fuzzing.md). Commit: a13bead
+# Kampania fuzzingu godocxgo na stacji do fuzzingu (darwin/arm64; docs/fuzzing.md). Commit: nazwa katalogu zadania
 # Trzy fuzzery biegną jednocześnie, każdy przez 490 min zegarowych (8 h 10 min), razem 6 workerów: czasy różnych
 # fuzzerów sumują się do 24 h wymaganych przez K5. Binarki są budowane na miejscu z -fuzz (instrumentacja pokrycia).
 #
 # Na stacji kod jest w src/ (git archive commita i katalog vendor z go mod vendor; stacja nie ma poświadczeń
-# do repozytoriów). Użycie przez kolejkę: ~/fuzz/queue.sh ~/fuzz/godocxgo/a13bead     (./run.sh [MINUTY_NA_FUZZER])
+# do repozytoriów). Użycie przez kolejkę: ~/fuzz/queue.sh ~/fuzz/godocxgo/<commit>     (./run.sh [MINUTY_NA_FUZZER])
 # Dziennik: work/journal.tsv (data, commit, pakiet, fuzzer, sekundy, wykonania, wynik); do docs/fuzzing.md dopisuje
 # go -C tools/fuzz run . -root ../.. -import journal.tsv -host "…". Pełne wyjście fuzzerów: work/logs/.
 # Wejście łamiące niezmiennik Go zapisuje w src/<pakiet>/testdata/fuzz/<Fuzzer>/.
 set -u
-COMMIT=a13bead
 BASE=$(cd "$(dirname "$0")" && pwd)
+COMMIT=$(basename "$BASE")
 WORK=$BASE/work
 PER=${1:-490}
 say() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*"; }

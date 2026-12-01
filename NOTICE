@@ -3,5 +3,16 @@ Copyright 2026 Michał Głębowski
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-Test data by other authors is not covered by the licence of godocxgo. Sources, licences and checksums are in
-testdata/README.md.
+This product includes material by other authors:
+
+- docx/testdata/symbols/adobe-symbol.txt: "Adobe Symbol Encoding to Unicode", table version 1.0 of 2011-07-12,
+  Copyright (c) 1991-2011 Unicode, Inc., distributed under the terms stated in the header of the file
+  (https://www.unicode.org/Public/MAPPINGS/VENDORS/ADOBE/symbol.txt). The table of the Symbol font in
+  docx/symboltable.go is generated from it.
+- docx/testdata/symbols/wingdings.txt: section 7 "Source reference" of ISO/IEC JTC1/SC2/WG2 N4384 (UTC L2/12-368),
+  "Status of encoding of Wingdings and Webdings Symbols", Unicode Consortium, 2012
+  (https://www.unicode.org/L2/L2012/12368-n4384.pdf), one entry per line. The tables of the Wingdings and Webdings
+  fonts in docx/symboltable.go are generated from it.
+
+The documents of the public test sets are not part of this repository; a tool fetches them by a manifest. Their
+sources, licences and checksums are in testdata/sources.json and testdata/README.md.
