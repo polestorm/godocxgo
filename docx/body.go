@@ -92,6 +92,9 @@ type frame struct {
 // container zbiera treść w wierszu: akapitu (na dnie stosu), odnośnika albo wyniku pola.
 type container struct {
 	inlines []Inline
+	// text: sklejany tekst ostatniego elementu inlines, gdy doszedł do niego drugi i dalsze przebiegi; trafia do
+	// modelu przez flush. Bez tego akapit z n krótkich przebiegów kopiowałby tekst n razy.
+	text    []byte
 	field   *fieldState
 	link    *Link
 	change  *Change
@@ -109,6 +112,10 @@ type fieldState struct {
 	form   *FormField
 }
 
+// maxFieldNesting to największa liczba pól złożonych otwartych naraz; Word dopuszcza w instrukcji pola
+// najwyżej dwadzieścia poziomów.
+const maxFieldNesting = 64
+
 // parser czyta jedną część XML.
 type parser struct {
 	r         *xmlreader.Reader
@@ -122,12 +129,17 @@ type parser struct {
 	content   *content
 	rels      map[string]opc.Relationship
 
+	// budget: ile elementów wolno jeszcze przeczytać ze wszystkich części razem (Options.MaxElements); nil to bez limitu
+	budget *int
+
 	quiet bool // wewnątrz rysunku i wzoru: wybór gałęzi zastępczej dotyczy wyglądu i nie jest zgłaszany
 
-	stack     []*container
-	fields    []*fieldState
-	pending   []Inline // zakładki spoza akapitu, do dołączenia do następnego
-	paraStyle string
+	stack  []*container
+	fields []*fieldState
+	// fieldOverflow: liczba otwartych pól ponad maxFieldNesting
+	fieldOverflow int
+	pending       []Inline // zakładki spoza akapitu, do dołączenia do następnego
+	paraStyle     string
 }
 
 type ignorableScope struct {
@@ -135,8 +147,8 @@ type ignorableScope struct {
 	spaces map[string]bool
 }
 
-func newParser(src io.Reader, part string, losses *[]Loss) *parser {
-	return &parser{r: xmlreader.New(src, xmlreader.Options{}), part: part, losses: losses, path: []frame{{}}}
+func newParser(src io.Reader, part string, losses *[]Loss, budget *int) *parser {
+	return &parser{r: xmlreader.New(src, xmlreader.Options{}), part: part, losses: losses, path: []frame{{}}, budget: budget}
 }
 
 func qname(n xmlreader.Name) string {
@@ -257,6 +269,12 @@ func (p *parser) each(fn func(t xmlreader.Token) error) error {
 		case xmlreader.KindDoctype:
 			return &Error{Code: opc.CodeDoctype, Part: p.part, Line: t.Line, Column: t.Column, Message: "DOCTYPE is not allowed in a package"}
 		case xmlreader.KindStartElement:
+			if p.budget != nil {
+				if *p.budget <= 0 {
+					return &Error{Code: xmlreader.CodeLimitElements, Part: p.part, Line: t.Line, Column: t.Column, Message: "more elements than the limit"}
+				}
+				*p.budget--
+			}
 			p.push(t)
 			switch {
 			case p.isIgnorable(t.Name.Space) && !understood[xmlreader.Name{Space: t.Name.Space, Local: t.Name.Local}]:
@@ -364,13 +382,13 @@ func (p *parser) root() (xmlreader.Token, error) {
 }
 
 // readStyles czyta część stylów: ustawienia domyślne i style z właściwościami, które model przenosi.
-func readStyles(pkg *opc.Package, name string, sheet *styleSheet) error {
+func readStyles(pkg *opc.Package, name string, sheet *styleSheet, budget *int) error {
 	rc, err := pkg.OpenPart(name)
 	if err != nil {
 		return convertError(err)
 	}
 	defer rc.Close()
-	p := newParser(rc, name, nil)
+	p := newParser(rc, name, nil, budget)
 	p.silent = true
 	if _, err := p.root(); err != nil {
 		return err
@@ -606,14 +624,29 @@ func (p *parser) paraProps() (paraProps, error) {
 
 // add dokłada treść do bieżącego kontenera; tekst o tym samym formatowaniu co poprzedni skleja z nim.
 func (p *parser) add(in Inline) {
+	if p.fieldOverflow > 0 {
+		return // treść pola zagnieżdżonego głębiej niż limit jest pomijana (zgłoszona przy jego początku)
+	}
 	c := p.stack[len(p.stack)-1]
 	if t, ok := in.(*Text); ok && len(c.inlines) > 0 {
 		if last, ok := c.inlines[len(c.inlines)-1].(*Text); ok && last.Format == t.Format {
-			last.Text += t.Text
+			if c.text == nil {
+				c.text = append(c.text, last.Text...)
+			}
+			c.text = append(c.text, t.Text...)
 			return
 		}
 	}
+	c.flush()
 	c.inlines = append(c.inlines, in)
+}
+
+// flush przenosi sklejany tekst do ostatniego elementu; wołane, zanim ktokolwiek przeczyta inlines.
+func (c *container) flush() {
+	if c.text != nil {
+		c.inlines[len(c.inlines)-1].(*Text).Text = string(c.text)
+		c.text = nil
+	}
 }
 
 // closeTo zdejmuje kontenery ze stosu aż do c włącznie i wydaje ich treść do kontenera pod spodem. Pole zamykane
@@ -622,6 +655,7 @@ func (p *parser) closeTo(c *container, fieldEnds bool) {
 	for len(p.stack) > 1 {
 		x := p.stack[len(p.stack)-1]
 		p.stack = p.stack[:len(p.stack)-1]
+		x.flush()
 		switch {
 		case x.link != nil:
 			x.link.Inlines = x.inlines
@@ -701,6 +735,7 @@ func (p *parser) paragraph(t xmlreader.Token) (*Paragraph, error) {
 	})
 	begin()
 	p.closeTo(nil, false)
+	p.stack[0].flush()
 	para.Inlines = p.stack[0].inlines
 	p.stack = nil
 	return para, err
@@ -903,6 +938,7 @@ func (p *parser) run() error {
 				return err
 			}
 			switch n := len(p.fields); {
+			case p.fieldOverflow > 0:
 			case n > 0 && !p.fields[n-1].result:
 				p.fields[n-1].instr.WriteString(s)
 			case n > 0 && p.fields[n-1].parent != nil:
@@ -947,6 +983,17 @@ func (p *parser) fieldChar(t xmlreader.Token) error {
 	})
 	n := len(p.fields)
 	switch {
+	case kind == "begin" && n >= maxFieldNesting:
+		// Pole zagnieżdżone głębiej niż limit: jego znaczniki i treść są pomijane do pasującego końca. Bez limitu
+		// każdy znacznik kosztowałby przejście po wszystkich otwartych polach.
+		if p.fieldOverflow == 0 {
+			p.loss(LossUnsupportedElement, line, column, "w:fldChar begin nested deeper than "+strconv.Itoa(maxFieldNesting)+" fields")
+		}
+		p.fieldOverflow++
+	case p.fieldOverflow > 0:
+		if kind == "end" {
+			p.fieldOverflow--
+		}
 	case kind == "begin":
 		st := &fieldState{form: form}
 		if n > 0 && !p.fields[n-1].result {

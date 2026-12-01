@@ -2,15 +2,37 @@ package mdwriter
 
 import (
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/polestorm/godocxgo/docx"
 )
 
+// maxTableColumns to największa szerokość tabeli zapisywanej w Markdown; Word pozwala na 63 kolumny.
+const maxTableColumns = 256
+
 // table zapisuje tabelę jako tabelę GFM (MD-014): pierwszy wiersz jest wierszem nagłówka, bo składnia go wymaga,
 // każdy wiersz ma tyle komórek, ile kolumn ma siatka tabeli. Komórka scalona ma treść w pierwszej komórce,
 // a pozostałe, które zajmuje, są puste. To, czego siatka nie odda, jest zgłaszane raz na tabelę.
 func (w *writer) table(t *docx.Table) {
+	// Szerokość siatki liczona bez budowania wierszy: model może pochodzić od wywołującego, a tabela szersza niż
+	// maxTableColumns nie jest zapisywana (MD-022), bo każdy wiersz kosztowałby tyle znaków, ile siatka ma kolumn.
+	columns := t.Columns
+	for _, r := range t.Rows {
+		width := r.GridBefore
+		for _, c := range r.Cells {
+			width = max(width, c.Column) + max(c.ColSpan, 1)
+			if width > maxTableColumns {
+				break
+			}
+		}
+		columns = max(columns, width)
+	}
+	if columns > maxTableColumns {
+		w.at = t.Source
+		w.loss(LossTableOmitted, "more than "+strconv.Itoa(maxTableColumns)+" columns")
+		return
+	}
 	mark, notes := len(w.losses), len(w.notes)
 	content := map[string]bool{} // czego nie oddały komórki: "paragraphs", "list", "heading", "line break"
 	merged, nested, revised := false, false, false
@@ -43,7 +65,6 @@ func (w *writer) table(t *docx.Table) {
 		}
 		rows = append(rows, row)
 	}
-	columns := t.Columns
 	for _, row := range rows {
 		columns = max(columns, len(row))
 	}

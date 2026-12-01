@@ -61,6 +61,9 @@ const (
 	// LossLinkSchemeBlocked: a link with a scheme outside Options.Schemes was written as its text alone; Detail
 	// is the address.
 	LossLinkSchemeBlocked = "link-scheme-blocked"
+	// LossLinkTooLong: a link with an address longer than 8192 bytes was written as its text alone; Detail is
+	// the length of the address.
+	LossLinkTooLong = "link-too-long"
 	// LossLinkAnchorDropped: a link to a place in the document was written as its text alone, because Markdown
 	// has no anchors; Detail is the name of the bookmark.
 	LossLinkAnchorDropped = "link-anchor-dropped"
@@ -92,7 +95,8 @@ const (
 	LossTableNested = "table-nested"
 	// LossTableOmitted: a table that a Markdown table cannot hold without the simplifications above was left
 	// out (Options.OmitComplexTables); it is in the model. Detail lists the reasons: "block content", "merged
-	// cells", "nested table".
+	// cells", "nested table". A table wider than 256 columns is always left out, with the detail "more than 256
+	// columns".
 	LossTableOmitted = "table-omitted"
 	// LossImagePositionDropped: a picture positioned on the page was written at the place of its anchor in the
 	// text.
@@ -127,7 +131,7 @@ const (
 // lossCodes lists every code the package reports; a test compares it with the catalogue.
 var lossCodes = []string{
 	LossFormattingDropped, LossHeadingNumberDropped, LossHeadingLevelLimited, LossFieldResultUsed, LossTabReplaced,
-	LossBreakDropped, LossHiddenTextDropped, LossSymbolFont, LossLinkSchemeBlocked, LossLinkAnchorDropped,
+	LossBreakDropped, LossHiddenTextDropped, LossSymbolFont, LossLinkSchemeBlocked, LossLinkTooLong, LossLinkAnchorDropped,
 	LossListFormatSimplified, LossListNestingInferred, LossListContinuationInferred, LossMathSimplified, LossTableMergedCells, LossTableBlockContent, LossTableNested,
 	LossTableOmitted, LossImagePositionDropped, LossImageFormatUnsupported, LossImageOmitted, LossTextBoxFlattened,
 	LossContentControlFlattened, LossTrackedChangeResolved, LossCommentDropped, LossRubyTextDropped,

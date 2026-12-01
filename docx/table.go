@@ -1,6 +1,10 @@
 package docx
 
 import (
+	"errors"
+	"strconv"
+	"strings"
+
 	"github.com/polestorm/goxmlgo/xmlreader"
 )
 
@@ -149,6 +153,25 @@ func (p *parser) table(t xmlreader.Token) (*Table, error) {
 	return tbl, err
 }
 
+// maxGridColumns to największa liczba kolumn siatki, jaką może podać jeden atrybut (w:gridSpan, w:gridBefore,
+// w:gridAfter). Word pozwala na 63 kolumny w tabeli; wartość ponad limit jest błędem pliku i bez limitu jeden
+// atrybut kazałby odbiorcy modelu przejść po miliardach kolumn, których w pliku nie ma.
+const maxGridColumns = 1024
+
+// gridCount czyta liczbę kolumn siatki z w:val; wartość ponad maxGridColumns zgłasza i zwraca zero, jak dla
+// wartości, która nie jest liczbą.
+func (p *parser) gridCount(t xmlreader.Token) int {
+	v := strings.TrimSpace(wval(t))
+	n, err := strconv.Atoi(v)
+	switch {
+	case err == nil && n >= 0 && n <= maxGridColumns:
+		return n
+	case err == nil && n > maxGridColumns, errors.Is(err, strconv.ErrRange) && !strings.HasPrefix(v, "-"):
+		p.loss(LossUnsupportedElement, t.Line, t.Column, qname(t.Name)+" "+v)
+	}
+	return 0
+}
+
 // row czyta w:tr; zwraca wiersz i liczbę kolumn siatki, które zajmuje. merges przenosi między wierszami komórki
 // otwarte na scalenie pionowe.
 func (p *parser) row(merges map[int]*Cell) (*Row, int, error) {
@@ -170,7 +193,7 @@ func (p *parser) row(merges map[int]*Cell) (*Row, int, error) {
 							row.Header = onOff(t) == on
 							return p.skip()
 						case "gridBefore":
-							if n, ok := number(wval(t)); ok && n > 0 && len(row.Cells) == 0 {
+							if n := p.gridCount(t); n > 0 && len(row.Cells) == 0 {
 								row.GridBefore, column = n, n
 							}
 							return p.skip()
@@ -178,7 +201,7 @@ func (p *parser) row(merges map[int]*Cell) (*Row, int, error) {
 							row.Revision = revision(t)
 							return p.skip()
 						case "gridAfter":
-							if n, ok := number(wval(t)); ok && n > 0 {
+							if n := p.gridCount(t); n > 0 {
 								after = n
 							}
 							return p.skip()
@@ -237,7 +260,7 @@ func (p *parser) cell() (*Cell, string, error) {
 				if isW(t.Name) {
 					switch t.Name.Local {
 					case "gridSpan":
-						if n, ok := number(wval(t)); ok && n > 1 {
+						if n := p.gridCount(t); n > 1 {
 							cell.ColSpan = n
 						}
 						return p.skip()

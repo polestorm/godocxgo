@@ -34,11 +34,11 @@ Zacznij od `README.md`, potem `docs/roadmap.md`, `docs/adr/0001-scope-and-accept
 | K2 | korpus: wszystkie dokumenty z `testdata/corpus/` (Word 365, Word 2016, LibreOffice, Google Docs, WPS) dają wzorcowy Markdown i wzorcowy raport strat | `TestCorpus` |
 | K3 | porównanie z pandoc (`docx` → `gfm`, czarna skrzynka): tekst akapitów po normalizacji identyczny dla ≥ 99%; struktura (poziomy nagłówków, zagnieżdżenie list, kształt tabel) identyczna dla ≥ 95%; każda różnica w `docs/differences.md` | `tools/compare` (osobny moduł) |
 | K4 | każde wymaganie z `requirements/` ma test; testy przechodzą | `TestRequirementsCovered` |
-| K5 | fuzzing ≥ 24 h łącznie bez paniki (archiwum i XML); bomby ZIP i głębokie zagnieżdżenia odrzucone w ograniczonym czasie i pamięci | `FuzzRead`, `TestHostileArchives` |
-| K6 | wynik bezpieczny: bez surowego HTML, adresy tylko z listy schematów, relacje zewnętrzne nigdy nie pobierane (zgłaszane); Markdown przechodzi `gomdgo` bez ostrzeżeń | `TestSafeByDefault`, `tools/check` |
-| K7 | dokument 200 stron z 50 obrazami w < 1 s i < 100 MB pamięci | `BenchmarkCorpus` |
+| K5 | fuzzing ≥ 24 h łącznie bez paniki (archiwum i XML); bomby ZIP i głębokie zagnieżdżenia odrzucone w ograniczonym czasie i pamięci | `FuzzRead`, `FuzzWrite`, `TestHostileArchives`, `TestHostileDocuments` |
+| K6 | wynik bezpieczny: bez surowego HTML, adresy tylko z listy schematów, relacje zewnętrzne nigdy nie pobierane (zgłaszane); Markdown przechodzi `gomdgo` bez ostrzeżeń | `TestLibraryImports`, `tools/check` (`TestWrittenCorpus`) |
+| K7 | dokument 200 stron z 50 obrazami w < 1 s i < 100 MB pamięci | `TestLargeDocument`, `BenchmarkCorpus` |
 | K8 | powtarzalność i idempotencja: ten sam plik → te same bajty; Markdown → `gomdgo` → HTML stabilny; pierwszy odbiorca przenosi swój zestaw próbny bez poprawek w kodzie | `TestDeterministic`, u odbiorcy |
-| K9 | pakiet dowodów: wymagania → testy → wynik ostatniego przebiegu | etap 7 |
+| K9 | pakiet dowodów: wymagania → testy → wynik ostatniego przebiegu | `tools/evidence` (`docs/evidence.md`) |
 
 Po każdym etapie dopisz wiersz do tabeli pomiarów w `docs/testing.md` (data, commit, liczby K1–K3) i zaktualizuj
 kolumnę „Stan” w `docs/roadmap.md`.
@@ -84,8 +84,17 @@ kolumnę „Stan” w `docs/roadmap.md`.
   `docx/math.go`, zapis LaTeX `Math.LaTeX` w `docx/mathlatex.go` z tabelą poleceń `docx/mathsymbols.go`, w Markdown
   `$…$`, `$$…$$` i blok `math` (MD-021); zapis sprawdza `tools/check` przez `../gomathgo` w trybie ścisłym,
   przypięty do commita do pierwszego wydania; oba progi K3 spełnione), więc etap 6 jest zamknięty;
-  **następny krok: etap 7** (pakiet dowodów); po wydaniu `gomdgo` v0.2.0 (`Config.Math`, jego ADR 0019)
-  przepiąć `tools/check` i `tools/compare` na odczyt wzorów przez `gomdgo`;
+  etap 7 idzie w częściach 7a–7d (`docs/roadmap.md`): 7a zrobione (odporność i wydajność: `TestHostileArchives`
+  i `TestGridLimits` w `docx/hostile_test.go`, `TestHostileDocuments` w `mdwriter/hostile_test.go`,
+  `TestLargeDocument`, `TestDeterministic` i `BenchmarkCorpus` w `mdwriter/acceptance_test.go`; limit
+  `Options.MaxElements`, wymagania SAFE-003, SAFE-005, DET, TBL-007, LST-011, MD-022; pomiar czasu i pamięci:
+  `internal/docxtest.Measure`) i 7b (pakiet dowodów: `go -C tools/evidence run . -root ../..`, opis
+  w `docs/evidence.md`, EVD-003; nowy test, który mierzy kryterium, dopisz do `buildCriteria`
+  w `tools/evidence/report.go` i do tabeli w `docs/evidence.md`); **następny krok: 7c**, kampania fuzzingu 24 h
+  na stacji do fuzzingu (M5 Pro albo M6, kolejność w regułach wspólnych) na commicie kandydata (zmiana kodu biblioteki zeruje godziny liczone do K5), potem 7d (próba
+  u odbiorcy, pytania otwarte przed 1.0; domyślny limit to 1 mln elementów, pytanie 20, a narzędzia mierzące zestawy
+  publiczne czytają z `MaxElements: -1`); po wydaniu `gomdgo`
+  v0.2.0 (`Config.Math`, jego ADR 0019) przepiąć `tools/check` i `tools/compare` na odczyt wzorów przez `gomdgo`;
 - korpus własny buduje generator `tools/corpus` (Word przez automatyzację, treść wymyślona, kontrola danych
   osobowych `check-privacy.sh` przed każdym commitem korpusu); zestawy publiczne pobiera `tools/fetch` według
   `testdata/sources.json` do `testdata/fetched/` (poza repozytorium); pandoc i LibreOffice są zainstalowane lokalnie;

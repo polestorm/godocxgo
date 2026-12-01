@@ -129,3 +129,19 @@
     zgłaszane jak dotąd (`symbol-font`). Pomiar: zgodność tekstu z pandoc na zestawach publicznych 98,67% → 98,84%,
     przyczyna „znak z czcionki symbolowej” 343 → 1 blok; w kilkunastu blokach pandoc pisze inny znak Unicode dla tego
     samego symbolu (`docs/differences.md`).
+
+20. ~~**Domyślny limit liczby elementów (`Options.MaxElements`).**~~ Rozstrzygnięte 2026-12-01 (decyzja właściciela,
+    według rekomendacji): wariant (b), 1 000 000 elementów. Pomiar po zmianie: zalew 10 mln pustych akapitów jest
+    odrzucany po 0,3 s i 205 MB. Testy i narzędzia mierzące zestawy publiczne czytają bez limitu (`MaxElements: -1`).
+    Tło decyzji: Pamięć modelu rośnie z liczbą elementów XML, nie
+    z rozmiarem pliku: pusty akapit to 6 bajtów XML (po kompresji ułamek bajta) i około 200 bajtów modelu, więc plik
+    100 KB może kazać zbudować model na gigabajty. Limit rozmiaru części (256 MiB) tego nie zatrzymuje. Część 7a
+    wprowadziła limit elementów ze wszystkich części razem; do rozstrzygnięcia jest wartość domyślna. Pomiar
+    (`docs/testing.md`): w 3100 dokumentach zestawów publicznych i korpusu własnego mediana to 862 elementy, pięć
+    plików ma ponad 100 tys., jeden ponad 500 tys. (2,05 mln). Warianty: (a) 5 000 000, jak w pierwszej wersji części 7a: czyta wszystko, co
+    mamy, ale dokument złośliwy jest odrzucany dopiero po około 1,7 s i 1,1 GB; (b) 1 000 000: 3099 z 3100, odrzucenie
+    po około 0,4 s i 200 MB, największy plik wymaga podniesienia limitu przez wywołującego; (c) 250 000: 3097 z 3100,
+    odrzucenie w granicach K5 (poniżej 1 s i 64 MB) także dla zalewu elementami. Kryterium K5 wymienia bomby ZIP,
+    ścieżki, pętle i zagnieżdżenie; te przypadki mieszczą się w granicach przy każdym wariancie. Rekomendacja:
+    (b) dla biblioteki, której typowe wejście to procedury i formularze, z jawnym podniesieniem limitu w narzędziach
+    pomiarowych; do decyzji właściciela, bo zmienia to, które pliki czytamy bez ustawiania opcji.

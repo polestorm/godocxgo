@@ -36,7 +36,7 @@ commicie o tym samym kodzie biblioteki.
 |---|---|---|---|
 | `FuzzZipPackage` | `internal/opc` | bez paniki; wynik to odczyt wszystkich wpisów albo błąd `zipreader` ze stałym kodem; archiwum czytane ściśle jest czytane także z opcjami warstwy OPC | 0 |
 | `FuzzRead` | `docx` | bez paniki; błąd to `*docx.Error` albo `*zipreader.Error`; drugi odczyt tych samych bajtów daje ten sam dokument, te same straty i ten sam błąd | 1 |
-| `FuzzWrite` | `mdwriter` | dowolna treść `w:body` i dowolne definicje numeracji: bez paniki; dwa zapisy dają te same bajty i straty; wynik w postaci kanonicznej (bloki, końce wiersza, bez znaków sterujących), każdy znak `<` z ukośnikiem albo jako początek adresu odnośnika (bez surowego HTML); kody strat z katalogu pisarza | 6b |
+| `FuzzWrite` | `mdwriter` | dowolna treść `w:body` i dowolne definicje numeracji: bez paniki; dwa zapisy dają te same bajty i straty; wynik w postaci kanonicznej (bloki, końce wiersza, bez znaków sterujących), każdy znak `<` z ukośnikiem albo jako początek adresu odnośnika (bez surowego HTML); kody strat z katalogu pisarza; wynik najwyżej 1024 razy większy niż treść i 64 KiB (MD-022, od części 7a) | 6b |
 
 Wejścia startowe: dokumenty minimalne z `internal/docxtest` i korpus własny (`testdata/corpus`).
 
@@ -44,7 +44,7 @@ Wejścia startowe: dokumenty minimalne z `internal/docxtest` i korpus własny (`
 
 | Data | Fuzzer | Wejście | Co pokazało | Poprawka |
 |---|---|---|---|---|
-| — | — | — | — | — |
+| 2026-11-30 | `FuzzWrite` | `mdwriter/testdata/fuzz/FuzzWrite/201b17c4bb915034` (akapit z samym znakiem U+007F) | znak sterujący U+007F, który XML dopuszcza w tekście, trafiał do wyniku bez zmiany | w tekście zapisywany jako odstęp (MD-003); wejście zostaje jako przypadek regresji |
 
 ## Przebiegi
 

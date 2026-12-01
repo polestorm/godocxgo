@@ -30,6 +30,7 @@ type content struct {
 	resources map[string]*Resource
 	// straty z części nagłówków i stopek, w kolejności pierwszego wskazania
 	headerLosses []Loss
+	budget       *int // Options.MaxElements, wspólny dla wszystkich części
 }
 
 // open otwiera część treści i czyta do jej elementu głównego; zwraca czytnik z relacjami tej części i funkcję
@@ -47,7 +48,7 @@ func (c *content) open(part string, losses *[]Loss) (*parser, func(), error) {
 	if err != nil {
 		return nil, nil, convertError(err)
 	}
-	p := newParser(rc, part, losses)
+	p := newParser(rc, part, losses, c.budget)
 	p.styles, p.numbering, p.rels, p.content = c.styles, c.numbering, relByID, c
 	if _, err := p.root(); err != nil {
 		rc.Close()
@@ -106,12 +107,12 @@ func (c *content) notes(part, local string, kind NoteKind, losses *[]Loss) ([]*N
 // readContent czyta treść dokumentu: style i numerację, komentarze, przypisy i część główną, a z niej nagłówki
 // i stopki sekcji. Straty są w kolejności: część główna, nagłówki i stopki, przypisy dolne, przypisy końcowe,
 // komentarze.
-func readContent(pkg *opc.Package, main string, doc *Document, losses *[]Loss) error {
+func readContent(pkg *opc.Package, main string, doc *Document, losses *[]Loss, budget *int) error {
 	rels, err := pkg.Relationships(main)
 	if err != nil {
 		return convertError(err)
 	}
-	c := &content{pkg: pkg, styles: newStyleSheet(), numbering: newNumbering(), noteCount: map[NoteKind]int{},
+	c := &content{budget: budget, pkg: pkg, styles: newStyleSheet(), numbering: newNumbering(), noteCount: map[NoteKind]int{},
 		doc: doc, headers: map[string][]Block{}, resources: map[string]*Resource{}}
 	parts := map[string]string{}
 	for _, rel := range rels {
@@ -126,12 +127,12 @@ func readContent(pkg *opc.Package, main string, doc *Document, losses *[]Loss) e
 		}
 	}
 	if part, ok := parts[relNumbering]; ok {
-		if err := readNumbering(pkg, part, c.numbering); err != nil {
+		if err := readNumbering(pkg, part, c.numbering, budget); err != nil {
 			return err
 		}
 	}
 	if part, ok := parts[relStyles]; ok {
-		if err := readStyles(pkg, part, c.styles); err != nil {
+		if err := readStyles(pkg, part, c.styles, budget); err != nil {
 			return err
 		}
 	}

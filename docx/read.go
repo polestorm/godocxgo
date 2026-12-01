@@ -18,7 +18,14 @@ type Options struct {
 	MaxPartSize int64
 	// MaxTotalSize limits the number of bytes of content read from all parts together. The default is 1 GiB.
 	MaxTotalSize int64
+	// MaxElements limits the number of XML elements read from the parts the document is built from (the main
+	// part, notes, comments, headers and footers, styles, numbering), counted together. The memory the document
+	// takes grows with this number, not with the size of the file. The default is 1 000 000.
+	MaxElements int
 }
+
+// DefaultMaxElements is the default of Options.MaxElements.
+const DefaultMaxElements = 1_000_000
 
 // Error is an error of Read about the file, with a stable code. Errors about the ZIP archive are returned as the
 // *zipreader.Error of gozipgo, unchanged; errors of the io.ReaderAt are returned as they are.
@@ -190,7 +197,15 @@ func Read(r io.ReaderAt, size int64, opts Options) (*Document, []Loss, error) {
 			losses = append(losses, Loss{Code: LossPartNotRead, Part: part.Name, Detail: part.ContentType})
 		}
 	}
-	if err = readContent(pkg, main.Name, doc, &losses); err != nil {
+	var budget *int // nil: bez limitu
+	if opts.MaxElements >= 0 {
+		n := opts.MaxElements
+		if n == 0 {
+			n = DefaultMaxElements
+		}
+		budget = &n
+	}
+	if err = readContent(pkg, main.Name, doc, &losses, budget); err != nil {
 		return nil, nil, err
 	}
 	return doc, losses, nil

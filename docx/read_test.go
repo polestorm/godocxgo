@@ -189,7 +189,7 @@ func TestReadCorpus(t *testing.T) {
 		files++
 		rel, _ := filepath.Rel(corpusRoot, p)
 		rel = filepath.ToSlash(rel)
-		doc, losses, err := Read(f, st.Size(), Options{})
+		doc, losses, err := Read(f, st.Size(), Options{MaxElements: -1})
 		result := "ok"
 		var de *Error
 		var ze *zipreader.Error

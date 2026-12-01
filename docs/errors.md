@@ -11,6 +11,10 @@
 
 Errors of the `io.ReaderAt` the caller supplied are returned as they are.
 
+`limit-elements` is also the code of `docx.Options.MaxElements`: the parts the document is built from have, counted
+together, more XML elements than the limit (1 000 000 by default). The memory a document takes grows with the number
+of elements, not with the size of the file.
+
 | Code | Meaning |
 |---|---|
 | `opc-compound-file` | the file is an OLE compound file: a document encrypted with a password, or a binary `.doc` file |

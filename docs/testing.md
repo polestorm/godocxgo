@@ -40,6 +40,7 @@
 | 2026-11-29 | część 6f | jak wyżej (`w:rFonts` czytane dla krojów symbolicznych, PAR-023) | 23 dokumenty zgodne ze wzorcami (punktory i znak Wingdings jako znaki Unicode) | zestawy publiczne: tekst 0,9884, struktura 0,9925; korpus własny: 0,9599 i 0,9307 | znaki krojów Symbol, Wingdings, Wingdings 2 i 3, Webdings jako znaki Unicode (pytanie 19) |
 | 2026-11-29 | część 6g | jak wyżej | 23 dokumenty zgodne ze wzorcami (wzorce modelu z wcięciem akapitu `left=`; Markdown bez zmian) | zestawy publiczne: tekst 0,9884, struktura 0,9927; korpus własny: 0,9599 i 0,9307 | akapit bez numeru jako dalszy ciąg pozycji listy (pytanie 14, PAR-024, MD-020) |
 | 2026-11-30 | część 6h | jak wyżej (trzy wiersze Office Math w inwentarzu z werdyktem „obsłużone”; 106 elementów schematu Office Math z rolą: `TestMathElements`) | 23 dokumenty zgodne ze wzorcami (wzorce modelu i Markdown ze wzorami w LaTeX-u, bez `math-dropped`) | zestawy publiczne: tekst 0,9907, struktura 0,9927; korpus własny: 0,9599 i 0,9307 | wzory: drzewo Office Math w modelu i zapis LaTeX (pytanie 12, OBJ-018, OBJ-022, OBJ-023, MD-021); próg K3 dla tekstu spełniony |
+| 2026-11-30 | część 7a | jak wyżej | 23 dokumenty zgodne ze wzorcami (wzorce bez zmian) | jak wyżej (zapis korpusu i zestawów publicznych bez zmian) | odporność i wydajność: `TestHostileArchives` (K5), `TestHostileDocuments`, `TestLargeDocument` (K7), `TestDeterministic` (K8); liczby w sekcji „Odporność i wydajność” |
 
 ## Archiwum: czy `gozipgo` czyta korpus (K8 `gozipgo`)
 
@@ -110,6 +111,53 @@ Przebieg na zestawach publicznych trwa ok. 40 s (Mac, Apple Silicon, sześć dok
 | 2026-11-29 | część 6g | zestawy publiczne | 2979 z 3013 (34 odrzuca `godocxgo`) | 184 914 z 187 082 (0,9884) | 192 680 z 194 099 (0,9927) |
 | 2026-11-30 | część 6h | korpus własny | 23 z 23 | 407 z 424 (0,9599) | 403 z 433 (0,9307) |
 | 2026-11-30 | część 6h | zestawy publiczne; wzór w tekście bloku to jeden znak (metoda niżej); wzory: `godocxgo` 992, pandoc 526 (pozostałe pisze jako MathML w tabelach HTML), 301 z identycznym zapisem LaTeX | 2979 z 3013 (34 odrzuca `godocxgo`) | 185 335 z 187 082 (0,9907) | 193 098 z 194 520 (0,9927) |
+
+## Odporność i wydajność (K5, K7, K8): etap 7
+
+Metoda. `go test ./docx -run TestHostileArchives -v` buduje każdy dokument złośliwy w pamięci, czyta go z opcjami
+domyślnymi (dwa przypadki limitu elementów z opcją `MaxElements`) i mierzy czas odczytu oraz największy przyrost
+pamięci obiektów na stercie (`internal/docxtest.Measure`: próbka co 200 µs, razem ze śmieciami, których odśmiecacz
+jeszcze nie zebrał). Granice z K5: 1 s i 64 MB na każdy przypadek. `go test ./mdwriter -run TestHostileDocuments -v`
+czyta i zapisuje treść, z której Markdown mógłby urosnąć ponad miarę wejścia; granice: 1 s i wynik najwyżej 64 razy
+większy niż treść. `go test ./mdwriter -run 'TestLargeDocument|TestDeterministic' -v` mierzy K7 i K8 na dokumencie
+syntetycznym (200 stron, 50 obrazów po 64 KiB, plik 3,4 MB, Markdown 837 KB) i na korpusie własnym;
+`go test ./mdwriter -run xxx -bench BenchmarkCorpus` podaje czas i alokacje. Sprzęt: MacBook (darwin/arm64, 10 rdzeni).
+
+| Data | Stan | Pomiar | Wynik |
+|---|---|---|---|
+| 2026-11-30 | część 7a | `TestHostileArchives`: 34 dokumenty (bomby ZIP 5, ścieżki poza pakiet 6, zapętlone relacje 7, limit relacji 1, zagnieżdżenie na milion poziomów 3 i tuż pod limitem 5, koszt ponad rozmiar wejścia 5, limit elementów 2) | wszystkie w granicach; najdłuższy odczyt około 0,2 s (50 000 pól otwartych jedno w drugim), największa pamięć 50 MB (jeden tekst 64 MiB, odrzucony jako `limit-text-size`); 15 odrzuconych błędem ze stałym kodem, 19 przeczytanych bez błędu |
+| 2026-11-30 | część 7a | `TestHostileDocuments`: 9 dokumentów | wszystkie w granicach; największy wynik 3,7 MB z 635 KB treści (wzorzec numeru ucięty do 255 bajtów przy 5000 akapitów), najdłuższy zapis 111 ms |
+| 2026-11-30 | część 7a | `TestLargeDocument` (K7: < 1 s, < 100 MB) | 76 ms, 15 MB (odczyt, zapis Markdown i odczyt 50 obrazów) |
+| 2026-11-30 | część 7a | `BenchmarkCorpus` (20 przebiegów) | dokument z K7: 58 ms na przebieg, 60 MB/s, 83 MB alokacji łącznie w 302 tys. alokacji; korpus własny (23 dokumenty): 31 ms na przebieg |
+| 2026-11-30 | część 7a | `TestDeterministic` (K8: 10 przebiegów) | 23 dokumenty korpusu i dokument z K7: te same bajty Markdown, strat i obrazów |
+
+Co pomiar znalazł i co zostało poprawione (żadna poprawka nie zmieniła wzorców korpusu ani wyników porównania z pandoc):
+
+| Wejście | Przed | Po | Poprawka |
+|---|---|---|---|
+| 200 000 pól złożonych otwartych jedno w drugim i zamkniętych (plik 195 KB) | 30,2 s | 0,8 s | najwyżej 64 pola otwarte naraz; głębsze są zgłaszane i pomijane (SAFE-005) |
+| 300 000 przebiegów o tym samym formatowaniu w jednym akapicie (plik 760 KB) | 2,7 s, 44 GB alokacji łącznie | 0,4 s, 0,3 GB | tekst sklejany bez kopiowania całości przy każdym przebiegu (SAFE-005) |
+| 10 mln pustych akapitów (plik 100 KB, 60 MB XML) | przeczytane: 4,0 s, 2,0 GB | odrzucone jako `limit-elements` po 1 mln elementów: 0,3 s, 205 MB (pomiar 2026-12-01) | `Options.MaxElements`, domyślnie 1 000 000 (SAFE-005; wartość domyślna: pytanie 20, decyzja właściciela z 2026-12-01) |
+| tabela ze scaleniem 200 mln kolumn (plik 983 bajty) | Markdown 1,6 GB, 3,4 s | wartość pominięta i zgłoszona przy czytaniu | scalenie ponad 1024 kolumny to błąd pliku (TBL-007) |
+| siatka 20 000 kolumn i 2000 wierszy z jedną komórką (plik 1,7 KB) | Markdown 80 MB | tabela pominięta z `table-omitted` | tabela szersza niż 256 kolumn nie jest zapisywana (MD-022) |
+| wzorzec numeru 100 000 znaków przy 5000 akapitów | etykieta 100 000 znaków w każdym akapicie modelu | etykieta do 255 bajtów wzorca, zgłoszona | LST-011 |
+| adres 100 000 znaków wskazany przez 5000 odnośników | adres zapisany 5000 razy | odnośnik zapisany samym tekstem z `link-too-long` | MD-022 |
+| znak U+007F w tekście (znalezisko `FuzzWrite`) | znak sterujący w wyniku | odstęp | MD-003 |
+
+Liczba elementów w dokumentach zestawów publicznych i korpusu własnego (3100 plików, policzone znaczniki otwierające
+w częściach `word/*.xml`): mediana 862, 99. percentyl 30 tys., pięć plików ponad 100 tys., jeden ponad 500 tys.
+(2,05 mln elementów, 61 MB XML w pliku 15 MB). Wartość domyślna limitu to 1 mln (pytanie 20): przyjmuje 3099 z 3100 plików, a największy wymaga podniesienia
+limitu przez wywołującego. Testy i narzędzia, które mierzą zestawy publiczne (`TestReadCorpus`, `tools/check`,
+`tools/compare`), czytają z `MaxElements: -1`, żeby ich liczby nie zależały od wartości domyślnej.
+
+## Pakiet dowodów (K9): etap 7
+
+`go -C tools/evidence run . -root ../..` (opis: `evidence.md`). Stan kryteriów w pakiecie pochodzi z wyników tego
+przebiegu, nie z tej tabeli; tabela zapisuje, co pakiet pokazał w danym dniu.
+
+| Data | Stan | Testy | Wymagania | Kryteria |
+|---|---|---|---|---|
+| 2026-11-30 | część 7b, drzewo ze zmianami na `5c5db44` (przed commitem części 7a i 7b), zestawy publiczne pobrane | 128 testów w 6 modułach (biblioteka 96, `tools/check` 11, `tools/compare` 7, `tools/fetch` 5, `tools/fuzz` 6, `tools/evidence` 3), żaden nie zawiódł | 108 przyjętych, każde z testem, który przeszedł; szkiców 3 | K1, K2, K3, K4, K6, K7 i K9 spełnione; K5 otwarte (0,0 h fuzzingu liczonego z 24 h: kod biblioteki zmienił się w części 7a); K8 otwarte (próba u odbiorcy poza pakietem) |
 
 ## Wzorce Markdown korpusu (K2) i powtarzalność (K8)
 

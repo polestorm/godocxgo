@@ -20,15 +20,20 @@ const (
 	LossNumberingUndefined = "numbering-undefined"
 	// LossNumberFormatApproximated: the number format of a list level is one the reader does not produce (words,
 	// ordinals, scripts other than Latin); the label is written with decimal numbers. Reported once for a level
-	// of a definition, at the first paragraph that uses it. Detail is the name of the format.
+	// of a definition, at the first paragraph that uses it. Detail is the name of the format. The same code
+	// reports a level text longer than 255 bytes, which is cut to that length; Detail says so.
 	LossNumberFormatApproximated = "number-format-approximated"
 )
+
+// maxLevelText to największa długość w:lvlText w bajtach; Word pozwala na kilkadziesiąt znaków.
+const maxLevelText = 255
 
 // numLevel to definicja jednego poziomu numeracji (w:lvl).
 type numLevel struct {
 	start   int    // wartość początkowa; bez w:start zero (ECMA-376 część 1, 17.9)
 	format  string // w:numFmt; bez niego decimal
 	text    string // w:lvlText: tekst etykiety z miejscami %1 do %9
+	cut     bool   // tekst etykiety ucięty do maxLevelText
 	restart int    // w:lvlRestart; -1 = nieustawione
 	legal   bool   // w:isLgl: numery wyższych poziomów zapisane cyframi arabskimi
 	style   string // w:pStyle: styl akapitu związany z poziomem
@@ -41,9 +46,11 @@ type abstractNum struct {
 	styleLink    string
 	numStyleLink string
 
-	value    [maxLevels]int
-	started  [maxLevels]bool
-	reported [maxLevels]bool // zgłoszono już format bez odpowiednika
+	value [maxLevels]int
+	// cutReported: ucięcie tekstu etykiety poziomu zostało już zgłoszone
+	cutReported [maxLevels]bool
+	started     [maxLevels]bool
+	reported    [maxLevels]bool // zgłoszono już format bez odpowiednika
 }
 
 // numInstance to numeracja, na którą wskazują akapity (w:num): definicja i nadpisania poziomów.
@@ -82,13 +89,13 @@ func levelIndex(t xmlreader.Token) (int, bool) {
 
 // readNumbering czyta część numeracji. Jak przy stylach nic nie jest zgłaszane: z definicji poziomu czytnik bierze
 // to, z czego powstaje etykieta, a wygląd (wcięcia, krój punktora, wyrównanie numeru) pomija (LST-002).
-func readNumbering(pkg *opc.Package, name string, num *numbering) error {
+func readNumbering(pkg *opc.Package, name string, num *numbering, budget *int) error {
 	rc, err := pkg.OpenPart(name)
 	if err != nil {
 		return convertError(err)
 	}
 	defer rc.Close()
-	p := newParser(rc, name, nil)
+	p := newParser(rc, name, nil, budget)
 	p.silent = true
 	if _, err := p.root(); err != nil {
 		return err
@@ -182,7 +189,15 @@ func (p *parser) numLevel() (*numLevel, error) {
 					lvl.format = v
 				}
 			case "lvlText":
-				lvl.text = wval(t)
+				if lvl.text = wval(t); len(lvl.text) > maxLevelText {
+					// Wzorzec dłuższy niż limit jest ucinany (na granicy znaku): etykieta powstaje przy każdym
+					// akapicie, więc bez limitu pamięć rosłaby z iloczynem długości wzorca i liczby akapitów.
+					cut := maxLevelText
+					for cut > 0 && lvl.text[cut]&0xC0 == 0x80 {
+						cut--
+					}
+					lvl.text, lvl.cut = lvl.text[:cut], true
+				}
 			case "lvlRestart":
 				if v, ok := number(wval(t)); ok && v >= 0 {
 					lvl.restart = v
@@ -305,6 +320,10 @@ func advance(inst *numInstance, a, def *abstractNum, level int) (*Numbering, str
 		b.WriteString(s)
 	}
 	out.Label = b.String()
+	if lvl.cut && unsupported == "" && !a.cutReported[level] {
+		a.cutReported[level] = true
+		unsupported = "level text longer than " + strconv.Itoa(maxLevelText) + " bytes"
+	}
 	return out, unsupported
 }
 

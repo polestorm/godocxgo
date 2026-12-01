@@ -11,7 +11,7 @@ Szacunki z 2026-11-26, w godzinach pracy z asystentem. Kryteria zakończenia ca�
 | 4 | tabele: siatka, `gridSpan`, `vMerge`, tabele zagnieżdżone, komórki z wieloma akapitami; zapis GFM albo strata według opcji | 6–9 h | czytanie zrobione 2026-11-27: 9698 tabel i 113 342 komórki korpusu w modelu (`docs/testing.md`); zapis GFM i jego straty razem z etapem 6 |
 | 5 | reszta treści: obrazy (DrawingML inline i zakotwiczone, VML w starszych plikach), przypisy, przypisy końcowe, komentarze, zmiany śledzone, kontrolki treści, nagłówki i stopki, pola tekstowe | 8–12 h | zrobione 2026-11-28 w częściach 5a–5f (niżej) |
 | 6 | `mdwriter`: postać kanoniczna, escapowanie, opcje (przypisy, numeracja nagłówków, tabele), obrazy jako zasoby z SHA-256, raport strat | 5–8 h | zrobione 2026-11-30 w częściach 6a–6h (niżej); oba progi K3 spełnione (tekst 99,07%, struktura 99,27%) |
-| 7 | utwardzanie i odbiór: złośliwe archiwa, fuzzing, wydajność, porównanie z pandoc, `differences.md`, pakiet dowodów, próba u odbiorcy | 5–8 h | — |
+| 7 | utwardzanie i odbiór: złośliwe archiwa, fuzzing, wydajność, porównanie z pandoc, `differences.md`, pakiet dowodów, próba u odbiorcy | 5–8 h | w toku, w częściach 7a–7d (niżej): 7a i 7b zrobione 2026-11-30 |
 | | **razem** | **47–72 h** | |
 
 ## Etap 5 w podziale
@@ -49,6 +49,15 @@ przechodzi przez `gomdgo` bez ostrzeżeń (`tools/check`, K6).
 | 6g | akapit bez numeru jako dalszy ciąg pozycji listy (pytanie 14) | — | 4–6 h | zrobione 2026-11-29: `Paragraph.Indent` w modelu (PAR-024), reguła w pisarzu (MD-020: wcięcie jak tekst pozycji i lista idzie dalej, uwaga `list-continuation-inferred`), zgodność z niezależnym czytnikiem (`TestListContinuationRoundtrip`); struktura względem pandoc na zestawach publicznych 99,25% → 99,27% (różnice w obie strony opisane w `docs/differences.md`); tabela między pozycjami nadal kończy listę |
 | 6h | wzory (pytanie 12): drzewo Office Math w modelu, zapis LaTeX, wzory w Markdown | `gomathgo` (podzbiór LaTeX-a), `gomdgo` ADR 0019 (składnia) | 6–8 h | zrobione 2026-11-30: `docx/math.go` (`Math.Nodes`, OBJ-018, OBJ-022; każdy element schematu Office Math ma rolę), `docx/mathlatex.go` (`Math.LaTeX`, OBJ-023), pisarz (MD-021: `$…$`, `$$…$$`, blok `math`; dolar w tekście z ukośnikiem), `tools/check` z `gomathgo` w trybie ścisłym (1008 z 1008 wzorów zestawów publicznych z budową, 20 000 losowych), `tools/compare` rozpoznaje wzory; tekst względem pandoc 98,84% → 99,07%. Po wydaniu `gomdgo` v0.2.0: odczyt wyniku z `Config.Math` w `tools/check` i `tools/compare` |
 
+
+## Etap 7 w podziale
+
+| Część | Zakres | Stan |
+|---|---|---|
+| 7a | odporność i wydajność: zestaw złośliwych archiwów (K5), koszt i rozmiar wyniku ograniczone miarą wejścia, dokument 200 stron z 50 obrazami (K7), dziesięć przebiegów z tymi samymi bajtami (K8) | zrobione 2026-11-30: `TestHostileArchives` (34 dokumenty, każdy poniżej 1 s i 64 MB), `TestHostileDocuments`, `TestLargeDocument` (76 ms, 15 MB), `TestDeterministic`; poprawione dwa przypadki kosztu kwadratowego i cztery przypadki wyniku albo modelu rosnącego ponad miarę wejścia; nowy limit `Options.MaxElements` (wymagania SAFE-003, SAFE-005, DET-001 do DET-003, TBL-007, LST-011, MD-022; `docs/testing.md`) |
+| 7b | pakiet dowodów (K9): `tools/evidence` zestawia wymagania, testy i wynik ostatniego przebiegu | zrobione 2026-11-30: `tools/evidence` (osobny moduł), opis w `docs/evidence.md`, wymaganie EVD-003; stan K1–K9 wyliczany z wyników przebiegu |
+| 7c | kampania fuzzingu 24 h na kandydacie (K5) na stacji do fuzzingu (M5 Pro albo M6) | — (dziennik ma ok. 1 h przebiegów lokalnych) |
+| 7d | próba u pierwszego odbiorcy (K8), decyzje o pytaniach otwartych przed 1.0 | — |
 
 Po 1.0: zapis DOCX (edycja istniejącego dokumentu, potem nowy dokument z modelu), osobnymi decyzjami: ADR 0004.
 

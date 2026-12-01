@@ -215,7 +215,7 @@ func TestMathCorpus(t *testing.T) {
 			if err != nil {
 				return nil
 			}
-			doc, _, err := docx.Read(bytes.NewReader(data), int64(len(data)), docx.Options{})
+			doc, _, err := docx.Read(bytes.NewReader(data), int64(len(data)), docx.Options{MaxElements: -1})
 			if err != nil {
 				return nil
 			}

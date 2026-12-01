@@ -72,7 +72,7 @@ func write(path string, opts mdwriter.Options) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	doc, _, err := docx.Read(f, info.Size(), docx.Options{})
+	doc, _, err := docx.Read(f, info.Size(), docx.Options{MaxElements: -1})
 	if err != nil {
 		return nil, err
 	}

@@ -106,7 +106,7 @@ func (w *writer) flatten(items []item, inlines []docx.Inline, st *paraState, ctx
 				case '\t':
 					w.once(st, LossTabReplaced, "")
 					r = ' '
-				case '\n', '\r', '\v', '\f':
+				case '\n', '\r', '\v', '\f', 0x7f:
 					r = ' '
 				}
 				if unicode.Is(unicode.Co, r) { // znak prywatny zostaje, ale bez swojego kroju nic nie znaczy
@@ -241,6 +241,9 @@ func formula(text string) bool {
 }
 
 // link dopisuje odnośnik jako jedną pozycję albo, gdy Markdown go nie odda, sam jego tekst.
+// maxLinkAddress to największa długość adresu odnośnika w bajtach; dłuższych adresów nie przyjmują przeglądarki.
+const maxLinkAddress = 8192
+
 func (w *writer) link(items []item, l *docx.Link, st *paraState, ctx context) []item {
 	plain := ctx // tekst odnośnika zapisany jako zwykły tekst
 	plain.style = true
@@ -258,6 +261,11 @@ func (w *writer) link(items []item, l *docx.Link, st *paraState, ctx context) []
 	dest := l.URL
 	if l.Anchor != "" {
 		dest += "#" + l.Anchor
+	}
+	if len(dest) > maxLinkAddress {
+		// Adres jest w pliku zapisany raz (w relacji), a w wyniku stałby przy każdym odnośniku, który go wskazuje.
+		w.loss(LossLinkTooLong, strconv.Itoa(len(dest))+" bytes")
+		return w.flatten(items, l.Inlines, st, plain)
 	}
 	if s := scheme(dest); s != "" && !w.schemes[s] {
 		w.loss(LossLinkSchemeBlocked, dest)

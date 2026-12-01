@@ -267,7 +267,7 @@ func TestRoundtrip(t *testing.T) {
 // TestWrittenCorpus mierzy kryterium K6 na dokumentach: każdy dokument Worda z testdata/ (korpus własny i, gdy są
 // pobrane, zestawy publiczne) jest czytany, zapisywany przez mdwriter i sprawdzany tak jak plik Markdown: bez
 // surowego HTML, bez adresów spoza listy schematów, ze stabilnym wynikiem HTML.
-// REQ: MD-005 MD-008
+// REQ: MD-005 MD-008 SAFE-004 DET-002
 func TestWrittenCorpus(t *testing.T) {
 	files, written, bad := 0, 0, 0
 	codes := map[string]int{}
@@ -282,7 +282,7 @@ func TestWrittenCorpus(t *testing.T) {
 		}
 		defer f.Close()
 		info, _ := f.Stat()
-		doc, _, err := docx.Read(f, info.Size(), docx.Options{})
+		doc, _, err := docx.Read(f, info.Size(), docx.Options{MaxElements: -1})
 		if err != nil {
 			return nil // dokumenty, których czytnik nie przyjmuje, liczy TestReadCorpus
 		}

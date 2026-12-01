@@ -66,8 +66,9 @@ func canonical(md []byte) string {
 
 // FuzzWrite podaje dowolną treść w:body i dowolne definicje numeracji (docs/fuzzing.md). Dokument, który czytnik
 // przyjmie, jest zapisywany. Niezmienniki: bez paniki; dwa zapisy dają te same bajty i te same straty; wynik ma
-// postać kanoniczną i nie zawiera surowego HTML; każda strata ma kod z katalogu pisarza.
-// REQ: MD-001 MD-005
+// postać kanoniczną i nie zawiera surowego HTML; każda strata ma kod z katalogu pisarza; wynik nie jest większy
+// niż 1024 razy treść i 64 KiB (MD-022).
+// REQ: MD-001 MD-005 MD-022
 func FuzzWrite(f *testing.F) {
 	const numbering = `<w:abstractNum w:abstractNumId="0">` +
 		`<w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl>` +
@@ -111,6 +112,9 @@ func FuzzWrite(f *testing.F) {
 			md2, losses2 := Write(doc, opts)
 			if !bytes.Equal(md, md2) || len(losses) != len(losses2) {
 				t.Fatal("drugi zapis dał inny wynik")
+			}
+			if limit := 1024*(len(body)+len(numbering)) + 1<<16; len(md) > limit {
+				t.Fatalf("wynik ma %d bajtów z %d bajtów treści", len(md), len(body)+len(numbering))
 			}
 			if problem := canonical(md); problem != "" {
 				t.Fatalf("%s: %q", problem, md)

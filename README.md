@@ -46,10 +46,12 @@ Goals:
   the same document always gives the same bytes;
 - **no silent loss**: every element of the document body is either converted or reported with a stable code and
   its location;
-- **safe by default**: limits on archive size, entry count, compression ratio and depth; external relationships
+- **safe by default**: limits on archive size, entry count, compression ratio, depth and the number of elements; external relationships
   (linked images, remote templates) are never fetched.
 
-Error codes: [docs/errors.md](docs/errors.md). Loss codes: [docs/losses.md](docs/losses.md).
+Error codes: [docs/errors.md](docs/errors.md). Loss codes: [docs/losses.md](docs/losses.md). The evidence package
+(requirements, the tests that check them and the result of the last run) is built by `tools/evidence`:
+[docs/evidence.md](docs/evidence.md) (in Polish).
 
 Not in scope: rendering DOCX faithfully (layout, pages, fonts), the binary `.doc` format.
 

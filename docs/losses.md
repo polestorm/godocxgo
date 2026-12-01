@@ -28,7 +28,7 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 | Kod | Waga | Kiedy |
 |---|---|---|
 | `unknown-element` | strata | element spoza inwentarza (rozszerzenie producenta, nowsza wersja formatu); szczegół: nazwa z przestrzenią nazw |
-| `unsupported-element` | strata | element z inwentarza, którego treść nie jest przenoszona; szczegół: nazwa |
+| `unsupported-element` | strata | element z inwentarza, którego treść nie jest przenoszona; szczegół: nazwa; także wartość spoza zakresu, którą czytnik pomija: scalenie ponad 1024 kolumny (TBL-007), pole złożone zagnieżdżone głębiej niż 64 (SAFE-005) |
 | `reference-missing` | strata | tekst odsyła do przypisu albo komentarza, którego plik nie ma; szczegół: rodzaj i identyfikator |
 | `relationship-missing` | strata | element wskazuje relację, której część nie ma (odnośnik, obraz); szczegół: identyfikator relacji |
 | `alternate-content-fallback` | uwaga | z `mc:AlternateContent` wzięto gałąź zastępczą (poza rysunkiem; gałąź z kształtem, grupą albo kanwą Worda 2010 jest czytana wprost) |
@@ -47,6 +47,7 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 | `hidden-text-dropped` | strata | tekst oznaczony jako ukryty nie trafił do Markdown (jest w modelu); raz na akapit |
 | `symbol-font` | strata | znak z kroju symbolicznego bez znanego odpowiednika w Unicode (krój spoza PAR-023 albo znak bez odpowiednika): `w:sym` zapisany jako U+FFFD, szczegół: krój i kod znaku; znak z obszaru prywatnego w tekście zapisany bez zmiany, szczegół: kod znaku, raz na akapit i znak |
 | `link-scheme-blocked` | strata | odnośnik ze schematem spoza listy dozwolonych; zostaje sam tekst; szczegół: adres |
+| `link-too-long` | strata | odnośnik z adresem dłuższym niż 8192 bajty; zostaje sam tekst; szczegół: długość adresu (MD-022) |
 | `link-anchor-dropped` | uproszczenie | odnośnik do zakładki w dokumencie zapisany jako sam tekst, bo Markdown nie ma kotwic; odnośniki w wyniku pola (spis treści, odsyłacz) nie dają wpisu; szczegół: nazwa zakładki |
 | `property-change-dropped` | uwaga | zmiana śledzona formatowania albo układu: zapis właściwości sprzed zmiany nie jest przenoszony, obowiązują właściwości bieżące; szczegół: nazwa elementu (`w:rPrChange`, `w:pPrChange`, `w:tblPrChange` i pokrewne) |
 | `tracked-change-resolved` | uwaga | akapit ze zmianami śledzonymi zapisany tak, jak brzmi po przyjęciu wszystkich zmian (wstawienia zostają, usunięcia znikają, akapit z usuniętym znakiem końca łączy się z następnym); raz na akapit i raz na tabelę z wierszem objętym zmianą |
@@ -57,7 +58,7 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 | Kod | Waga | Kiedy |
 |---|---|---|
 | `numbering-undefined` | strata | akapit wskazuje numerację albo poziom, których definicji nie ma w pliku; akapit zostaje bez numeru; szczegół: identyfikator numeracji i poziom |
-| `number-format-approximated` | uproszczenie | format numeru, którego czytnik nie wytwarza (słownie, liczebniki porządkowe, pisma inne niż łacińskie); etykieta zapisana cyframi arabskimi; raz na poziom definicji; szczegół: nazwa formatu |
+| `number-format-approximated` | uproszczenie | format numeru, którego czytnik nie wytwarza (słownie, liczebniki porządkowe, pisma inne niż łacińskie); etykieta zapisana cyframi arabskimi; raz na poziom definicji; szczegół: nazwa formatu; także tekst etykiety poziomu dłuższy niż 255 bajtów, ucięty do tej długości (LST-011) |
 | `list-format-simplified` | uproszczenie | etykieta pozycji listy, której Markdown nie pokaże (litery, cyfry rzymskie, numer wielopoziomowy „2.1”, tekst przy numerze), zapisana na życzenie (`Options.SimplifyListLabels`) jako pozycja listy numerowanej z samym numerem; domyślnie etykieta zostaje tekstem i wpisu nie ma; raz na numerację i poziom; szczegół: etykieta pierwszej takiej pozycji (MD-012) |
 | `list-nesting-inferred` | uwaga | lista zapisana jako podrzędna wobec poprzedniej pozycji, bo jest głębiej wcięta, choć plik daje obu ten sam poziom (style „List Number 2”, „List Bullet 3”); raz na listę podrzędną; szczegół: oba wcięcia etykiet w dwudziestych częściach punktu (MD-013) |
 | `list-continuation-inferred` | uwaga | akapit bez numeru zapisany jako dalszy ciąg pozycji listy, bo jest wcięty jak jej tekst, a lista idzie po nim dalej; plik nie mówi, do czego akapit należy; szczegół: wcięcie akapitu i wcięcie tekstu pozycji w dwudziestych częściach punktu (MD-020) |
@@ -70,7 +71,7 @@ Waga: **strata** (treść albo znaczenie nie przeszły), **uproszczenie** (treś
 | `table-merged-cells` | uproszczenie | tabela z komórkami scalonymi zapisana w siatce GFM: treść jest w pierwszej komórce scalenia, pozostałe zajęte przez nią komórki są puste; raz na tabelę (MD-014) |
 | `table-block-content` | uproszczenie | komórka z treścią, której komórka GFM nie pomieści, zapisana w jednym wierszu z odstępami; raz na tabelę; szczegół: lista z `heading`, `line break`, `list` (etykiety jako tekst, punktor jako „•”), `paragraphs` |
 | `table-nested` | uproszczenie | tabela w komórce tabeli zapisana jako tekst swoich komórek w tej komórce; raz na tabelę zewnętrzną |
-| `table-omitted` | strata | tabela, która wymagałaby uproszczeń powyżej, pominięta na życzenie (`Options.OmitComplexTables`; jest w modelu); szczegół: powody z `block content`, `merged cells`, `nested table` |
+| `table-omitted` | strata | tabela, która wymagałaby uproszczeń powyżej, pominięta na życzenie (`Options.OmitComplexTables`; jest w modelu); szczegół: powody z `block content`, `merged cells`, `nested table`; tabela szersza niż 256 kolumn jest pomijana zawsze, szczegół: `more than 256 columns` (MD-022) |
 
 ## Obiekty
 

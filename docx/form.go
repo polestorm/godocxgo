@@ -112,6 +112,7 @@ func (p *parser) collect() ([]Inline, error) {
 	if p.onStack(c) {
 		p.closeTo(c, false)
 	}
+	c.flush()
 	return c.inlines, err
 }
 
