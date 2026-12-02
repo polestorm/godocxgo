@@ -93,6 +93,8 @@ type texWriter struct {
 	word  bool
 	fn    bool // w nazwie funkcji: wyraz z liter to nazwa funkcji
 	notes []string
+	// pairs: bieżący ciąg węzłów ma zrównoważone nawiasy grupujące 〖…〗 zapisu liniowego Worda, zapisywane jako {…}
+	pairs bool
 }
 
 func asciiLetter(c byte) bool { return c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' }
@@ -121,9 +123,42 @@ func (w *texWriter) render(fn func(w *texWriter)) string {
 }
 
 func (w *texWriter) seq(nodes []MathNode, align bool) {
+	pairs := w.pairs
+	w.pairs = groupingPaired(nodes)
 	for i := range nodes {
 		w.node(&nodes[i], align)
 	}
+	w.pairs = pairs
+}
+
+// Nawiasy grupujące zapisu liniowego Worda (U+3016, U+3017): Word nie rysuje ich we wzorze złożonym, tylko grupuje
+// nimi wyrażenie, np. argument funkcji „cos〖½(α+β)〗”. Zostają w m:t, gdy wzór wpisano zapisem liniowym.
+const (
+	groupOpen  = '\u3016'
+	groupClose = '\u3017'
+)
+
+// groupingPaired: w ciągu węzłów nawiasy grupujące tworzą pary (licząc tylko znaki wzoru, nie zwykły tekst), więc
+// można je zapisać klamrami LaTeX-a bez naruszenia równowagi klamer.
+func groupingPaired(nodes []MathNode) bool {
+	depth, seen := 0, false
+	for i := range nodes {
+		if nodes[i].Kind != MathText || nodes[i].Normal {
+			continue
+		}
+		for _, r := range nodes[i].Text {
+			switch r {
+			case groupOpen:
+				depth++
+				seen = true
+			case groupClose:
+				if depth--; depth < 0 {
+					return false
+				}
+			}
+		}
+	}
+	return seen && depth == 0
 }
 
 // group zapisuje argument w klamrach.
@@ -519,6 +554,31 @@ func (w *texWriter) text(n *MathNode, align bool) {
 		}
 		if open {
 			w.put("}")
+		}
+		return
+	}
+	if w.pairs && strings.ContainsAny(n.Text, string([]rune{groupOpen, groupClose})) {
+		// nawias grupujący poza klamrami kroju: każdy kawałek między nawiasami osobno, z tym samym krojem
+		rest := *n
+		for s := n.Text; s != ""; {
+			i := strings.IndexAny(s, string([]rune{groupOpen, groupClose}))
+			if i < 0 {
+				i = len(s)
+			}
+			if i > 0 {
+				rest.Text = s[:i]
+				w.text(&rest, align)
+			}
+			if i == len(s) {
+				break
+			}
+			r, size := utf8.DecodeRuneInString(s[i:])
+			if r == groupOpen {
+				w.put("{")
+			} else {
+				w.put("}")
+			}
+			s = s[i+size:]
 		}
 		return
 	}
