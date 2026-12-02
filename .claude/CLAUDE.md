@@ -7,7 +7,7 @@ zgłoszony ze stałym kodem i miejscem), powtarzalny wynik co do bajta, bezpiecz
 który da się przeczytać i zwalidować. Projekt jest agnostyczny wobec odbiorców.
 
 Zacznij od `README.md`, potem `docs/roadmap.md`, `docs/adr/0001-scope-and-acceptance.md`,
-`docs/adr/0002-xml-reader.md`, `docs/adr/0003-zip-reader.md`, `docs/adr/0004-read-first-write-later.md`, `docs/adr/0005-image-resources.md`, `docs/adr/0006-why-markdown.md`, `docs/provenance.md` i `docs/adr/open-questions.md`.
+`docs/adr/0002-xml-reader.md`, `docs/adr/0003-zip-reader.md`, `docs/adr/0004-read-first-write-later.md`, `docs/adr/0005-image-resources.md`, `docs/adr/0006-why-markdown.md`, `docs/adr/0007-minimum-go-version.md`, `docs/provenance.md` i `docs/adr/open-questions.md`.
 
 ## Po co i w jakim układzie (stan 2026-11-26)
 
@@ -112,7 +112,7 @@ Zasady:
 - **czysty rodowód** (`docs/provenance.md`): piszemy z ECMA-376 i z otwartych specyfikacji Microsoft. Nie czytaj, nie
   kopiuj i nie przenoś kodu konwerterów i czytników DOCX (pandoc, mammoth, docx4j, Apache POI, python-docx, LibreOffice,
   unioffice, gooxml, nguyenthenguyen/docx, fumiama/go-docx i podobnych). Wolno uruchamiać je jako czarną skrzynkę;
-- **Go 1.26 albo nowsze** (decyzja właściciela z 2026-11-27): `go 1.26` we wszystkich `go.mod`;
+- **Go 1.26 albo nowsze** (decyzja właściciela z 2026-11-27, ADR 0007): `go 1.26` we wszystkich `go.mod`;
 - **zero cgo, zależności tylko z rodziny**: jedyne wiersze `require` w `go.mod` w katalogu głównym to
   `github.com/polestorm/goxmlgo` (XML, ADR 0002) i `github.com/polestorm/gozipgo` (ZIP, ADR 0003), oba bez dalszych
   zależności. XML czytamy przez `xmlreader`, nie przez `encoding/xml`; archiwum przez `zipreader`, nie przez
