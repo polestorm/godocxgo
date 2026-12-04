@@ -90,7 +90,7 @@ func TestImportJournal(t *testing.T) {
 	}
 	b, _ := os.ReadFile(journal)
 	want := "| 2026-11-27 01:05 | `abc1234` | NAS | `FuzzReader` (./zipreader) | 2h0m0s | 1000 | ok |\n" +
-		"| 2026-11-27 03:05 | `abc1234` (zmiany) | NAS | `FuzzInflate` (./internal/inflate) | 1m0s | 5 | **błąd**: FAIL rc=1 input=x log=y |\n"
+		"| 2026-11-27 03:05 | `abc1234` (zmiany) | NAS | `FuzzInflate` (./internal/inflate) | 1m0s | 5 | **błąd**: FAIL rc=1 input=x |\n"
 	if string(b) != want {
 		t.Errorf("journal:\n%s\nwant:\n%s", b, want)
 	}

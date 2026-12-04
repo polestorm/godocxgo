@@ -310,7 +310,9 @@ func importJournal(src, journal, host string) error {
 			r.pkg = "./" + r.pkg
 		}
 		if !r.ok {
-			r.detail = cols[6]
+			// Ścieżka dziennika na stacji (log=…) zostaje na stacji: zdradza katalog domowy i nic nie mówi czytelnikowi.
+			detail, _, _ := strings.Cut(cols[6], " log=")
+			r.detail = detail
 		}
 		r.host = host
 		rs = append(rs, r)

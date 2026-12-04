@@ -57,6 +57,7 @@ Wejścia startowe: dokumenty minimalne z `internal/docxtest` i korpus własny (`
 | Data | Fuzzer | Wejście | Co pokazało | Poprawka |
 |---|---|---|---|---|
 | 2026-11-30 | `FuzzWrite` | `mdwriter/testdata/fuzz/FuzzWrite/201b17c4bb915034` (akapit z samym znakiem U+007F) | znak sterujący U+007F, który XML dopuszcza w tekście, trafiał do wyniku bez zmiany | w tekście zapisywany jako odstęp (MD-003); wejście zostaje jako przypadek regresji |
+| 2026-12-03 | `FuzzWrite` | `mdwriter/testdata/fuzz/FuzzWrite/244a9ecf9a1d4db8` (numeracja z `w:lvlText w:val="\x7f"`) | ten sam znak w etykiecie numeracji zapisanej jako tekst trafiał do wyniku bez zmiany (kampania na `09ec6de`, stacja M6, po 1 h 35 min) | w etykiecie też zapisywany jako odstęp (MD-003); wejście zostaje jako przypadek regresji |
 
 ## Przebiegi
 
@@ -72,3 +73,6 @@ Ta tabela musi być ostatnia w pliku: `tools/fuzz` dopisuje wiersze na jego koń
 | 2026-11-29 14:22 | `68d504b` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzWrite` (./mdwriter) | 5m2s | 321400 | ok |
 | 2026-11-30 10:41 | `6df59a1` | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzRead` (./docx) | 9m3s | 7340876 | ok |
 | 2026-11-30 10:50 | `6df59a1` | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzWrite` (./mdwriter) | 9m2s | 1609740 | ok |
+| 2026-12-03 13:11 | `09ec6de` | stacja M6 (Apple M6, 12 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzWrite` (./mdwriter) | 1h35m8s | 14795987 | **błąd**: FAIL rc=1 input=mdwriter/testdata/fuzz/FuzzWrite/244a9ecf9a1d4db8 |
+| 2026-12-03 13:11 | `09ec6de` | stacja M6 (Apple M6, 12 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzRead` (./docx) | 8h10m1s | 305060889 | ok |
+| 2026-12-03 13:11 | `09ec6de` | stacja M6 (Apple M6, 12 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzZipPackage` (./internal/opc) | 8h10m1s | 1482791001 | ok |

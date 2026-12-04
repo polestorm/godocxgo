@@ -342,6 +342,9 @@ func (w *writer) line(p *docx.Paragraph, cell map[string]bool) (line string, kin
 			w.loss(LossHeadingNumberDropped, n.Label)
 		} else {
 			for _, r := range label {
+				if r < ' ' || r == 0x7f { // w:lvlText może mieć znak sterujący (DEL); jak w tekście akapitu: odstęp
+					r = ' '
+				}
 				items = append(items, item{kind: char, r: r})
 			}
 			items = append(items, item{kind: char, r: ' '})

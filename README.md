@@ -150,8 +150,9 @@ Not released yet; the API may change before 1.0. The acceptance criteria of the 
 - Hostile input: 34 hostile files, each refused or read in under a second and 64 MB.
 - A document of 200 pages with 50 images: read and written in 76 ms with 15 MB of memory (threshold 1 s, 100 MB).
 - The same bytes in ten runs; the Markdown is read back by `gomdgo` without warnings.
-- Still open: a fuzzing campaign of 24 hours on the release candidate (queued; earlier runs in
-  [docs/fuzzing.md](docs/fuzzing.md), in Polish) and a trial by a first consumer.
+- Still open: a fuzzing campaign of 24 hours without failures on the release candidate and a trial by a first
+  consumer. The first campaign (2026-12-03, 35.8 core hours) found a control character in list labels, now fixed;
+  campaigns and their results: [docs/test-log.md](docs/test-log.md).
 
 ## The test corpus
 
@@ -192,6 +193,7 @@ deterministic, so one run gives the result. Versions, settings, definitions and 
 - [docs/methodology.md](docs/methodology.md): how the comparison was made.
 - [docs/provenance.md](docs/provenance.md): the specifications the code is written from and the clean-room rules.
 - [docs/CHANGELOG.md](docs/CHANGELOG.md): releases; tags are signed.
+- [docs/test-log.md](docs/test-log.md): releases, fuzzing campaigns and corpus runs.
 - In Polish: [docs/differences.md](docs/differences.md) (every difference from pandoc and Word, and why),
   [docs/testing.md](docs/testing.md) (tests and dated measurements), [docs/fuzzing.md](docs/fuzzing.md),
   [docs/evidence.md](docs/evidence.md) (the evidence package: requirements, tests, results),

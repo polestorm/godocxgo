@@ -346,6 +346,7 @@ func TestLists(t *testing.T) {
 		{"bez numeru i poza zakresem", []docx.Block{li("a", 1, 0, "none", 1, "Uwaga:", 0), li("b", 1, 0, "none", 1, "", 0), li("c", 1, 0, "decimal", -1, "-1.", 0),
 			li("d", 1, 0, "decimal", 1000000000, "1000000000.", 0), li("e", 1, 0, "bullet", 1, "", 0)},
 			"Uwaga: a\n\nb\n\n\\-1. c\n\n1000000000. d\n\ne\n", ""},
+		{"znaki sterujące w etykiecie", []docx.Block{li("a", 1, 0, "lowerLetter", 1, "a\x7f)", 0), li("b", 1, 0, "none", 1, "\x7f", 0)}, "a ) a\n\nb\n", ""},
 		{"nagłówek z numeracją nie jest pozycją", []docx.Block{dec("a", 1, 1), numbered(heading(2, txt("b")), "decimal", "2."), dec("c", 1, 3)},
 			"1. a\n\n## 2. b\n\n3. c\n", ""},
 	})
