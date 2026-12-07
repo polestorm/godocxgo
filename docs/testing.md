@@ -162,6 +162,7 @@ przebiegu, nie z tej tabeli; tabela zapisuje, co pakiet pokazał w danym dniu.
 | Data | Stan | Testy | Wymagania | Kryteria |
 |---|---|---|---|---|
 | 2026-11-30 | część 7b, drzewo ze zmianami na `5c5db44` (przed commitem części 7a i 7b), zestawy publiczne pobrane | 128 testów w 6 modułach (biblioteka 96, `tools/check` 11, `tools/compare` 7, `tools/fetch` 5, `tools/fuzz` 6, `tools/evidence` 3), żaden nie zawiódł | 108 przyjętych, każde z testem, który przeszedł; szkiców 3 | K1, K2, K3, K4, K6, K7 i K9 spełnione; K5 otwarte (0,0 h fuzzingu liczonego z 24 h: kod biblioteki zmienił się w części 7a); K8 otwarte (próba u odbiorcy poza pakietem) |
+| 2026-12-07 | część 7c, drzewo ze zmianami na `8619229` (tylko dziennik fuzzingu i dokumenty), zestawy publiczne pobrane | 129 testów w 6 modułach (biblioteka 96, `tools/check` 11, `tools/compare` 8, `tools/fetch` 5, `tools/fuzz` 6, `tools/evidence` 3), żaden nie zawiódł | 108 przyjętych, każde z testem, który przeszedł | K1–K7 i K9 spełnione; K5: 24,5 h fuzzingu na kodzie biblioteki kandydata `8619229` (kampania 2026-12-05 na M5 Pro); K8 otwarte (próba u odbiorcy poza pakietem) |
 
 ## Wzorce Markdown korpusu (K2) i powtarzalność (K8)
 

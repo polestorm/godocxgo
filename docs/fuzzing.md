@@ -76,3 +76,6 @@ Ta tabela musi być ostatnia w pliku: `tools/fuzz` dopisuje wiersze na jego koń
 | 2026-12-03 13:11 | `09ec6de` | stacja M6 (Apple M6, 12 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzWrite` (./mdwriter) | 1h35m8s | 14795987 | **błąd**: FAIL rc=1 input=mdwriter/testdata/fuzz/FuzzWrite/244a9ecf9a1d4db8 |
 | 2026-12-03 13:11 | `09ec6de` | stacja M6 (Apple M6, 12 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzRead` (./docx) | 8h10m1s | 305060889 | ok |
 | 2026-12-03 13:11 | `09ec6de` | stacja M6 (Apple M6, 12 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzZipPackage` (./internal/opc) | 8h10m1s | 1482791001 | ok |
+| 2026-12-05 13:42 | `8619229` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzRead` (./docx) | 8h10m0s | 277747855 | ok |
+| 2026-12-05 13:42 | `8619229` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzZipPackage` (./internal/opc) | 8h10m0s | 1108594425 | ok |
+| 2026-12-05 13:42 | `8619229` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzWrite` (./mdwriter) | 8h10m1s | 127468968 | ok |

@@ -5,8 +5,8 @@ Versions follow semantic versioning. In 0.x the API may grow; an incompatible ch
 
 ## Unreleased
 
-Everything below is on the main branch and goes into the first release, v0.1.0. The release waits for the fuzzing
-campaign of the acceptance criteria (24 hours on the candidate, `docs/fuzzing.md`) and for a trial by a first
+Everything below is on the main branch and goes into the first release, v0.1.0. The fuzzing campaign of the acceptance criteria
+passed on 2026-12-05 (24.5 hours on `8619229`, [test-log.md](test-log.md)); the release waits for a trial by a first
 consumer. It requires released versions only: `goxmlgo` v0.4.0 and `gozipgo` v0.2.0.
 
 Reading (`docx.Read`):

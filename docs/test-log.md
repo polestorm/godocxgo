@@ -31,6 +31,21 @@ definition (`w:lvlText w:val="\x7f"`) written as a label. Input kept as a regres
 written as a space, like in paragraph text (requirement MD-003). The campaign does not count towards K5, because the
 fix changes the library; a new campaign runs on the fixed commit.
 
+### 2026-12-05, commit `8619229`, station M5 Pro
+
+Apple M5 Pro (15 cores), darwin/arm64, Go 1.26. Three fuzzers at once, 2 worker processes each, 8 h 10 min each
+(`tools/fuzz/run.sh`); binaries built with `-fuzz=Fuzz`, every log starts with "gathering baseline coverage". The
+library code is the same as in the release candidate; the campaign counts towards K5 (24.5 hours in total).
+
+| Fuzzer | From | To | Wall clock | Processes | Core hours | Executions | New inputs | Result |
+|---|---|---|---|---|---|---|---|---|
+| `FuzzRead` (`docx`) | 2026-12-05 13:42 | 2026-12-05 21:52 | 8 h 10 min | 2 | 16.3 | 277,747,855 | 2,350 | ok |
+| `FuzzZipPackage` (`internal/opc`) | 2026-12-05 13:42 | 2026-12-05 21:52 | 8 h 10 min | 2 | 16.3 | 1,108,594,425 | 504 | ok |
+| `FuzzWrite` (`mdwriter`) | 2026-12-05 13:42 | 2026-12-05 21:52 | 8 h 10 min | 2 | 16.3 | 127,468,968 | 1,779 | ok |
+
+No failures. In total 24.5 hours of wall clock and 49 core hours; the longest wall-clock run of one fuzzer is
+8 h 10 min.
+
 ## Corpus runs
 
 The comparison with pandoc on the public sets and the own corpus, dated and with the commit of each run, is in

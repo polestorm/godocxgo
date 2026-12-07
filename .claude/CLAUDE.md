@@ -90,8 +90,8 @@ kolumnę „Stan” w `docs/roadmap.md`.
   `Options.MaxElements`, wymagania SAFE-003, SAFE-005, DET, TBL-007, LST-011, MD-022; pomiar czasu i pamięci:
   `internal/docxtest.Measure`) i 7b (pakiet dowodów: `go -C tools/evidence run . -root ../..`, opis
   w `docs/evidence.md`, EVD-003; nowy test, który mierzy kryterium, dopisz do `buildCriteria`
-  w `tools/evidence/report.go` i do tabeli w `docs/evidence.md`); **następny krok: 7c**, kampania fuzzingu 24 h
-  na stacji do fuzzingu (M5 Pro albo M6, kolejność w regułach wspólnych) na commicie kandydata (zmiana kodu biblioteki zeruje godziny liczone do K5), potem 7d (próba
+  w `tools/evidence/report.go` i do tabeli w `docs/evidence.md`); 7c zrobione (2026-12-05: kampania 24 h na `8619229` bez błędów, dziennik `docs/test-log.md`; zmiana kodu biblioteki
+  zeruje godziny liczone do K5, więc po każdej takiej zmianie przed wydaniem potrzebna nowa kampania); **następny krok: 7d** (próba
   u odbiorcy, pytania otwarte przed 1.0; domyślny limit to 1 mln elementów, pytanie 20, a narzędzia mierzące zestawy
   publiczne czytają z `MaxElements: -1`); po wydaniu `gomdgo`
   v0.2.0 (`Config.Math`, jego ADR 0019) przepiąć `tools/check` i `tools/compare` na odczyt wzorów przez `gomdgo`;
