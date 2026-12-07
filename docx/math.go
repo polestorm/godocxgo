@@ -468,7 +468,7 @@ func (mr *mathReader) run(out *[]MathNode, plain bool) error {
 		case "sym":
 			font, _ := wattr(t, "font")
 			code, _ := wattr(t, "char")
-			if r := symbolRune(symbolTable(font), hexRune(code)); r != 0 {
+			if r := symChar(font, hexRune(code)); r != 0 {
 				b.WriteRune(r)
 			} else {
 				return mr.fail(t)

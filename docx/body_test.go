@@ -170,10 +170,10 @@ func TestSpecialCharacters(t *testing.T) {
 	got, losses := body(t, `<w:p><w:r><w:t>a</w:t><w:tab/><w:ptab w:relativeTo="margin" w:alignment="right" w:leader="none"/><w:br/><w:cr/>`+
 		`<w:br w:type="page"/><w:br w:type="column"/><w:br w:type="textWrapping" w:clear="all"/><w:t>b</w:t><w:noBreakHyphen/><w:t>c</w:t><w:softHyphen/><w:t>d</w:t></w:r>`+
 		`<w:r><w:rPr><w:b/></w:rPr><w:sym w:font="Wingdings" w:char="F0FC"/><w:sym w:font="Symbol" w:char="zz"/>`+
-		`<w:sym w:font="Symbol" w:char="00B3"/><w:sym w:font="Symbol" w:char="F060"/><w:sym w:font="Other" w:char="F041"/></w:r></w:p>`, "", "")
+		`<w:sym w:font="Symbol" w:char="00B3"/><w:sym w:font="Symbol" w:char="F060"/><w:sym w:font="Other" w:char="F041"/><w:sym w:font="MS Gothic" w:char="2610"/><w:sym w:font="Other" w:char="007F"/></w:r></w:p>`, "", "")
 	check(t, "bloki", got, "p\n  text \"a\"\n  tab\n  tab\n  break line\n  break line\n  break page\n  break column\n  break line\n"+
 		"  text \"b\u2011c\\u00add\"\n  sym font=\"Wingdings\" char=F0FC unicode=2713 [b]\n  sym font=\"Symbol\" char=00B3 unicode=2265 [b]\n"+
-		"  sym font=\"Symbol\" char=F060 [b]\n  sym font=\"Other\" char=F041 [b]")
+		"  sym font=\"Symbol\" char=F060 [b]\n  sym font=\"Other\" char=F041 [b]\n  sym font=\"MS Gothic\" char=2610 unicode=2610 [b]\n  sym font=\"Other\" char=007F [b]")
 	check(t, "straty", lossCodesOf(losses), "unsupported-element w:sym")
 }
 

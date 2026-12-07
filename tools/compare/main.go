@@ -13,10 +13,18 @@
 //	go -C tools/compare run . -root ../.. -out ../../docs/results/compare-pandoc.tsv
 //	go -C tools/compare run . -root ../.. -set fetched -out ../../docs/results/compare-pandoc-fetched.tsv
 //	go -C tools/compare run . -root ../.. -diff word-win/01-procedure.docx  # różnice jednego dokumentu
+//
+// Dokumenty spoza repozytorium (np. próba u odbiorcy, kryterium K8) podaje -list: plik z jedną ścieżką bezwzględną
+// w wierszu. -losses zapisuje dla każdego dokumentu kod błędu albo straty czytania i zapisu (opcje domyślne)
+// z liczbą wystąpień. Wynik takiego przebiegu zawiera ścieżki i zostaje poza repozytorium; do dokumentów trafiają
+// tylko liczby i kody strat (.claude/CLAUDE.md, GODOCXGO_PRIVATE_CORPUS).
+//
+//	go -C tools/compare run . -root ../.. -list /ścieżka/lista.txt -out /ścieżka/compare.tsv -losses /ścieżka/losses.tsv
 package main
 
 import (
 	"context"
+	"errors"
 	"flag"
 	"fmt"
 	"io/fs"
@@ -30,6 +38,7 @@ import (
 
 	"github.com/polestorm/godocxgo/docx"
 	"github.com/polestorm/godocxgo/mdwriter"
+	"github.com/polestorm/gozipgo/zipreader"
 )
 
 // pandocTimeout to czas, po którym dokument liczy się jako nieprzeczytany przez pandoc.
@@ -61,23 +70,53 @@ func runPandoc(template, docx string) ([]byte, error) {
 // pandocOptions to opcje pisarza, przy których numery nagłówków i etykiety list są zapisane tak jak w pandoc.
 var pandocOptions = mdwriter.Options{DropHeadingNumbers: true, SimplifyListLabels: true}
 
-// write czyta dokument przez godocxgo i zapisuje go z podanymi opcjami.
-func write(path string, opts mdwriter.Options) ([]byte, error) {
+// write czyta dokument przez godocxgo i zapisuje go z podanymi opcjami; zwraca też straty czytania i zapisu.
+func write(path string, opts mdwriter.Options) (md []byte, read, written []docx.Loss, err error) {
 	f, err := os.Open(path)
 	if err != nil {
-		return nil, err
+		return nil, nil, nil, err
 	}
 	defer f.Close()
 	info, err := f.Stat()
 	if err != nil {
-		return nil, err
+		return nil, nil, nil, err
 	}
-	doc, _, err := docx.Read(f, info.Size(), docx.Options{MaxElements: -1})
+	doc, read, err := docx.Read(f, info.Size(), docx.Options{MaxElements: -1})
 	if err != nil {
-		return nil, err
+		return nil, nil, nil, err
 	}
-	md, _ := mdwriter.Write(doc, opts)
-	return md, nil
+	md, written = mdwriter.Write(doc, opts)
+	return md, read, written, nil
+}
+
+// errorCode zwraca stały kod błędu godocxgo albo gozipgo; inny błąd (np. odczytu pliku) jako "io".
+func errorCode(err error) string {
+	var de *docx.Error
+	var ze *zipreader.Error
+	switch {
+	case errors.As(err, &de):
+		return de.Code
+	case errors.As(err, &ze):
+		return ze.Code
+	}
+	return "io"
+}
+
+// lossCounts zapisuje straty jako „kod×liczba” w kolejności kodów.
+func lossCounts(losses []docx.Loss) string {
+	n := map[string]int{}
+	for _, l := range losses {
+		n[l.Code]++
+	}
+	codes := make([]string, 0, len(n))
+	for c := range n {
+		codes = append(codes, c)
+	}
+	sort.Strings(codes)
+	for i, c := range codes {
+		codes[i] = fmt.Sprintf("%s×%d", c, n[c])
+	}
+	return strings.Join(codes, " ")
 }
 
 func isWordFile(name string) bool {
@@ -110,18 +149,20 @@ type row struct {
 	oursFormulas, theirsFormulas, sameFormulas int
 	// Surowy HTML: w zapisie godocxgo z opcjami domyślnymi i w zapisie pandoc.
 	oursHTML, theirsHTML htmlCount
+	// Straty godocxgo: czytania i zapisu z opcjami domyślnymi.
+	readLosses, writeLosses []docx.Loss
 }
 
 func measure(template, path string) row {
-	ours, err := write(path, pandocOptions)
+	ours, _, _, err := write(path, pandocOptions)
 	if err != nil {
 		_, perr := runPandoc(template, path)
 		return row{skipped: "godocxgo", oursErr: err, pandocReads: perr == nil}
 	}
-	plain, _ := write(path, mdwriter.Options{})
+	plain, readLosses, writeLosses, _ := write(path, mdwriter.Options{})
 	md, err := runPandoc(template, path)
 	if err != nil {
-		return row{skipped: "pandoc", theirsErr: err}
+		return row{skipped: "pandoc", theirsErr: err, readLosses: readLosses, writeLosses: writeLosses}
 	}
 	oursHTML, theirsHTML := rawHTML(plain), rawHTML(md)
 	md, theirsTeX := formulas(md)
@@ -130,7 +171,7 @@ func measure(template, path string) row {
 	theirs := blocks(md)
 	return row{theirs: theirs, matched: compare(blocks(ours), theirs), plain: compare(blocks(plain), theirs),
 		oursFormulas: len(oursTeX), theirsFormulas: len(theirsTeX), sameFormulas: sameFormulas(oursTeX, theirsTeX),
-		oursHTML: oursHTML, theirsHTML: theirsHTML}
+		oursHTML: oursHTML, theirsHTML: theirsHTML, readLosses: readLosses, writeLosses: writeLosses}
 }
 
 func main() {
@@ -139,6 +180,8 @@ func main() {
 	out := flag.String("out", "", "plik TSV z wynikiem (domyślnie wyjście standardowe)")
 	diff := flag.String("diff", "", "pokaż różnice dla jednego dokumentu (ścieżka względem zestawu) albo dla wszystkich (all)")
 	jobs := flag.Int("jobs", 4, "ile dokumentów naraz")
+	list := flag.String("list", "", "plik z listą dokumentów (jedna ścieżka bezwzględna w wierszu) zamiast zestawu z testdata")
+	lossesOut := flag.String("losses", "", "plik TSV ze stratami albo kodem błędu każdego dokumentu")
 	flag.Parse()
 
 	version, err := pandocVersion()
@@ -149,14 +192,31 @@ func main() {
 	template, _ := filepath.Abs(filepath.Join(*root, "tools", "compare", "metadata.gfm"))
 	corpus := filepath.Join(*root, "testdata", *set)
 	var docs []string
-	filepath.WalkDir(corpus, func(p string, d fs.DirEntry, err error) error {
-		if err == nil && !d.IsDir() && isWordFile(p) {
-			docs = append(docs, p)
+	if *list != "" {
+		b, err := os.ReadFile(*list)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(2)
 		}
-		return nil
-	})
+		for _, line := range strings.Split(string(b), "\n") {
+			if line = strings.TrimSpace(line); line != "" && !strings.HasPrefix(line, "#") {
+				docs = append(docs, line)
+			}
+		}
+		*set = "z listy " + *list
+	} else {
+		filepath.WalkDir(corpus, func(p string, d fs.DirEntry, err error) error {
+			if err == nil && !d.IsDir() && isWordFile(p) {
+				docs = append(docs, p)
+			}
+			return nil
+		})
+	}
 	sort.Strings(docs)
 	name := func(p string) string {
+		if *list != "" {
+			return p
+		}
 		rel, _ := filepath.Rel(corpus, p)
 		return filepath.ToSlash(rel)
 	}
@@ -198,8 +258,29 @@ func main() {
 	close(next)
 	wg.Wait()
 
+	if *lossesOut != "" {
+		var l strings.Builder
+		l.WriteString("# dokument\tbłąd godocxgo\tstraty czytania\tstraty zapisu (opcje domyślne)\n")
+		for i, p := range docs {
+			r := rows[i]
+			code := ""
+			if r.oursErr != nil {
+				code = errorCode(r.oursErr)
+			}
+			fmt.Fprintf(&l, "%s\t%s\t%s\t%s\n", name(p), code, lossCounts(r.readLosses), lossCounts(r.writeLosses))
+		}
+		if err := os.WriteFile(*lossesOut, []byte(l.String()), 0o644); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(2)
+		}
+	}
+
+	setName := "testdata/" + *set
+	if *list != "" {
+		setName = *set
+	}
 	var b strings.Builder
-	fmt.Fprintf(&b, "# %s; pandoc -f docx -t gfm --wrap=none --template tools/compare/metadata.gfm; zestaw testdata/%s; bloki przez gomdgo\n", version, *set)
+	fmt.Fprintf(&b, "# %s; pandoc -f docx -t gfm --wrap=none --template tools/compare/metadata.gfm; zestaw %s; bloki przez gomdgo\n", version, setName)
 	b.WriteString("# dokument\tpandoc: nagłówki\takapity\tpozycje list\ttabele\tgodocxgo: bloki tekstu\tten sam tekst\tta sama struktura\ttabele\ttabele zgodne\tudział tekstu\tudział struktury\topcje domyślne: udział tekstu\tudział struktury\n")
 	var total, totalPlain result
 	why := map[string]int{}

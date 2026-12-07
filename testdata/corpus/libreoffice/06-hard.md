@@ -34,7 +34,7 @@ Liczba stron: 3
 
 Pole z błędem: Error: Reference source not found
 
-Symbol przez pole: �
+Symbol przez pole: Ω
 
 # Sekcje i kolumny
 

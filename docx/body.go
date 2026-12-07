@@ -910,7 +910,7 @@ func (p *parser) run() error {
 			if err != nil || n == 0 || n > 0x10ffff {
 				return p.unsupported(t)
 			}
-			p.add(&Symbol{Font: font, Char: rune(n), Unicode: symbolRune(symbolTable(font), rune(n)), Format: get()})
+			p.add(&Symbol{Font: font, Char: rune(n), Unicode: symChar(font, rune(n)), Format: get()})
 		case "footnoteReference":
 			p.noteRef(t, Footnote)
 		case "endnoteReference":

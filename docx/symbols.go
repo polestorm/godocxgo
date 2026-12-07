@@ -1,6 +1,10 @@
 package docx
 
-import "strings"
+import (
+	"strings"
+	"unicode"
+	"unicode/utf8"
+)
 
 // Kroje symboliczne (Symbol, Wingdings, Wingdings 2 i 3, Webdings) mają własne kodowanie: kod znaku od 0x20 do
 // 0xFF, w pliku zapisany wprost albo przesunięty do obszaru prywatnego (U+F020 do U+F0FF). Tabele zamiany
@@ -15,6 +19,20 @@ func symbolTable(font string) *[224]rune {
 		return t
 	}
 	return symbolTables[strings.ToLower(font)]
+}
+
+// symChar zwraca znak Unicode dla w:sym: z tabeli kroju symbolicznego, a dla innego kroju sam kod, gdy jest
+// zwykłym znakiem Unicode (Word zapisuje tak np. pole wyboru ☐, U+2610 w kroju MS Gothic); zero, gdy kod jest znakiem
+// sterującym, z obszaru prywatnego albo nie jest znakiem.
+func symChar(font string, code rune) rune {
+	if t := symbolTable(font); t != nil {
+		return symbolRune(t, code)
+	}
+	if code < 0x20 || code >= 0x7f && code < 0xa0 || !utf8.ValidRune(code) || unicode.Is(unicode.Co, code) ||
+		code == 0xFFFD || code == 0xFEFF || code&0xFFFE == 0xFFFE {
+		return 0
+	}
+	return code
 }
 
 // symbolRune zwraca znak Unicode, który w kroju symbolicznym stoi pod kodem code; zero, gdy krój nie jest

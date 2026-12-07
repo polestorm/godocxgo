@@ -46,7 +46,7 @@ structure did not), **note** (nothing was lost, but the author should know).
 | `tab-replaced` | simplification | a tab replaced with a space; once per paragraph |
 | `break-dropped` | simplification | a page or column break written as a line break (dropped at the end of a paragraph), a line break in a heading written as a space; once per paragraph and kind; detail: `page`, `column`, `line in heading` |
 | `hidden-text-dropped` | loss | text marked hidden was not written to Markdown (it is in the model); once per paragraph |
-| `symbol-font` | loss | a character of a symbol font without a known Unicode counterpart (a font outside PAR-023 or a character without a counterpart): `w:sym` written as U+FFFD, detail: the font and the character code; a private use character in text written unchanged, detail: the code point, once per paragraph and character |
+| `symbol-font` | loss | a character of a symbol font without a known Unicode counterpart (a character of a symbol font from PAR-023 without a counterpart, or a code in a private use area of another font): `w:sym` written as U+FFFD, detail: the font and the character code; a private use character in text written unchanged, detail: the code point, once per paragraph and character |
 | `link-scheme-blocked` | loss | a link with a scheme outside the allowed list; only the text stays; detail: the address |
 | `link-too-long` | loss | a link with an address longer than 8192 bytes; only the text stays; detail: the length of the address (MD-022) |
 | `link-anchor-dropped` | simplification | a link to a bookmark in the document written as plain text, because Markdown has no anchors; links in a field result (table of contents, cross-reference) give no entry; detail: the bookmark name |

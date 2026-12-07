@@ -6,7 +6,6 @@ text-box-flattened	/word/document.xml		2:12459
 field-result-used	/word/document.xml		2:15187	CREATEDATE
 field-result-used	/word/document.xml		2:15681	NUMPAGES
 field-result-used	/word/document.xml		2:16134	REF
-symbol-font	/word/document.xml		2:16638	Aptos U+3A9
 break-dropped	/word/document.xml		2:18006	column
 hidden-text-dropped	/word/document.xml		2:18866	
 formatting-dropped	/word/document.xml		2:18866	small-caps

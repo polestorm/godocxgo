@@ -69,7 +69,7 @@ p style=Normal name="Normal" align=left @2:16134
     text "Error: Reference source not found"
 p style=Normal name="Normal" align=left @2:16638
   text "Symbol przez pole: "
-  sym font="Aptos" char=03A9
+  sym font="Aptos" char=03A9 unicode=03A9
 p style=Heading1 name="heading 1" heading=1 align=left @2:16888
   text "Sekcje i kolumny" [color=0F4761]
 p style=Normal name="Normal" align=left @2:17010

@@ -276,8 +276,10 @@ type Break struct {
 type Symbol struct {
 	Font string
 	Char rune
-	// Unicode is the Unicode character that the font shows for Char, known for the fonts Symbol, Wingdings,
-	// Wingdings 2, Wingdings 3 and Webdings; zero when the font is another one or the character has no equivalent.
+	// Unicode is the Unicode character that the font shows for Char. For the symbol fonts Symbol, Wingdings,
+	// Wingdings 2, Wingdings 3 and Webdings it comes from the font's own encoding; for another font Char is itself
+	// the Unicode character (Word writes a check box as U+2610 in MS Gothic this way). Zero when there is no
+	// equivalent, or when Char is a control character or in a private use area of another font.
 	Unicode rune
 	Format  Format
 }

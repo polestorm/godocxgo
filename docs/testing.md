@@ -113,6 +113,26 @@ Przebieg na zestawach publicznych trwa ok. 40 s (Mac, Apple Silicon, sześć dok
 | 2026-11-30 | część 6h | zestawy publiczne; wzór w tekście bloku to jeden znak (metoda niżej); wzory: `godocxgo` 992, pandoc 526 (pozostałe pisze jako MathML w tabelach HTML), 301 z identycznym zapisem LaTeX | 2979 z 3013 (34 odrzuca `godocxgo`) | 185 335 z 187 082 (0,9907) | 193 098 z 194 520 (0,9927) |
 | 2026-12-01 | część 7a z poprawką pól ponad limit i `gozipgo` v0.2.0 | zestawy publiczne; nowe wiersze wyniku: czy pandoc czyta dokumenty, których nie przyjmuje `godocxgo` (3 z 34), i surowy HTML (`godocxgo` 0 dokumentów, pandoc 679) | 2979 z 3013 (34 odrzuca `godocxgo`) | 185 337 z 187 082 (0,9907) | 193 100 z 194 522 (0,9927) |
 
+## Dokumenty prywatne (K8): niepowtarzalne z zewnątrz
+
+Dokumenty właściciela z jego dysku (dokumentacje programów, instrukcje użytkownika, wnioski, umowy), czytane lokalnie
+z miejsc, w których leżą; nie trafiają do repozytorium, a tu są tylko liczby i kody. Pomiar tym samym narzędziem co
+zestawy publiczne: `go -C tools/compare run . -root ../.. -list <lista> -out <tsv> -losses <tsv>` (lista ścieżek
+bezwzględnych, wynik poza repozytorium). Publiczny odpowiednik: zestawy pobierane (`testdata/sources.json`).
+
+| Data | Commit | Dokumenty | Odrzucone przez godocxgo | Tekst jak w pandoc | Struktura jak w pandoc | Surowy HTML | Co znaleziono |
+|---|---|---|---|---|---|---|---|
+| 2026-12-07 | `4d6ab9c` z poprawką `w:sym` | 238 (433 pliki, bez duplikatów treści) | 3: `opc-compound-file` 2, `zip-no-directory-end` 1 (pandoc też ich nie czyta) | 14449 z 15213 (0,9498) | 13991 z 14827 (0,9436) | godocxgo 0 dokumentów, pandoc 137 (176 tabel HTML) | `w:sym` w zwykłym kroju (pole wyboru U+2610 w MS Gothic) dawał U+FFFD: poprawione (PAR-009), ten sam błąd w korpusie własnym (`libreoffice/06-hard`, Ω w Aptos). Różnice z pandoc według przyczyn: wersaliki z `w:caps` 455 bloków, blok tylko w godocxgo 179 (pola tekstowe, pola wyboru, które pandoc pomija), znak z kroju symbolicznego 73, blok tylko w pandoc 47; opisane w `differences.md` |
+
+Straty zapisu w tych dokumentach (dokumenty z kodem, wystąpienia): `tab-replaced` 137 i 3372, `formatting-dropped` 102
+i 1292, `header-footer-omitted` 79, `break-dropped` 75 i 151, `field-result-used` 52 i 970, `table-merged-cells` 47
+i 136, `table-block-content` 41 i 94, `list-nesting-inferred` 28 i 64, `list-continuation-inferred` 28 i 115,
+`content-control-flattened` 13 i 149, `image-format-unsupported` 11 i 42, `text-box-flattened` 10 i 39,
+`image-position-dropped` 10 i 25, `link-scheme-blocked` 9 i 20, `heading-level-limited` 7, `link-anchor-dropped` 5 i 58,
+`comment-dropped` 5 i 50, `symbol-font` 4 i 4 (przed poprawką 6 i 90), `tracked-change-resolved` 3 i 70,
+`hidden-text-dropped` 1 i 29. Straty czytania: `drawing-dropped` 14 i 146, `embedded-object-dropped` 5 i 20,
+`external-relationship` 5 i 15, `property-change-dropped` 4 i 39, `unsupported-element` 1 i 5.
+
 ## Odporność i wydajność (K5, K7, K8): etap 7
 
 Metoda. `go test ./docx -run TestHostileArchives -v` buduje każdy dokument złośliwy w pamięci, czyta go z opcjami
