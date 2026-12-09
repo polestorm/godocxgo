@@ -79,3 +79,6 @@ Ta tabela musi być ostatnia w pliku: `tools/fuzz` dopisuje wiersze na jego koń
 | 2026-12-05 13:42 | `8619229` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzRead` (./docx) | 8h10m0s | 277747855 | ok |
 | 2026-12-05 13:42 | `8619229` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzZipPackage` (./internal/opc) | 8h10m0s | 1108594425 | ok |
 | 2026-12-05 13:42 | `8619229` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzWrite` (./mdwriter) | 8h10m1s | 127468968 | ok |
+| 2026-12-08 03:17 | `f33228d` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzWrite` (./mdwriter) | 8h10m1s | 125343629 | ok |
+| 2026-12-08 03:17 | `f33228d` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzZipPackage` (./internal/opc) | 8h10m2s | 1122027636 | ok |
+| 2026-12-08 03:17 | `f33228d` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzRead` (./docx) | 8h10m2s | 293881330 | ok |

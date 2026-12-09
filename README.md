@@ -150,7 +150,7 @@ Not released yet; the API may change before 1.0. The acceptance criteria of the 
 - Hostile input: 34 hostile files, each refused or read in under a second and 64 MB.
 - A document of 200 pages with 50 images: read and written in 76 ms with 15 MB of memory (threshold 1 s, 100 MB).
 - The same bytes in ten runs; the Markdown is read back by `gomdgo` without warnings.
-- Fuzzing: 24.5 hours on the release candidate without failures (2026-12-05: three fuzzers for 8 h 10 min each,
+- Fuzzing: 24.5 hours on the release candidate without failures (2026-12-08: three fuzzers for 8 h 10 min each,
   49 core hours). An earlier campaign found a control character in list labels, fixed before this one; campaigns
   and their results: [docs/test-log.md](docs/test-log.md).
 - Still open: a trial by a first consumer.

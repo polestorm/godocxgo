@@ -46,6 +46,22 @@ library code is the same as in the release candidate; the campaign counts toward
 No failures. In total 24.5 hours of wall clock and 49 core hours; the longest wall-clock run of one fuzzer is
 8 h 10 min.
 
+### 2026-12-08, commit `f33228d`, station M5 Pro
+
+Apple M5 Pro (15 cores), darwin/arm64, Go 1.26. Three fuzzers at once, 2 worker processes each, 8 h 10 min each
+(`tools/fuzz/run.sh`); binaries built with `-fuzz=Fuzz`, every log starts with "gathering baseline coverage". The
+campaign repeats K5 after a change of the library (a symbol character `w:sym` in an ordinary font read as Unicode);
+the library code is the same as in the release candidate, so it counts towards K5 (24.5 hours in total).
+
+| Fuzzer | From | To | Wall clock | Processes | Core hours | Executions | New inputs | Result |
+|---|---|---|---|---|---|---|---|---|
+| `FuzzRead` (`docx`) | 2026-12-08 03:17 | 2026-12-08 11:27 | 8 h 10 min | 2 | 16.3 | 293,881,330 | 2,290 | ok |
+| `FuzzZipPackage` (`internal/opc`) | 2026-12-08 03:17 | 2026-12-08 11:27 | 8 h 10 min | 2 | 16.3 | 1,122,027,636 | 478 | ok |
+| `FuzzWrite` (`mdwriter`) | 2026-12-08 03:17 | 2026-12-08 11:27 | 8 h 10 min | 2 | 16.3 | 125,343,629 | 1,795 | ok |
+
+No failures. In total 24.5 hours of wall clock and 49 core hours; the longest wall-clock run of one fuzzer is
+8 h 10 min.
+
 ## Corpus runs
 
 The comparison with pandoc on the public sets and the own corpus, dated and with the commit of each run, is in

@@ -145,3 +145,18 @@
     ścieżki, pętle i zagnieżdżenie; te przypadki mieszczą się w granicach przy każdym wariancie. Rekomendacja:
     (b) dla biblioteki, której typowe wejście to procedury i formularze, z jawnym podniesieniem limitu w narzędziach
     pomiarowych; do decyzji właściciela, bo zmienia to, które pliki czytamy bez ustawiania opcji.
+21. **Element `w:` spoza inwentarza: `unsupported-element` czy `unknown-element`.** Pomiar na dokumentach prywatnych
+    (2026-12-07, `docs/testing.md`, „Dokumenty prywatne”) dał jedną stratę bez wyjaśnienia w katalogu: dokument
+    z generatora (nie z Worda) ma pięć razy `w:highlightCs w:val="yellow"` obok takiego samego `w:highlight`. Treść
+    nie ginie (tekst i wyróżnienie przechodzą), pominięty jest tylko duplikat dla pisma złożonego. Elementu nie ma
+    w inwentarzu (`requirements/inventory.tsv`, 322 elementy ze schematu), a czytnik zgłasza go jako
+    `unsupported-element`, bo `parser.unsupported` (`docx/body.go`) rozróżnia kody tylko po przestrzeni nazw.
+    Katalog (`docs/losses.md`) mówi co innego: `unsupported-element` to element inwentarza, `unknown-element`
+    element spoza niego; komentarz stałej `LossUnknownElement` mówi o nieznanej przestrzeni nazw. Kody są stałe od
+    wydania, więc rozbieżność trzeba usunąć przed v0.1.0. Warianty: (a) element `w:` spoza inwentarza dostaje
+    `unknown-element` (czytnik sprawdza nazwę w tabelach elementów), komentarze stałych zgodne z katalogiem;
+    (b) zostawić kod jak jest i poprawić katalog i komentarze (`unsupported-element` dla każdego elementu `w:`);
+    (c) dodatkowo czytać `w:highlightCs` jako znany element bez straty, gdy ma tę samą wartość co `w:highlight`.
+    Rekomendacja: (a), bo wywołujący odróżni wtedy rzecz znaną, ale nieprzeniesioną, od rozszerzenia albo nowszej
+    wersji formatu; (c) dopiero, gdy taki element pojawi się w dokumentach z Worda. Zmiana dotyka kodu biblioteki,
+    więc zrobić ją razem z innymi zmianami części 7d i puścić jedną kampanię fuzzingu przed wydaniem.
