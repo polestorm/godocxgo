@@ -52,15 +52,15 @@ func TestDiscover(t *testing.T) {
 }
 
 // Wiersz dziennika ma układ tabeli „Przebiegi” z docs/fuzzing.md: data, commit, host i sprzęt, fuzzer, czas
-// zegarowy, wykonania, wynik; dopisanie nie skleja wiersza z ostatnim wierszem pliku bez znaku nowego wiersza.
+// zegarowy, procesy, godziny rdzenia, wykonania, wynik; dopisanie nie skleja wiersza z ostatnim wierszem pliku bez znaku nowego wiersza.
 func TestAppendJournal(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "fuzzing.md")
-	header := "## Przebiegi\n\n| Data | Commit | Host i sprzęt | Fuzzer | Czas zegarowy | Wykonania | Wynik |\n|---|---|---|---|---|---|---|\n| — | — | — | — | — | — | jeszcze bez kodu |"
+	header := "## Przebiegi\n\n| Data | Commit | Host i sprzęt | Fuzzer | Czas zegarowy | Procesy | Godziny rdzenia | Wykonania | Wynik |\n|---|---|---|---|---|---|---|---|---|\n| — | — | — | — | — | — | — | — | jeszcze bez kodu |"
 	writeTestFile(t, path, header)
 	start := time.Date(2026, 11, 27, 1, 5, 0, 0, time.Local)
 	rs := []result{
 		{fuzzer: fuzzer{"./zipreader", "FuzzReader"}, start: start, elapsed: 2*time.Hour + 400*time.Millisecond, execs: 123456,
-			ok: true, commit: "abc1234", host: "Synology StormSyn (DS224+)"},
+			ok: true, commit: "abc1234", host: "Synology StormSyn (DS224+)", procs: 4},
 		{fuzzer: fuzzer{"./internal/inflate", "FuzzInflate"}, start: start, elapsed: 90 * time.Second, execs: 7,
 			detail: "input testdata/fuzz/FuzzInflate/0a1b | x", commit: "abc1234", modified: true},
 	}
@@ -69,28 +69,33 @@ func TestAppendJournal(t *testing.T) {
 	}
 	b, _ := os.ReadFile(path)
 	want := header + "\n" +
-		"| 2026-11-27 01:05 | `abc1234` | Synology StormSyn (DS224+) | `FuzzReader` (./zipreader) | 2h0m0s | 123456 | ok |\n" +
-		"| 2026-11-27 01:05 | `abc1234` (zmiany) | — | `FuzzInflate` (./internal/inflate) | 1m30s | 7 | **błąd**: input testdata/fuzz/FuzzInflate/0a1b \\| x |\n"
+		"| 2026-11-27 01:05 | `abc1234` | Synology StormSyn (DS224+) | `FuzzReader` (./zipreader) | 2h0m0s | 4 | 8h0m2s | 123456 | ok |\n" +
+		"| 2026-11-27 01:05 | `abc1234` (zmiany) | — | `FuzzInflate` (./internal/inflate) | 1m30s | — | — | 7 | **błąd**: input testdata/fuzz/FuzzInflate/0a1b \\| x |\n"
 	if string(b) != want {
 		t.Errorf("journal:\n%s\nwant:\n%s", b, want)
 	}
 }
 
-// Dziennik serwera (journal.tsv z run.sh) przechodzi do docs/fuzzing.md z hostem; commit paczki zbudowanej ze
-// zmianami w drzewie dostaje dopisek „(zmiany)”, więc nie liczy się do K5.
+// Dziennik stacji (journal.tsv z run.sh albo z mkjob.sh) przechodzi do docs/fuzzing.md z hostem i godzinami rdzenia;
+// commit paczki zbudowanej ze zmianami w drzewie dostaje dopisek „(zmiany)”, więc nie liczy się do K5; odcinek
+// przerwany pauzą jest przebiegiem bez błędu.
 func TestImportJournal(t *testing.T) {
 	dir := t.TempDir()
 	tsv := filepath.Join(dir, "journal.tsv")
 	writeTestFile(t, tsv, "2026-11-27 01:05\tabc1234\t./zipreader\tFuzzReader\t7200\t1000\tok\n"+
 		"2026-11-27 03:05\tabc1234-dirty\t./internal/inflate\tFuzzInflate\t60\t5\tFAIL rc=1 input=x log=y\n"+
+		"2026-11-27 05:05\tabc1234\t./zipreader\tFuzzReader\t3600\t900\t4\tok\t1\tm5-pro\n"+
+		"2026-11-27 06:05\tabc1234\t./zipreader\tFuzzReader\t3600\t900\t18\tpaused\t0.5555556\tpgx1\n"+
 		"short\trow\n")
 	journal := filepath.Join(dir, "fuzzing.md")
-	if err := importJournal(tsv, journal, "NAS"); err != nil {
+	if err := importJournal(tsv, journal, "NAS", 2); err != nil {
 		t.Fatal(err)
 	}
 	b, _ := os.ReadFile(journal)
-	want := "| 2026-11-27 01:05 | `abc1234` | NAS | `FuzzReader` (./zipreader) | 2h0m0s | 1000 | ok |\n" +
-		"| 2026-11-27 03:05 | `abc1234` (zmiany) | NAS | `FuzzInflate` (./internal/inflate) | 1m0s | 5 | **błąd**: FAIL rc=1 input=x |\n"
+	want := "| 2026-11-27 01:05 | `abc1234` | NAS | `FuzzReader` (./zipreader) | 2h0m0s | 2 | 4h0m0s | 1000 | ok |\n" +
+		"| 2026-11-27 03:05 | `abc1234` (zmiany) | NAS | `FuzzInflate` (./internal/inflate) | 1m0s | 2 | 2m0s | 5 | **błąd**: FAIL rc=1 input=x |\n" +
+		"| 2026-11-27 05:05 | `abc1234` | NAS | `FuzzReader` (./zipreader) | 1h0m0s | 4 | 4h0m0s | 900 | ok |\n" +
+		"| 2026-11-27 06:05 | `abc1234` | NAS | `FuzzReader` (./zipreader) | 1h0m0s | 18 | 10h0m0s | 900 | ok |\n"
 	if string(b) != want {
 		t.Errorf("journal:\n%s\nwant:\n%s", b, want)
 	}

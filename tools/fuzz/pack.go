@@ -281,8 +281,11 @@ LC_ALL=C awk -F '\t' -v c="$COMMIT" '$2 == c { s += $5; e += $6; n++; if ($7 != 
 `
 }
 
-// importJournal dopisuje do dziennika docs/fuzzing.md wiersze z journal.tsv z serwera.
-func importJournal(src, journal, host string) error {
+// importJournal dopisuje do dziennika docs/fuzzing.md wiersze z journal.tsv ze stacji. Dwa układy: run.sh z tego
+// repozytorium (7 kolumn: data, commit, pakiet, fuzzer, sekundy, wykonania, wynik; procesy z parametru procs)
+// i mkjob.sh rodziny (10 kolumn: jak wyżej, ale po wykonaniach procesy, wynik, współczynnik godzin rdzenia
+// i stacja). Odcinek przerwany pauzą („paused”) przebiegł bez błędu, więc jest zapisywany jako ok.
+func importJournal(src, journal, host string, procs int) error {
 	f, err := os.Open(src)
 	if err != nil {
 		return err
@@ -301,8 +304,15 @@ func importJournal(src, journal, host string) error {
 		}
 		secs, _ := strconv.ParseInt(cols[4], 10, 64)
 		execs, _ := strconv.ParseInt(cols[5], 10, 64)
+		status := cols[6]
 		r := result{fuzzer: fuzzer{pkg: path.Clean(cols[2]), name: cols[3]}, start: start, elapsed: time.Duration(secs) * time.Second,
-			execs: execs, commit: cols[1], ok: cols[6] == "ok"}
+			execs: execs, commit: cols[1], procs: procs}
+		if len(cols) >= 10 {
+			r.procs, _ = strconv.Atoi(cols[6])
+			r.factor, _ = strconv.ParseFloat(cols[8], 64)
+			status = cols[7]
+		}
+		r.ok = status == "ok" || status == "paused"
 		if c, dirty := strings.CutSuffix(r.commit, dirtySuffix); dirty {
 			r.commit, r.modified = c, true
 		}
@@ -311,7 +321,7 @@ func importJournal(src, journal, host string) error {
 		}
 		if !r.ok {
 			// Ścieżka dziennika na stacji (log=…) zostaje na stacji: zdradza katalog domowy i nic nie mówi czytelnikowi.
-			detail, _, _ := strings.Cut(cols[6], " log=")
+			detail, _, _ := strings.Cut(status, " log=")
 			r.detail = detail
 		}
 		r.host = host

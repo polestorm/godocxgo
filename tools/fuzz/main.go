@@ -56,7 +56,18 @@ type result struct {
 	logPath  string
 	commit   string
 	modified bool
-	host     string // host i sprzęt, na którym przebieg działał (kolumna dziennika)
+	host     string  // host i sprzęt, na którym przebieg działał (kolumna dziennika)
+	procs    int     // procesy robocze fuzzera (-parallel); 0, gdy nieznane
+	factor   float64 // współczynnik godzin rdzenia stacji (PGX: 10 szybkich rdzeni z 20); 0 znaczy 1
+}
+
+// coreTime to godziny rdzenia przebiegu: czas zegarowy × procesy × współczynnik stacji; 0, gdy procesy nieznane.
+func (r result) coreTime() time.Duration {
+	f := r.factor
+	if f == 0 {
+		f = 1
+	}
+	return time.Duration(float64(r.elapsed) * float64(r.procs) * f).Round(time.Second)
 }
 
 var (
@@ -77,6 +88,7 @@ func main() {
 	targets := flag.String("targets", "linux/amd64", "-pack: GOOS/GOARCH list")
 	withData := flag.Bool("data", true, "-pack: include the fetched test data the fuzzers read as seed inputs")
 	importPath := flag.String("import", "", "append the rows of a server journal (journal.tsv) to the journal")
+	importProcs := flag.Int("procs", 2, "-import: workers per fuzzer for a journal without that column (tools/fuzz/run.sh)")
 	host := flag.String("host", "", "journal column \"Host i sprzęt\" (default: "+serverHost+" for -import, "+localHost()+" for local runs)")
 	flag.Parse()
 
@@ -111,7 +123,7 @@ func main() {
 		if *host == "" {
 			*host = serverHost
 		}
-		if err := importJournal(*importPath, journalPath(*root, *journal), *host); err != nil {
+		if err := importJournal(*importPath, journalPath(*root, *journal), *host, *importProcs); err != nil {
 			fail(err)
 		}
 		return
@@ -144,7 +156,7 @@ func main() {
 	for r := 0; r < *rounds; r++ {
 		for _, f := range fuzzers {
 			res := run(*root, logDir, f, slot, *parallel)
-			res.commit, res.modified, res.host = commit, modified, *host
+			res.commit, res.modified, res.host, res.procs = commit, modified, *host, *parallel
 			results = append(results, res)
 			status := "ok"
 			if !res.ok {
@@ -304,7 +316,8 @@ func run(root, logDir string, f fuzzer, d time.Duration, parallel int) result {
 
 // appendJournal dopisuje wiersze do tabeli „Przebiegi”, którą kończy się docs/fuzzing.md. Kolumny: data, commit
 // (z dopiskiem „(zmiany)”, gdy drzewo robocze miało niezatwierdzone zmiany), host i sprzęt, fuzzer z pakietem, czas
-// zegarowy, wykonania, wynik. Ten sam układ czyta tools/evidence.
+// zegarowy, procesy, godziny rdzenia (czas zegarowy × procesy × współczynnik stacji), wykonania, wynik. Ten sam
+// układ czyta tools/evidence, który liczy do K5 godziny rdzenia.
 func appendJournal(path string, rs []result) error {
 	old, err := os.ReadFile(path)
 	if err != nil && !os.IsNotExist(err) {
@@ -328,9 +341,13 @@ func appendJournal(path string, rs []result) error {
 		if host == "" {
 			host = "—"
 		}
-		fmt.Fprintf(f, "| %s | `%s`%s | %s | `%s` (%s) | %s | %d | %s |\n", r.start.Format("2006-01-02 15:04"), r.commit,
+		procs, core := "—", "—"
+		if r.procs > 0 {
+			procs, core = strconv.Itoa(r.procs), r.coreTime().String()
+		}
+		fmt.Fprintf(f, "| %s | `%s`%s | %s | `%s` (%s) | %s | %s | %s | %d | %s |\n", r.start.Format("2006-01-02 15:04"), r.commit,
 			map[bool]string{true: " (zmiany)", false: ""}[r.modified], cell(host), r.name, r.pkg,
-			r.elapsed.Round(time.Second), r.execs, status)
+			r.elapsed.Round(time.Second), procs, core, r.execs, status)
 	}
 	return f.Close()
 }

@@ -15,9 +15,16 @@ Lokalnie zawsze wolno: `go test` z wejściami regresji (bez `-fuzz`) oraz krótk
 
 ## Jak liczymy czas
 
-Czas liczymy zegarowo, osobno dla każdego fuzzera; czasy różnych fuzzerów się sumują, także gdy biegną obok siebie
-na osobnych rdzeniach. Czasu jednego fuzzera nie mnożymy przez liczbę jego workerów. Kampania kandydata to trzy
-fuzzery po 8 h 10 min jednocześnie, po dwa workery każdy.
+Do K5 liczą się godziny rdzenia (reguła rodziny z 2026-12-01): czas zegarowy przebiegu × liczba jego procesów
+roboczych × współczynnik stacji (1 na M5 Pro i M6; na PGX liczy się 10 szybkich rdzeni z 20). Ta sama praca podzielona
+między rdzenie albo stacje liczy się tak samo jak na jednym rdzeniu, bo każdy proces ma rdzeń dla siebie. Godziny
+różnych fuzzerów się sumują. Do 2026-12-08 projekt liczył czas zegarowo, bez mnożenia przez procesy; od 2026-12-12
+tabela niżej ma kolumny „Procesy” i „Godziny rdzenia” (wcześniejsze kampanie na stacjach: 2 procesy na fuzzer,
+przebiegi lokalne bez zapisanej liczby procesów nie liczą się do K5).
+
+Kampania kandydata wykonuje tę samą pracę co kampanie z 2026-12-03 do 2026-12-08 (trzy fuzzery po 8 h 10 min
+z dwoma procesami, około 49 godzin rdzenia), ale rozłożoną na więcej rdzeni i na obie stacje, żeby skończyła się
+w kilka godzin: na M5 Pro trzy fuzzery po 4 procesy, na M6 trzy fuzzery po 2 procesy, każdy przez 2 h 45 min.
 
 ## Narzędzie
 
@@ -30,6 +37,11 @@ tar czf - -C job . | ssh <stacja> 'mkdir -p ~/fuzz/godocxgo/<commit> && tar xzf 
 ssh <stacja> 'nohup ~/fuzz/queue.sh ~/fuzz/godocxgo/<commit> >/dev/null 2>&1 &'
 go -C tools/fuzz run . -root ../.. -import journal.tsv -host "<host i sprzęt>"   # wiersze work/journal.tsv do tabeli „Przebiegi”
 ```
+
+Kampanię rozłożoną na stacje i rdzenie składa rodzinny `mkjob.sh` z `fuzzboard` (osobne zadanie na każdą stację,
+z liczbą procesów na fuzzer i minutami); jego `run.sh` po pauzie dokańcza tylko brakujący czas. Import czyta oba
+układy dziennika: `tools/fuzz/run.sh` (7 kolumn, procesy z `-procs`, domyślnie 2) i `mkjob.sh` (10 kolumn,
+z procesami, współczynnikiem godzin rdzenia i stacją); odcinek przerwany pauzą jest przebiegiem bez błędu.
 
 Pozostałe tryby narzędzia:
 
@@ -63,22 +75,22 @@ Wejścia startowe: dokumenty minimalne z `internal/docxtest` i korpus własny (`
 
 Ta tabela musi być ostatnia w pliku: `tools/fuzz` dopisuje wiersze na jego końcu.
 
-| Data | Commit | Host i sprzęt | Fuzzer | Czas zegarowy | Wykonania | Wynik |
-|---|---|---|---|---|---|---|
-| 2026-11-29 11:59 | `b5fc363` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzRead` (./docx) | 6m43s | 15158214 | ok |
-| 2026-11-29 12:05 | `b5fc363` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzZipPackage` (./internal/opc) | 6m42s | 934838 | ok |
-| 2026-11-29 12:12 | `b5fc363` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzWrite` (./mdwriter) | 6m42s | 1423236 | ok |
-| 2026-11-29 14:12 | `68d504b` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzRead` (./docx) | 5m2s | 2452996 | ok |
-| 2026-11-29 14:17 | `68d504b` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzZipPackage` (./internal/opc) | 5m2s | 937792 | ok |
-| 2026-11-29 14:22 | `68d504b` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzWrite` (./mdwriter) | 5m2s | 321400 | ok |
-| 2026-11-30 10:41 | `6df59a1` | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzRead` (./docx) | 9m3s | 7340876 | ok |
-| 2026-11-30 10:50 | `6df59a1` | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzWrite` (./mdwriter) | 9m2s | 1609740 | ok |
-| 2026-12-03 13:11 | `09ec6de` | stacja M6 (Apple M6, 12 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzWrite` (./mdwriter) | 1h35m8s | 14795987 | **błąd**: FAIL rc=1 input=mdwriter/testdata/fuzz/FuzzWrite/244a9ecf9a1d4db8 |
-| 2026-12-03 13:11 | `09ec6de` | stacja M6 (Apple M6, 12 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzRead` (./docx) | 8h10m1s | 305060889 | ok |
-| 2026-12-03 13:11 | `09ec6de` | stacja M6 (Apple M6, 12 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzZipPackage` (./internal/opc) | 8h10m1s | 1482791001 | ok |
-| 2026-12-05 13:42 | `8619229` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzRead` (./docx) | 8h10m0s | 277747855 | ok |
-| 2026-12-05 13:42 | `8619229` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzZipPackage` (./internal/opc) | 8h10m0s | 1108594425 | ok |
-| 2026-12-05 13:42 | `8619229` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzWrite` (./mdwriter) | 8h10m1s | 127468968 | ok |
-| 2026-12-08 03:17 | `f33228d` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzWrite` (./mdwriter) | 8h10m1s | 125343629 | ok |
-| 2026-12-08 03:17 | `f33228d` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzZipPackage` (./internal/opc) | 8h10m2s | 1122027636 | ok |
-| 2026-12-08 03:17 | `f33228d` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64), 2 workery na fuzzer | `FuzzRead` (./docx) | 8h10m2s | 293881330 | ok |
+| Data | Commit | Host i sprzęt | Fuzzer | Czas zegarowy | Procesy | Godziny rdzenia | Wykonania | Wynik |
+|---|---|---|---|---|---|---|---|---|
+| 2026-11-29 11:59 | `b5fc363` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzRead` (./docx) | 6m43s | — | — | 15158214 | ok |
+| 2026-11-29 12:05 | `b5fc363` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzZipPackage` (./internal/opc) | 6m42s | — | — | 934838 | ok |
+| 2026-11-29 12:12 | `b5fc363` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzWrite` (./mdwriter) | 6m42s | — | — | 1423236 | ok |
+| 2026-11-29 14:12 | `68d504b` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzRead` (./docx) | 5m2s | — | — | 2452996 | ok |
+| 2026-11-29 14:17 | `68d504b` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzZipPackage` (./internal/opc) | 5m2s | — | — | 937792 | ok |
+| 2026-11-29 14:22 | `68d504b` (zmiany) | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzWrite` (./mdwriter) | 5m2s | — | — | 321400 | ok |
+| 2026-11-30 10:41 | `6df59a1` | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzRead` (./docx) | 9m3s | — | — | 7340876 | ok |
+| 2026-11-30 10:50 | `6df59a1` | lokalnie (darwin/arm64, 10 rdzeni) | `FuzzWrite` (./mdwriter) | 9m2s | — | — | 1609740 | ok |
+| 2026-12-03 13:11 | `09ec6de` | stacja M6 (Apple M6, 12 rdzeni, darwin/arm64) | `FuzzWrite` (./mdwriter) | 1h35m8s | 2 | 3h10m16s | 14795987 | **błąd**: FAIL rc=1 input=mdwriter/testdata/fuzz/FuzzWrite/244a9ecf9a1d4db8 |
+| 2026-12-03 13:11 | `09ec6de` | stacja M6 (Apple M6, 12 rdzeni, darwin/arm64) | `FuzzRead` (./docx) | 8h10m1s | 2 | 16h20m2s | 305060889 | ok |
+| 2026-12-03 13:11 | `09ec6de` | stacja M6 (Apple M6, 12 rdzeni, darwin/arm64) | `FuzzZipPackage` (./internal/opc) | 8h10m1s | 2 | 16h20m2s | 1482791001 | ok |
+| 2026-12-05 13:42 | `8619229` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64) | `FuzzRead` (./docx) | 8h10m0s | 2 | 16h20m0s | 277747855 | ok |
+| 2026-12-05 13:42 | `8619229` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64) | `FuzzZipPackage` (./internal/opc) | 8h10m0s | 2 | 16h20m0s | 1108594425 | ok |
+| 2026-12-05 13:42 | `8619229` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64) | `FuzzWrite` (./mdwriter) | 8h10m1s | 2 | 16h20m2s | 127468968 | ok |
+| 2026-12-08 03:17 | `f33228d` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64) | `FuzzWrite` (./mdwriter) | 8h10m1s | 2 | 16h20m2s | 125343629 | ok |
+| 2026-12-08 03:17 | `f33228d` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64) | `FuzzZipPackage` (./internal/opc) | 8h10m2s | 2 | 16h20m4s | 1122027636 | ok |
+| 2026-12-08 03:17 | `f33228d` | stacja M5 Pro (Apple M5 Pro, 15 rdzeni, darwin/arm64) | `FuzzRead` (./docx) | 8h10m2s | 2 | 16h20m4s | 293881330 | ok |

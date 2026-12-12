@@ -100,17 +100,18 @@ func TestTraceability(t *testing.T) {
 // je mierzy, nie jest spełnione, a K5 i K8 zostają otwarte do końca kampanii fuzzingu i próby u odbiorcy.
 // REQ: EVD-003
 func TestCriteria(t *testing.T) {
-	journal := "# Dziennik\n\n## Przebiegi\n\n| Data | Commit | Host i sprzęt | Fuzzer | Czas zegarowy | Wykonania | Wynik |\n|---|---|---|---|---|---|---|\n" +
-		"| 2026-01-01 10:00 | `aaaaaaa` (zmiany) | lokalnie | `FuzzRead` (./docx) | 5h0m0s | 10 | ok |\n" +
-		"| 2026-01-02 10:00 | `bbbbbbb` | serwer | `FuzzRead` (./docx) | 20h30m0s | 10 | ok |\n" +
-		"| 2026-01-03 10:00 | `ccccccc` | serwer | `FuzzRead` (./docx) | 9h0m0s | 10 | ok |\n" +
-		"| 2026-01-04 10:00 | `bbbbbbb` | serwer | `FuzzWrite` (./mdwriter) | 4h0m0s | 10 | FAIL |\n"
+	journal := "# Dziennik\n\n## Przebiegi\n\n| Data | Commit | Host i sprzęt | Fuzzer | Czas zegarowy | Procesy | Godziny rdzenia | Wykonania | Wynik |\n|---|---|---|---|---|---|---|---|---|\n" +
+		"| 2026-01-01 10:00 | `aaaaaaa` (zmiany) | lokalnie | `FuzzRead` (./docx) | 5h0m0s | 1 | 5h0m0s | 10 | ok |\n" +
+		"| 2026-01-02 10:00 | `bbbbbbb` | serwer | `FuzzRead` (./docx) | 10h15m0s | 2 | 20h30m0s | 10 | ok |\n" +
+		"| 2026-01-03 10:00 | `ccccccc` | serwer | `FuzzRead` (./docx) | 9h0m0s | 1 | 9h0m0s | 10 | ok |\n" +
+		"| 2026-01-04 10:00 | `bbbbbbb` | serwer | `FuzzWrite` (./mdwriter) | 4h0m0s | 1 | 4h0m0s | 10 | FAIL |\n" +
+		"| 2026-01-05 10:00 | `bbbbbbb` | lokalnie | `FuzzWrite` (./mdwriter) | 1h0m0s | — | — | 10 | ok |\n"
 	fuzz := parseFuzzJournal(journal)
-	if len(fuzz) != 4 || !fuzz[0].Dirty || fuzz[1].Fuzzer != "FuzzRead (./docx)" {
+	if len(fuzz) != 5 || !fuzz[0].Dirty || fuzz[1].Fuzzer != "FuzzRead (./docx)" {
 		t.Fatalf("dziennik: %+v", fuzz)
 	}
 	total := countFuzz(fuzz, func(commit string) bool { return commit != "ccccccc" })
-	if total != 20*time.Hour+30*time.Minute || fuzz[0].Counted || !fuzz[1].Counted || fuzz[2].Counted || fuzz[3].Counted {
+	if total != 20*time.Hour+30*time.Minute || fuzz[0].Counted || !fuzz[1].Counted || fuzz[2].Counted || fuzz[3].Counted || fuzz[4].Counted {
 		t.Errorf("godziny %v: %+v", total, fuzz)
 	}
 
@@ -172,7 +173,7 @@ func TestReport(t *testing.T) {
 		Runs:     []*TestRun{{Name: "biblioteka", Command: "go test", Packages: 1, Passed: 2, Failures: []string{"p.TestX"}}},
 		Traces: []Trace{{Requirement: Requirement{ID: "TST-002", Accepted: true, Text: "Drugie | z kreską."}, Status: "covered",
 			Tests: []TraceTest{{Test: module + "/docx.TestOne", Result: "pass"}}}},
-		Fuzz:          []FuzzRun{{Date: "2026-01-02", Commit: "bbbbbbb", Host: "serwer", Fuzzer: "FuzzRead", Duration: "1h0m0s", Result: "ok", Counted: true}},
+		Fuzz:          []FuzzRun{{Date: "2026-01-02", Commit: "bbbbbbb", Host: "serwer", Fuzzer: "FuzzRead", Duration: "1h0m0s", Procs: "1", CoreTime: "1h0m0s", Result: "ok", Counted: true}},
 		FuzzHours:     1,
 		ADRs:          []ADR{{File: "docs/adr/0001-a.md", Title: "0001 Zakres"}},
 		OpenQuestions: questions,
@@ -186,7 +187,7 @@ func TestReport(t *testing.T) {
 		"| TST-002 | pokryte | `docx.TestOne` (pass) | Drugie \\| z kreską. |",
 		"Test, który zawiódł: `p.TestX`.",
 		"Do K5 liczy się 1,0 h",
-		"| 2026-01-02 | `bbbbbbb` | serwer | FuzzRead | 1h0m0s | ok | tak |",
+		"| 2026-01-02 | `bbbbbbb` | serwer | FuzzRead | 1h0m0s | 1 | 1h0m0s | ok | tak |",
 		"- `docs/adr/0001-a.md`: 0001 Zakres",
 		"- 20. Drugie otwarte",
 	} {

@@ -153,7 +153,7 @@ func buildCriteria(in Inputs) []Criterion {
 
 	ok, tests = all(pkgDocx+".TestHostileArchives", pkgWriter+".TestHostileDocuments", pkgDocx+".FuzzRead", pkgWriter+".FuzzWrite")
 	k5 := Criterion{ID: "K5", Name: "odporność: fuzzing ≥ 24 h, złośliwe archiwa", Source: "docs/fuzzing.md",
-		Value: fmt.Sprintf("fuzzing na kodzie biblioteki kandydata: %s z 24 h; %s (fuzzery na wejściach regresji)", hours(in.FuzzTime), tests)}
+		Value: fmt.Sprintf("fuzzing na kodzie biblioteki kandydata: %s rdzenia z 24 h; %s (fuzzery na wejściach regresji)", hours(in.FuzzTime), tests)}
 	switch {
 	case !ok:
 		k5.Status = "not_met"
@@ -254,8 +254,8 @@ func renderReport(e *Evidence) string {
 		w("\nOdwołanie do wymagania, którego nie ma: %s w `%s` (%s).\n", ref.ID, ref.File, ref.Test)
 	}
 
-	w("\n## Fuzzing (K5)\n\nDo K5 liczy się %s (wynik ok, czyste drzewo, kod biblioteki jak u kandydata).\n\n", hours(time.Duration(e.FuzzHours*float64(time.Hour))))
-	w("| Data | Commit | Host | Fuzzer | Czas | Wynik | Liczony |\n|---|---|---|---|---|---|---|\n")
+	w("\n## Fuzzing (K5)\n\nDo K5 liczy się %s rdzenia (wynik ok, czyste drzewo, kod biblioteki jak u kandydata).\n\n", hours(time.Duration(e.FuzzHours*float64(time.Hour))))
+	w("| Data | Commit | Host | Fuzzer | Czas | Procesy | Godziny rdzenia | Wynik | Liczony |\n|---|---|---|---|---|---|---|---|---|\n")
 	for _, f := range e.Fuzz {
 		commit, counted := "`"+f.Commit+"`", "nie"
 		if f.Dirty {
@@ -264,7 +264,7 @@ func renderReport(e *Evidence) string {
 		if f.Counted {
 			counted = "tak"
 		}
-		w("| %s | %s | %s | %s | %s | %s | %s |\n", f.Date, commit, cell(f.Host), cell(f.Fuzzer), f.Duration, f.Result, counted)
+		w("| %s | %s | %s | %s | %s | %s | %s | %s | %s |\n", f.Date, commit, cell(f.Host), cell(f.Fuzzer), f.Duration, f.Procs, f.CoreTime, f.Result, counted)
 	}
 
 	w("\n## Zależności biblioteki\n\n| Moduł | Wersja | Suma |\n|---|---|---|\n")

@@ -287,13 +287,16 @@ type FuzzRun struct {
 	Host     string `json:"host"`
 	Fuzzer   string `json:"fuzzer"`
 	Duration string `json:"duration"`
+	Procs    string `json:"procs"`
+	CoreTime string `json:"core_time"` // godziny rdzenia: czas zegarowy × procesy × współczynnik stacji
 	Result   string `json:"result"`
 	Counted  bool   `json:"counted"` // liczy się do K5: wynik ok, czyste drzewo, kod biblioteki jak u kandydata
 }
 
 var fuzzCommit = regexp.MustCompile("`([0-9a-f]{7,40})`")
 
-// parseFuzzJournal czyta tabelę „Przebiegi”: data, commit, host, fuzzer, czas zegarowy, wykonania, wynik.
+// parseFuzzJournal czyta tabelę „Przebiegi”: data, commit, host, fuzzer, czas zegarowy, procesy, godziny rdzenia,
+// wykonania, wynik.
 func parseFuzzJournal(text string) []FuzzRun {
 	_, table, ok := strings.Cut(text, "\n## Przebiegi")
 	if !ok {
@@ -302,7 +305,7 @@ func parseFuzzJournal(text string) []FuzzRun {
 	var runs []FuzzRun
 	for _, line := range strings.Split(table, "\n") {
 		cells := strings.Split(strings.Trim(strings.TrimSpace(line), "|"), "|")
-		if len(cells) != 7 {
+		if len(cells) != 9 {
 			continue
 		}
 		for i := range cells {
@@ -313,18 +316,19 @@ func parseFuzzJournal(text string) []FuzzRun {
 			continue
 		}
 		runs = append(runs, FuzzRun{Date: cells[0], Commit: m[1], Dirty: strings.Contains(cells[1], "zmiany"), Host: cells[2],
-			Fuzzer: strings.ReplaceAll(cells[3], "`", ""), Duration: cells[4], Result: cells[6]})
+			Fuzzer: strings.ReplaceAll(cells[3], "`", ""), Duration: cells[4], Procs: cells[5], CoreTime: cells[6], Result: cells[8]})
 	}
 	return runs
 }
 
-// countFuzz oznacza przebiegi, które liczą się do K5, i zwraca ich łączny czas zegarowy.
+// countFuzz oznacza przebiegi, które liczą się do K5, i zwraca ich łączne godziny rdzenia (reguła rodziny
+// z 2026-12-01: ta sama praca podzielona między rdzenie liczy się tak samo jak na jednym rdzeniu; docs/fuzzing.md).
 func countFuzz(runs []FuzzRun, sameLibrary func(commit string) bool) time.Duration {
 	var total time.Duration
 	same := map[string]bool{}
 	for i := range runs {
 		r := &runs[i]
-		d, err := time.ParseDuration(r.Duration)
+		d, err := time.ParseDuration(r.CoreTime)
 		if err != nil || r.Result != "ok" || r.Dirty {
 			continue
 		}
