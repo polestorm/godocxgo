@@ -148,3 +148,34 @@ var formNested = map[string]bool{"size": true, "sizeAuto": true}
 
 // rubyNested to układ zapisu wymowy w w:rubyPr, pomijany razem z nim (OBJ-020).
 var rubyNested = map[string]bool{"rubyAlign": true, "hps": true, "hpsRaise": true, "hpsBaseText": true, "dirty": true}
+
+// reportedElements to elementy inwentarza z werdyktem „strata”, których nie ma w tabelach wyżej, z kodem straty
+// z inwentarza. Czytnik zna je z nazwy, więc zgłasza je kodem elementu inwentarza, nie unknown-element (LOSS-003).
+var reportedElements = map[string]string{
+	"altChunk": LossUnsupportedElement, "altChunkPr": LossUnsupportedElement, "hMerge": LossUnsupportedElement,
+	"matchSrc": LossUnsupportedElement, "movie": LossUnsupportedElement, "subDoc": LossUnsupportedElement,
+	"contentPart": LossDrawingDropped,
+	"dayLong":     LossFieldWithoutResult, "dayShort": LossFieldWithoutResult, "monthLong": LossFieldWithoutResult,
+	"monthShort": LossFieldWithoutResult, "yearLong": LossFieldWithoutResult, "yearShort": LossFieldWithoutResult,
+	"pgNum": LossFieldWithoutResult,
+}
+
+// inventory to nazwy lokalne wszystkich elementów WordprocessingML z inwentarza (requirements/inventory.tsv):
+// suma tabel wyżej. Test TestInventoryNames sprawdza, że jest równa inwentarzowi.
+var inventory = func() map[string]bool {
+	set := map[string]bool{}
+	for name := range handledElements {
+		set[name] = true
+	}
+	for name := range reportedElements {
+		set[name] = true
+	}
+	for _, m := range []map[string]bool{runPresentation, paraPresentation, nestedPresentation, tablePresentation,
+		tableNested, rangeMarkers, propertyChanges, controlPresentation, controlNested, sectionPresentation,
+		sectionNested, formPresentation, formNested, rubyNested} {
+		for name := range m {
+			set[name] = true
+		}
+	}
+	return set
+}()

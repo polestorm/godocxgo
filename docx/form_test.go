@@ -53,7 +53,7 @@ func TestFormFields(t *testing.T) {
   field "FORMDROPDOWN" form=drop-down name="Dział" items=["Produkcja" "Jakość"] selected=1
   field "DATE"
     text "dziś"`)
-	check(t, "straty", lossCodesOf(losses), "unsupported-element w:obcy")
+	check(t, "straty", lossCodesOf(losses), "unknown-element w:obcy http://schemas.openxmlformats.org/wordprocessingml/2006/main")
 }
 
 // TestRuby: tekst z zapisem wymowy; do tekstu akapitu wchodzi tekst podstawowy.
@@ -71,7 +71,7 @@ func TestRuby(t *testing.T) {
     guide
       text "とう"
   text "b"`)
-	check(t, "straty", lossCodesOf(losses), "unsupported-element w:obcy")
+	check(t, "straty", lossCodesOf(losses), "unknown-element w:obcy http://schemas.openxmlformats.org/wordprocessingml/2006/main")
 	if got := doc.Body[0].(*Paragraph).Text(); got != "a東b" {
 		t.Errorf("tekst: %q", got)
 	}

@@ -184,7 +184,7 @@ func TestVML(t *testing.T) {
   image part=/word/media/image1.png type=image/png name="Obiekt" descr="z pic" object
 resource /word/media/image1.png type=image/png size=28`)
 	check(t, "straty", lossCodesOf(losses), "external-relationship image http://example.org/a.png; drawing-dropped v:rect; drawing-dropped v:line; "+
-		"drawing-dropped v:shape; drawing-dropped v:shape; unsupported-element w:binData")
+		"drawing-dropped v:shape; drawing-dropped v:shape; unknown-element w:binData http://schemas.openxmlformats.org/wordprocessingml/2006/main")
 }
 
 // TestMath: wzór w akapicie daje węzeł z budową i ze znakami wzoru; w tekście akapitu stoi za niego U+FFFC; wzór

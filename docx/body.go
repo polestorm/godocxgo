@@ -19,11 +19,12 @@ const (
 
 // Loss codes reported while the document body is read.
 const (
-	// LossUnsupportedElement: an element of WordprocessingML that is not read yet or not carried over; its content
-	// is left out. Detail is the name of the element.
+	// LossUnsupportedElement: an element of the WordprocessingML inventory that is not carried over, or one found
+	// where the reader does not expect it; its content is left out. Detail is the name of the element.
 	LossUnsupportedElement = "unsupported-element"
-	// LossUnknownElement: an element from a namespace the reader does not know and the file does not mark as
-	// ignorable; its content is left out. Detail is the name and the namespace.
+	// LossUnknownElement: an element outside the inventory, such as a vendor extension or an element of a newer
+	// version of the format, in a namespace the file does not mark as ignorable; its content is left out. Detail
+	// is the name and the namespace.
 	LossUnknownElement = "unknown-element"
 	// LossAlternateContentFallback: of the alternatives the file offers for a piece of content, the fallback was
 	// taken. Detail is what the preferred alternative requires.
@@ -242,7 +243,7 @@ func (p *parser) propertyChange(t xmlreader.Token) error {
 
 // unsupported zgłasza element, którego czytnik nie przenosi, i pomija go z zawartością.
 func (p *parser) unsupported(t xmlreader.Token) error {
-	if isW(t.Name) {
+	if isW(t.Name) && inventory[t.Name.Local] {
 		p.loss(LossUnsupportedElement, t.Line, t.Column, qname(t.Name))
 	} else {
 		p.loss(LossUnknownElement, t.Line, t.Column, qname(t.Name)+" "+t.Name.Space)

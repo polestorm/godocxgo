@@ -97,3 +97,33 @@ func TestElementTables(t *testing.T) {
 		}
 	}
 }
+
+// TestInventoryNames: zbiór nazw, po którym czytnik odróżnia element inwentarza (unsupported-element) od elementu
+// spoza niego (unknown-element), jest równy elementom w: z inwentarza, a elementy zgłaszane mają kod z inwentarza
+// (LOSS-003).
+func TestInventoryNames(t *testing.T) {
+	b, err := os.ReadFile("../requirements/inventory.tsv")
+	if err != nil {
+		t.Fatal(err)
+	}
+	seen := map[string]bool{}
+	for _, line := range strings.Split(strings.TrimSpace(string(b)), "\n") {
+		f := strings.Split(line, "\t")
+		local, ok := strings.CutPrefix(f[0], "w:")
+		if !ok || strings.HasPrefix(line, "#") {
+			continue
+		}
+		seen[local] = true
+		if !inventory[local] {
+			t.Errorf("%s: jest w inwentarzu, a czytnik zgłosiłby go jako unknown-element", f[0])
+		}
+		if code, ok := reportedElements[local]; ok && f[3] != "loss "+code {
+			t.Errorf("%s: inwentarz mówi %q, reportedElements: %q", f[0], f[3], code)
+		}
+	}
+	for name := range inventory {
+		if !seen[name] {
+			t.Errorf("w:%s jest w zbiorze inwentarza czytnika, a nie ma go w inwentarzu", name)
+		}
+	}
+}

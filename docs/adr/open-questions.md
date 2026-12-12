@@ -89,14 +89,13 @@
     względem pandoc zostało 76 (akapity po ostatniej pozycji), a doszło 189 w drugą stronę (pandoc wciąga tylko
     przy identycznym wcięciu); `docs/differences.md`. Nierozstrzygnięte: tabela między pozycjami nadal kończy
     listę, bo model nie niesie wcięcia tabeli; do podjęcia, gdy odbiorca tego potrzebuje.
-15. **Wiersz nagłówka tabeli.** Tabela GFM musi mieć wiersz nagłówka, a plik nie mówi wiarygodnie, czy pierwszy
-    wiersz nim jest (`w:tblHeader` oznacza tylko powtarzanie na stronach, a wyróżnienie pierwszego wiersza w stylu
-    tabeli jest włączone prawie zawsze). Część 6c zapisuje pierwszy wiersz jako nagłówek bez zgłoszenia (MD-014):
-    treść zostaje, zmienia się wyróżnienie; w tabeli bez nagłówka (etykieta i wartość) pierwszy wiersz wyjdzie
-    wyróżniony. Możliwość druga: pusty wiersz nagłówka nad tabelą (tak pisze pandoc dla części tabel), co daje
-    pusty wiersz w HTML. Ocena z części 6e: porównanie z pandoc niczego tu nie rozstrzyga, bo w obu zapisach treść
-    komórek jest ta sama (porównanie nie liczy pustego wiersza nagłówka). Rekomendacja: zostawić pierwszy wiersz
-    jako nagłówek; wrócić, gdy odbiorca pokaże tabele, w których wyróżnienie pierwszego wiersza wprowadza w błąd.
+15. ~~**Wiersz nagłówka tabeli.**~~ Rozstrzygnięte 2026-12-12 (decyzja właściciela, według rekomendacji): pierwszy
+    wiersz tabeli zostaje wierszem nagłówka GFM bez zgłoszenia (MD-014). Tło: tabela GFM musi mieć wiersz nagłówka,
+    a plik nie mówi wiarygodnie, czy pierwszy wiersz nim jest (`w:tblHeader` oznacza tylko powtarzanie na stronach,
+    a wyróżnienie pierwszego wiersza w stylu tabeli jest włączone prawie zawsze); treść zostaje, zmienia się
+    wyróżnienie. Odrzucona możliwość: pusty wiersz nagłówka nad tabelą (tak pisze pandoc dla części tabel), co daje
+    pusty wiersz w HTML. Wrócić, gdy odbiorca pokaże tabele, w których wyróżnienie pierwszego wiersza wprowadza
+    w błąd.
 16. **Kilka akapitów w komórce tabeli.** Komórka GFM to jeden wiersz, a podział wiersza w komórce wymagałby
     surowego HTML (`<br>`), którego wynik nie może zawierać (K6). Część 6c łączy akapity komórki odstępem
     i zgłasza `table-block-content` raz na tabelę (w korpusie 2640 tabel); granice akapitów w komórce giną.
@@ -145,18 +144,14 @@
     ścieżki, pętle i zagnieżdżenie; te przypadki mieszczą się w granicach przy każdym wariancie. Rekomendacja:
     (b) dla biblioteki, której typowe wejście to procedury i formularze, z jawnym podniesieniem limitu w narzędziach
     pomiarowych; do decyzji właściciela, bo zmienia to, które pliki czytamy bez ustawiania opcji.
-21. **Element `w:` spoza inwentarza: `unsupported-element` czy `unknown-element`.** Pomiar na dokumentach prywatnych
-    (2026-12-07, `docs/testing.md`, „Dokumenty prywatne”) dał jedną stratę bez wyjaśnienia w katalogu: dokument
-    z generatora (nie z Worda) ma pięć razy `w:highlightCs w:val="yellow"` obok takiego samego `w:highlight`. Treść
-    nie ginie (tekst i wyróżnienie przechodzą), pominięty jest tylko duplikat dla pisma złożonego. Elementu nie ma
-    w inwentarzu (`requirements/inventory.tsv`, 322 elementy ze schematu), a czytnik zgłasza go jako
-    `unsupported-element`, bo `parser.unsupported` (`docx/body.go`) rozróżnia kody tylko po przestrzeni nazw.
-    Katalog (`docs/losses.md`) mówi co innego: `unsupported-element` to element inwentarza, `unknown-element`
-    element spoza niego; komentarz stałej `LossUnknownElement` mówi o nieznanej przestrzeni nazw. Kody są stałe od
-    wydania, więc rozbieżność trzeba usunąć przed v0.1.0. Warianty: (a) element `w:` spoza inwentarza dostaje
-    `unknown-element` (czytnik sprawdza nazwę w tabelach elementów), komentarze stałych zgodne z katalogiem;
-    (b) zostawić kod jak jest i poprawić katalog i komentarze (`unsupported-element` dla każdego elementu `w:`);
-    (c) dodatkowo czytać `w:highlightCs` jako znany element bez straty, gdy ma tę samą wartość co `w:highlight`.
-    Rekomendacja: (a), bo wywołujący odróżni wtedy rzecz znaną, ale nieprzeniesioną, od rozszerzenia albo nowszej
-    wersji formatu; (c) dopiero, gdy taki element pojawi się w dokumentach z Worda. Zmiana dotyka kodu biblioteki,
-    więc zrobić ją razem z innymi zmianami części 7d i puścić jedną kampanię fuzzingu przed wydaniem.
+21. ~~**Element `w:` spoza inwentarza: `unsupported-element` czy `unknown-element`.**~~ Rozstrzygnięte 2026-12-12
+    (decyzja właściciela, według rekomendacji): wariant (a). Element z przestrzeni WordprocessingML, którego nie ma
+    w inwentarzu, dostaje `unknown-element` z nazwą i przestrzenią nazw; `unsupported-element` zostaje dla elementów
+    inwentarza (LOSS-003, zbiór `inventory` w `docx/elements.go` sprawdzany z inwentarzem przez
+    `TestInventoryNames`). Tło: pomiar na dokumentach prywatnych (2026-12-07, `docs/testing.md`, „Dokumenty
+    prywatne”) dał pięć razy `w:highlightCs` obok takiego samego `w:highlight` w dokumencie z generatora; czytnik
+    zgłaszał go jako `unsupported-element`, bo rozróżniał kody tylko po przestrzeni nazw, a katalog
+    (`docs/losses.md`) wiąże `unsupported-element` z inwentarzem. Kody są stałe od wydania, więc rozbieżność
+    usunięta przed v0.1.0. Odrzucone: (b) zmiana katalogu zamiast kodu, bo wywołujący nie odróżniłby rzeczy znanej
+    od rozszerzenia albo nowszej wersji formatu. Odłożone: (c) czytanie `w:highlightCs` bez straty, gdy taki
+    element pojawi się w dokumentach z Worda.

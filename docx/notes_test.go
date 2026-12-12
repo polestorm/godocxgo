@@ -80,7 +80,7 @@ endnote id=1
 	if ref.Note != doc.Footnotes[0] || ref.Note.Blocks[0].(*Paragraph).Text() != " pierwszy adres" {
 		t.Errorf("odsyłacz nie wskazuje przypisu: %+v", ref)
 	}
-	check(t, "straty", lossCodesOf(losses), "reference-missing footnote 9; unsupported-element w:nieznany")
+	check(t, "straty", lossCodesOf(losses), "reference-missing footnote 9; unknown-element w:nieznany http://schemas.openxmlformats.org/wordprocessingml/2006/main")
 	if l := losses[1]; l.Part != "/word/footnotes.xml" || l.Path != "/w:footnotes[1]/w:footnote[4]/w:p[1]/w:r[2]/w:nieznany[1]" {
 		t.Errorf("miejsce straty w przypisie: %+v", l)
 	}

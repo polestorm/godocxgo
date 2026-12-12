@@ -76,7 +76,7 @@ section 2
 		t.Errorf("część nagłówka wskazana przez dwie sekcje powinna być czytana raz")
 	}
 	check(t, "straty", lossCodesOf(losses), "external-relationship header http://example.org/h.xml; relationship-missing brak; relationship-missing ext; property-change-dropped w:sectPrChange; "+
-		"unsupported-element w:nieznany; unsupported-element w:nieznany")
+		"unknown-element w:nieznany http://schemas.openxmlformats.org/wordprocessingml/2006/main; unknown-element w:nieznany http://schemas.openxmlformats.org/wordprocessingml/2006/main")
 	if l := losses[5]; l.Part != "/word/header1.xml" || l.Path != "/w:hdr[1]/w:p[1]/w:r[1]/w:nieznany[1]" {
 		t.Errorf("miejsce straty w nagłówku: %+v", l)
 	}

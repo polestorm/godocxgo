@@ -52,7 +52,7 @@ p
 	if got := len(Paragraphs(doc.Body)); got != 3 {
 		t.Errorf("Paragraphs: %d akapitów", got)
 	}
-	check(t, "straty", lossCodesOf(losses), "unsupported-element w:unknown")
+	check(t, "straty", lossCodesOf(losses), "unknown-element w:unknown http://schemas.openxmlformats.org/wordprocessingml/2006/main")
 }
 
 // TestRowAndCellControls: kontrolka wokół wierszy (sekcja powtarzana) i wokół komórki zostaje przy wierszu
