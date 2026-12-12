@@ -62,6 +62,27 @@ the library code is the same as in the release candidate, so it counts towards K
 No failures. In total 24.5 hours of wall clock and 49 core hours; the longest wall-clock run of one fuzzer is
 8 h 10 min.
 
+### 2026-12-12, commit `d42f49f`, stations M5 Pro and M6
+
+The campaign repeats K5 after a change of the library (an element of the WordprocessingML namespace outside the
+inventory reported as `unknown-element`). From this campaign on, K5 counts core hours: the wall clock of a run times
+its worker processes, each with a core of its own. The campaign does the same work as the earlier ones (about
+49 core hours) spread over more cores and both stations, so it took 2 h 45 min instead of 8 h 10 min. Go 1.26,
+darwin/arm64; binaries built with `-fuzz=Fuzz`, every log starts with "gathering baseline coverage"; jobs built by
+the family job builder (`mkjob.sh`). The library code is the same as in the release candidate; the campaign counts
+towards K5 (49.5 core hours).
+
+| Fuzzer | Station | From | To | Wall clock | Processes | Core hours | Executions | New inputs | Result |
+|---|---|---|---|---|---|---|---|---|---|
+| `FuzzRead` (`docx`) | M5 Pro (15 cores) | 2026-12-12 11:34 | 2026-12-12 14:19 | 2 h 45 min | 4 | 11.0 | 140,238,716 | 2,094 | ok |
+| `FuzzRead` (`docx`) | M6 (12 cores) | 2026-12-12 11:34 | 2026-12-12 14:19 | 2 h 45 min | 2 | 5.5 | 35,765,199 | 1,598 | ok |
+| `FuzzZipPackage` (`internal/opc`) | M5 Pro (15 cores) | 2026-12-12 11:34 | 2026-12-12 14:19 | 2 h 45 min | 4 | 11.0 | 463,561,261 | 487 | ok |
+| `FuzzZipPackage` (`internal/opc`) | M6 (12 cores) | 2026-12-12 11:34 | 2026-12-12 14:19 | 2 h 45 min | 2 | 5.5 | 359,205,389 | 442 | ok |
+| `FuzzWrite` (`mdwriter`) | M5 Pro (15 cores) | 2026-12-12 11:34 | 2026-12-12 14:19 | 2 h 45 min | 4 | 11.0 | 70,145,107 | 1,614 | ok |
+| `FuzzWrite` (`mdwriter`) | M6 (12 cores) | 2026-12-12 11:34 | 2026-12-12 14:19 | 2 h 45 min | 2 | 5.5 | 34,293,788 | 1,368 | ok |
+
+No failures. In total 49.5 core hours, 16.5 for each fuzzer; the longest wall-clock run of one fuzzer is 2 h 45 min.
+
 ## Corpus runs
 
 The comparison with pandoc on the public sets and the own corpus, dated and with the commit of each run, is in
