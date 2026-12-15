@@ -8,8 +8,9 @@ Core hours are the wall-clock time of a fuzzer multiplied by its worker processe
 
 ## Releases
 
-None yet. The first release, v0.1.0, is ready: the fuzzing campaigns below pass acceptance criterion K5 on the code of
-the release candidate. A trial by a first consumer is a condition of 1.0, not of 0.x versions (decision record 0008).
+| Version | Date | Library code fuzzed on | Fuzzing on that code | Notes |
+|---|---|---|---|---|
+| v0.1.0 | 2026-12-15 | `d42f49f` (the same library code as the tagged commit) | 148.7 core hours without failures: darwin/arm64 (2026-12-12), linux/arm64 and linux/amd64 (2026-12-13 to 2026-12-14) | the first release; tag signed. A trial by a first consumer is a condition of 1.0, not of 0.x versions (decision record 0008) |
 
 ## Fuzzing campaigns
 

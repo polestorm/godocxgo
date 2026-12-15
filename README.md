@@ -140,7 +140,8 @@ the part (`media/image1.png`); `mdwriter.Options.ImageURL` chooses another addre
 
 ## Status
 
-Not released yet; the API may change before 1.0. The acceptance criteria of the first release
+v0.1.0, released on 2026-12-15 ([docs/CHANGELOG.md](docs/CHANGELOG.md)); the API may change before 1.0. The
+acceptance criteria of the first release
 ([ADR 0001](docs/adr/0001-scope-and-acceptance.md), in Polish) and where they stand:
 
 - Element inventory: each of the 322 elements of the schema that can occur in content is read or reported.

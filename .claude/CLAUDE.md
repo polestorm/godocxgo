@@ -94,7 +94,7 @@ kolumnę „Stan” w `docs/roadmap.md`.
   zeruje godziny liczone do K5, więc po każdej takiej zmianie przed wydaniem potrzebna nowa kampania); 7d: odbiorców
   na razie nie ma, więc w wersjach 0.x próbę u odbiorcy zastępuje zestaw dokumentów właściciela (ADR 0008, pomiar
   w `docs/testing.md`, „Dokumenty prywatne”, powtarzany przed każdym wydaniem 0.x); 2026-12-15 K1–K9 spełnione,
-  **następny krok: wydanie v0.1.0** (próba u odbiorcy i pytania otwarte przed 1.0; domyślny limit to 1 mln elementów, pytanie 20, a narzędzia mierzące zestawy
+  v0.1.0 wydane 2026-12-15 (podpisany tag); **dalej**: próba u odbiorcy i pytania otwarte przed 1.0; domyślny limit to 1 mln elementów, pytanie 20, a narzędzia mierzące zestawy
   publiczne czytają z `MaxElements: -1`); po wydaniu `gomdgo`
   v0.2.0 (`Config.Math`, jego ADR 0019) przepiąć `tools/check` i `tools/compare` na odczyt wzorów przez `gomdgo`;
 - korpus własny buduje generator `tools/corpus` (Word przez automatyzację, treść wymyślona, kontrola danych
