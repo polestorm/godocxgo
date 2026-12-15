@@ -97,7 +97,8 @@ func TestTraceability(t *testing.T) {
 }
 
 // TestCriteria: stan K1–K9 wynika z wyników testów i z plików repozytorium; kryterium bez przebiegu testu, który
-// je mierzy, nie jest spełnione, a K5 i K8 zostają otwarte do końca kampanii fuzzingu i próby u odbiorcy.
+// je mierzy, nie jest spełnione, a K5 zostaje otwarte do końca kampanii fuzzingu; K8 zależy tylko od testów
+// (zestaw właściciela mierzony poza pakietem, ADR 0008).
 // REQ: EVD-003
 func TestCriteria(t *testing.T) {
 	journal := "# Dziennik\n\n## Przebiegi\n\n| Data | Commit | Host i sprzęt | Fuzzer | Czas zegarowy | Procesy | Godziny rdzenia | Wykonania | Wynik |\n|---|---|---|---|---|---|---|---|---|\n" +
@@ -142,20 +143,20 @@ func TestCriteria(t *testing.T) {
 	}
 	in := Inputs{Runs: []*TestRun{run}, Traces: traces, Inventory: inventory, Comparison: compare, FuzzTime: total}
 	// K1: element bez werdyktu; K3: struktura pod progiem; K5: 20,5 h z 24 h; K7: test wydajności nie biegł.
-	if got, want := status(in), "K1 not_met, K2 met, K3 not_met, K4 met, K5 open, K6 met, K7 not_met, K8 open, K9 met"; got != want {
+	if got, want := status(in), "K1 not_met, K2 met, K3 not_met, K4 met, K5 open, K6 met, K7 not_met, K8 met, K9 met"; got != want {
 		t.Errorf("kryteria:\n%s, ma być\n%s", got, want)
 	}
 	run.results[pkgWriter+".TestLargeDocument"] = "pass"
 	in.Inventory.Undecided, in.Inventory.Handled = 0, 2
 	in.Comparison.StructShare = 0.96
 	in.FuzzTime = 24 * time.Hour
-	if got, want := status(in), "K1 met, K2 met, K3 met, K4 met, K5 met, K6 met, K7 met, K8 open, K9 met"; got != want {
+	if got, want := status(in), "K1 met, K2 met, K3 met, K4 met, K5 met, K6 met, K7 met, K8 met, K9 met"; got != want {
 		t.Errorf("kryteria:\n%s, ma być\n%s", got, want)
 	}
 	run.results[pkgWriter+".TestWriteCorpus"] = "fail"
 	run.Failed = 1
 	in.Unknown = []Ref{{ID: "TST-009"}}
-	if got, want := status(in), "K1 met, K2 not_met, K3 met, K4 not_met, K5 met, K6 met, K7 met, K8 open, K9 not_met"; got != want {
+	if got, want := status(in), "K1 met, K2 not_met, K3 met, K4 not_met, K5 met, K6 met, K7 met, K8 met, K9 not_met"; got != want {
 		t.Errorf("kryteria:\n%s, ma być\n%s", got, want)
 	}
 }

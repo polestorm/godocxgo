@@ -151,9 +151,13 @@ Not released yet; the API may change before 1.0. The acceptance criteria of the 
 - A document of 200 pages with 50 images: read and written in 76 ms with 15 MB of memory (threshold 1 s, 100 MB).
 - The same bytes in ten runs; the Markdown is read back by `gomdgo` without warnings.
 - Fuzzing: 49.5 core hours on the release candidate without failures (2026-12-12: three fuzzers on two stations,
-  16.5 core hours each; the longest wall-clock run 2 h 45 min). An earlier campaign found a control character in
+  16.5 core hours each; the longest wall-clock run 2 h 45 min), and the same again on linux/arm64 and linux/amd64
+  (2026-12-14, about 50 core hours on each, the same library code). An earlier campaign found a control character in
   list labels, fixed before the later ones; campaigns and their results: [docs/test-log.md](docs/test-log.md).
-- Still open: a trial by a first consumer.
+- All acceptance criteria are met for the first release. There is no consumer yet, so the owner's own 238 documents
+  stand in for a consumer's trial set: read and written on 2026-12-15 without a change to the library (numbers only,
+  in [docs/testing.md](docs/testing.md), in Polish). A trial by a first consumer is a condition of 1.0
+  ([ADR 0008](docs/adr/0008-consumer-trial-before-1.0.md), in Polish).
 
 ## The test corpus
 

@@ -7,7 +7,7 @@ zgłoszony ze stałym kodem i miejscem), powtarzalny wynik co do bajta, bezpiecz
 który da się przeczytać i zwalidować. Projekt jest agnostyczny wobec odbiorców.
 
 Zacznij od `README.md`, potem `docs/roadmap.md`, `docs/adr/0001-scope-and-acceptance.md`,
-`docs/adr/0002-xml-reader.md`, `docs/adr/0003-zip-reader.md`, `docs/adr/0004-read-first-write-later.md`, `docs/adr/0005-image-resources.md`, `docs/adr/0006-why-markdown.md`, `docs/adr/0007-minimum-go-version.md`, `docs/provenance.md` i `docs/adr/open-questions.md`.
+`docs/adr/0002-xml-reader.md`, `docs/adr/0003-zip-reader.md`, `docs/adr/0004-read-first-write-later.md`, `docs/adr/0005-image-resources.md`, `docs/adr/0006-why-markdown.md`, `docs/adr/0007-minimum-go-version.md`, `docs/adr/0008-consumer-trial-before-1.0.md`, `docs/provenance.md` i `docs/adr/open-questions.md`.
 
 ## Po co i w jakim układzie (stan 2026-11-26)
 
@@ -91,8 +91,10 @@ kolumnę „Stan” w `docs/roadmap.md`.
   `internal/docxtest.Measure`) i 7b (pakiet dowodów: `go -C tools/evidence run . -root ../..`, opis
   w `docs/evidence.md`, EVD-003; nowy test, który mierzy kryterium, dopisz do `buildCriteria`
   w `tools/evidence/report.go` i do tabeli w `docs/evidence.md`); 7c zrobione (2026-12-05: kampania 24 h na `8619229` bez błędów, dziennik `docs/test-log.md`; zmiana kodu biblioteki
-  zeruje godziny liczone do K5, więc po każdej takiej zmianie przed wydaniem potrzebna nowa kampania); **następny krok: 7d** (próba
-  u odbiorcy, pytania otwarte przed 1.0; domyślny limit to 1 mln elementów, pytanie 20, a narzędzia mierzące zestawy
+  zeruje godziny liczone do K5, więc po każdej takiej zmianie przed wydaniem potrzebna nowa kampania); 7d: odbiorców
+  na razie nie ma, więc w wersjach 0.x próbę u odbiorcy zastępuje zestaw dokumentów właściciela (ADR 0008, pomiar
+  w `docs/testing.md`, „Dokumenty prywatne”, powtarzany przed każdym wydaniem 0.x); 2026-12-15 K1–K9 spełnione,
+  **następny krok: wydanie v0.1.0** (próba u odbiorcy i pytania otwarte przed 1.0; domyślny limit to 1 mln elementów, pytanie 20, a narzędzia mierzące zestawy
   publiczne czytają z `MaxElements: -1`); po wydaniu `gomdgo`
   v0.2.0 (`Config.Math`, jego ADR 0019) przepiąć `tools/check` i `tools/compare` na odczyt wzorów przez `gomdgo`;
 - korpus własny buduje generator `tools/corpus` (Word przez automatyzację, treść wymyślona, kontrola danych

@@ -57,11 +57,14 @@ Wszystkie muszą być spełnione jednocześnie, zmierzone i zapisane z datą w `
 | K5 | odporność | `FuzzRead` bez paniki co najmniej 24 h łącznie na kandydacie do wydania; zestaw złośliwych archiwów (bomba ZIP, ścieżki `../`, zapętlone relacje, XML zagnieżdżony na 10⁶ poziomów) odrzucony w < 1 s i < 64 MB | I |
 | K6 | bezpieczeństwo | brak surowego HTML i niedozwolonych schematów; żadnego dostępu do sieci; Markdown z korpusu przechodzi `gomdgo` bez ostrzeżeń | I |
 | K7 | wydajność | dokument 200 stron z 50 obrazami w < 1 s i < 100 MB pamięci na typowym laptopie | E |
-| K8 | powtarzalność | 10 przebiegów → te same bajty; Markdown → `gomdgo` → HTML → bez zmian po drugim przejściu; zestaw próbny pierwszego odbiorcy bez zmian w kodzie | D |
+| K8 | powtarzalność | 10 przebiegów → te same bajty; Markdown → `gomdgo` → HTML → bez zmian po drugim przejściu; zestaw próbny pierwszego odbiorcy bez zmian w kodzie (dla wersji 0.x zestaw dokumentów właściciela: [ADR 0008](0008-consumer-trial-before-1.0.md)) | D |
 | K9 | dowód | pakiet dowodów do walidacji u odbiorcy: wymagania → testy → wynik ostatniego przebiegu | R |
 
 Kolumna ROADIE (dopisana 2026-12-01) podaje literę zasady rodziny, której kryterium służy: R (powtarzalność), I
 (niezależność od źródeł niesprawdzonych), D (determinizm), E (wydajność).
+
+Zmiana 2026-12-15: próba u pierwszego odbiorcy (K8) jest warunkiem wydania 1.0, nie 0.1.0; dla wersji 0.x zastępuje ją
+zestaw dokumentów właściciela ([ADR 0008](0008-consumer-trial-before-1.0.md)).
 
 ## Konsekwencje
 

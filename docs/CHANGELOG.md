@@ -6,8 +6,9 @@ Versions follow semantic versioning. In 0.x the API may grow; an incompatible ch
 ## Unreleased
 
 Everything below is on the main branch and goes into the first release, v0.1.0. The fuzzing campaign of the acceptance criteria
-passed on 2026-12-12 (49.5 core hours on `d42f49f`, [test-log.md](test-log.md)); the release waits for a trial by
-a first consumer. It requires released versions only: `goxmlgo` v0.4.0 and `gozipgo` v0.2.0.
+passed on 2026-12-12 (49.5 core hours on `d42f49f`, darwin/arm64) and was repeated on linux/arm64 and linux/amd64 on
+2026-12-14 ([test-log.md](test-log.md)). There is no consumer yet, so for 0.x versions the owner's own set of
+documents stands in for the trial by a first consumer; the trial is a condition of 1.0 (decision record 0008). It requires released versions only: `goxmlgo` v0.4.0 and `gozipgo` v0.2.0.
 
 Reading (`docx.Read`):
 

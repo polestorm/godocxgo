@@ -100,3 +100,15 @@ Ta tabela musi być ostatnia w pliku: `tools/fuzz` dopisuje wiersze na jego koń
 | 2026-12-12 11:34 | `d42f49f` | stacja M6 (Apple M6, 12 rdzeni, darwin/arm64) | `FuzzZipPackage` (./internal/opc) | 2h45m1s | 2 | 5h30m2s | 359205389 | ok |
 | 2026-12-12 11:34 | `d42f49f` | stacja M6 (Apple M6, 12 rdzeni, darwin/arm64) | `FuzzWrite` (./mdwriter) | 2h45m1s | 2 | 5h30m2s | 34293788 | ok |
 | 2026-12-12 11:34 | `d42f49f` | stacja M6 (Apple M6, 12 rdzeni, darwin/arm64) | `FuzzRead` (./docx) | 2h45m2s | 2 | 5h30m4s | 35765199 | ok |
+| 2026-12-13 20:53 | `0812b58` | pgx1 (linux/arm64, GB10) | `FuzzZipPackage` (./internal/opc) | 4h57m0s | 6 | 16h30m0s | 1222204706 | ok |
+| 2026-12-13 20:53 | `0812b58` | pgx1 (linux/arm64, GB10) | `FuzzRead` (./docx) | 4h57m0s | 6 | 16h30m0s | 486375956 | ok |
+| 2026-12-13 20:53 | `0812b58` | pgx1 (linux/arm64, GB10) | `FuzzWrite` (./mdwriter) | 4h57m0s | 6 | 16h30m0s | 99237657 | ok |
+| 2026-12-13 22:33 | `0812b58` | E16 (linux/amd64, Core Ultra 7 155H, WSL2) | `FuzzZipPackage` (./internal/opc) | 12s | 3 | 20s | 1006 | ok |
+| 2026-12-13 22:33 | `0812b58` | E16 (linux/amd64, Core Ultra 7 155H, WSL2) | `FuzzRead` (./docx) | 12s | 3 | 20s | 106266 | ok |
+| 2026-12-13 22:33 | `0812b58` | E16 (linux/amd64, Core Ultra 7 155H, WSL2) | `FuzzWrite` (./mdwriter) | 12s | 3 | 20s | 869 | ok |
+| 2026-12-14 08:20 | `0812b58` | E16 (linux/amd64, Core Ultra 7 155H, WSL2) | `FuzzZipPackage` (./internal/opc) | 3m42s | 3 | 6m10s | 3496794 | ok |
+| 2026-12-14 08:20 | `0812b58` | E16 (linux/amd64, Core Ultra 7 155H, WSL2) | `FuzzWrite` (./mdwriter) | 3m42s | 3 | 6m10s | 271566 | ok |
+| 2026-12-14 08:20 | `0812b58` | E16 (linux/amd64, Core Ultra 7 155H, WSL2) | `FuzzRead` (./docx) | 3m43s | 3 | 6m12s | 1229535 | ok |
+| 2026-12-14 08:24 | `0812b58` | P16 (linux/amd64, i9-13980HX) | `FuzzWrite` (./mdwriter) | 6h10m34s | 3 | 16h28m11s | 50638155 | ok |
+| 2026-12-14 08:24 | `0812b58` | P16 (linux/amd64, i9-13980HX) | `FuzzZipPackage` (./internal/opc) | 6h10m34s | 3 | 16h28m11s | 623047605 | ok |
+| 2026-12-14 08:24 | `0812b58` | P16 (linux/amd64, i9-13980HX) | `FuzzRead` (./docx) | 6h10m36s | 3 | 16h28m16s | 256762158 | ok |

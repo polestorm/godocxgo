@@ -43,7 +43,7 @@ który je mierzy; test, który nie biegł, liczy się jak test, który zawiódł
 | K5 | `TestHostileArchives`, `TestHostileDocuments` i fuzzery na wejściach regresji przechodzą; „otwarte”, dopóki dziennik ma mniej niż 24 h przebiegów liczonych | `docs/fuzzing.md` |
 | K6 | `TestLibraryImports` (biblioteka nie importuje sieci ani systemu plików), `TestWrittenCorpus` i `TestRoundtrip` w `tools/check` przechodzą | `tools/check` |
 | K7 | `TestLargeDocument` przechodzi (200 stron, 50 obrazów: < 1 s, < 100 MB) | `mdwriter/acceptance_test.go` |
-| K8 | `TestDeterministic` i `TestWrittenCorpus` przechodzą; zawsze „otwarte” w pakiecie, bo próba u pierwszego odbiorcy odbywa się poza repozytorium | `requirements/determinism.md` |
+| K8 | `TestDeterministic` i `TestWrittenCorpus` przechodzą; próbę u odbiorcy zastępuje w wersjach 0.x zestaw dokumentów właściciela, mierzony lokalnie poza pakietem ([ADR 0008](adr/0008-consumer-trial-before-1.0.md), `docs/testing.md`, „Dokumenty prywatne”) | `requirements/determinism.md` |
 | K9 | pakiet powstał i K4 jest spełnione | ten dokument |
 
 Godziny fuzzingu do K5: wiersz dziennika liczy się, gdy wynik to „ok”, przebieg był z czystego drzewa, a commit

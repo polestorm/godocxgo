@@ -8,8 +8,8 @@ Core hours are the wall-clock time of a fuzzer multiplied by its worker processe
 
 ## Releases
 
-None yet. The first release, v0.1.0, waits for a fuzzing campaign without failures on the release candidate
-(acceptance criterion K5: 24 hours in total) and for a trial by a first consumer.
+None yet. The first release, v0.1.0, is ready: the fuzzing campaigns below pass acceptance criterion K5 on the code of
+the release candidate. A trial by a first consumer is a condition of 1.0, not of 0.x versions (decision record 0008).
 
 ## Fuzzing campaigns
 
@@ -82,6 +82,43 @@ towards K5 (49.5 core hours).
 | `FuzzWrite` (`mdwriter`) | M6 (12 cores) | 2026-12-12 11:34 | 2026-12-12 14:19 | 2 h 45 min | 2 | 5.5 | 34,293,788 | 1,368 | ok |
 
 No failures. In total 49.5 core hours, 16.5 for each fuzzer; the longest wall-clock run of one fuzzer is 2 h 45 min.
+
+### 2026-12-13, commit `0812b58`, station pgx1
+
+Lenovo ThinkStation PGX (NVIDIA GB10: 10 fast and 10 slower cores), linux/arm64, Go 1.26. The library code is the
+same as in `d42f49f`, so K5 is already met; this campaign runs the same fuzzers on another platform. Three fuzzers at
+once, 6 worker processes each; binaries built with `-fuzz=Fuzz`, every log starts with "gathering baseline coverage";
+job built by the family job builder (`mkjob.sh`). Only the 10 fast cores count: with 18 processes in the campaign,
+core hours are the wall clock times the processes of a fuzzer times 10/18.
+
+| Fuzzer | From | To | Wall clock | Processes | Core hours | Executions | New inputs | Result |
+|---|---|---|---|---|---|---|---|---|
+| `FuzzRead` (`docx`) | 2026-12-13 20:53 | 2026-12-14 01:50 | 4 h 57 min | 6 | 16.5 | 486,375,956 | 2,477 | ok |
+| `FuzzZipPackage` (`internal/opc`) | 2026-12-13 20:53 | 2026-12-14 01:50 | 4 h 57 min | 6 | 16.5 | 1,222,204,706 | 469 | ok |
+| `FuzzWrite` (`mdwriter`) | 2026-12-13 20:53 | 2026-12-14 01:50 | 4 h 57 min | 6 | 16.5 | 99,237,657 | 1,749 | ok |
+
+No failures. In total 49.5 core hours on linux/arm64.
+
+### 2026-12-13 to 2026-12-14, commit `0812b58`, stations E16 and P16
+
+The same fuzzers on linux/amd64, Go 1.26; binaries built with `-fuzz=Fuzz`, every log starts with "gathering baseline
+coverage"; job built by the family job builder (`mkjob.sh`). Three fuzzers at once, 3 worker processes each (9 in the
+campaign). The job started on E16 (Lenovo ThinkPad E16, Core Ultra 7 155H, Ubuntu in WSL2; 5 cores count, so core
+hours are multiplied by 5/9) and was moved to P16 (Lenovo ThinkPad P16, i9-13980HX; 8 fast cores count, so core hours
+are multiplied by 8/9). A run of 1 h 47 min on E16 on 2026-12-13 stopped when the station went offline without
+writing the job journal; it is not counted, and the job repeated that time.
+
+| Fuzzer | Station | From | To | Wall clock | Processes | Core hours | Executions | New inputs | Result |
+|---|---|---|---|---|---|---|---|---|---|
+| `FuzzRead` (`docx`) | E16 | 2026-12-13 22:33, 2026-12-14 08:20 | 2026-12-14 08:24 | 3 min 55 s | 3 | 0.1 | 1,335,801 | 26 | ok |
+| `FuzzRead` (`docx`) | P16 | 2026-12-14 08:24 | 2026-12-14 14:35 | 6 h 11 min | 3 | 16.5 | 256,762,158 | 867 | ok |
+| `FuzzZipPackage` (`internal/opc`) | E16 | 2026-12-13 22:33, 2026-12-14 08:20 | 2026-12-14 08:24 | 3 min 54 s | 3 | 0.1 | 3,497,800 | 6 | ok |
+| `FuzzZipPackage` (`internal/opc`) | P16 | 2026-12-14 08:24 | 2026-12-14 14:35 | 6 h 11 min | 3 | 16.5 | 623,047,605 | 53 | ok |
+| `FuzzWrite` (`mdwriter`) | E16 | 2026-12-13 22:33, 2026-12-14 08:20 | 2026-12-14 08:24 | 3 min 54 s | 3 | 0.1 | 272,435 | 27 | ok |
+| `FuzzWrite` (`mdwriter`) | P16 | 2026-12-14 08:24 | 2026-12-14 14:35 | 6 h 11 min | 3 | 16.5 | 50,638,155 | 676 | ok |
+
+No failures. In total 49.8 core hours on linux/amd64, 16.6 for each fuzzer; the longest wall-clock run of one fuzzer is
+6 h 11 min.
 
 ## Corpus runs
 

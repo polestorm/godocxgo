@@ -179,14 +179,11 @@ func buildCriteria(in Inputs) []Criterion {
 	out = append(out, Criterion{"K7", "wydajność: 200 stron z 50 obrazami w < 1 s i < 100 MB", status(ok), value, "mdwriter/acceptance_test.go"})
 
 	ok, tests = all(pkgWriter+".TestDeterministic", pkgCheck+".TestWrittenCorpus")
-	k8 := Criterion{ID: "K8", Name: "powtarzalność i idempotencja; próba u odbiorcy", Source: "requirements/determinism.md",
-		Value: tests + "; próba u pierwszego odbiorcy odbywa się poza repozytorium i nie jest częścią pakietu"}
-	if ok {
-		k8.Status = "open"
-	} else {
-		k8.Status = "not_met"
-	}
-	out = append(out, k8)
+	// Próbę u odbiorcy zastępuje w wersjach 0.x pomiar zestawu dokumentów właściciela (ADR 0008); pakiet go nie
+	// powtarza, bo nie czyta danych prywatnych, więc stan wynika z testów, a wartość odsyła do pomiaru.
+	out = append(out, Criterion{"K8", "powtarzalność i idempotencja; zestaw właściciela bez zmian w kodzie (ADR 0008)", status(ok),
+		tests + "; zestaw dokumentów właściciela mierzony lokalnie, poza pakietem (docs/testing.md, „Dokumenty prywatne”); próba u odbiorcy przed 1.0",
+		"requirements/determinism.md"})
 
 	out = append(out, Criterion{"K9", "pakiet dowodów", status(k4), "ten pakiet: wymagania, testy i wynik ostatniego przebiegu (stan jak K4)", "docs/evidence.md"})
 	return out
