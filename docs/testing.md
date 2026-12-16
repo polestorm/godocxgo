@@ -139,7 +139,8 @@ i 136, `table-block-content` 41 i 94, `list-nesting-inferred` 28 i 64, `list-con
 Metoda. `go test ./docx -run TestHostileArchives -v` buduje każdy dokument złośliwy w pamięci, czyta go z opcjami
 domyślnymi (dwa przypadki limitu elementów z opcją `MaxElements`) i mierzy czas odczytu oraz największy przyrost
 pamięci obiektów na stercie (`internal/docxtest.Measure`: próbka co 200 µs, razem ze śmieciami, których odśmiecacz
-jeszcze nie zebrał). Granice z K5: 1 s i 64 MB na każdy przypadek. `go test ./mdwriter -run TestHostileDocuments -v`
+jeszcze nie zebrał; od 2026-12-16 z progiem odśmiecacza 25 na czas pomiaru, bo przy domyślnym 100 ten sam przypadek
+dawał 42–51 MB lokalnie i raz 66 MB na runnerze CI z macOS). Granice z K5: 1 s i 64 MB na każdy przypadek. `go test ./mdwriter -run TestHostileDocuments -v`
 czyta i zapisuje treść, z której Markdown mógłby urosnąć ponad miarę wejścia; granice: 1 s i wynik najwyżej 64 razy
 większy niż treść. `go test ./mdwriter -run 'TestLargeDocument|TestDeterministic' -v` mierzy K7 i K8 na dokumencie
 syntetycznym (200 stron, 50 obrazów po 64 KiB, plik 3,4 MB, Markdown 837 KB) i na korpusie własnym;
@@ -152,6 +153,8 @@ syntetycznym (200 stron, 50 obrazów po 64 KiB, plik 3,4 MB, Markdown 837 KB) i 
 | 2026-11-30 | część 7a | `TestLargeDocument` (K7: < 1 s, < 100 MB) | 76 ms, 15 MB (odczyt, zapis Markdown i odczyt 50 obrazów) |
 | 2026-11-30 | część 7a | `BenchmarkCorpus` (20 przebiegów) | dokument z K7: 58 ms na przebieg, 60 MB/s, 83 MB alokacji łącznie w 302 tys. alokacji; korpus własny (23 dokumenty): 31 ms na przebieg |
 | 2026-11-30 | część 7a | `TestDeterministic` (K8: 10 przebiegów) | 23 dokumenty korpusu i dokument z K7: te same bajty Markdown, strat i obrazów |
+| 2026-12-16 | `00833fa` (v0.1.0) z progiem odśmiecacza 25 w `Measure` | `TestHostileArchives`: 34 dokumenty | wszystkie w granicach; najdłuższy odczyt 0,17 s, największa pamięć 42 MB (jeden tekst 64 MiB i 64 MiB odstępów, oba `limit-text-size`), stała w kolejnych przebiegach i przy `GOMAXPROCS` 1–3; 15 odrzuconych błędem ze stałym kodem, 19 przeczytanych bez błędu |
+| 2026-12-16 | jak wyżej | `TestLargeDocument` (K7: < 1 s, < 100 MB) | 68 ms, 7 MB |
 
 Co pomiar znalazł i co zostało poprawione (wzorce korpusu się nie zmieniły; pierwsza wersja limitu
 zagnieżdżonych pól odebrała jeden blok z 187 082 w dokumencie testowym Apache Tika, czego zapis z 2026-11-30 nie

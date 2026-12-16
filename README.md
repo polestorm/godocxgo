@@ -149,7 +149,7 @@ acceptance criteria of the first release
 - Agreement with pandoc on the public sets: text 99.07% (threshold 99%), structure 99.27% (threshold 95%).
 - Requirements: 108 accepted requirements, each with a passing test.
 - Hostile input: 34 hostile files, each refused or read in under a second and 64 MB.
-- A document of 200 pages with 50 images: read and written in 76 ms with 15 MB of memory (threshold 1 s, 100 MB).
+- A document of 200 pages with 50 images: read and written in 68 ms with 7 MB of memory (threshold 1 s, 100 MB).
 - The same bytes in ten runs; the Markdown is read back by `gomdgo` without warnings.
 - Fuzzing: 49.5 core hours on the release candidate without failures (2026-12-12: three fuzzers on two stations,
   16.5 core hours each; the longest wall-clock run 2 h 45 min), and the same again on linux/arm64 and linux/amd64

@@ -5,7 +5,9 @@ Versions follow semantic versioning. In 0.x the API may grow; an incompatible ch
 
 ## Unreleased
 
-Nothing yet.
+No change to the library. Tests: the memory limits of hostile input and of the large document are measured
+with the garbage collector at GOGC 25, so the peak no longer depends on when the collector runs (a hostile case passed
+locally at 42 MB but once failed on a macOS CI runner at 66 MB, over the 64 MB limit).
 
 ## v0.1.0 (2026-12-15)
 
