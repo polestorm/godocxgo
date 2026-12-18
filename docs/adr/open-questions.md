@@ -8,12 +8,49 @@
 3. **Odbiorca formularzy.** Czy rozpoznawanie znaczników pól (`[[Etykieta | typ | atrybuty]]`) robi odbiorca na modelu
    (rekomendacja: tak, składnia znaczników należy do odbiorcy), czy `godocxgo` oferuje ogólne „wyszukaj znaczniki
    według wyrażenia z mapą pozycji w tabelach”?
+
+   *Rozpisane 2026-12-18.* **Co zależy od odpowiedzi:** czy przed 1.0 przybywa publicznego API (a po 1.0 API
+   wolno już tylko rozszerzać), czy powstaje nowe wymaganie z testami i czy zmienia się kod biblioteki, co zeruje
+   godziny fuzzingu liczone do K5 (nowa kampania ok. 50 h rdzenia przed wydaniem).
+
+   **Co model daje dziś** (wystarcza do samodzielnego wyszukiwania przez odbiorcę): `Paragraph.Text()` (tekst po
+   przyjęciu zmian, niezależny od podziału na przebiegi, pola jako wynik, wzór jako U+FFFC), `docx.Paragraphs`
+   (wszystkie akapity w kolejności dokumentu, także w komórkach, kontrolkach i polach tekstowych),
+   `Paragraph.Source` (część pakietu, wiersz i kolumna XML), tabele z siatką (`Cell.Column`, `ColSpan`, `RowSpan`,
+   `MergedAbove`), wiersze powtarzane jako kontrolka wokół wierszy (`Row.Controls`) oraz kontrolki treści
+   z `Tag`, `Title`, rodzajem, listą wyboru i datą.
+
+   **Czego brakuje odbiorcy:** (1) `Paragraphs` nie mówi, w której tabeli, wierszu i kolumnie leży akapit, więc
+   odbiorca musi sam przejść drzewo `Table → Row → Cell`; (2) nie ma przejścia od miejsca w `Text()` do wycinka
+   `Inlines` (np. żeby wiedzieć, że znacznik był pogrubiony albo przecina pole); (3) nagłówki, stopki, przypisy
+   i komentarze leżą w osobnych polach `Document` i trzeba je przejść osobno.
+
+   **Warianty:**
+   (a) nic w bibliotece; przykład `Example…` w dokumentacji pokazuje, jak odbiorca przechodzi tabele i szuka
+   znaczników wyrażeniem regularnym. Bez zmiany kodu biblioteki, bez kampanii fuzzingu; ok. 1 h.
+   (b) ogólna funkcja przejścia: `docx.Walk(doc, func(p *Paragraph, at Location) …)`, gdzie `Location` podaje
+   miejsce (treść główna, nagłówek, stopka, przypis, komentarz, pole tekstowe) i ścieżkę w tabelach (tabela,
+   wiersz, kolumna siatki, także zagnieżdżone). Bez składni znaczników. Nowe API, wymaganie i testy, zmiana
+   biblioteki, czyli nowa kampania fuzzingu; ok. 3–4 h bez kampanii.
+   (c) jak (b), a do tego wyszukiwanie: `docx.Find(doc, *regexp.Regexp)` z wynikami (tekst, `Location`, wycinek
+   `Inlines`). Wymaga odwzorowania przesunięć w `Text()` na elementy wiersza, co jest najtrudniejszą częścią
+   (pola, zmiany śledzone, ukryty tekst). Ok. 6–8 h bez kampanii.
+
+   **Rekomendacja:** (a) teraz, (b) dopiero wtedy, gdy odbiorca albo właściciel napisze pierwszy program, który
+   z tego korzysta, i pokaże, że przejście drzewa jest uciążliwe. (c) nie: składnia i semantyka znaczników należą
+   do odbiorcy, a odwzorowanie przesunięć to dużo kodu bez znanego użytkownika.
+
+   **Pytanie do właściciela:** czy jest już program (po stronie odbiorcy albo właściciela), który ma szukać
+   znaczników w dokumentach Worda, a jeśli tak, czy ma on dostać od biblioteki miejsce w tabeli (b), czy wystarczy
+   mu przykład (a)?
 4. ~~**Numeracja nagłówków w Markdown.**~~ Rozstrzygnięte 2026-11-28 (decyzja właściciela): numer zostaje jako tekst
    („## 1.2 Zakres”), bo odsyłacze w treści („patrz pkt 4.2”) wskazują numer, a zgubiony numer to błąd merytoryczny,
    podczas gdy podwójny numer w szablonie z własną numeracją widać od razu. Opcja `DropHeadingNumbers` pomija numer
    i zgłasza `heading-number-dropped` (MD-002).
 5. **ODT.** Czy czytnik OpenDocument Text (LibreOffice) wchodzi do zakresu jako druga warstwa wejścia do tego samego
-   modelu? Rekomendacja: po 1.0, jeśli pojawi się odbiorca.
+   modelu? Rekomendacja: po 1.0, jeśli pojawi się odbiorca. *Stan 2026-12-18:* od odpowiedzi nie zależy teraz żadna
+   praca; model nie zakłada formatu źródłowego poza polem `Source` (część pakietu, wiersz, kolumna), które dla ODT
+   miałoby ten sam kształt.
 6. ~~**Nagłówki i stopki jako metadane.**~~ Rozstrzygnięte 2026-11-27 w części 5d według rekomendacji: model wystawia
    treść nagłówków i stopek jako surowe bloki (tabele, akapity, pola) w `Document.Sections`; wyciąganie par
    „etykieta: wartość” z tabeli metryczki należy do odbiorcy (OBJ-010). Do zmiany, gdyby kilku odbiorców pisało tę
@@ -45,6 +82,26 @@
     Rekomendacja: po MVP jako osobny etap z własnym ADR i wymaganiami (zakres wykracza poza ADR 0001), jeśli odbiorcy
     chcą PDF-a prosto z dokumentu Worda; zależność od `gopdfgo` tylko w osobnym module narzędzia, nie w bibliotece.
     Wpływa na pytanie 9: pisarz HTML umiałby przenieść kolor i cieniowanie, więc model powinien je wtedy nieść.
+
+    *Rozpisane 2026-12-18.* **Co zależy od odpowiedzi:** czy następnym dużym etapem jest pisarz HTML (wielkością
+    zbliżony do etapu 6, czyli kilkanaście godzin plus zmiany modelu), czy praca idzie w stronę 1.0 z obecnym
+    zakresem. Odpowiedź nie blokuje 1.0: dodanie pól do struktur modelu i nowego pakietu jest w Go zgodne wstecz,
+    więc pisarz HTML może przyjść w 1.x.
+
+    **Czego model dziś nie niesie, a pisarz HTML by potrzebował:** szerokości kolumn i komórek, wyrównania
+    i cieniowania komórek, obramowań tabel, rozmiaru i marginesów strony sekcji, wcięcia tabeli, wymiarów obrazu
+    (do sprawdzenia przy projekcie), odstępów akapitu. Kolor i cieniowanie tekstu już niesie (pytanie 9). Każde
+    z tych pól to zmiana kodu biblioteki, czyli nowa kampania fuzzingu przed wydaniem.
+
+    **Pytania do właściciela:**
+    1. Czy jest potrzeba DOCX → PDF (albo DOCX → HTML) bez przejścia przez Markdown, i kto jej potrzebuje: odbiorca,
+       właściciel, czy to cel rodziny (pokazanie łańcucha `godocxgo` → `gopdfgo`)?
+    2. Gdzie ma leżeć pisarz: pakiet `htmlwriter` w tym module (jak `mdwriter`, bez nowych zależności) czy osobne
+       repozytorium rodziny? Rekomendacja: pakiet w tym module, bo zależy tylko od modelu; złożenie do PDF przez
+       `gopdfgo` w osobnym module narzędzia.
+    3. Kolejność: przed 1.0 (wtedy 1.0 obejmuje oba pisarze i dłużej czeka) czy po 1.0 (rekomendacja)?
+    4. Czy wynik ma być bezpieczny tak jak Markdown (bez skryptów, adresy z listy schematów, K6), czy wolno w nim
+       styli wbudowanych? Rekomendacja: klasy CSS i arkusz odbiorcy, bez atrybutów `style`.
 11. ~~**Zagnieżdżenie list widoczne tylko po wcięciu.**~~ Rozstrzygnięte 2026-11-29 w części 6b (decyzja
     właściciela z 2026-11-28, według rekomendacji): `Numbering.Indent` (LST-010), głębokość z poziomu, a przy
     równych poziomach sąsiednich list z wcięcia, ze zgłoszeniem `list-nesting-inferred` (MD-013); w korpusie 117
@@ -102,6 +159,32 @@
     rozszerzenie `gomdgo` (bez surowego HTML), wtedy zapis bez straty. Ocena z części 6e: pandoc zapisuje takie
     tabele jako surowy HTML, czego nam nie wolno, więc nie daje wzoru do naśladowania. Rekomendacja: (a) teraz,
     (c) rozważyć razem z `gomdgo`, jeśli odbiorca zgłosi tabele, w których granice akapitów mają znaczenie.
+
+    *Rozpisane 2026-12-18.* **Co zależy od odpowiedzi:** wygląd wyniku Markdown dla co czwartej tabeli korpusu, wzorce
+    `*.md` korpusu, pomiar K3 (zgodność tekstu z pandoc) i, przy (b) albo (c), zmiana kodu biblioteki z nową kampanią
+    fuzzingu. Po 1.0 zmiana zapisu będzie zmianą zachowania, więc decyzję lepiej podjąć przed 1.0.
+
+    **Co ginie przy (a):** komórka „Krok 1. Otwórz wniosek. Krok 2. Podpisz.” zapisana z dwóch akapitów wygląda jak
+    jedno zdanie; lista w komórce staje się tekstem z etykietami („1. e • f”), a nagłówek w komórce zwykłym tekstem.
+    Treść zostaje, giną granice. Opcja `OmitComplexTables` pozwala odbiorcy wziąć takie tabele z modelu.
+
+    **Warianty szczegółowo:**
+    (b) znak rozdziału zamiast odstępu, np. ` ¶ ` albo ` / `. Granica jest widoczna i odwracalna dla człowieka, ale
+    znak wchodzi do treści (wyszukiwanie, porównanie z pandoc, który pisze tu surowy HTML, więc K3 dla tych bloków
+    i tak nie porównuje tekstu jeden do jednego). Zmiana w `mdwriter` w jednym miejscu, wzorce korpusu do
+    przepisania, nowe wymaganie; ok. 1–2 h bez kampanii.
+    (c) podział wiersza w komórce jako rozszerzenie `gomdgo` (np. `\` na końcu linii wewnątrz komórki): zapis bez
+    straty w łańcuchu rodziny, ale inne czytniki (GitHub, pandoc) pokażą znak dosłownie. Wymaga ADR i wydania
+    `gomdgo`, potem zmiany pisarza; kilka godzin w dwóch repozytoriach.
+    (d) wariant (a) z opcją pisarza dla (b) (`Options.CellParagraphSeparator`), domyślnie odstęp: nic się nie
+    zmienia dla obecnych wywołań, odbiorca wybiera.
+
+    **Rekomendacja:** (a) jak dziś do pierwszej skargi; jeśli przed 1.0 ma zapaść zmiana, to (d), bo nie zmienia
+    domyślnego wyniku.
+
+    **Pytanie do właściciela:** czy w dokumentach właściciela (zestaw 238 dokumentów) albo odbiorców granice akapitów
+    w komórkach niosą znaczenie (kroki procedury w jednej komórce, listy w komórkach)? Jeśli tak: (b) domyślnie,
+    (c) czy (d)?
 17. ~~**Nazwy plików obrazów.**~~ Rozstrzygnięte 2026-11-29 (decyzja właściciela): obrazy są przechowywane razem
     z dokumentem (folder albo rekord wydania), nie we wspólnym katalogu, więc domyślny adres z nazwy części pakietu
     (`media/image1.png`, MD-015) zostaje, a `Write` nie czyta danych obrazów. Powody: wydanie dokumentu jest
@@ -119,7 +202,8 @@
     z listą zasobów i raportem strat), czy przyjąć format zastany o tej budowie zamiast własnego, i czy wpis
     z tekstem zostaje nieskompresowany, żeby dało się go czytać bez rozpakowania. Rekomendacja: wrócić po 1.0
     z potrzebą konkretnego odbiorcy; do tego czasu wynik pisarza (tekst i adresy względne) pozostaje zgodny
-    z każdą z tych dróg.
+    z każdą z tych dróg. *Stan 2026-12-18:* od odpowiedzi nie zależy teraz żadna praca; `Document.Resources`
+    i `Options.ImageURL` pozwalają odbiorcy złożyć taki plik bez zmian w bibliotece.
 19. ~~**Znaki z czcionek symbolowych.**~~ Rozstrzygnięte 2026-11-29 (decyzja właściciela, według rekomendacji):
     znaki krojów Symbol, Wingdings, Wingdings 2 i 3 oraz Webdings są w modelu znakami Unicode (PAR-023, część 6f):
     `w:sym` (`Symbol.Unicode`), tekst w kroju symbolicznym i punktory list. Tabele zamiany powstają z publicznych
@@ -154,3 +238,33 @@
     usunięta przed v0.1.0. Odrzucone: (b) zmiana katalogu zamiast kodu, bo wywołujący nie odróżniłby rzeczy znanej
     od rozszerzenia albo nowszej wersji formatu. Odłożone: (c) czytanie `w:highlightCs` bez straty, gdy taki
     element pojawi się w dokumentach z Worda.
+22. **Droga do 1.0 bez odbiorcy.** (Dodane 2026-12-18.) [ADR 0008](0008-consumer-trial-before-1.0.md) zostawił
+    próbę u pierwszego odbiorcy jako warunek 1.0, a odbiorców nadal nie ma. Bez decyzji projekt zostaje w 0.x bez
+    określonego końca, a pytania 3 i 16 nie mają kogo zapytać.
+
+    **Co zależy od odpowiedzi:** czy jest plan wydania 1.0 i co ono oznacza (od 1.0 API i kody strat są stałe:
+    zmiana niezgodna wstecz to dopiero 2.0), czy pytania 3, 10 i 16 rozstrzygamy przed 1.0, oraz co robić teraz,
+    gdy etapy 0–7 są zamknięte.
+
+    **Warianty:**
+    (a) czekać na odbiorcę, jak w ADR 0008. W tym czasie projekt utrzymuje się w 0.x (poprawki, zestawy publiczne,
+    zależności rodziny), a nowych etapów nie zaczyna. Koszt: nic, ale nie wiadomo, jak długo.
+    (b) właściciel jako pierwszy odbiorca: wybiera z zestawu własnego kilkanaście dokumentów typu procedura,
+    instrukcja albo formularz, przenosi je do systemu z treścią w Markdown (albo do docelowego łańcucha `gomdgo`
+    → HTML → `gopdfgo`) i zapisuje, co musiał poprawić ręcznie i co zgłosił raport strat. Warunek z ADR 0001
+    („bez poprawek w kodzie”) sprawdza się wtedy na prawdziwym użyciu, a nie tylko na pomiarze `tools/compare`.
+    Wymaga czasu właściciela (rzędu kilku godzin) i nowego ADR, które zastępuje 0008.
+    (c) 1.0 po okresie publicznym: wydanie 1.0, gdy repozytorium jest publiczne od N tygodni (np. 8) bez zgłoszenia,
+    które wymagałoby zmiany API albo kodów strat. Sprawdza stabilność API, nie przydatność dla odbiorców.
+    (d) 1.0 bez dodatkowego warunku: K1–K9 w wersji z ADR 0008 wystarczają. Najszybsze, ale API zamraża się bez
+    żadnego użytkownika, który by go użył.
+
+    **Rekomendacja:** (b), bo jako jedyne sprawdza pierwotny cel projektu (przeniesienie procedur do Markdown
+    z raportem strat), a przy okazji daje odpowiedzi na pytania 3 i 16. Jeśli właściciel nie ma na to czasu: (a).
+
+    **Pytania do właściciela:**
+    1. Który wariant (a)–(d)?
+    2. Przy (b): czy w zestawie właściciela są dokumenty typu formularz (znaczniki pól, wiersze powtarzane), czy
+       tylko procedury i instrukcje? Od tego zależy, czy próba obejmie też drugie użycie (formularze, pytanie 3).
+    3. Czy przed 1.0 są potrzebne zmiany zakresu, które po 1.0 byłyby niezgodne wstecz (zmiana nazw w API, zmiana
+       domyślnego zapisu: pytanie 16, domyślny limit elementów: pytanie 20)?
