@@ -9,6 +9,12 @@ No change to the library. Tests: the memory limits of hostile input and of the l
 with the garbage collector at GOGC 25, so the peak no longer depends on when the collector runs (a hostile case passed
 locally at 42 MB but once failed on a macOS CI runner at 66 MB, over the 64 MB limit).
 
+Tools only: `tools/check` and `tools/compare` read equations through `gomdgo` v0.2.0 (`Config.Math`), and
+`tools/check` checks each equation it reads with `gomathgo` v0.1.0 in strict mode (finding `math-rejected`); the
+new `TestMathRoundtrip` checks that `gomdgo` reads back the equations of the model from the Markdown. The comparison
+with pandoc counts 511 of pandoc's equations instead of 526: the old scanner took dollars in pandoc's raw HTML for
+equations.
+
 ## v0.1.0 (2026-12-15)
 
 The first release. The fuzzing campaign of the acceptance criteria

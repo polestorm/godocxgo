@@ -71,16 +71,27 @@ func htmlTableShape(html string) (rows, cols int) {
 	return rows, cols
 }
 
-// blocks rozkłada dokument Markdown na bloki w kolejności dokumentu. Parsuje gomdgo z ustawieniami domyślnymi;
-// surowy HTML w wierszu (pandoc pisze nim m.in. wyróżnienie tłem) nie wchodzi do tekstu.
+// blocks rozkłada dokument Markdown na bloki w kolejności dokumentu (zob. blocksAndFormulas).
 func blocks(src []byte) []block {
+	out, _ := blocksAndFormulas(src)
+	return out
+}
+
+// noMath włącza w gomdgo składnię wzorów; wyniku HTML porównanie nie używa.
+func noMath(markdown.Math) ([]byte, error) { return nil, nil }
+
+// blocksAndFormulas rozkłada dokument Markdown na bloki w kolejności dokumentu i zwraca zapisy wzorów bez białych
+// znaków. Parsuje gomdgo z przypisami i wzorami; surowy HTML w wierszu (pandoc pisze nim m.in. wyróżnienie tłem)
+// nie wchodzi do tekstu. Wzór w tekście bloku to formulaMark, blok kodu math to blok z samym formulaMark.
+func blocksAndFormulas(src []byte) ([]block, []string) {
 	var out []block
+	var tex []string
 	var lists []bool // stos list: czy numerowana
 	var text *strings.Builder
 	inTable, inRow, cells, inImage, rowIndex := 0, false, 0, 0, 0
 	rowText := false
 	var table block
-	markdown.New(markdown.Config{Enable: markdown.Footnotes}).Parse(src).Walk(func(n markdown.Node, entering bool) bool {
+	markdown.New(markdown.Config{Enable: markdown.Footnotes, Math: noMath}).Parse(githubMath(src)).Walk(func(n markdown.Node, entering bool) bool {
 		switch n.Kind() {
 		case markdown.KindList:
 			if entering {
@@ -132,8 +143,27 @@ func blocks(src []byte) []block {
 				out = append(out, b)
 			}
 		case markdown.KindCodeBlock:
+			math := strings.EqualFold(n.Language(), "math")
+			if entering && math {
+				tex = append(tex, texKey(n.Text()))
+			}
 			if entering && inTable == 0 {
-				out = append(out, block{kind: "code", text: normalize(n.Text())})
+				text := normalize(n.Text())
+				if math {
+					text = formulaMark
+				}
+				out = append(out, block{kind: "code", text: text})
+			}
+		case markdown.KindMath:
+			if !entering {
+				return true
+			}
+			tex = append(tex, texKey(n.Text()))
+			if inRow {
+				rowText = true
+			}
+			if text != nil && inImage == 0 {
+				text.WriteString(formulaMark)
 			}
 		case markdown.KindHTMLBlock:
 			if !entering || inTable > 0 {
@@ -165,5 +195,5 @@ func blocks(src []byte) []block {
 		}
 		return true
 	})
-	return out
+	return out, tex
 }

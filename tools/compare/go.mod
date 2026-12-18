@@ -2,7 +2,7 @@ module github.com/polestorm/godocxgo/tools/compare
 
 go 1.26
 
-require github.com/polestorm/gomdgo v0.1.1
+require github.com/polestorm/gomdgo v0.2.0
 
 require (
 	github.com/polestorm/godocxgo v0.0.0

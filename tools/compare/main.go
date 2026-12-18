@@ -165,11 +165,9 @@ func measure(template, path string) row {
 		return row{skipped: "pandoc", theirsErr: err, readLosses: readLosses, writeLosses: writeLosses}
 	}
 	oursHTML, theirsHTML := rawHTML(plain), rawHTML(md)
-	md, theirsTeX := formulas(md)
-	ours, oursTeX := formulas(ours)
-	plain, _ = formulas(plain)
-	theirs := blocks(md)
-	return row{theirs: theirs, matched: compare(blocks(ours), theirs), plain: compare(blocks(plain), theirs),
+	theirs, theirsTeX := blocksAndFormulas(md)
+	oursBlocks, oursTeX := blocksAndFormulas(ours)
+	return row{theirs: theirs, matched: compare(oursBlocks, theirs), plain: compare(blocks(plain), theirs),
 		oursFormulas: len(oursTeX), theirsFormulas: len(theirsTeX), sameFormulas: sameFormulas(oursTeX, theirsTeX),
 		oursHTML: oursHTML, theirsHTML: theirsHTML, readLosses: readLosses, writeLosses: writeLosses}
 }

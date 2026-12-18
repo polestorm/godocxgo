@@ -1,8 +1,9 @@
 // Command check sprawdza, czy Markdown zapisany przez godocxgo jest bezpieczny i czytelny dla gomdgo (kryterium K6,
-// ADR 0001): parsuje każdy plik przez gomdgo z ustawieniami domyślnymi i zgłasza surowy HTML, adresy ze schematem
-// spoza listy dozwolonych, błąd renderowania oraz wynik HTML, który różni się między dwoma przebiegami.
+// ADR 0001): parsuje każdy plik przez gomdgo z ustawieniami domyślnymi, przypisami i wzorami (Config.Math, ADR 0019
+// gomdgo) i zgłasza surowy HTML, adresy ze schematem spoza listy dozwolonych, wzór, którego gomathgo w trybie ścisłym
+// nie przyjmuje, błąd renderowania oraz wynik HTML, który różni się między dwoma przebiegami.
 //
-// Zależność od gomdgo jest tylko tutaj, nie w bibliotece. Użycie (z katalogu głównego repozytorium):
+// Zależności od gomdgo i gomathgo są tylko tutaj, nie w bibliotece. Użycie (z katalogu głównego repozytorium):
 //
 //	go -C tools/check run . -root ../..                 # wszystkie wzorce *.md z testdata/corpus
 //	go -C tools/check run . plik.md inny.md             # wskazane pliki
@@ -20,6 +21,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/polestorm/gomathgo/formula"
 	"github.com/polestorm/gomdgo/markdown"
 )
 
@@ -40,12 +42,31 @@ const (
 	codeScheme   = "scheme-not-allowed"
 	codeRender   = "render-failed"
 	codeUnstable = "render-unstable"
+	codeMath     = "math-rejected"
 )
+
+// config to ustawienia gomdgo dla zapisu mdwriter: przypisy (MD-016) i wzory (MD-021). Każdy wzór, który gomdgo
+// znajdzie w tekście albo w bloku math, trafia do fn.
+func config(fn markdown.MathFunc) markdown.Config {
+	return markdown.Config{Enable: markdown.Footnotes, Math: fn}
+}
 
 // check zwraca znaleziska dla jednego dokumentu Markdown, w kolejności dokumentu.
 func check(src []byte) []finding {
 	var out []finding
-	conv := markdown.New(markdown.Config{Enable: markdown.Footnotes}) // przypisy: zapis mdwriter (MD-016)
+	// Wzór sprawdza gomathgo w trybie ścisłym (sam LaTeX i amsmath); błąd jest znaleziskiem, a nie błędem
+	// renderowania, żeby raport podał wszystkie wzory. Znaleziska zbiera tylko pierwszy przebieg.
+	first := true
+	conv := markdown.New(config(func(m markdown.Math) ([]byte, error) {
+		html, err := formula.MathML(m.Source, formula.Options{Display: m.Display, Strict: true})
+		if err != nil {
+			if first {
+				out = append(out, finding{codeMath, m.Line, m.Column, fmt.Sprintf("%v: %s", err, firstLine(m.Source))})
+			}
+			return []byte("<code>formula</code>"), nil
+		}
+		return html, nil
+	}))
 	doc := conv.Parse(src)
 	doc.Walk(func(n markdown.Node, entering bool) bool {
 		if !entering {
@@ -62,12 +83,17 @@ func check(src []byte) []finding {
 		}
 		return true
 	})
-	first, err := doc.HTML()
+	html, err := doc.HTML()
 	if err != nil {
 		return append(out, finding{codeRender, 0, 0, err.Error()})
 	}
-	second, err := conv.Render(src)
-	if err != nil || !bytes.Equal(first, second) {
+	first = false
+	// Wzory sprawdza renderowanie, po przejściu drzewa: znaleziska wracają do kolejności dokumentu.
+	sort.SliceStable(out, func(i, j int) bool {
+		return out[i].line < out[j].line || out[i].line == out[j].line && out[i].column < out[j].column
+	})
+	again, err := conv.Render(src)
+	if err != nil || !bytes.Equal(html, again) {
 		out = append(out, finding{codeUnstable, 0, 0, "two renderings differ"})
 	}
 	return out

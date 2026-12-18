@@ -200,7 +200,7 @@ apache-tika/test_recursive_embedded_npe.docx	0	1	0	0	1	1	1	0	0	1.0000	1.0000	1.0
 ecma-376-1/Office Open XML Part 1 - Fundamentals.docx	153	1920	337	93	2410	2408	2404	93	88	0.9992	0.9964	0.9365	0.9962
 ecma-376-1/Office Open XML Part 2 - Open Packaging Conventions.docx	144	871	155	63	1170	1169	1157	63	48	0.9991	0.9781	0.8641	0.9851
 ecma-376-1/Office Open XML Part 3 - Primer.docx	722	3914	1172	53	5842	5808	5801	53	48	0.9942	0.9980	0.8709	0.9977
-ecma-376-1/Office Open XML Part 4 - Markup Language Reference.docx	3750	48064	1567	6800	53435	53278	53247	6806	6682	0.9971	0.9974	0.9267	0.9973
+ecma-376-1/Office Open XML Part 4 - Markup Language Reference.docx	3750	48061	1570	6800	53435	53278	53247	6806	6685	0.9971	0.9975	0.9267	0.9973
 ecma-376-1/Office Open XML Part 5 - Markup Compatibility and Extensibility.docx	34	525	35	3	594	594	592	3	3	1.0000	0.9966	0.9444	0.9965
 fedramp/sap-template.docx	38	112	55	40	206	197	197	40	39	0.9563	0.9958	0.7864	0.9950
 fedramp/ssp-appendix-a-high.docx	428	1729	31	824	2188	2186	2182	824	823	0.9991	0.9983	0.9959	0.9997
@@ -3014,8 +3014,8 @@ sejm/958/V5_2570-0.PK.docx	0	112	0	0	112	109	109	0	0	0.9732	1.0000	0.9732	1.0000
 sejm/979/V15_910-10.NK.docx	0	1185	0	34	1189	1183	1183	34	33	0.9950	0.9992	0.9950	0.9992
 sejm/994/994-ustawa.docx	0	6	0	0	6	6	6	0	0	1.0000	1.0000	1.0000	1.0000
 # razem: 3013 dokumentów, porównanych 2979, nieprzyjętych przez godocxgo 34 (z nich pandoc daje wynik dla 3), przez pandoc 0
-# razem, opcje zgodne z pandoc: bloki tekstu godocxgo 186969, pandoc 186441, ten sam tekst 185337 z 187082 (0.9907); ta sama struktura 193100 z 194522 (0.9927); tabele godocxgo 9172, pandoc 9172, zgodne 8851
-# razem, opcje domyślne: ten sam tekst 109482 z 187114 (0.5851); ta sama struktura 117442 z 118667 (0.9897)
-# wzory (w tekście bloku każdy wzór to znak ⟦wzór⟧; opcje zgodne z pandoc): godocxgo 992, pandoc 526, z identycznym zapisem LaTeX bez białych znaków 301
+# razem, opcje zgodne z pandoc: bloki tekstu godocxgo 186969, pandoc 186441, ten sam tekst 185337 z 187082 (0.9907); ta sama struktura 193103 z 194522 (0.9927); tabele godocxgo 9172, pandoc 9172, zgodne 8854
+# razem, opcje domyślne: ten sam tekst 109482 z 187114 (0.5851); ta sama struktura 117445 z 118667 (0.9897)
+# wzory (w tekście bloku każdy wzór to znak ⟦wzór⟧; opcje zgodne z pandoc): godocxgo 992, pandoc 511, z identycznym zapisem LaTeX bez białych znaków 301
 # surowy HTML (komentarze się nie liczą; godocxgo z opcjami domyślnymi): godocxgo w 0 dokumentach (bloki 0, w wierszu 0, tabele 0), pandoc w 679 dokumentach (bloki 3936, w wierszu 12802, tabele 2909)
-# różnice tekstu według przyczyn (opcje zgodne z pandoc; podział przybliżony): znak z czcionki symbolowej 1; wielkość liter (wersaliki z atrybutu) 301; wzór albo zapis LaTeX tylko po jednej stronie 44; pandoc: nagłówek głębszy niż 6 zostaje tekstem ze znakami # 140; pandoc: znaczniki wyróżnienia zostają tekstem 320; inne znaki niż litery i cyfry (odstępy, interpunkcja, pola wyboru) 68; blok tylko w godocxgo 800; blok tylko w pandoc 231;
+# różnice tekstu według przyczyn (opcje zgodne z pandoc; podział przybliżony): znak z czcionki symbolowej 1; wielkość liter (wersaliki z atrybutu) 301; wzór albo zapis LaTeX tylko po jednej stronie 44; pandoc: nagłówek głębszy niż 6 zostaje tekstem ze znakami # 140; pandoc: znaczniki wyróżnienia zostają tekstem 320; inne znaki niż litery i cyfry (odstępy, interpunkcja, pola wyboru) 68; blok tylko w godocxgo 801; blok tylko w pandoc 231;

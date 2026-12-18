@@ -68,11 +68,10 @@
     na LaTeX to `Math.LaTeX` w pakiecie `docx` (OBJ-023), żeby korzystał z niej także odbiorca modelu; pisarz HTML
     (pytanie 10) może z tego samego drzewa wydać MathML. Wzór z elementem, którego czytnik nie zna, zostaje znakami
     ze stratą `math-dropped`; zapis przybliżony zgłasza `math-simplified`. Zależność od `gomathgo` jest tylko
-    w `tools/check` (przypięta do commita do czasu pierwszego wydania): każdy wzór korpusu i zestawów publicznych
-    oraz 20 000 wzorów losowych przechodzi przez `gomathgo` w trybie ścisłym. Zostaje do zrobienia po wydaniu
-    `gomdgo` v0.2.0: `tools/check` czyta wynik z `Config.Math` (dziś czyta go `gomdgo` v0.1.1, dla którego wzór
-    jest zwykłym tekstem), a `tools/compare` bierze wzory z drzewa `gomdgo` zamiast z własnego rozpoznania
-    dolarów. Kto składa wzór do PDF, rozstrzyga `gopdfgo` i `gomathgo` (etap SVG), nie ten projekt.
+    w `tools/check`: każdy wzór korpusu i zestawów publicznych oraz 20 000 wzorów losowych przechodzi przez
+    `gomathgo` w trybie ścisłym. Od 2026-12-18 (`gomdgo` v0.2.0, `gomathgo` v0.1.0) `tools/check` czyta wynik
+    z `Config.Math` (`TestMathRoundtrip`: te same wzory co w modelu), a `tools/compare` bierze wzory z drzewa
+    `gomdgo` zamiast z własnego rozpoznania dolarów. Kto składa wzór do PDF, rozstrzyga `gopdfgo` i `gomathgo` (etap SVG), nie ten projekt.
 13. ~~**Etykiety list, których Markdown nie pokaże.**~~ Rozstrzygnięte 2026-11-29 (decyzja właściciela): tak jak
     przy numerach nagłówków (pytanie 4) wierność treści jest ważniejsza niż zwięzły zapis w składni Markdown.
     Zasada dla całego pisarza: składnię Markdown stosujemy tam, gdzie oddaje dokument bez zmiany treści; to, do

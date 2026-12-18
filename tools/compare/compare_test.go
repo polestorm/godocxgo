@@ -144,17 +144,21 @@ func TestCauses(t *testing.T) {
 	}
 }
 
-// TestFormulas: wzory w wierszu, wystawione i w bloku math są zastępowane znakiem wzoru; kwoty w dolarach, dolar
-// z ukośnikiem, kod w wierszu i inne bloki kodu zostają.
+// TestFormulas: wzory w wierszu, wystawione, w bloku math i w zapisie pandoc $`…`$ czyta gomdgo i zastępuje je znak
+// wzoru; kwoty w dolarach, dolar z ukośnikiem, kod w wierszu i inne bloki kodu zostają.
 func TestFormulas(t *testing.T) {
-	src := "Pole $S = \\pi r^{2}$ i $$\\frac{a}{b}$$, cena $5 i $10.\n\nKod `$kod$`, znak \\$x$ i $a\\$b$1 koniec$.\n\n" +
-		"``` math\nx &= 1 \\\\\ny &= 2\n```\n\n```go\n$x$\n```\n\n- $$\na\n$$ i $`\\sqrt{x}`$ oraz ```kod``` w wierszu\n"
-	want := "Pole ⟦wzór⟧ i ⟦wzór⟧, cena $5 i $10.\n\nKod `$kod$`, znak \\$x$ i ⟦wzór⟧.\n\n``` math\n⟦wzór⟧\n```\n\n```go\n$x$\n```\n\n- ⟦wzór⟧ i ⟦wzór⟧ oraz ```kod``` w wierszu\n"
-	got, tex := formulas([]byte(src))
-	if string(got) != want {
-		t.Errorf("tekst:\n jest  %q\n chcę  %q", got, want)
+	src := "Pole $S = \\pi r^{2}$ i $$\\frac{a}{b}$$, cena $5 i $10.\n\nKod `$kod$` i znak \\$x$ i $a\\$b$1 koniec$.\n\n" +
+		"``` math\nx &= 1 \\\\\ny &= 2\n```\n\n```go\n$x$`\n```\n\n- $$\na\n$$ i $`\\sqrt{x}`$2 oraz ```$`k`$``` w wierszu\n\n$`\\mathbb{\\ R}\\`$$`(1)`$\n"
+	got, tex := blocksAndFormulas([]byte(src))
+	var texts []string
+	for _, b := range got {
+		texts = append(texts, b.text)
 	}
-	wantTeX := []string{`S=\pir^{2}`, `\frac{a}{b}`, `a\$b$1koniec`, `x&=1\\y&=2`, "a", `\sqrt{x}`}
+	want := []string{"Pole ⟦wzór⟧ i ⟦wzór⟧, cena $5 i $10.", "Kod $kod$ i znak $x$ i ⟦wzór⟧.", "⟦wzór⟧", "$x$`", "⟦wzór⟧ i ⟦wzór⟧2 oraz $`k`$ w wierszu", "⟦wzór⟧ ⟦wzór⟧"}
+	if !reflect.DeepEqual(texts, want) {
+		t.Errorf("bloki:\n jest  %q\n chcę  %q", texts, want)
+	}
+	wantTeX := []string{`S=\pir^{2}`, `\frac{a}{b}`, `a\$b$1koniec`, `x&=1\\y&=2`, "a", `\sqrt{x}`, `\mathbb{\R}\`, "(1)"}
 	if !reflect.DeepEqual(tex, wantTeX) {
 		t.Errorf("wzory: %q, chcę %q", tex, wantTeX)
 	}

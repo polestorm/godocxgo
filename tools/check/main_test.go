@@ -19,6 +19,9 @@ func TestCheck(t *testing.T) {
 		{"script scheme", "[x](javascript:alert(1))\n", []string{"1:1: scheme-not-allowed"}},
 		{"file scheme in image", "![x](file:///etc/passwd)\n", []string{"1:1: scheme-not-allowed"}},
 		{"escaped html is text", "\\<div\\>\n", nil},
+		{"math", "Wzór $\\frac{a}{b}$ i $$x^{2}$$.\n\n```math\n\\begin{aligned} a &= 1 \\\\\nb &= 2 \\end{aligned}\n```\n", nil},
+		{"math rejected", "<i>x</i> i $\\R$ oraz\n\n```math\n\\frac{a}\n```\n", []string{"1:1: raw-html", "1:5: raw-html", "1:12: math-rejected", "3:1: math-rejected"}},
+		{"dollars are not math", "Cena \\$5 i \\$10, kod `$x$`, kwota $5 i $10.\n", nil},
 	}
 	for _, c := range cases {
 		got := check([]byte(c.src))

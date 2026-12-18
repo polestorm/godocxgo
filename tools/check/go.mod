@@ -2,11 +2,11 @@ module github.com/polestorm/godocxgo/tools/check
 
 go 1.26
 
-require github.com/polestorm/gomdgo v0.1.1
+require github.com/polestorm/gomdgo v0.2.0
 
 require (
 	github.com/polestorm/godocxgo v0.0.0
-	github.com/polestorm/gomathgo v0.0.0-20261130095537-35ed19a80c99
+	github.com/polestorm/gomathgo v0.1.0
 )
 
 require (

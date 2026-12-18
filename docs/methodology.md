@@ -63,13 +63,14 @@ starting with `#` at the end (their wording is Polish; the meaning of each is gi
 
 ## What is counted
 
-All outputs are parsed by the CommonMark reader of the family, `gomdgo` v0.1.1, with footnotes on, and split into
+All outputs are parsed by the CommonMark reader of the family, `gomdgo` v0.2.0, with footnotes and equations on, and split into
 blocks: a heading with its level, a paragraph with its list depth and list kind, a code block, a table with its
 shape. Text is normalised: runs of white space and the no-break space become one space; inline markup, inline raw
 HTML, the alternative text of images and footnote markers are not part of the text; an internal link left as
 characters (`[text](#anchor)`) leaves its text. Tables that pandoc writes as HTML get their shape from `<tr>` and
 `<td>`/`<th>`; an empty first row (pandoc's header of a table without a header) is not a row. Every equation in both
-outputs (`$…$`, `$$…$$`, ``$`…`$`` and `math` code blocks) is replaced by one mark before the comparison, so a block
+outputs (`$…$`, `$$…$$` and `math` code blocks, as `gomdgo` reads them; pandoc's ``$`…`$`` is first rewritten as
+`$$…$$`, since `gomdgo` does not read that GitHub form) counts as one mark in the text of its block, so a block
 with an equation in the same place counts as the same text; LaTeX is not compared character by character, because
 one equation has many correct spellings.
 

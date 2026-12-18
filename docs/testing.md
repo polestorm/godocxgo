@@ -72,21 +72,22 @@ o stylach „Title”, „Subtitle”, „Author”, „Date”, „Abstract”)
 
 Narzędzie zapisuje każdy dokument przez `godocxgo` dwa razy: z opcjami `DropHeadingNumbers` i `SimplifyListLabels`,
 które dają zapis numeracji taki jak w pandoc, i z opcjami domyślnymi (dwie ostatnie kolumny). Wszystkie trzy wyniki
-parsuje `gomdgo` v0.1.1 z włączonymi przypisami i rozkłada na bloki: nagłówek z poziomem, akapit z głębokością
+parsuje `gomdgo` (od 2026-12-18 v0.2.0, wcześniej v0.1.1) z włączonymi przypisami i rozkłada na bloki: nagłówek z poziomem, akapit z głębokością
 i rodzajem listy, blok kodu, tabela z kształtem. Tekst jest normalizowany (ciągi białych znaków i spacja niełamiąca
 to jedna spacja); znaczniki w wierszu, surowy HTML w wierszu, tekst alternatywny obrazu i znacznik przypisu nie
 wchodzą do tekstu, a odnośnik wewnętrzny, który został w tekście jako znaki (`[tekst](#kotwica)`), zostawia sam
 tekst. Tabele, które pandoc zapisuje jako HTML, mają kształt liczony z `<tr>` i `<td>`/`<th>`; pusty pierwszy
 wiersz tabeli (nagłówek tabeli bez nagłówka w zapisie pandoc) nie liczy się jako wiersz.
 
-Wzory (od części 6h): przed rozkładem na bloki każdy wzór w obu wynikach jest zastępowany znakiem `⟦wzór⟧`
-(`tools/compare/formulas.go`), więc tekst bloku jest ten sam, gdy oba programy mają wzór w tym samym miejscu;
-zapisu LaTeX nie porównujemy w tekście bloku znak po znaku, bo ten sam wzór ma wiele poprawnych zapisów. Wzór to
-`$…$`, `$$…$$`, ``$`…`$`` i blok kodu `math`, z regułami dolara z dokumentacji pandoc i GitHuba (tymi samymi co
-w `gomdgo`, ADR 0019); pandoc 3.14 w formacie `gfm` pisze wzór w wierszu jako ``$`…`$``, wystawiony jako blok
-`math`, a wzór w tabeli zapisanej jako HTML jako MathML (takiego wzoru narzędzie nie liczy). Osobny wiersz
-podsumowania podaje liczbę wzorów po obu stronach i liczbę wzorów o identycznym zapisie LaTeX po usunięciu białych
-znaków. Po wydaniu `gomdgo` v0.2.0 rozpoznanie wzorów przejmie jego parser (`Config.Math`).
+Wzory (od części 6h): każdy wzór w obu wynikach jest w tekście bloku znakiem `⟦wzór⟧`, więc tekst bloku jest ten
+sam, gdy oba programy mają wzór w tym samym miejscu; zapisu LaTeX nie porównujemy w tekście bloku znak po znaku, bo
+ten sam wzór ma wiele poprawnych zapisów. Wzór to `$…$`, `$$…$$` i blok kodu `math`; od 2026-12-18 rozpoznaje je
+parser `gomdgo` v0.2.0 (`Config.Math`, jego ADR 0019), a wcześniej własne rozpoznanie dolarów w
+`tools/compare/formulas.go`. Pandoc 3.14 w formacie `gfm` pisze wzór w wierszu jako ``$`…`$`` (zapis GitHuba,
+którego `gomdgo` nie zna), więc narzędzie zamienia go przed parsowaniem na `$$…$$` (`githubMath`); wzór wystawiony
+pandoc pisze jako blok `math`, a wzór w tabeli zapisanej jako HTML jako MathML (takiego wzoru narzędzie nie liczy).
+Osobny wiersz podsumowania podaje liczbę wzorów po obu stronach i liczbę wzorów o identycznym zapisie LaTeX po
+usunięciu białych znaków.
 
 - **udział tekstu**: bloki tekstu dopasowane najdłuższym wspólnym podciągiem (kolejność dokumentu, tekst identyczny),
   podzielone przez większą z dwóch liczb bloków dokumentu; w sumie zestawu licznik i mianownik to sumy z dokumentów;
@@ -112,6 +113,8 @@ Przebieg na zestawach publicznych trwa ok. 40 s (Mac, Apple Silicon, sześć dok
 | 2026-11-30 | część 6h | korpus własny | 23 z 23 | 407 z 424 (0,9599) | 403 z 433 (0,9307) |
 | 2026-11-30 | część 6h | zestawy publiczne; wzór w tekście bloku to jeden znak (metoda niżej); wzory: `godocxgo` 992, pandoc 526 (pozostałe pisze jako MathML w tabelach HTML), 301 z identycznym zapisem LaTeX | 2979 z 3013 (34 odrzuca `godocxgo`) | 185 335 z 187 082 (0,9907) | 193 098 z 194 520 (0,9927) |
 | 2026-12-01 | część 7a z poprawką pól ponad limit i `gozipgo` v0.2.0 | zestawy publiczne; nowe wiersze wyniku: czy pandoc czyta dokumenty, których nie przyjmuje `godocxgo` (3 z 34), i surowy HTML (`godocxgo` 0 dokumentów, pandoc 679) | 2979 z 3013 (34 odrzuca `godocxgo`) | 185 337 z 187 082 (0,9907) | 193 100 z 194 522 (0,9927) |
+| 2026-12-18 | `0f13527` z przepiętym `tools/compare` | korpus własny | 23 z 23 | 407 z 424 (0,9599) | 403 z 433 (0,9307) |
+| 2026-12-18 | jak wyżej | zestawy publiczne; wzory rozpoznaje `gomdgo` v0.2.0: `godocxgo` 992, pandoc 511 (dawniej 526: własne rozpoznanie liczyło 16 „wzorów” z dolarów w surowym HTML pandoc, np. formaty liczb `#,##0.00;-` w ECMA-376, a pomijało pusty wzór ``$``$``), 301 z identycznym zapisem LaTeX | 2979 z 3013 (34 odrzuca `godocxgo`) | 185 337 z 187 082 (0,9907) | 193 103 z 194 522 (0,9927) |
 
 ## Dokumenty prywatne (K8): niepowtarzalne z zewnątrz
 
@@ -238,6 +241,7 @@ Testy tego samego modułu (`go -C tools/check test .`) mierzą pisarza niezależ
 | 2026-11-29 | część 6f | jak wyżej | 3002 z 3036 | 0 | jak wyżej poza `symbol-font`: 54 zamiast 302, choć kod obejmuje teraz także znaki prywatne w tekście (zostają kroje spoza PAR-023 i znaki prywatne bez kroju symbolicznego) |
 | 2026-11-29 | część 6g | jak wyżej; `TestListContinuationRoundtrip`: 20 000 dokumentów, 36 405 akapitów w pozycjach list, 0 różnic | 3002 z 3036 | 0 | jak wyżej; nowe `list-continuation-inferred` 417, `list-nesting-inferred` 122 zamiast 114 (lista zostaje otwarta po akapicie w pozycji) |
 | 2026-11-30 | część 6h | jak wyżej; wzory przez `gomathgo` w trybie ścisłym (commit `35ed19a`): korpus własny 5 z 5, zestawy publiczne 1008 z 1008 wzorów z budową (z 1015; 7 bez budowy ma `math-dropped`), 20 000 wzorów losowych i każdy znak z zakresów testu bez odrzuceń (`TestMathCorpus`, `TestMathRandom`, `TestMathCharacters`) | 3002 z 3036 | 0 | jak wyżej; nowe `math-simplified` 12; dolar w tekście z ukośnikiem. Wynik czyta `gomdgo` v0.1.1, dla którego wzór jest zwykłym tekstem: odczyt wzorów przez `Config.Math` czeka na `gomdgo` v0.2.0 |
+| 2026-12-18 | `0f13527` z przepiętym `tools/check` | `TestMathRoundtrip`: wynik czyta `gomdgo` v0.2.0 ze wzorami (`Config.Math`), a każdy wzór sprawdza `gomathgo` v0.1.0 w trybie ścisłym (znalezisko `math-rejected` w `tools/check`): korpus własny 5 wzorów w 5 dokumentach, zestawy publiczne 1008 wzorów w modelu i 992 odczytane (wzory stojące obok siebie `mdwriter` łączy w jeden, MD-021) w 74 dokumentach, znaki zapisu LaTeX zgodne w każdym dokumencie | 3002 z 3036 | 0 | jak wyżej |
 
 ## Pakiet: czy warstwa OPC i `Read` czytają korpus (etap 1)
 

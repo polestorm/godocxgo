@@ -7,11 +7,15 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
+	"unicode"
 
 	"github.com/polestorm/godocxgo/docx"
+	"github.com/polestorm/godocxgo/mdwriter"
 	"github.com/polestorm/gomathgo/formula"
+	"github.com/polestorm/gomdgo/markdown"
 )
 
 // breaksMarkdown: zapis wzoru ma coś, co zepsułoby Markdown: koniec wiersza, kreskę pionową (dzieli komórki
@@ -239,5 +243,77 @@ func TestMathCorpus(t *testing.T) {
 			return nil
 		})
 		t.Logf("%s: wzory %d, z budową %d, przyjęte przez gomathgo %d", set, total, structured, ok)
+	}
+}
+
+// texRunes zwraca znaki zapisów wzorów bez białych znaków, posortowane: miara niezależna od kolejności (przypisy
+// i pola tekstowe mdwriter pisze w innym miejscu niż model) i od łączenia wzorów stojących obok siebie (MD-021).
+func texRunes(tex []string) string {
+	var rs []rune
+	for _, t := range tex {
+		for _, r := range t {
+			if !unicode.IsSpace(r) {
+				rs = append(rs, r)
+			}
+		}
+	}
+	slices.Sort(rs)
+	return string(rs)
+}
+
+// TestMathRoundtrip: gomdgo ze wzorami (Config.Math) czyta z zapisu mdwriter dokładnie te wzory, które są w modelu:
+// na każdym dokumencie korpusu własnego i zestawów pobranych (gdy są) te same znaki zapisu LaTeX, a każdy wzór
+// odczytany przez gomdgo przyjmuje gomathgo w trybie ścisłym. Dolar w tekście, który otworzyłby wzór, albo wzór,
+// którego czytnik nie rozpozna, zmienia znaki po jednej ze stron.
+// REQ: MD-005 MD-021
+func TestMathRoundtrip(t *testing.T) {
+	for _, set := range []string{"corpus", "fetched"} {
+		root := filepath.Join("..", "..", "testdata", set)
+		if _, err := os.Stat(root); err != nil {
+			t.Logf("%s: brak zestawu", set)
+			continue
+		}
+		docs, formulas, read, bad := 0, 0, 0, 0
+		filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
+			if ext := strings.ToLower(filepath.Ext(path)); err != nil || d.IsDir() || ext != ".docx" && ext != ".docm" {
+				return nil
+			}
+			data, err := os.ReadFile(path)
+			if err != nil {
+				return nil
+			}
+			doc, _, err := docx.Read(bytes.NewReader(data), int64(len(data)), docx.Options{MaxElements: -1})
+			if err != nil {
+				return nil
+			}
+			var found []*docx.Math
+			mathsIn(doc.Body, &found)
+			var want []string
+			for _, m := range found {
+				if tex, _ := m.LaTeX(); m.Nodes != nil && tex != "" {
+					want = append(want, tex)
+				}
+			}
+			md, _ := mdwriter.Write(doc, mdwriter.Options{})
+			var got []string
+			if _, err := markdown.New(config(func(m markdown.Math) ([]byte, error) {
+				got = append(got, m.Source)
+				return nil, nil
+			})).Render(md); err != nil {
+				t.Errorf("%s: %v", path, err)
+				return nil
+			}
+			if len(want) > 0 {
+				docs++
+			}
+			formulas, read = formulas+len(want), read+len(got)
+			if texRunes(want) != texRunes(got) {
+				if bad++; bad <= 10 {
+					t.Errorf("%s: wzory w modelu %d, odczytane przez gomdgo %d, znaki zapisu różne", path, len(want), len(got))
+				}
+			}
+			return nil
+		})
+		t.Logf("%s: dokumenty ze wzorami %d, wzory w modelu %d, odczytane przez gomdgo %d, dokumenty z różnicą %d", set, docs, formulas, read, bad)
 	}
 }

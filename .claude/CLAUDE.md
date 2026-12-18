@@ -82,8 +82,9 @@ kolumnę „Stan” w `docs/roadmap.md`.
   w `docx/testdata/symbols`; próg K3 dla tekstu 98,84% z 99%) i 6g (akapit bez numeru jako dalszy ciąg pozycji
   listy: `Paragraph.Indent`, `mdwriter/list.go`, MD-020) i 6h (wzory, pytanie 12: drzewo Office Math w modelu
   `docx/math.go`, zapis LaTeX `Math.LaTeX` w `docx/mathlatex.go` z tabelą poleceń `docx/mathsymbols.go`, w Markdown
-  `$…$`, `$$…$$` i blok `math` (MD-021); zapis sprawdza `tools/check` przez `../gomathgo` w trybie ścisłym,
-  przypięty do commita do pierwszego wydania; oba progi K3 spełnione), więc etap 6 jest zamknięty;
+  `$…$`, `$$…$$` i blok `math` (MD-021); zapis sprawdza `tools/check` przez `gomathgo` v0.1.0 w trybie ścisłym,
+  a od 2026-12-18 `tools/check` i `tools/compare` czytają wzory przez `gomdgo` v0.2.0 (`Config.Math`); oba progi K3
+  spełnione), więc etap 6 jest zamknięty;
   etap 7 idzie w częściach 7a–7d (`docs/roadmap.md`): 7a zrobione (odporność i wydajność: `TestHostileArchives`
   i `TestGridLimits` w `docx/hostile_test.go`, `TestHostileDocuments` w `mdwriter/hostile_test.go`,
   `TestLargeDocument`, `TestDeterministic` i `BenchmarkCorpus` w `mdwriter/acceptance_test.go`; limit
@@ -95,8 +96,8 @@ kolumnę „Stan” w `docs/roadmap.md`.
   na razie nie ma, więc w wersjach 0.x próbę u odbiorcy zastępuje zestaw dokumentów właściciela (ADR 0008, pomiar
   w `docs/testing.md`, „Dokumenty prywatne”, powtarzany przed każdym wydaniem 0.x); 2026-12-15 K1–K9 spełnione,
   v0.1.0 wydane 2026-12-15 (podpisany tag); **dalej**: próba u odbiorcy i pytania otwarte przed 1.0; domyślny limit to 1 mln elementów, pytanie 20, a narzędzia mierzące zestawy
-  publiczne czytają z `MaxElements: -1`); po wydaniu `gomdgo`
-  v0.2.0 (`Config.Math`, jego ADR 0019) przepiąć `tools/check` i `tools/compare` na odczyt wzorów przez `gomdgo`;
+  publiczne czytają z `MaxElements: -1`); `tools/check` i `tools/compare` czytają wzory przez `gomdgo` v0.2.0
+  (`Config.Math`, jego ADR 0019) od 2026-12-18;
 - korpus własny buduje generator `tools/corpus` (Word przez automatyzację, treść wymyślona, kontrola danych
   osobowych `check-privacy.sh` przed każdym commitem korpusu); zestawy publiczne pobiera `tools/fetch` według
   `testdata/sources.json` do `testdata/fetched/` (poza repozytorium); pandoc i LibreOffice są zainstalowane lokalnie;
